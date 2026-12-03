@@ -129,6 +129,7 @@ describe('switching from a diary to "Aktiv sein"', () => {
 		fireEvent.change(await screen.findByLabelText('Aktivität eintragen'), { target: { value: 'Joggen' } });
 		expect(screen.queryByText('Mein Tagebuch')).toBeNull();
 		expect((screen.getByRole('switch') as HTMLInputElement).checked).toBe(true);
+		fireEvent.click(screen.getByRole('radio', { name: '3 von 5' }));
 		fireEvent.click(screen.getByText('Aktivität hinzufügen'));
 		await waitFor(() => expect(calls.some((c) => c.method === 'POST')).toBe(true));
 		fireEvent.click(screen.getByRole('switch'));

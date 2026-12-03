@@ -14,6 +14,10 @@ export const localToday = (now = new Date()): string => {
 	return format(local);
 };
 
+/** The user's local time of day, `HH:MM`. */
+export const localTime = (now = new Date()): string =>
+	`${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
 export const addDays = (day: string, days: number): string => {
 	const date = parse(day);
 	date.setUTCDate(date.getUTCDate() + days);

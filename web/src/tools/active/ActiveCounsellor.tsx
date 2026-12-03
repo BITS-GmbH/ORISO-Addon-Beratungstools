@@ -1,11 +1,14 @@
-import { activitiesOf } from '../../../../shared/activities.ts';
-import { formatDayLong, localToday } from '../../../../shared/days.ts';
+import { activitiesOf, lastPastDay, reviewOf, type Activity } from '../../../../shared/activities.ts';
+import { formatDayLong, localTime, localToday } from '../../../../shared/days.ts';
 import { nextLabel } from '../../../../shared/tools/active.ts';
 import { useI18n } from '../../host.ts';
 import { Pill } from '../../ui.tsx';
 import type { CounsellorViewProps } from '../types.ts';
 
-/** Read only: the planned activities with their next date, repetition and companion. */
+/**
+ * Read only: the planned activities with their next date, repetition, companion, level of
+ * challenge and whether past dates took place.
+ */
 export function ActiveCounsellor({ entries, isNew }: CounsellorViewProps) {
 	const i18n = useI18n();
 	const { lang, t } = i18n;
@@ -13,6 +16,7 @@ export function ActiveCounsellor({ entries, isNew }: CounsellorViewProps) {
 	const labels = texts.counsellor;
 	const activities = activitiesOf(entries);
 	const today = localToday();
+	const now = localTime();
 	if (activities.length === 0) {
 		return <p className="bt-muted">{texts.empty}</p>;
 	}
@@ -44,6 +48,9 @@ export function ActiveCounsellor({ entries, isNew }: CounsellorViewProps) {
 							</dd>
 							<dt>{labels.companion}</dt>
 							<dd>{data.companion ?? '–'}</dd>
+							<dt>{labels.level}</dt>
+							<dd>{data.level ? t(labels.levelValue, { level: data.level }) : labels.noLevel}</dd>
+							<Reviews activity={data} pastDay={lastPastDay(data, today, now)} />
 							<dt>{labels.lastChanged}</dt>
 							<dd>{i18n.date(entry.updatedAt, { withTime: true })}</dd>
 						</dl>
@@ -51,5 +58,38 @@ export function ActiveCounsellor({ entries, isNew }: CounsellorViewProps) {
 				);
 			})}
 		</ul>
+	);
+}
+
+/** The answered dates, newest first, and the latest past date as "offen" while unanswered. */
+function Reviews({ activity, pastDay }: { activity: Activity; pastDay: string | null }) {
+	const { lang, m, t } = useI18n();
+	const texts = m.active;
+	const reviews = [
+		...(pastDay && !reviewOf(activity, pastDay) ? [{ day: pastDay, outcome: 'open' as const }] : []),
+		...(activity.reviews ?? [])
+	];
+	if (reviews.length === 0) {
+		return null;
+	}
+	return (
+		<>
+			<dt>{texts.counsellor.reviews}</dt>
+			<dd>
+				<ul className="bt-plainlist">
+					{reviews.map((review) => (
+						<li key={review.day}>
+							{t(texts.counsellor.reviewDay, {
+								day: formatDayLong(review.day, lang),
+								outcome: texts.outcomes[review.outcome]
+							})}
+							{'note' in review && review.note && (
+								<span className="bt-pre bt-muted">{t(texts.reviewNoteLine, { note: review.note })}</span>
+							)}
+						</li>
+					))}
+				</ul>
+			</dd>
+		</>
 	);
 }

@@ -13,6 +13,20 @@ export const ACTIVITY_KIND = 'activity';
 export const REPEATS = ['none', 'daily', 'weekly', 'custom'] as const;
 export type Repeat = (typeof REPEATS)[number];
 
+/** How challenging the client expects the activity to be, 1 ("sehr leicht") to 5 ("sehr herausfordernd"). */
+export const LEVELS = [1, 2, 3, 4, 5] as const;
+export type Level = (typeof LEVELS)[number];
+
+/** The answer to "did it take place?" for one past date; no answer means "offen". */
+export const OUTCOMES = ['done', 'partly', 'not'] as const;
+export type Outcome = (typeof OUTCOMES)[number];
+
+export interface Review {
+	day: string;
+	outcome: Outcome;
+	note?: string;
+}
+
 export interface Activity {
 	title: string;
 	/** First (or only) day, `YYYY-MM-DD`; activities may have no date at all. */
@@ -23,6 +37,10 @@ export interface Activity {
 	/** With `custom`: the further days besides `date`. */
 	dates?: string[];
 	companion?: string;
+	/** Missing on activities planned before the level was asked. */
+	level?: Level;
+	/** One per past date the client answered for, by day. */
+	reviews?: Review[];
 }
 
 export interface Occurrence {
@@ -82,3 +100,29 @@ export const occurrencesBetween = (entries: Entry[] | undefined, from: string, t
 			}))
 		)
 		.sort((a, b) => (a.day + (a.time ?? '')).localeCompare(b.day + (b.time ?? '')));
+
+/**
+ * The latest date of the activity that has passed: an earlier day, or today once its time is
+ * reached. Activities without a time count from the next day, as they may still happen today.
+ */
+export const lastPastDay = (activity: Activity, today: string, now: string): string | null => {
+	const first = activity.repeat === 'custom' ? customDays(activity)[0] : activity.date;
+	if (!first || first > today) {
+		return null;
+	}
+	const days = occurrenceDays(activity, first, today);
+	const last = days.at(-1);
+	if (last === today && !(activity.time && activity.time <= now)) {
+		return days.at(-2) ?? null;
+	}
+	return last ?? null;
+};
+
+export const reviewOf = (activity: Activity, day: string): Review | undefined =>
+	activity.reviews?.find((review) => review.day === day);
+
+/** The reviews with `review` put in place of an earlier one for the same day, newest first. */
+export const withReview = (activity: Activity, review: Review, max: number): Review[] =>
+	[review, ...(activity.reviews ?? []).filter((r) => r.day !== review.day)]
+		.sort((a, b) => b.day.localeCompare(a.day))
+		.slice(0, max);

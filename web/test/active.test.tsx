@@ -34,18 +34,26 @@ describe('Aktiv sein', () => {
 		expect(await screen.findByText('Noch keine Aktivitäten eingetragen.')).toBeTruthy();
 		fireEvent.click(screen.getByText('Aktivität hinzufügen'));
 		expect(screen.getByRole('alert').textContent).toBe('Bitte tragen Sie eine Aktivität ein.');
+		fireEvent.change(screen.getByLabelText('Begleitung (optional)'), { target: { value: 'Peter' } });
 		fireEvent.click(screen.getByText('Vorschläge für Aktivitäten'));
+		expect(screen.getByLabelText('Aktivität eintragen')).toBeTruthy();
+		expect(screen.getByText('Eingetragene Aktivitäten')).toBeTruthy();
 		fireEvent.click(screen.getByRole('tab', { name: 'Genuss' }));
 		fireEvent.click(screen.getByText('Pizza bestellen'));
+		expect(screen.queryByRole('tab', { name: 'Genuss' })).toBeNull();
 		expect((screen.getByLabelText('Aktivität eintragen') as HTMLInputElement).value).toBe('Pizza bestellen');
-		fireEvent.change(screen.getByLabelText('Begleitung (optional)'), { target: { value: 'Peter' } });
+		expect((screen.getByLabelText('Begleitung (optional)') as HTMLInputElement).value).toBe('Peter');
+		fireEvent.click(screen.getByText('Aktivität hinzufügen'));
+		expect(screen.getByRole('alert').textContent).toBe('Bitte wählen Sie ein Herausforderungslevel aus.');
+		fireEvent.click(screen.getByRole('radio', { name: '2 von 5' }));
 		fireEvent.click(screen.getByText('Aktivität hinzufügen'));
 		await waitFor(() =>
 			expect(created).toEqual({
 				kind: 'activity',
-				data: { title: 'Pizza bestellen', repeat: 'none', companion: 'Peter' }
+				data: { title: 'Pizza bestellen', repeat: 'none', companion: 'Peter', level: 2 }
 			})
 		);
+		expect(await screen.findByText('Herausforderungslevel: 2 von 5')).toBeTruthy();
 		expect(await screen.findByText('Nächster Termin: kein Termin')).toBeTruthy();
 	});
 
@@ -78,8 +86,9 @@ describe('Aktiv sein', () => {
 		expect(await screen.findByText('Nächster Termin: Montag, 05.01.2099, 18:00 Uhr')).toBeTruthy();
 		fireEvent.click(screen.getByLabelText('Bearbeiten: Schwimmen'));
 		fireEvent.change(screen.getByLabelText('Aktivität eintragen'), { target: { value: 'Schwimmen gehen' } });
+		fireEvent.click(screen.getByRole('radio', { name: '5 von 5, sehr herausfordernd' }));
 		fireEvent.click(screen.getByText('Änderung speichern'));
-		await waitFor(() => expect(updated?.data.title).toBe('Schwimmen gehen'));
+		await waitFor(() => expect(updated?.data).toMatchObject({ title: 'Schwimmen gehen', level: 5 }));
 		fireEvent.click(await screen.findByLabelText('Löschen: Schwimmen gehen'));
 		const item = screen.getByText('Diese Aktivität löschen?').parentElement as HTMLElement;
 		fireEvent.click(within(item).getByText('Löschen'));
@@ -133,16 +142,20 @@ describe('Aktiv sein', () => {
 		open(host);
 		expect(await screen.findByText('Next date: Monday, 05/01/2099, 18:00 (weekly)')).toBeTruthy();
 		expect(screen.getByText('Company: Marie')).toBeTruthy();
-		expect(screen.getByText('Add to my calendar')).toBeTruthy();
+		expect(screen.getByText('Export dates')).toBeTruthy();
 		fireEvent.click(screen.getByText('Add activity'));
 		expect(screen.getByRole('alert').textContent).toBe('Please enter an activity.');
 		fireEvent.click(screen.getByText('Ideas for activities'));
 		fireEvent.click(screen.getByRole('tab', { name: 'Treats' }));
 		fireEvent.click(screen.getByText('Order a pizza'));
 		expect((screen.getByLabelText('Enter an activity') as HTMLInputElement).value).toBe('Order a pizza');
+		fireEvent.click(screen.getByRole('radio', { name: '1 of 5, very easy' }));
 		fireEvent.click(screen.getByText('Add activity'));
 		await waitFor(() =>
-			expect(created).toEqual({ kind: 'activity', data: { title: 'Order a pizza', repeat: 'none' } })
+			expect(created).toEqual({
+				kind: 'activity',
+				data: { title: 'Order a pizza', repeat: 'none', level: 1 }
+			})
 		);
 	});
 
@@ -153,6 +166,90 @@ describe('Aktiv sein', () => {
 		expect(screen.getByRole('alert').textContent).toBe('Bitte trage eine Aktivität ein.');
 		fireEvent.click(screen.getByText('Wie gehe ich vor?'));
 		expect(screen.getByText(/^Trage unten deine geplanten Aktivitäten ein/)).toBeTruthy();
+	});
+
+	it('asks after a past date whether the activity took place, "offen" until answered', async () => {
+		const past = entry('activity', { title: 'Schwimmen', date: '2026-01-05', time: '18:00', repeat: 'none' });
+		const future = entry('activity', { title: 'Kino', date: '2099-01-05', repeat: 'none', level: 2 });
+		let updated: any = null;
+		const { host } = fakeHost({
+			'GET /me/tools/active': () => tool([past, future]),
+			[`PUT /me/tools/active/entries/${past.id}`]: (body) => {
+				updated = body;
+				return { ...past, data: body.data };
+			}
+		});
+		open(host);
+		expect(
+			await screen.findByText('Haben Sie die Aktivität am Montag, 05.01.2026 durchgeführt?')
+		).toBeTruthy();
+		expect(screen.getAllByText(/^Durchführung am/)).toHaveLength(1);
+		expect(screen.getByText('offen')).toBeTruthy();
+		fireEvent.click(screen.getByRole('radio', { name: 'teilweise durchgeführt' }));
+		fireEvent.change(screen.getByLabelText('Reflexion (optional)'), { target: { value: ' Nur kurz. ' } });
+		fireEvent.click(screen.getByText('Rückmeldung speichern'));
+		await waitFor(() =>
+			expect(updated?.data).toEqual({
+				title: 'Schwimmen',
+				date: '2026-01-05',
+				time: '18:00',
+				repeat: 'none',
+				reviews: [{ day: '2026-01-05', outcome: 'partly', note: 'Nur kurz.' }]
+			})
+		);
+		expect(await screen.findByText('Reflexion: Nur kurz.')).toBeTruthy();
+		expect(screen.getByText('Rückmeldung ändern')).toBeTruthy();
+	});
+
+	it('keeps the answers when an activity is edited', async () => {
+		const reviews = [{ day: '2026-01-05', outcome: 'done' }];
+		const past = entry('activity', {
+			title: 'Lesen',
+			date: '2026-01-05',
+			repeat: 'weekly',
+			level: 2,
+			reviews
+		});
+		let updated: any = null;
+		const { host } = fakeHost({
+			'GET /me/tools/active': () => tool([past]),
+			[`PUT /me/tools/active/entries/${past.id}`]: (body) => {
+				updated = body;
+				return { ...past, data: body.data };
+			}
+		});
+		open(host);
+		fireEvent.click(await screen.findByLabelText('Bearbeiten: Lesen'));
+		fireEvent.change(screen.getByLabelText('Begleitung (optional)'), { target: { value: 'Ali' } });
+		fireEvent.click(screen.getByText('Änderung speichern'));
+		await waitFor(() => expect(updated?.data).toMatchObject({ companion: 'Ali', level: 2, reviews }));
+	});
+
+	it('shows counsellors the level and whether past dates took place', () => {
+		const answered = entry('activity', {
+			title: 'Laufen',
+			date: '2026-01-05',
+			repeat: 'none',
+			level: 4,
+			reviews: [{ day: '2026-01-05', outcome: 'not', note: 'Es hat geregnet.' }]
+		});
+		const unanswered = entry('activity', { title: 'Malen', date: '2026-01-06', repeat: 'none' });
+		render(
+			<div className="bt">
+				<ActiveCounsellor
+					entries={[answered, unanswered]}
+					linked={{}}
+					options={{}}
+					locale="de"
+					isNew={() => false}
+				/>
+			</div>
+		);
+		expect(screen.getByText('4 von 5')).toBeTruthy();
+		expect(screen.getByText('keine Angabe')).toBeTruthy();
+		expect(screen.getByText('Montag, 05.01.2026: nicht durchgeführt')).toBeTruthy();
+		expect(screen.getByText('Reflexion: Es hat geregnet.')).toBeTruthy();
+		expect(screen.getByText('Dienstag, 06.01.2026: offen')).toBeTruthy();
 	});
 
 	it('shows the counsellor view in English', () => {

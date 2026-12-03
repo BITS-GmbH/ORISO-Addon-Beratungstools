@@ -200,6 +200,7 @@ describe('tool overview', () => {
 		fireEvent.click(await screen.findByText('User-Vorschau'));
 		fireEvent.click(await screen.findByText('Aktivitäten in „Aktiv sein“ planen'));
 		fireEvent.change(await screen.findByLabelText('Aktivität eintragen'), { target: { value: 'Joggen' } });
+		fireEvent.click(screen.getByRole('radio', { name: '3 von 5' }));
 		fireEvent.click(screen.getByText('Aktivität hinzufügen'));
 		await waitFor(() => expect(calls.some((c) => c.path === '/demo/tools/active/entries')).toBe(true));
 		expect(screen.getByText('User-Vorschau / Demo: keine Speicherung im realen Fall')).toBeTruthy();

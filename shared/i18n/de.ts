@@ -1755,6 +1755,19 @@ export const de = {
 		removeDateLabel: 'Termin entfernen: {day}',
 		companionLabel: 'Begleitung (optional)',
 		companionPlaceholder: 'Name einer begleitenden Person',
+		levelLabel: 'Herausforderungslevel',
+		levelHint: {
+			formal: 'Wie herausfordernd wird diese Aktivität für Sie sein?',
+			informal: 'Wie herausfordernd wird diese Aktivität für dich sein?'
+		},
+		levelLow: 'sehr leicht',
+		levelHigh: 'sehr herausfordernd',
+		levelOption: '{level} von 5',
+		levelLine: 'Herausforderungslevel: {level} von 5',
+		missingLevel: {
+			formal: 'Bitte wählen Sie ein Herausforderungslevel aus.',
+			informal: 'Bitte wähle ein Herausforderungslevel aus.'
+		},
 		missingTitle: {
 			formal: 'Bitte tragen Sie eine Aktivität ein.',
 			informal: 'Bitte trage eine Aktivität ein.'
@@ -1766,7 +1779,7 @@ export const de = {
 		add: 'Aktivität hinzufügen',
 		saveChange: 'Änderung speichern',
 		listTitle: 'Eingetragene Aktivitäten',
-		addToCalendar: 'In meinen Kalender übernehmen',
+		addToCalendar: 'Termine exportieren',
 		calendarFileName: 'aktiv-sein.ics',
 		empty: 'Noch keine Aktivitäten eingetragen.',
 		editLabel: 'Bearbeiten: {title}',
@@ -1783,7 +1796,31 @@ export const de = {
 		furtherDatesLine: 'Weitere Termine: {dates}',
 		companionLine: 'Begleitung: {companion}',
 		noCompanion: 'keine Angabe',
+		reviewQuestion: {
+			formal: 'Haben Sie die Aktivität am {day} durchgeführt?',
+			informal: 'Hast du die Aktivität am {day} durchgeführt?'
+		},
+		outcomes: {
+			open: 'offen',
+			done: 'durchgeführt',
+			partly: 'teilweise durchgeführt',
+			not: 'nicht durchgeführt'
+		},
+		reviewLine: 'Durchführung am {day}: {outcome}',
+		reviewNoteLabel: 'Reflexion (optional)',
+		reviewNotePlaceholder: {
+			formal: 'Wie ist es gelaufen? Was hat Ihnen geholfen, was war schwierig?',
+			informal: 'Wie ist es gelaufen? Was hat dir geholfen, was war schwierig?'
+		},
+		reviewSave: 'Rückmeldung speichern',
+		reviewChange: 'Rückmeldung ändern',
+		reviewNoteLine: 'Reflexion: {note}',
 		counsellor: {
+			level: 'Herausforderungslevel',
+			levelValue: '{level} von 5',
+			noLevel: 'keine Angabe',
+			reviews: 'Durchführung',
+			reviewDay: '{day}: {outcome}',
 			next: 'Nächster Termin',
 			repeat: 'Wiederholung',
 			repeatWithDates: '{repeat}: {dates}',
@@ -1791,7 +1828,7 @@ export const de = {
 			lastChanged: 'Zuletzt geändert',
 			new: 'Neu'
 		},
-		backToPlanning: 'Zurück zur Planung',
+		suggestionsClose: 'Vorschläge schließen',
 		suggestionsTitle: 'Vorschläge für Aktivitäten',
 		suggestionsHint: {
 			formal:

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { i18n } from '../../shared/i18n/index.ts';
-import { nextOccurrence, occurrenceDays, occurrencesBetween } from '../../shared/activities.ts';
+import {
+	lastPastDay,
+	nextOccurrence,
+	occurrenceDays,
+	occurrencesBetween,
+	withReview
+} from '../../shared/activities.ts';
 import { nextLabel, SUGGESTION_CATEGORIES, toIcs } from '../../shared/tools/active.ts';
 import { active, activitySchema, zonedIso } from '../src/tools/active/index.ts';
 import { createWriter } from './pdfWriter.ts';
@@ -241,5 +247,91 @@ describe('active', () => {
 		});
 		expect(text()).toContain('Ins Kino gehen');
 		expect(text()).toContain('Begleitung: Peter, Marie');
+	});
+
+	it('takes a level of challenge and answers per past date, both optional', () => {
+		const planned = { title: 'Laufen', date: '2026-11-24', repeat: 'weekly' };
+		expect(activitySchema.parse(planned)).toEqual(planned);
+		expect(
+			activitySchema.parse({
+				...planned,
+				level: 3,
+				reviews: [
+					{ day: '2026-11-24', outcome: 'partly', note: ' ' },
+					{ day: '2026-12-01', outcome: 'done', note: ' Gut. ' },
+					{ day: '2026-11-24', outcome: 'not' }
+				]
+			})
+		).toEqual({
+			...planned,
+			level: 3,
+			reviews: [
+				{ day: '2026-12-01', outcome: 'done', note: 'Gut.' },
+				{ day: '2026-11-24', outcome: 'not' }
+			]
+		});
+		expect(activitySchema.safeParse({ ...planned, level: 0 }).success).toBe(false);
+		expect(activitySchema.safeParse({ ...planned, level: 6 }).success).toBe(false);
+		expect(
+			activitySchema.safeParse({ ...planned, reviews: [{ day: '2026-11-24', outcome: 'open' }] }).success
+		).toBe(false);
+	});
+
+	it('finds the latest date that has passed', () => {
+		const once = { title: 'Kino', date: '2026-12-03', time: '20:00', repeat: 'none' as const };
+		expect(lastPastDay(once, '2026-12-03', '19:59')).toBeNull();
+		expect(lastPastDay(once, '2026-12-03', '20:00')).toBe('2026-12-03');
+		expect(lastPastDay({ ...once, time: undefined }, '2026-12-03', '23:00')).toBeNull();
+		expect(lastPastDay({ ...once, time: undefined }, '2026-12-04', '00:00')).toBe('2026-12-03');
+		expect(lastPastDay({ title: 'Lesen', repeat: 'none' }, '2026-12-03', '12:00')).toBeNull();
+		const weekly = { title: 'Sport', date: '2026-11-03', time: '18:00', repeat: 'weekly' as const };
+		expect(lastPastDay(weekly, '2026-11-24', '17:00')).toBe('2026-11-17');
+		expect(lastPastDay(weekly, '2026-11-26', '08:00')).toBe('2026-11-24');
+		const custom = { title: 'Kurs', date: '2026-12-10', repeat: 'custom' as const, dates: ['2026-11-20'] };
+		expect(lastPastDay(custom, '2026-12-03', '12:00')).toBe('2026-11-20');
+	});
+
+	it('replaces the answer of the same day and keeps the newest', () => {
+		const activity = {
+			title: 'Sport',
+			repeat: 'daily' as const,
+			date: '2026-11-01',
+			reviews: [
+				{ day: '2026-11-02', outcome: 'done' as const },
+				{ day: '2026-11-01', outcome: 'not' as const }
+			]
+		};
+		expect(withReview(activity, { day: '2026-11-02', outcome: 'partly' }, 10)).toEqual([
+			{ day: '2026-11-02', outcome: 'partly' },
+			{ day: '2026-11-01', outcome: 'not' }
+		]);
+		expect(withReview(activity, { day: '2026-11-03', outcome: 'done' }, 2)).toEqual([
+			{ day: '2026-11-03', outcome: 'done' },
+			{ day: '2026-11-02', outcome: 'done' }
+		]);
+	});
+
+	it('exports the level and the answers, past dates without one as open', () => {
+		const { writer, text } = createWriter();
+		active.exportPdf(writer, {
+			entries: [
+				entry('1', {
+					title: 'Laufen',
+					date: '2026-01-05',
+					repeat: 'none',
+					level: 4,
+					reviews: [{ day: '2026-01-05', outcome: 'partly', note: 'Nur kurz.' }]
+				}),
+				entry('2', { title: 'Malen', date: '2026-01-06', repeat: 'none' })
+			],
+			options: {},
+			linked: {},
+			counsellors: [],
+			i18n: i18n('de')
+		});
+		expect(text()).toContain('Herausforderungslevel: 4 von 5');
+		expect(text()).toContain('Durchführung am Montag, 05.01.2026: teilweise durchgeführt');
+		expect(text()).toContain('Reflexion: Nur kurz.');
+		expect(text()).toContain('Durchführung am Dienstag, 06.01.2026: offen');
 	});
 });

@@ -303,6 +303,20 @@ export const CSS = `
 .bt-yesno button + button { border-left: 1px solid var(--bt-outline); }
 .bt-yesno button[aria-checked='true'] { background: var(--bt-primary); color: var(--bt-on-primary); }
 .bt-yesno button:disabled { cursor: default; opacity: .45; }
+.bt-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.bt-choices button { font: inherit; font-size: 13px; font-weight: 600; padding: 4px 14px; border: 1px solid var(--bt-outline); border-radius: 999px; background: var(--bt-surface); color: var(--bt-text); cursor: pointer; }
+.bt-choices button[aria-checked='true'] { background: var(--bt-primary); border-color: var(--bt-primary); color: var(--bt-on-primary); }
+.bt-fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bt-fieldset legend { padding: 0; font-weight: 600; }
+.bt-fieldset--error legend, .bt-fieldset--error .bt-yesno { color: var(--bt-error); border-color: var(--bt-error); }
+.bt-levels { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.bt-levels .bt-yesno button { min-width: 40px; padding: 6px 0; }
+.bt-panel { border-radius: 12px; padding: 12px 14px; background: var(--bt-surface-low); }
+.bt-item--wrap { flex-wrap: wrap; }
+.bt-review { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; border-top: 1px solid var(--bt-outline-soft); padding-top: 8px; margin-top: 2px; }
+.bt-review .bt-pill { margin: 0 2px; }
+.bt-plainlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.bt-plainlist li { display: flex; flex-direction: column; }
 .bt-snippet { color: var(--bt-muted); font-size: 14px; overflow-wrap: anywhere; }
 .bt-plan { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .bt-plan:hover strong { text-decoration: underline; }

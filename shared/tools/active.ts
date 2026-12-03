@@ -6,6 +6,8 @@ export const MAX_ACTIVITIES = 200;
 export const MAX_TITLE_LENGTH = 200;
 export const MAX_COMPANION_LENGTH = 200;
 export const MAX_CUSTOM_DATES = 50;
+export const MAX_REVIEWS = 400;
+export const MAX_REVIEW_NOTE_LENGTH = 2000;
 
 /** The categories of suggestions; their titles and items are `active.suggestions.<id>` in the catalogue. */
 export const SUGGESTION_CATEGORIES = ['sport', 'relaxation', 'inspiration', 'treats', 'creative'] as const;
