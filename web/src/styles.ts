@@ -95,6 +95,13 @@ export const CSS = `
 .bt-demo { border: 2px dashed #d9a400; border-radius: 12px; padding: 12px 16px; background: #fff8e1; }
 
 .bt-entry { border: 1px solid var(--bt-outline-soft); border-radius: 10px; padding: 10px 12px; background: var(--bt-surface); }
+.bt-disclosure { border: 1px solid var(--bt-outline-soft); border-radius: 10px; background: var(--bt-surface); }
+.bt-disclosure__head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.bt-disclosure__head:hover { background: var(--bt-surface-low); }
+.bt-disclosure__head > .bt-icon { width: 24px; height: 24px; color: var(--bt-primary); transition: transform .2s; }
+.bt-disclosure__head[aria-expanded='true'] > .bt-icon { transform: rotate(180deg); }
+.bt-disclosure__summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.bt-disclosure__body { padding: 0 12px 12px; }
 .bt-entry--new { border-color: #f77d28; }
 .bt-answer { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid var(--bt-outline-soft); }
 .bt-answer:first-child { border-top: 0; padding-top: 0; }

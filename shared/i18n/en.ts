@@ -131,6 +131,8 @@ export const en: Complete = {
 		sharedNow: 'Your counsellor can now see this content.',
 		privateAgain: 'The content is now only visible to you again.',
 		shareOverline: 'Visible to your counsellor',
+		sharedState: 'Shared with your counsellor',
+		privateState: 'Only visible to you',
 		shareLabel: 'Share with my counsellor',
 		shareOn: 'Your counsellor can see your entries and is told about new entries.',
 		shareOff: 'Your entries are only visible to you.',

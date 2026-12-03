@@ -132,6 +132,8 @@ export const fr: Catalogue = {
 		sharedNow: 'Votre conseillère ou votre conseiller peut désormais consulter ces contenus.',
 		privateAgain: 'Les contenus sont de nouveau visibles uniquement par vous.',
 		shareOverline: 'Visibilité pour la conseillère ou le conseiller',
+		sharedState: 'Partagé avec votre conseillère ou conseiller',
+		privateState: 'Visible uniquement par vous',
 		shareLabel: 'Partager avec ma conseillère ou mon conseiller',
 		shareOn:
 			'Votre conseillère ou votre conseiller peut consulter vos entrées et reçoit une notification en cas de nouvelles entrées.',

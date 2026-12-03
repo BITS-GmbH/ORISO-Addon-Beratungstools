@@ -74,6 +74,40 @@ export const BackButton = ({ onClick, children }: { onClick: () => void; childre
 	</button>
 );
 
+/** A section that opens and closes on its heading; `summary` stays visible when closed. */
+export const Disclosure = ({
+	open,
+	onToggle,
+	summary,
+	children
+}: {
+	open: boolean;
+	onToggle: () => void;
+	summary: ReactNode;
+	children: ReactNode;
+}) => {
+	const id = useId();
+	return (
+		<div className="bt-disclosure">
+			<button
+				type="button"
+				className="bt-disclosure__head"
+				aria-expanded={open}
+				aria-controls={id}
+				onClick={onToggle}
+			>
+				<span className="bt-disclosure__summary">{summary}</span>
+				<Icon name="expand" />
+			</button>
+			{open && (
+				<div id={id} className="bt-disclosure__body">
+					{children}
+				</div>
+			)}
+		</div>
+	);
+};
+
 export const Pill = ({
 	tone,
 	children

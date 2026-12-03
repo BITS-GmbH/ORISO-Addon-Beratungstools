@@ -132,6 +132,8 @@ export const tr: Catalogue = {
 		sharedNow: 'Danışmanınız artık bu içerikleri görebilir.',
 		privateAgain: 'İçerikler artık yine yalnızca sizin tarafınızdan görülebilir.',
 		shareOverline: 'Danışmanınız için görünürlük',
+		sharedState: 'Danışmanınızla paylaşıldı',
+		privateState: 'Yalnızca siz görebilirsiniz',
 		shareLabel: 'Danışmanımla paylaş',
 		shareOn: 'Danışmanınız kayıtlarınızı görebilir ve yeni kayıtlarınızdan haberdar edilir.',
 		shareOff: 'Kayıtlarınızı yalnızca siz görebilirsiniz.',

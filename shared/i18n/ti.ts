@@ -113,6 +113,8 @@ export const ti: Catalogue = {
 		sharedNow: 'ሕጂ ኣማኻሪኹም ነዚ ትሕዝቶ ክርእዮ ይኽእል።',
 		privateAgain: 'እዚ ትሕዝቶ ሕጂ ደጊሙ ንዓኹም ጥራይ እዩ ዝርአ።',
 		shareOverline: 'ንኣማኻሪኹም ዝርአ',
+		sharedState: 'ምስ ኣማኻሪኹም ተኻፊሉ',
+		privateState: 'ንዓኹም ጥራይ ዝርአ',
 		shareLabel: 'ምስ ኣማኻሪየይ ኣካፍል',
 		shareOn: 'ኣማኻሪኹም ምዝገባታትኩም ክርእን ብዛዕባ ሓደስቲ ምዝገባታት ክሕበሮን ይኽእል።',
 		shareOff: 'ምዝገባታትኩም ንዓኹም ጥራይ እዮም ዝርኣዩ።',

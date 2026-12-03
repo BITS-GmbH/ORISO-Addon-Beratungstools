@@ -36,9 +36,17 @@ describe('Meine Tools', () => {
 		expect(screen.queryByText(/Betroffene/)).toBeNull();
 		fireEvent.click(screen.getByText('Ausgangssituation und Ziele'));
 		expect(await screen.findByText(/Bitte beschreiben Sie anhand der folgenden Fragen/)).toBeTruthy();
+		const visibility = screen.getByRole('button', { name: /Sichtbarkeit für Berater\/in/ });
+		expect(visibility.getAttribute('aria-expanded')).toBe('true');
 		fireEvent.click(screen.getByRole('switch'));
 		await waitFor(() => expect(calls.some((c) => c.method === 'PUT' && c.body?.shared === true)).toBe(true));
 		expect(host.notify).toHaveBeenCalledWith(expect.objectContaining({ type: 'success' }));
+		expect(visibility.getAttribute('aria-expanded')).toBe('false');
+		expect(screen.queryByRole('switch')).toBeNull();
+		expect(visibility.textContent).toContain('Mit der Beratung geteilt');
+		fireEvent.click(visibility);
+		expect((screen.getByRole('switch') as HTMLInputElement).checked).toBe(true);
+		expect(calls.filter((c) => c.method === 'PUT')).toHaveLength(1);
 	});
 });
 

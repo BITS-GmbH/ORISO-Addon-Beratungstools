@@ -5,7 +5,7 @@ import { type ToolId, toolTexts } from '../../../shared/catalog.ts';
 import { ApiError, ownerApi } from '../api.ts';
 import { useHost, useI18n } from '../host.ts';
 import { webTool } from '../tools/index.ts';
-import { BackButton, downloadBlob, SaveStatus, Switch, useLoad } from '../ui.tsx';
+import { BackButton, Disclosure, downloadBlob, Pill, SaveStatus, Switch, useLoad } from '../ui.tsx';
 import { useEntryStore } from './entryStore.ts';
 
 interface Props {
@@ -118,17 +118,7 @@ function LoadedTool({
 				<SaveStatus state={store.saveState} />
 			</div>
 			<Headline level={2}>{title}</Headline>
-			{tool.allowSharing && (
-				<div className="bt-entry">
-					<Switch
-						overline={m.toolPage.shareOverline}
-						label={m.toolPage.shareLabel}
-						description={shared ? m.toolPage.shareOn : m.toolPage.shareOff}
-						checked={shared}
-						onChange={changeShare}
-					/>
-				</div>
-			)}
+			{tool.allowSharing && <ShareSetting shared={shared} onChange={changeShare} />}
 			{module ? (
 				<module.ClientView
 					tool={tool}
@@ -144,5 +134,37 @@ function LoadedTool({
 				<Notice type="info" title={m.toolPage.notAvailable} />
 			)}
 		</div>
+	);
+}
+
+/** "Sichtbarkeit für Berater/in": open at first, closes after a choice and keeps the state readable. */
+function ShareSetting({ shared, onChange }: { shared: boolean; onChange: (shared: boolean) => void }) {
+	const { m } = useI18n();
+	const [open, setOpen] = useState(true);
+	return (
+		<Disclosure
+			open={open}
+			onToggle={() => setOpen(!open)}
+			summary={
+				<>
+					<span className="bt-overline">{m.toolPage.shareOverline}</span>
+					{!open && (
+						<Pill tone={shared ? 'shared' : 'neutral'}>
+							{shared ? m.toolPage.sharedState : m.toolPage.privateState}
+						</Pill>
+					)}
+				</>
+			}
+		>
+			<Switch
+				label={m.toolPage.shareLabel}
+				description={shared ? m.toolPage.shareOn : m.toolPage.shareOff}
+				checked={shared}
+				onChange={(next) => {
+					onChange(next);
+					setOpen(false);
+				}}
+			/>
+		</Disclosure>
 	);
 }

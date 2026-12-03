@@ -198,6 +198,8 @@ export const de = {
 			informal: 'Die Inhalte sind wieder nur für dich sichtbar.'
 		},
 		shareOverline: 'Sichtbarkeit für Berater/in',
+		sharedState: 'Mit der Beratung geteilt',
+		privateState: { formal: 'Nur für Sie sichtbar', informal: 'Nur für dich sichtbar' },
 		shareLabel: 'Mit meiner Beraterin / meinem Berater teilen',
 		shareOn: {
 			formal:
