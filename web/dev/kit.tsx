@@ -48,9 +48,11 @@ const Labelled = ({
 	error?: boolean;
 }) => (
 	<div style={{ marginBottom: 4 }}>
-		<label htmlFor={id} style={label}>
-			{text}
-		</label>
+		{text && (
+			<label htmlFor={id} style={label}>
+				{text}
+			</label>
+		)}
 		{children}
 		{helperText && <div style={helper(error)}>{helperText}</div>}
 	</div>

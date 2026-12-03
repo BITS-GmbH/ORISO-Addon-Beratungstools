@@ -1,4 +1,5 @@
-import { Button } from '@oriso/web-kit';
+import { Button, Textarea, TextField } from '@oriso/web-kit';
+import type { KitTextareaProps, KitTextFieldProps } from '@oriso/web-kit';
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode, type ComponentProps } from 'react';
 import { i18nFor } from '../../shared/i18n/index.ts';
 import { useI18n } from './host.ts';
@@ -310,4 +311,58 @@ export const DangerButton = (props: ComponentProps<typeof Button>) => (
 	<span className="bt-danger">
 		<Button {...props} />
 	</span>
+);
+
+/**
+ * Label and lasting hint above a field. The kit's outlined fields show their label inside the
+ * empty field, where it reads like prefilled text, so the kit field gets an empty label and the
+ * `id` of this one.
+ */
+export const FieldLabel = ({
+	id,
+	label,
+	hint,
+	children
+}: {
+	id: string;
+	label: string;
+	hint?: ReactNode;
+	children: ReactNode;
+}) => {
+	const hintId = `${id}-hint`;
+	useEffect(() => {
+		// The kit takes no aria-describedby for text fields.
+		const field = document.getElementById(id);
+		if (hint) {
+			field?.setAttribute('aria-describedby', hintId);
+		}
+		return () => field?.removeAttribute('aria-describedby');
+	}, [id, hint, hintId]);
+	return (
+		<div className="bt-field">
+			<label className="bt-field__label" htmlFor={id}>
+				{label}
+			</label>
+			{hint && (
+				<p className="bt-field__hint" id={hintId}>
+					{hint}
+				</p>
+			)}
+			{children}
+		</div>
+	);
+};
+
+type Labelled<P> = Omit<P, 'label' | 'id'> & { id: string; label: string; hint?: ReactNode };
+
+export const LabelledTextarea = ({ id, label, hint, ...props }: Labelled<KitTextareaProps>) => (
+	<FieldLabel id={id} label={label} hint={hint}>
+		<Textarea {...props} id={id} label="" />
+	</FieldLabel>
+);
+
+export const LabelledTextField = ({ id, label, hint, ...props }: Labelled<KitTextFieldProps>) => (
+	<FieldLabel id={id} label={label} hint={hint}>
+		<TextField {...props} id={id} label="" />
+	</FieldLabel>
 );

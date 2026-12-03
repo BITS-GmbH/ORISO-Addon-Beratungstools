@@ -128,6 +128,9 @@ export const CSS = `
 .bt-iconbtn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; border: 0; background: transparent; color: var(--bt-muted); cursor: pointer; flex: none; }
 .bt-iconbtn:hover { background: var(--bt-surface-high); color: var(--bt-text); }
 .bt-iconbtn svg { width: 18px; height: 18px; fill: currentColor; }
+.bt-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bt-field__label { font-weight: 700; }
+.bt-field__hint { color: var(--bt-text); }
 .bt-tip { display: none; position: absolute; z-index: 30; top: calc(100% + 4px); right: 0; padding: 3px 8px; border-radius: 6px; background: var(--bt-text); color: var(--bt-surface); font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; pointer-events: none; }
 .bt-iconbtn:hover .bt-tip, .bt-iconbtn:focus-visible .bt-tip { display: block; }
 .bt-iconbtn:disabled .bt-tip { display: none; }
