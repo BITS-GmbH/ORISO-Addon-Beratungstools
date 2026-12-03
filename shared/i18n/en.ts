@@ -235,7 +235,6 @@ export const en: Complete = {
 	},
 	counsellor: {
 		loadError: 'The tools of this case could not be loaded.',
-		openFromCase: 'Please open the tools from within a case.',
 		tools: 'Tools',
 		released: 'Unlocked',
 		releasedTools: 'Unlocked tools',
@@ -268,6 +267,13 @@ export const en: Complete = {
 			'Lock this tool again? The tool disappears for the client and you no longer see any content. The entries stay saved.',
 		withdrawButton: 'Lock',
 		withdrawn: 'The tool is locked again. The entries stay saved.'
+	},
+	preview: {
+		title: 'Tool preview',
+		intro:
+			'This is how clients see the tools. You work with test data that is stored only for you; no client data is shown or stored here.',
+		releaseHint: 'You can unlock tools in a client’s case.',
+		loadError: 'The tools could not be loaded.'
 	},
 	entries: {
 		back: 'Back to overview',

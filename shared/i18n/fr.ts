@@ -237,7 +237,6 @@ export const fr: Catalogue = {
 	},
 	counsellor: {
 		loadError: 'Les outils de ce dossier n’ont pas pu être chargés.',
-		openFromCase: 'Veuillez ouvrir les outils depuis un dossier.',
 		tools: 'Outils',
 		released: 'Activé',
 		releasedTools: 'Outils activés',
@@ -271,6 +270,13 @@ export const fr: Catalogue = {
 			'Désactiver l’outil ? L’outil disparaît pour la personne accompagnée et vous ne voyez plus aucun contenu. Les entrées restent enregistrées.',
 		withdrawButton: 'Désactiver',
 		withdrawn: 'L’outil est désactivé. Les entrées restent enregistrées.'
+	},
+	preview: {
+		title: 'Aperçu des outils',
+		intro:
+			'Voici comment les personnes accompagnées voient les outils. Vous travaillez ici avec des données de test enregistrées uniquement pour vous ; aucune donnée de personnes accompagnées n’est affichée ni enregistrée.',
+		releaseHint: 'Vous pouvez activer des outils dans le dossier d’une personne accompagnée.',
+		loadError: 'Les outils n’ont pas pu être chargés.'
 	},
 	entries: {
 		back: 'Retour à la vue d’ensemble',

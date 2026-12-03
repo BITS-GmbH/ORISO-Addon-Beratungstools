@@ -8,7 +8,7 @@ import { TOOLS } from '../src/tools/index.ts';
 describe('manifest', () => {
 	const value = manifest(TOOLS);
 
-	it('declares one dynamic app in the four slots', () => {
+	it('declares one dynamic app in the five slots', () => {
 		expect(value).toMatchObject({
 			name: 'beratungstools',
 			contract: 'oriso-addon/v1',
@@ -22,7 +22,8 @@ describe('manifest', () => {
 			'asker.navigation',
 			'asker.session-menu',
 			'consultant.session',
-			'consultant.asker-profile'
+			'consultant.asker-profile',
+			'consultant.navigation'
 		]);
 		for (const [language, text] of Object.entries(value.apps[0]?.description ?? {})) {
 			expect(text.length, `description ${language}`).toBeLessThanOrEqual(200);

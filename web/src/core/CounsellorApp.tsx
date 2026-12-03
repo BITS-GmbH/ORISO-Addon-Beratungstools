@@ -10,6 +10,7 @@ import { DangerButton, Pill, useLoad } from '../ui.tsx';
 import { DemoView } from './DemoView.tsx';
 import { EntriesView } from './EntriesView.tsx';
 import { NotificationPrefsButton, NotificationPrefsPanel } from './NotificationPrefs.tsx';
+import { PreviewApp } from './PreviewApp.tsx';
 import { ToolIcon } from './ToolIcon.tsx';
 import { ToolRow } from './ToolRow.tsx';
 
@@ -51,11 +52,12 @@ export function CounsellorApp() {
 		return <EntriesView toolId={view.tool} onBack={() => show({ type: 'detail', tool: view.tool })} />;
 	}
 	if (overview.error && !overview.data) {
+		if (overview.error instanceof ApiError && overview.error.status === 400) {
+			return <PreviewApp />;
+		}
 		return (
 			<Notice type="error" title={m.counsellor.loadError}>
-				{overview.error instanceof ApiError && overview.error.status === 400
-					? m.counsellor.openFromCase
-					: m.common.tryLater}
+				{m.common.tryLater}
 			</Notice>
 		);
 	}

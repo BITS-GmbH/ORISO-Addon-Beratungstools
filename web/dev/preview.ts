@@ -44,6 +44,12 @@ const ROLES: Record<string, Record<string, unknown>> = {
 		askerId: 'preview-asker',
 		sessionId: 4711,
 		agencyId: 1
+	},
+	'counsellor-without-case': {
+		sub: 'preview-counsellor',
+		username: 'Beraterin',
+		roles: ['consultant'],
+		agencyId: 1
 	}
 };
 

@@ -26,6 +26,11 @@ export interface ClientToolList {
 	tools: ClientToolSummary[];
 }
 
+/** The tools a counsellor can try in the preview, outside any case. */
+export interface PreviewToolList {
+	tools: ToolId[];
+}
+
 /** A released tool as the client (or a counsellor in demo mode) uses it. */
 export interface ClientTool {
 	id: ToolId;

@@ -451,7 +451,6 @@ export const de = {
 	},
 	counsellor: {
 		loadError: 'Die Tools des Falls konnten nicht geladen werden.',
-		openFromCase: 'Bitte öffnen Sie die Tools aus einem Fall heraus.',
 		tools: 'Tools',
 		released: 'Freigeschaltet',
 		releasedTools: 'Freigeschaltete Tools',
@@ -488,6 +487,13 @@ export const de = {
 			'Freischaltung aufheben? Das Tool verschwindet für die ratsuchende Person, Sie sehen keine Inhalte mehr. Die Einträge bleiben gespeichert.',
 		withdrawButton: 'Aufheben',
 		withdrawn: 'Die Freischaltung ist aufgehoben. Die Einträge bleiben gespeichert.'
+	},
+	preview: {
+		title: 'Tool-Vorschau',
+		intro:
+			'So sehen Ratsuchende die Tools. Sie arbeiten hier mit Testdaten, die nur für Sie gespeichert werden; Daten von Ratsuchenden werden weder gezeigt noch gespeichert.',
+		releaseHint: 'Freischalten können Sie Tools im Fall einer ratsuchenden Person.',
+		loadError: 'Die Tools konnten nicht geladen werden.'
 	},
 	entries: {
 		back: 'Zur Übersicht',

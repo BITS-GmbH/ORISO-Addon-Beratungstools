@@ -30,7 +30,7 @@ Noch nicht enthalten: Rückmeldungen der Beratung in den Tagebüchern (der Weg d
 2. **Bearbeiten:** Die ratsuchende Person arbeitet im Tool, in der für sie eingestellten Anrede (Sie oder du). Eine Anzeige bestätigt, dass gespeichert wurde.
 3. **Teilen:** Jedes Tool hat den Schalter „Mit meiner Beraterin / meinem Berater teilen“, anfangs aus. Erst wenn er an ist, sieht die Beratung die Inhalte; die Person kann ihn jederzeit wieder ausschalten.
 4. **Einsehen:** „Einträge ansehen“ öffnet die geteilten Inhalte schreibgeschützt. Was die Beraterin oder der Berater noch nicht gesehen hat, ist als „Neu“ markiert, und die Kachel zeigt, wie viele neue Einträge es gibt. Die Inhalte lassen sich als PDF exportieren (Tool, Fall, Exportdatum, Zeitraum der Einträge und Inhalt).
-5. **User-Vorschau:** Beratende können jedes Tool mit eigenen Testdaten ausprobieren, auch ohne Freischaltung. Die Vorschau ist deutlich gekennzeichnet, berührt keinen Fall und lässt sich mit „Demo zurücksetzen“ in den Ausgangszustand bringen.
+5. **User-Vorschau:** Beratende können jedes Tool mit eigenen Testdaten ausprobieren, auch ohne Freischaltung. Die Vorschau ist deutlich gekennzeichnet, berührt keinen Fall und lässt sich mit „Demo zurücksetzen“ in den Ausgangszustand bringen. Außerhalb eines Falls ist sie als „Tool-Vorschau“ über die Navigation der Beratenden erreichbar.
 
 ![Geteilte Einträge, schreibgeschützt](img/einsicht.png)
 

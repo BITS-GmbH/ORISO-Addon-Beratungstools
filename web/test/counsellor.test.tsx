@@ -55,6 +55,37 @@ describe('tool overview', () => {
 		expect(await screen.findByText('Einträge ansehen')).toBeTruthy();
 	});
 
+	it('offers the tool preview outside a case, on test data only', async () => {
+		const { host, calls } = fakeHost(
+			{
+				'GET /case/tools': () => {
+					throw Object.assign(new Error(), { status: 400 });
+				},
+				'GET /demo/tools': () => ({ tools: ['goals', 'balance'] }),
+				'GET /demo/tools/goals': () => ({
+					id: 'goals',
+					demo: true,
+					shared: false,
+					allowSharing: true,
+					options: { intro: '' },
+					entries: [],
+					linked: {},
+					counsellors: [],
+					firstVisit: true
+				})
+			},
+			{ ...counsellor, askerId: undefined, sessionId: undefined }
+		);
+		renderWith(host, <CounsellorApp />);
+		expect(await screen.findByText('Tool-Vorschau')).toBeTruthy();
+		fireEvent.click(screen.getByText('Ausgangssituation und Ziele'));
+		expect(await screen.findByText('User-Vorschau / Demo: keine Speicherung im realen Fall')).toBeTruthy();
+		expect(await screen.findByText('Los geht’s')).toBeTruthy();
+		fireEvent.click(screen.getByText('Vorschau beenden'));
+		expect(await screen.findByText('Tool-Vorschau')).toBeTruthy();
+		expect(calls.every((c) => c.path === '/case/tools' || c.path.startsWith('/demo/'))).toBe(true);
+	});
+
 	it('releases several not yet released tools at once', async () => {
 		let released: string[] = [];
 		const { host, calls } = fakeHost(

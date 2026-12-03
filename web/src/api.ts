@@ -4,7 +4,8 @@ import type {
 	ClientTool,
 	ClientToolList,
 	Entry,
-	NotificationPrefs
+	NotificationPrefs,
+	PreviewToolList
 } from '../../shared/api.ts';
 import type { HostProps } from './host.ts';
 
@@ -75,6 +76,8 @@ export const ownerApi = (api: Call, base: '/me' | '/demo', tool: string, lang = 
 export type OwnerApi = ReturnType<typeof ownerApi>;
 
 export const clientTools = (api: Call) => request<ClientToolList>(api, '/me/tools');
+
+export const previewTools = (api: Call) => request<PreviewToolList>(api, '/demo/tools');
 
 export const caseApi = (api: Call) => ({
 	overview: () => request<CaseOverview>(api, '/case/tools'),

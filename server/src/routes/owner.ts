@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import type { ClientTool, ClientToolList, Entry } from '../../../shared/api.ts';
+import type { ClientTool, ClientToolList, Entry, PreviewToolList } from '../../../shared/api.ts';
 import { toolTexts } from '../../../shared/catalog.ts';
 import { i18n, langOf, localized, type I18n } from '../../../shared/i18n/index.ts';
 import { HttpError, type Core } from '../app.ts';
@@ -372,6 +372,12 @@ export const registerOwnerRoutes = (app: FastifyInstance, core: Core, mode: Mode
 	});
 
 	if (mode === 'demo') {
+		app.get(`${prefix}/tools`, async (request): Promise<PreviewToolList> => {
+			ownerOf(request.claims);
+			const settings = await core.settings(request.claims);
+			return { tools: core.tools.filter((tool) => isOffered(settings, tool)).map((tool) => tool.id) };
+		});
+
 		app.post(`${prefix}/tools/:tool/reset`, async (request, reply) => {
 			const { owner, tool } = await access(request);
 			await store.clearTool(owner.tenantId, owner.ownerId, tool.id);

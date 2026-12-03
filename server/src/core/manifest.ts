@@ -13,7 +13,8 @@ export const SLOTS = {
 	askerNavigation: 'asker.navigation',
 	askerSessionMenu: 'asker.session-menu',
 	consultantSession: 'consultant.session',
-	consultantProfile: 'consultant.asker-profile'
+	consultantProfile: 'consultant.asker-profile',
+	consultantNavigation: 'consultant.navigation'
 } as const;
 
 /** The manifest (contract `oriso-addon/v1`, ADR-034 section 1). */

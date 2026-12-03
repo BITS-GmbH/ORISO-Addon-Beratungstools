@@ -236,7 +236,6 @@ export const tr: Catalogue = {
 	},
 	counsellor: {
 		loadError: 'Bu vakanın araçları yüklenemedi.',
-		openFromCase: 'Lütfen araçları bir vakanın içinden açın.',
 		tools: 'Araçlar',
 		released: 'Kullanıma açık',
 		releasedTools: 'Kullanıma açılmış araçlar',
@@ -269,6 +268,13 @@ export const tr: Catalogue = {
 			'Kullanıma açma geri alınsın mı? Araç danışan için kaybolur ve siz artık hiçbir içerik göremezsiniz. Kayıtlar saklanmaya devam eder.',
 		withdrawButton: 'Geri al',
 		withdrawn: 'Kullanıma açma geri alındı. Kayıtlar saklanmaya devam ediyor.'
+	},
+	preview: {
+		title: 'Araç önizlemesi',
+		intro:
+			'Danışanlar araçları böyle görür. Burada yalnızca sizin için saklanan test verileriyle çalışırsınız; danışanlara ait veriler gösterilmez ve saklanmaz.',
+		releaseHint: 'Araçları bir danışanın vakasında kullanıma açabilirsiniz.',
+		loadError: 'Araçlar yüklenemedi.'
 	},
 	entries: {
 		back: 'Genel bakışa dön',

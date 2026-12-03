@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { ClientApp } from './core/ClientApp.tsx';
 import { CounsellorApp } from './core/CounsellorApp.tsx';
 import { ProfileTile } from './core/ProfileTile.tsx';
+import { PreviewApp } from './core/PreviewApp.tsx';
 import { HostContext, type HostProps } from './host.ts';
 import { installStyles } from './styles.ts';
 
@@ -18,6 +19,8 @@ function Slot({ slot }: { slot: string }) {
 			return <CounsellorApp />;
 		case 'consultant.asker-profile':
 			return <ProfileTile />;
+		case 'consultant.navigation':
+			return <PreviewApp />;
 		default:
 			return null;
 	}

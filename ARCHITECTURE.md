@@ -52,6 +52,8 @@ One app, `tools`:
   freigeschaltet" (several can be selected and released at once) and "Freigeschaltet", with
   release, "Einträge ansehen" (only with an effective share) and "User-Vorschau" (demo mode).
 - `consultant.asker-profile`: tile with the state per tool and a link into the case view.
+- `consultant.navigation`: "Tool-Vorschau" outside a case, every offered tool in demo mode. The
+  case view shows the same when it is opened without a client.
 - `asker.session-menu`: entry to the client's tools from the chat menu.
 
 The badge on the counsellor side counts tools with entries the counsellor has not seen.
@@ -215,6 +217,7 @@ Generic API used by the modules through the core (`/api` behind the AddonService
 | `PUT /me/tools/<tool>/share` | client | share switch |
 | `GET /me/tools/<tool>/export/<format>` | client | the tool's own PDFs (`clientExports`) |
 | `/demo/...` (same as `/me/tools/<tool>...`) and `POST /demo/tools/<tool>/reset` | counsellor | demo data |
+| `GET /demo/tools` | counsellor, no case needed | offered tools for the preview |
 | `GET /case/tools` | counsellor in a case | tiles: release, entries present, share, new count |
 | `POST`/`DELETE /case/tools/<tool>/release` | counsellor in a case | release, withdrawal |
 | `POST /case/tools/release` `{ tools }` | counsellor in a case | release several tools, one notification to the client |

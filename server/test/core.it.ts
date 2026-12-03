@@ -288,6 +288,16 @@ describe('entries and share', () => {
 describe('demo', () => {
 	const demo = tokens.counsellor(null, 'consultant-1');
 
+	it('lists the offered tools for the preview outside a case, only to counsellors', async () => {
+		t.host.settingsValue = { balance: false };
+		const list = await t.call('GET', '/api/demo/tools', demo);
+		expect(list.status).toBe(200);
+		expect(list.body.tools).toContain('goals');
+		expect(list.body.tools).not.toContain('balance');
+		expect((await t.call('GET', '/api/demo/tools', asker)).status).toBe(403);
+		t.host.settingsValue = {};
+	});
+
 	it('seeds separate data on first use and never touches the case', async () => {
 		const first = await t.call('GET', '/api/demo/tools/goals', demo);
 		expect(first.body.demo).toBe(true);
