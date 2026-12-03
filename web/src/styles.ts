@@ -54,6 +54,9 @@ export const CSS = `
 @container (min-width: 560px) { .bt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 900px) { .bt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .bt-toollist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.bt-selectable { display: flex; align-items: center; gap: 10px; }
+.bt-selectable > input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--bt-primary); cursor: pointer; }
+.bt-selectable > .bt-toolrow { flex: 1; }
 .bt-toollist--wide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 @container (min-width: 760px) { .bt-toollist--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .bt-toolrow { width: 100%; height: 100%; min-width: 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: left; font: inherit; color: inherit; background: var(--bt-surface, #fff); border: 1px solid var(--bt-outline, #d8dcdc); border-radius: 12px; cursor: pointer; }

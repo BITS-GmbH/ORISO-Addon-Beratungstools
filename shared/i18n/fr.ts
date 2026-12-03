@@ -254,6 +254,13 @@ export const fr: Catalogue = {
 		allTools: 'Tous les outils',
 		notReleased: 'Non activé',
 		release: 'Activer',
+		select: 'Sélectionner « {title} »',
+		releaseSelected: { one: 'Activer l’outil sélectionné', other: 'Activer les {count} outils sélectionnés' },
+		clearSelection: 'Annuler la sélection',
+		releasedManyNotice: {
+			one: 'L’outil est activé. La personne accompagnée en sera informée.',
+			other: '{count} outils sont activés. La personne accompagnée reçoit une seule notification pour tous.'
+		},
 		releasedNotice: '« {title} » est activé. La personne accompagnée en sera informée.',
 		viewEntries: 'Voir les entrées',
 		preview: 'Aperçu utilisateur',
@@ -355,6 +362,8 @@ export const fr: Catalogue = {
 		added: 'ajouté de nouvelles entrées',
 		changed: 'modifié des entrées',
 		addedAndChanged: 'ajouté de nouvelles entrées et modifié des entrées',
+		releasedManyTitle: 'Nouveaux outils activés',
+		releasedMany: 'Nouveau dans « Mes outils » : {tools}.',
 		releasedTitle: 'Nouvel outil activé',
 		released: '« {tool} » est désormais disponible dans « Mes outils ».'
 	},

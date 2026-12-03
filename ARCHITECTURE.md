@@ -49,8 +49,8 @@ One app, `tools`:
   the manifest has one title per app for all its slots, so the client's entry cannot read "Meine
   Tools" without a per-slot label in the host or a separate app.
 - `consultant.session`: the tool overview of the case, tiles in two groups "Noch nicht
-  freigeschaltet" and "Freigeschaltet", with release, "Einträge ansehen" (only with an effective
-  share) and "User-Vorschau" (demo mode).
+  freigeschaltet" (several can be selected and released at once) and "Freigeschaltet", with
+  release, "Einträge ansehen" (only with an effective share) and "User-Vorschau" (demo mode).
 - `consultant.asker-profile`: tile with the state per tool and a link into the case view.
 - `asker.session-menu`: entry to the client's tools from the chat menu.
 
@@ -217,6 +217,7 @@ Generic API used by the modules through the core (`/api` behind the AddonService
 | `/demo/...` (same as `/me/tools/<tool>...`) and `POST /demo/tools/<tool>/reset` | counsellor | demo data |
 | `GET /case/tools` | counsellor in a case | tiles: release, entries present, share, new count |
 | `POST`/`DELETE /case/tools/<tool>/release` | counsellor in a case | release, withdrawal |
+| `POST /case/tools/release` `{ tools }` | counsellor in a case | release several tools, one notification to the client |
 | `GET /case/tools/<tool>/entries`, `POST .../seen` | counsellor in a case | shared entries, seen marker |
 | `GET /case/tools/<tool>/export?from=&to=` | counsellor in a case | PDF |
 | `GET`/`PUT /counsellor/notification-prefs` | counsellor | own notification preferences |

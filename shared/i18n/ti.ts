@@ -234,6 +234,13 @@ export const ti: Catalogue = {
 		allTools: 'ኩሎም መሳርሒታት',
 		notReleased: 'ኣይተፈቐደን',
 		release: 'ፍቐድ',
+		select: '«{title}» ምረጽ',
+		releaseSelected: { one: 'ዝተመርጸ መሳርሒ ፍቐድ', other: '{count} ዝተመርጹ መሳርሒታት ፍቐድ' },
+		clearSelection: 'ምርጫ ሰርዝ',
+		releasedManyNotice: {
+			one: 'እቲ መሳርሒ ተፈቒዱ። እቲ ደላዪ ምኽሪ ክሕበሮ እዩ።',
+			other: '{count} መሳርሒታት ተፈቒዶም። እቲ ደላዪ ምኽሪ ንኹሎም ሓደ መተሓሳሰቢ ጥራይ ይበጽሖ።'
+		},
 		releasedNotice: '«{title}» ተፈቒዱ። እቲ ደላዪ ምኽሪ ክሕበሮ እዩ።',
 		viewEntries: 'ምዝገባታት ርአ',
 		preview: 'ቅድመ-ምርኣይ ተጠቃሚ',
@@ -333,6 +340,8 @@ export const ti: Catalogue = {
 		added: 'ምዝገባታት ወሲኾም',
 		changed: 'ምዝገባታት ቀይሮም',
 		addedAndChanged: 'ምዝገባታት ወሲኾምን ቀይሮምን',
+		releasedManyTitle: 'ሓደስቲ መሳርሒታት ተፈቒዶም',
+		releasedMany: 'ሓድሽ ኣብ «መሳርሒታተይ»፦ {tools}።',
 		releasedTitle: 'ሓድሽ መሳርሒ ተፈቒዱ',
 		released: '«{tool}» ሕጂ ኣብ «መሳርሒታተይ» ይርከብ።'
 	},

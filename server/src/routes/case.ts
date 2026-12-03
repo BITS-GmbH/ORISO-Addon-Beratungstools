@@ -15,6 +15,7 @@ import type { ServerTool } from '../tools/types.ts';
 
 const prefsBody = z.object({ firstShare: z.boolean(), newEntry: z.boolean(), changedEntry: z.boolean() });
 const seenBody = z.object({ until: z.iso.datetime().optional() });
+const releaseBody = z.object({ tools: z.array(z.string().max(40)).min(1).max(20) });
 const DAY = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const exportQuery = z.object({
 	from: DAY.optional(),
@@ -116,14 +117,6 @@ export const registerCaseRoutes = (app: FastifyInstance, core: Core): void => {
 	const readable = (request: FastifyRequest) =>
 		reader.readable(request.claims, (request.params as { tool: string }).tool);
 
-	const offeredTool = async (request: FastifyRequest) => {
-		const tool = core.tool((request.params as { tool: string }).tool);
-		if (!isOffered(await core.settings(request.claims), tool)) {
-			throw new HttpError(404, 'tool not offered');
-		}
-		return tool;
-	};
-
 	app.get('/api/case/tools', async (request): Promise<CaseOverview> => {
 		const { tenantId, askerId, counsellorId } = inCase(request.claims);
 		const [settings, releases, shares, summaries] = await Promise.all([
@@ -154,11 +147,16 @@ export const registerCaseRoutes = (app: FastifyInstance, core: Core): void => {
 		return { sessionId: request.claims.sessionId ?? null, tools };
 	});
 
-	app.post('/api/case/tools/:tool/release', async (request) => {
+	/** Releases the tools; the client gets one notification for all tools that were not released yet. */
+	const releaseTools = async (request: FastifyRequest, ids: string[]) => {
 		const { tenantId, askerId, counsellorId } = inCase(request.claims);
-		const tool = await offeredTool(request);
-		const current = await store.releaseOf(tenantId, askerId, tool.id);
-		if (!isActive(current)) {
+		const settings = await core.settings(request.claims);
+		const tools = [...new Set(ids)].map((id) => core.tool(id));
+		if (tools.some((tool) => !isOffered(settings, tool))) {
+			throw new HttpError(404, 'tool not offered');
+		}
+		const before = await store.releasesOf(tenantId, askerId);
+		if (tools.some((tool) => !isActive(before.get(tool.id)))) {
 			// A new release starts new counselling work and follows the Träger's DPA gate. When the
 			// host cannot tell, the release goes ahead: enabling the add-on is the operator's control.
 			const gates = await host.gates(request.claims);
@@ -166,27 +164,54 @@ export const registerCaseRoutes = (app: FastifyInstance, core: Core): void => {
 				throw new HttpError(409, 'dpa');
 			}
 		}
-		const isNew = await store.release(tenantId, askerId, tool.id, counsellorId, core.now());
-		if (isNew) {
+		const added: ServerTool[] = [];
+		for (const tool of tools) {
+			if (await store.release(tenantId, askerId, tool.id, counsellorId, core.now())) {
+				added.push(tool);
+			}
+		}
+		if (added.length > 0) {
+			const single = added.length === 1 ? added[0] : undefined;
 			await Promise.all([
-				host.audit(request.claims, {
-					action: 'tool.released',
-					appId: APP_ID,
-					summary: localized(({ m, t }) => t(m.audit.released, { tool: toolTexts(m, tool.id).title })),
-					subject: 'asker'
-				}),
+				...added.map((tool) =>
+					host.audit(request.claims, {
+						action: 'tool.released',
+						appId: APP_ID,
+						summary: localized(({ m, t }) => t(m.audit.released, { tool: toolTexts(m, tool.id).title })),
+						subject: 'asker'
+					})
+				),
 				host.notify(request.claims, {
 					recipient: 'asker',
 					appId: APP_ID,
 					important: true,
-					title: localized(({ m }) => m.notifications.releasedTitle),
-					text: localized(({ m, t }) => t(m.notifications.released, { tool: toolTexts(m, tool.id).title })),
+					title: localized(({ m }) =>
+						single ? m.notifications.releasedTitle : m.notifications.releasedManyTitle
+					),
+					text: localized(({ m, t }) =>
+						single
+							? t(m.notifications.released, { tool: toolTexts(m, single.id).title })
+							: t(m.notifications.releasedMany, {
+									tools: added.map((tool) => toolTexts(m, tool.id).title).join(', ')
+								})
+					),
 					target: { slot: SLOTS.askerNavigation }
 				})
 			]);
 		}
-		const release = await store.releaseOf(tenantId, askerId, tool.id);
+		return store.releasesOf(tenantId, askerId);
+	};
+
+	app.post('/api/case/tools/:tool/release', async (request) => {
+		const { tool } = request.params as { tool: string };
+		const release = (await releaseTools(request, [tool])).get(tool);
 		return { released: true, releasedAt: release?.releasedAt.toISOString() ?? null };
+	});
+
+	app.post('/api/case/tools/release', async (request) => {
+		const { tools } = releaseBody.parse(request.body ?? {});
+		await releaseTools(request, tools);
+		return { released: tools };
 	});
 
 	app.delete('/api/case/tools/:tool/release', async (request) => {

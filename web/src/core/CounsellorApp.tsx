@@ -27,6 +27,8 @@ export function CounsellorApp() {
 	const api = useMemo(() => caseApi(host.api), [host.api]);
 	const [view, setView] = useState<View>({ type: 'overview' });
 	const [prefsOpen, setPrefsOpen] = useState(false);
+	const [selected, setSelected] = useState<string[]>([]);
+	const [releasing, setReleasing] = useState(false);
 	const overview = useLoad(api.overview, [api]);
 	const show = (next: View) => {
 		setView(next);
@@ -79,6 +81,26 @@ export function CounsellorApp() {
 
 	const released = tools.filter((tool) => tool.released);
 	const notReleased = tools.filter((tool) => !tool.released);
+	const chosen = selected.filter((id) => notReleased.some((tool) => tool.id === id));
+	const toggle = (id: string, on: boolean) =>
+		setSelected((previous) => (on ? [...previous, id] : previous.filter((other) => other !== id)));
+	const releaseSelected = async () => {
+		setReleasing(true);
+		try {
+			await api.releaseMany(chosen);
+			setSelected([]);
+			host.notify({
+				type: 'success',
+				text: i18n.t(m.counsellor.releasedManyNotice, { count: chosen.length })
+			});
+		} catch (error) {
+			const dpa = error instanceof ApiError && error.status === 409;
+			host.notify({ type: dpa ? 'warning' : 'error', text: dpa ? m.counsellor.dpa : m.common.tryAgain });
+		} finally {
+			setReleasing(false);
+			await overview.reload();
+		}
+	};
 	const row = (tool: CaseTool) => (
 		<li key={tool.id}>
 			<ToolRow
@@ -105,7 +127,29 @@ export function CounsellorApp() {
 			{notReleased.length > 0 && (
 				<section className="bt-stack bt-stack--tight" aria-label={m.counsellor.notReleasedTools}>
 					<Headline level={3}>{m.counsellor.notReleasedYet}</Headline>
-					<ul className="bt-toollist">{notReleased.map(row)}</ul>
+					<ul className="bt-toollist">
+						{notReleased.map((tool) => (
+							<li key={tool.id} className="bt-selectable">
+								<input
+									type="checkbox"
+									checked={chosen.includes(tool.id)}
+									aria-label={i18n.t(m.counsellor.select, { title: toolTexts(m, tool.id).title })}
+									onChange={(event) => toggle(tool.id, event.target.checked)}
+								/>
+								<ToolRow toolId={tool.id} onOpen={() => show({ type: 'detail', tool: tool.id })} />
+							</li>
+						))}
+					</ul>
+					{chosen.length > 0 && (
+						<div className="bt-row">
+							<Button disabled={releasing} onClick={releaseSelected}>
+								{i18n.t(m.counsellor.releaseSelected, { count: chosen.length })}
+							</Button>
+							<Button variant="secondary" disabled={releasing} onClick={() => setSelected([])}>
+								{m.counsellor.clearSelection}
+							</Button>
+						</div>
+					)}
 				</section>
 			)}
 			{tools.length === 0 && <Notice type="info" title={m.counsellor.noTools} />}

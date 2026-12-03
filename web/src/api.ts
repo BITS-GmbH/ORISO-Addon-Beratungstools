@@ -79,6 +79,8 @@ export const clientTools = (api: Call) => request<ClientToolList>(api, '/me/tool
 export const caseApi = (api: Call) => ({
 	overview: () => request<CaseOverview>(api, '/case/tools'),
 	release: (tool: string) => request<{ released: boolean }>(api, `/case/tools/${tool}/release`, 'POST'),
+	releaseMany: (tools: string[]) =>
+		request<{ released: string[] }>(api, '/case/tools/release', 'POST', { tools }),
 	withdraw: (tool: string) => request<{ released: boolean }>(api, `/case/tools/${tool}/release`, 'DELETE'),
 	entries: (tool: string) => request<CaseEntries>(api, `/case/tools/${tool}/entries`),
 	seen: (tool: string, until?: string) =>

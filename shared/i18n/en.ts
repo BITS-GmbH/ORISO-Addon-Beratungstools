@@ -252,6 +252,13 @@ export const en: Complete = {
 		allTools: 'All tools',
 		notReleased: 'Not unlocked',
 		release: 'Unlock',
+		select: 'Select “{title}”',
+		releaseSelected: { one: 'Unlock selected tool', other: 'Unlock {count} selected tools' },
+		clearSelection: 'Clear selection',
+		releasedManyNotice: {
+			one: 'The tool is unlocked. The client will be notified.',
+			other: '{count} tools are unlocked. The client gets one notification for all of them.'
+		},
 		releasedNotice: '“{title}” is unlocked. The client will be notified.',
 		viewEntries: 'View entries',
 		preview: 'User preview',
@@ -352,6 +359,8 @@ export const en: Complete = {
 		added: 'added entries',
 		changed: 'changed entries',
 		addedAndChanged: 'added and changed entries',
+		releasedManyTitle: 'New tools unlocked',
+		releasedMany: 'New in “My tools”: {tools}.',
 		releasedTitle: 'New tool unlocked',
 		released: '“{tool}” is now available in “My tools”.'
 	},

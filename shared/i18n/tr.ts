@@ -253,6 +253,13 @@ export const tr: Catalogue = {
 		allTools: 'Tüm araçlar',
 		notReleased: 'Kullanıma açılmadı',
 		release: 'Kullanıma aç',
+		select: '“{title}” seç',
+		releaseSelected: { one: 'Seçilen aracı kullanıma aç', other: 'Seçilen {count} aracı kullanıma aç' },
+		clearSelection: 'Seçimi kaldır',
+		releasedManyNotice: {
+			one: 'Araç kullanıma açıldı. Danışana bildirim gönderilecek.',
+			other: '{count} araç kullanıma açıldı. Danışan hepsi için tek bir bildirim alacak.'
+		},
 		releasedNotice: '“{title}” kullanıma açıldı. Danışana bildirim gönderilecek.',
 		viewEntries: 'Kayıtları görüntüle',
 		preview: 'Kullanıcı önizlemesi',
@@ -353,6 +360,8 @@ export const tr: Catalogue = {
 		added: 'yeni kayıtlar ekledi',
 		changed: 'kayıtları değiştirdi',
 		addedAndChanged: 'yeni kayıtlar ekledi ve kayıtları değiştirdi',
+		releasedManyTitle: 'Yeni araçlar kullanıma açıldı',
+		releasedMany: '“Araçlarım” bölümünde yeni: {tools}.',
 		releasedTitle: 'Yeni araç kullanıma açıldı',
 		released: '“{tool}” artık “Araçlarım” bölümünde kullanılabilir.'
 	},

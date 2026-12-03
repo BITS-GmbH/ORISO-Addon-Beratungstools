@@ -55,6 +55,45 @@ describe('tool overview', () => {
 		expect(await screen.findByText('Einträge ansehen')).toBeTruthy();
 	});
 
+	it('releases several not yet released tools at once', async () => {
+		let released: string[] = [];
+		const { host, calls } = fakeHost(
+			{
+				'GET /case/tools': () => ({
+					sessionId: 4711,
+					tools: [
+						tile('goals', { released: true }),
+						...['balance', 'emergency-kit', 'active'].map((id) =>
+							tile(id, { released: released.includes(id) })
+						)
+					]
+				}),
+				'POST /case/tools/release': (body) => {
+					released = body.tools;
+					return { released };
+				}
+			},
+			counsellor
+		);
+		renderWith(host, <CounsellorApp />);
+		expect(await screen.findByText('Noch nicht freigeschaltet')).toBeTruthy();
+		expect(screen.queryByLabelText('„Ausgangssituation und Ziele“ auswählen')).toBeNull();
+		expect(screen.queryByText(/freischalten$/)).toBeNull();
+		fireEvent.click(screen.getByLabelText('„Motivationswaage“ auswählen'));
+		fireEvent.click(screen.getByLabelText('„Notfallkoffer“ auswählen'));
+		fireEvent.click(screen.getByText('2 ausgewählte Tools freischalten'));
+		await waitFor(() => expect(screen.queryByLabelText('„Motivationswaage“ auswählen')).toBeNull());
+		expect(calls.find((c) => c.path === '/case/tools/release')?.body).toEqual({
+			tools: ['balance', 'emergency-kit']
+		});
+		expect(host.notify).toHaveBeenCalledWith({
+			type: 'success',
+			text: '2 Tools sind freigeschaltet. Die ratsuchende Person erhält eine gemeinsame Benachrichtigung.'
+		});
+		expect(screen.getByLabelText('„Aktiv sein“ auswählen')).toBeTruthy();
+		expect(screen.queryByText(/freischalten$/)).toBeNull();
+	});
+
 	it('releases a tool and explains a closed DPA gate', async () => {
 		let released = false;
 		const { host, calls } = fakeHost(

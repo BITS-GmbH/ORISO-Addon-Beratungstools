@@ -468,6 +468,17 @@ export const de = {
 		allTools: 'Alle Tools',
 		notReleased: 'Nicht freigeschaltet',
 		release: 'Freischalten',
+		select: '„{title}“ auswählen',
+		releaseSelected: {
+			one: 'Ausgewähltes Tool freischalten',
+			other: '{count} ausgewählte Tools freischalten'
+		},
+		clearSelection: 'Auswahl aufheben',
+		releasedManyNotice: {
+			one: 'Das Tool ist freigeschaltet. Die ratsuchende Person wird benachrichtigt.',
+			other:
+				'{count} Tools sind freigeschaltet. Die ratsuchende Person erhält eine gemeinsame Benachrichtigung.'
+		},
 		releasedNotice: '„{title}“ ist freigeschaltet. Die ratsuchende Person wird benachrichtigt.',
 		viewEntries: 'Einträge ansehen',
 		preview: 'User-Vorschau',
@@ -569,6 +580,8 @@ export const de = {
 		added: 'neue Einträge vorgenommen',
 		changed: 'Einträge geändert',
 		addedAndChanged: 'neue Einträge vorgenommen und Einträge geändert',
+		releasedManyTitle: 'Neue Tools freigeschaltet',
+		releasedMany: 'Neu unter „Meine Tools“: {tools}.',
 		releasedTitle: 'Neues Tool freigeschaltet',
 		released: '„{tool}“ steht ab jetzt unter „Meine Tools“ bereit.'
 	},

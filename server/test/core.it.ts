@@ -106,6 +106,33 @@ describe('release', () => {
 		t.host.gatesValue = { dpa: { newCounsellingAllowed: true } };
 	});
 
+	it('releases several tools at once with one notification to the client', async () => {
+		const other = tokens.counsellor('asker-bulk');
+		t.host.take();
+		const released = await t.call('POST', '/api/case/tools/release', other, {
+			tools: ['emergency-kit', 'active', 'active']
+		});
+		expect(released.status).toBe(200);
+		const first = t.host.take();
+		expect(first.audits.map((a) => a.body.action)).toEqual(['tool.released', 'tool.released']);
+		expect(first.notifications).toHaveLength(1);
+		expect(first.notifications[0]?.body.title.de).toBe('Neue Tools freigeschaltet');
+		expect(first.notifications[0]?.body.text.de).toBe('Neu unter „Meine Tools“: Notfallkoffer, Aktiv sein.');
+		const overview = (await t.call('GET', '/api/case/tools', other)).body;
+		expect(
+			overview.tools
+				.filter((tool: { released: boolean }) => tool.released)
+				.map((tool: { id: string }) => tool.id)
+		).toEqual(['emergency-kit', 'active']);
+
+		await t.call('POST', '/api/case/tools/release', other, { tools: ['active', 'balance'] });
+		const second = t.host.take();
+		expect(second.notifications).toHaveLength(1);
+		expect(second.notifications[0]?.body.title.de).toBe('Neues Tool freigeschaltet');
+		expect(second.notifications[0]?.body.text.de).toContain('Motivationswaage');
+		expect((await t.call('POST', '/api/case/tools/release', other, { tools: [] })).status).toBe(400);
+	});
+
 	it('does not offer a tool the Träger switched off', async () => {
 		t.host.settingsValue = { balance: false };
 		const overview = (await t.call('GET', '/api/case/tools', counsellor)).body;
