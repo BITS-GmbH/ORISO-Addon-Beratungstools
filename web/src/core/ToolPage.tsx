@@ -5,7 +5,17 @@ import { type ToolId, toolTexts } from '../../../shared/catalog.ts';
 import { ApiError, ownerApi } from '../api.ts';
 import { useHost, useI18n } from '../host.ts';
 import { webTool } from '../tools/index.ts';
-import { BackButton, Disclosure, downloadBlob, Pill, SaveStatus, Switch, useLoad } from '../ui.tsx';
+import {
+	BackButton,
+	BackTarget,
+	Disclosure,
+	downloadBlob,
+	Pill,
+	SaveStatus,
+	Switch,
+	useLoad,
+	type Back
+} from '../ui.tsx';
 import { useEntryStore } from './entryStore.ts';
 
 interface Props {
@@ -71,6 +81,7 @@ function LoadedTool({
 	const host = useHost();
 	const { m, lang } = useI18n();
 	const [shared, setShared] = useState(tool.shared);
+	const [inner, setInner] = useState<Back | null>(null);
 	const onError = useCallback(
 		(error: Error) =>
 			host.notify({
@@ -114,22 +125,24 @@ function LoadedTool({
 	return (
 		<div className="bt-stack">
 			<div className="bt-row bt-row--between">
-				<BackButton onClick={onBack}>{backLabel}</BackButton>
+				<BackButton onClick={inner?.onClick ?? onBack}>{inner?.label ?? backLabel}</BackButton>
 				<SaveStatus state={store.saveState} />
 			</div>
 			<Headline level={2}>{title}</Headline>
 			{tool.allowSharing && <ShareSetting shared={shared} onChange={changeShare} />}
 			{module ? (
-				<module.ClientView
-					tool={tool}
-					entries={entries}
-					store={store}
-					informal={host.informal}
-					locale={host.locale}
-					onDone={onBack}
-					download={download}
-					openTool={onOpenTool}
-				/>
+				<BackTarget.Provider value={setInner}>
+					<module.ClientView
+						tool={tool}
+						entries={entries}
+						store={store}
+						informal={host.informal}
+						locale={host.locale}
+						onDone={onBack}
+						download={download}
+						openTool={onOpenTool}
+					/>
+				</BackTarget.Provider>
 			) : (
 				<Notice type="info" title={m.toolPage.notAvailable} />
 			)}

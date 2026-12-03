@@ -1,6 +1,17 @@
 import { Button, Textarea, TextField } from '@oriso/web-kit';
 import type { KitTextareaProps, KitTextFieldProps } from '@oriso/web-kit';
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode, type ComponentProps } from 'react';
+import {
+	createContext,
+	useCallback,
+	useContext,
+	useEffect,
+	useId,
+	useLayoutEffect,
+	useRef,
+	useState,
+	type ReactNode,
+	type ComponentProps
+} from 'react';
 import { i18nFor } from '../../shared/i18n/index.ts';
 import { useI18n } from './host.ts';
 
@@ -67,12 +78,40 @@ export const IconButton = ({
 	</button>
 );
 
-export const BackButton = ({ onClick, children }: { onClick: () => void; children: ReactNode }) => (
-	<button type="button" className="bt-linkbtn" onClick={onClick}>
-		<Icon name="back" />
-		{children}
-	</button>
-);
+export interface Back {
+	onClick: () => void;
+	label: ReactNode;
+}
+
+/**
+ * Set by the tool page around a tool: a sub-view's back button hands its target to the page's one
+ * back button at the top, so it leads one level up instead of out of the tool.
+ */
+export const BackTarget = createContext<((back: Back | null) => void) | null>(null);
+
+export const BackButton = ({ onClick, children }: { onClick: () => void; children: ReactNode }) => {
+	const register = useContext(BackTarget);
+	const latest = useRef(onClick);
+	useLayoutEffect(() => {
+		latest.current = onClick;
+	});
+	useLayoutEffect(() => {
+		if (!register) {
+			return;
+		}
+		register({ onClick: () => latest.current(), label: children });
+		return () => register(null);
+	}, [register, children]);
+	if (register) {
+		return null;
+	}
+	return (
+		<button type="button" className="bt-linkbtn" onClick={onClick}>
+			<Icon name="back" />
+			{children}
+		</button>
+	);
+};
 
 /** A section that opens and closes on its heading; `summary` stays visible when closed. */
 export const Disclosure = ({

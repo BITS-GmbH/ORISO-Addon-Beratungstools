@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ToolPage } from '../src/core/ToolPage.tsx';
 import { KitCounsellor } from '../src/tools/emergency-kit/KitCounsellor.tsx';
 import { entry, fakeHost, renderWith } from './fakeHost.tsx';
@@ -110,6 +110,26 @@ describe('Notfallkoffer', () => {
 		await waitFor(() => expect(puts).toHaveLength(1));
 		expect(await screen.findByText(/angefragt am/)).toBeTruthy();
 		expect(screen.queryByRole('button', { name: /empfohlen bekommen/ })).toBeNull();
+	});
+
+	it('has one back button, which leads one level up in the kit and then out of it', async () => {
+		const onBack = vi.fn();
+		const { host } = fakeHost({ 'GET /me/tools/emergency-kit': () => tool([]) });
+		renderWith(
+			host,
+			<ToolPage toolId="emergency-kit" mode="client" backLabel="Meine Tools" onBack={onBack} />
+		);
+		fireEvent.click(await screen.findByText('Hier bekomme ich Unterstützung'));
+		fireEvent.click(screen.getByText('Anzeigen'));
+		const backButtons = () =>
+			screen.getAllByRole('button').filter((b) => b.matches('.bt-linkbtn') && b.querySelector('.bt-icon'));
+		expect(backButtons().map((b) => b.textContent)).toEqual(['Zurück']);
+		fireEvent.click(screen.getByText('Zurück', { selector: 'button.bt-linkbtn' }));
+		expect(screen.getByText('Selbsthilfegruppe eintragen')).toBeTruthy();
+		fireEvent.click(screen.getByText('Zum Notfallkoffer', { selector: 'button.bt-linkbtn' }));
+		expect(screen.getByText('Hier bekomme ich Unterstützung')).toBeTruthy();
+		fireEvent.click(screen.getByText('Meine Tools', { selector: 'button.bt-linkbtn' }));
+		expect(onBack).toHaveBeenCalledTimes(1);
 	});
 
 	it('asks before the PDF when a section is empty', async () => {
