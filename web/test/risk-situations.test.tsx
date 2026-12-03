@@ -27,7 +27,7 @@ describe('Risikosituationen und Kontrollstrategien', () => {
 		let created: unknown = null;
 		const { host } = fakeHost(
 			{
-				'GET /me/tools/risk-situations': () => tool([]),
+				'GET /me/tools/risk-situations': () => ({ ...tool([]), firstVisit: true }),
 				'POST /me/tools/risk-situations/entries': (body) => {
 					created = body;
 					return entry(body.kind, body.data);
@@ -36,8 +36,10 @@ describe('Risikosituationen und Kontrollstrategien', () => {
 			{ informal: true }
 		);
 		renderWith(host, page());
-		expect(await screen.findByText('Anleitung ausblenden')).toBeTruthy();
-		expect(screen.getByText(/Geh Schritt-für-Schritt folgendermaßen vor/)).toBeTruthy();
+		expect(
+			(await screen.findByRole('button', { name: 'So nutzt du die Übung' })).getAttribute('aria-expanded')
+		).toBe('true');
+		expect(screen.getByText(/Bewerte jede Situation danach/)).toBeTruthy();
 		fireEvent.click(screen.getByText('Neue Risikosituation eintragen'));
 		const field = screen.getByLabelText('Risikosituation') as HTMLTextAreaElement;
 		expect(field.value).toBe('');
@@ -213,9 +215,9 @@ describe('Risikosituationen und Kontrollstrategien', () => {
 		expect(await screen.findByText('My risk situations and control strategies')).toBeTruthy();
 		expect(screen.getByText('hard')).toBeTruthy();
 		expect(screen.getByText('not done yet')).toBeTruthy();
-		fireEvent.click(screen.getByText('How to fill this in'));
-		expect(screen.getByText('Enter risk situations').closest('li')?.textContent).toBe(
-			'Enter risk situations in which you have used substances or shown the problematic behaviour so far.'
+		fireEvent.click(screen.getByText('How to use this exercise'));
+		expect(screen.getByText('Enter risk situations,').closest('li')?.textContent).toBe(
+			'Enter risk situations, that is, situations in which you have used substances or shown the problematic behaviour so far.'
 		);
 		fireEvent.click(screen.getByRole('button', { name: 'Analyse relapses: Party' }));
 		expect(screen.getByText('Improve your coping strategies')).toBeTruthy();

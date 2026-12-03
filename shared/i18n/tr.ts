@@ -139,6 +139,101 @@ export const tr: Catalogue = {
 		shareOff: 'Kayıtlarınızı yalnızca siz görebilirsiniz.',
 		notAvailable: 'Bu araç henüz kullanılamıyor.'
 	},
+	intros: {
+		exercise: {
+			help: 'Bu alıştırma size nasıl yardımcı olur?',
+			howTo: 'Alıştırmayı şöyle kullanabilirsiniz'
+		},
+		diary: {
+			help: 'Bu günlük size nasıl yardımcı olur?',
+			howTo: 'Günlüğü şöyle kullanabilirsiniz'
+		},
+		goals: {
+			help: [
+				'Bu alıştırma, mevcut durumunuzu anlatmanıza ve danışmanlık için kişisel hedefler belirlemenize yardımcı olur. Cevaplarınız, hangi alıştırmaların ve geri bildirimlerin sizin için yararlı olabileceğini gösterir.'
+			],
+			howTo: [
+				'Lütfen aşağıdaki soruların yardımıyla mevcut durumunuzu anlatın. Bunu yaparken danışmanlığa başvurma nedeninizi düşünün. Cevaplarınız, hangi alıştırmaların sizin için özellikle yararlı olacağını değerlendirmeye yardımcı olur. Danışmanınız da böylece gerçek durumunuza daha iyi yanıt verebilir.'
+			]
+		},
+		'consumption-diary': {
+			help: [
+				'Kullanım günlüğü, madde kullanımınızdaki, kumar oynamanızdaki veya medya kullanımınızdaki örüntüleri fark etmenize yardımcı olur. Ne sıklıkla, hangi durumlarda ve hangi nedenlerle madde kullandığınızı, kumar oynadığınızı veya medya kullandığınızı ve hangi sonuçları fark ettiğinizi kaydedersiniz.'
+			],
+			howTo: [
+				'Örneğin ne sıklıkla alkol veya esrar kullandığınızı, kumar oynadığınızı ya da medya kullandığınızı mümkünse her gün kaydedin. Bunun hangi durumlarda olduğunu, o sırada ne düşündüğünüzü ve hissettiğinizi, hangi sonuçları hemen ya da daha sonra fark ettiğinizi anlatın. Birden fazla alanı aynı anda da kaydedebilirsiniz. Danışmanınız durumunuzu ne kadar iyi anlarsa, size o kadar iyi danışmanlık yapılabilir.'
+			]
+		},
+		'relatives-diary': {
+			help: [
+				'Günlük, yaşadıklarınızı ve duygularınızı düzene koymanıza ve bağımlılık sorunu yaşayan kişiye karşı tutumunuzu gözden geçirmenize yardımcı olur. Böylece sizi neyin zorladığını, neyin size iyi geldiğini ve nerede desteğe ihtiyacınız olduğunu fark edebilirsiniz.'
+			],
+			howTo: [
+				'Kayıtlarınızda, günlük görünümde size gösterilen üç soruyu rehber olarak kullanabilirsiniz. Bir kayıt oluşturmak için örneğin bugünün tarihine tıklayın. Yaşadıklarınızı ve düşüncelerinizi yazmak, onları düzene koymak ve “içinizden atmak” çoğu zaman tek başına bile rahatlatıcıdır. Günlüğe yazdıklarınız kişisel danışmanlığınız için de önemlidir: Danışmanınız durumunuzu ne kadar iyi anlarsa, size o kadar iyi danışmanlık yapılabilir.'
+			]
+		},
+		balance: {
+			help: [
+				'Kendi alışkanlıklarını değiştirmek her zaman zorlu bir iştir. Her değişiklik yorucudur, güç ister ve sabır gerektirir. Motivasyon terazisi, bir davranış değişikliğinin artılarını ve eksilerini tartmanıza yardımcı olur. Böylece şu anda bir değişikliğe ne kadar hazır olduğunuzu ve bir değişikliğin hangi yönlerinin hâlâ önünüzde engel olabileceğini daha iyi değerlendirebilirsiniz.'
+			],
+			howTo: [
+				'Davranışınızı değiştirmenin sizin için hangi artıları ve eksileri olacağını düşünün. Her şey eskisi gibi kalırsa bunun sizin için hangi artıları ve eksileri olacağını da toplayın. Gerekçelerinizi girin ve her birinin sizin için ne kadar önemli olduğunu değerlendirin. Motivasyon terazisi, gerekçelerinizin değerlendirmenize göre nasıl dağıldığını size gösterir. Ardından sonucun sizin için ne anlama geldiğini düşünün.',
+				'Şöyle ilerleyin:',
+				'1. **Gerekçeleri toplayın:** Kendiniz için düşünün: Davranışımı değiştirirsem, örneğin içmeyi, kumar oynamayı veya esrar içmeyi bırakırsam ne olur? Eskisi gibi devam edersem ne olur? Bunu yaparken kendinize karşı dürüst olun!',
+				'2. **Değerlendirin:** Her iki durumda da bir değişikliğin etkileri sizin için olumlu ya da olumsuz olabilir. Bu etkilerin sizin için çok mu önemli yoksa daha az mı önemli olduğunu da düşünün.',
+				'3. **Sonuca bakın:** Tüm artıları ve eksileri girip değerlendirdiğinizde, motivasyon terazisi seçtiğiniz konu hakkındaki mevcut iç tutumunuzu gösterir.',
+				'4. **Bir sonuç çıkarın:** Mevcut motivasyonunuzu nasıl değerlendiriyorsunuz? Davranışınızı değiştirmeye içten hazır mısınız? Yoksa daha fazla gerekçeye mi ihtiyacınız var?',
+				'Aklınıza yeni artılar veya eksiler geldiğinde alıştırmayı istediğiniz zaman yeniden düzenleyebilir ve tamamlayabilirsiniz.'
+			]
+		},
+		'emergency-kit': {
+			help: [
+				'Eski alışkanlıklara geri dönme riski ilk günlerde, haftalarda ve aylarda özellikle yüksektir. Bu özellikle bağımlılık hastalıkları için geçerlidir. Yoğun madde isteğine (“craving”) direnmek çoğu zaman büyük çaba gerektirir. Kişisel “acil durum çantanızda”, nükslerden kaçınmanıza ve zorluklara hazırlıklı olmanıza yardımcı olacak önemli bilgileri toplarsınız. Bu alıştırmanın amacı, zor durumlarda işe yarayan stratejileri hazırda bulundurmak ve yoğun madde isteğine uygun şekilde tepki verebilmektir.'
+			],
+			howTo: [
+				'Kişisel stratejilerinizi hazırlamak ve “acil durum çantanızı” oluşturmak için bu alıştırmadaki soruları ve önerileri kullanın. İsterseniz danışmanınız bu konuda size destek olacaktır.'
+			]
+		},
+		active: {
+			help: [
+				'Kendine özen göstermek, iyi bir yaşam kalitesine büyük ölçüde katkıda bulunur. İyi bir yaşam kalitesi stresi azaltmaya, bağımlılıktan etkilenen kişilerde yoğun madde isteğini (craving) hafifletmeye ve nükslerden kaçınmaya yardımcı olur. Özellikle sportif, yaratıcı ve sosyal etkinlikler ruh hâlinizi belirgin şekilde iyileştirmeye veya yoksunluk belirtilerini azaltmaya yardımcı olur. Önceden planlanmış başka olumlu etkinlikler de eski alışkanlıkları veya davranış kalıplarını aşmanıza yardımcı olur. Özellikle de bunları günlük hayatınıza düzenli olarak eklerseniz. Önemli olan, bunları yaparken kendinizi iyi hissetmenizdir. Bu alıştırma, günlük hayatınızı aktif ve keyifli hâle getirmenize destek olur.'
+			],
+			howTo: [
+				'Planladığınız etkinlikleri aşağıya yazın. Önerilerimizi kullanın: “Etkinlik ekle” düğmesine tıkladığınızda kayıt eklenir. Planlarınızın uygulanabilir olmasına dikkat edin. Hangi etkinlikleri ne zaman gerçekçi olarak yapabileceğinizi olabildiğince ayrıntılı düşünün. Planlanan etkinlikler günlüğünüzde ve DigiSucht takviminizde otomatik olarak gösterilir. Randevuları kişisel takviminize de aktarabilirsiniz. Haftanın sonunda planlarınızı gözden geçirip gelecekteki planlamanız için sonuçlar çıkarabilirsiniz.'
+			]
+		},
+		'risk-situations': {
+			help: [
+				'Bu alıştırma, daha önce riskli olarak algıladığınız durumlara hazırlanmanıza yardımcı olur. Kendi deneyimleriniz, zor durumlarda işinize yarayabilecek stratejiler geliştirmenize yardımcı olabilir.'
+			],
+			howTo: [
+				'1. **Risk durumlarını girin,** yani şimdiye kadar madde kullandığınız veya sorunlu davranışı gösterdiğiniz durumları.',
+				'2. **Değerlendirin:** Risk durumlarıyla başa çıkmanın zorluğu farklı olabilir. Her durumu, o durumda kararlı kalmanın sizin için ne kadar zor olacağını tahmin ederek değerlendirin.',
+				'3. **Kontrol stratejileri geliştirin:** Bu durumlarda kontrolü elinizde tutmak ve eski davranış kalıplarına geri dönmemek için hangi olanaklarınız olduğunu düşünün. Bunlar dikkatinizi dağıtan belirli eylemler veya düşünceler olabilir.',
+				'4. **Nüks sonrası iyileştirme:** Eski davranış kalıplarına ve alışkanlıklara geri dönerseniz, bundan çıkardığınız sonuçları önemli bir ders olarak kullanın! Kontrol stratejinizi iyileştirmek için düzenleyin. Danışmanınız bu konuda size destek olabilir.'
+			]
+		},
+		'traffic-light': {
+			help: [
+				'Trafik ışığı modeli, farklı medya etkinliklerinin kişisel riskini değerlendirmenize yardımcı olur. Böylece hangi etkinliklerin sizin için zararsız olduğunu ve hangilerinde özellikle dikkatli olmak istediğinizi fark edebilir, medyayı bilinçli kullanma becerinizi güçlendirebilirsiniz.'
+			],
+			howTo: [
+				'Trafik ışığı modeliyle medya etkinliklerini “zararsız”, “riskli” ve “kesinlikle kullanılmaması gereken” kategorilerine ayırabilirsiniz. Trafik ışığı sabit değildir; danışmanlık süresince tekrar tekrar güncellenmelidir. Amaç, tek tek etkinliklerin sizin için taşıdığı kişisel bağımlılık potansiyelini danışmanınızla birlikte olabildiğince iyi anlamanızdır.',
+				'Şöyle ilerleyin:',
+				'1. Bir medya etkinliği girin.',
+				'2. Bu etkinliğe bir renk vererek bağımlılık tehlikesini değerlendirin.',
+				'3. Düzenlemek veya silmek için bir kayda tıklayın.'
+			]
+		},
+		'positive-perception': {
+			help: [
+				'Bu alıştırma, çocuğunuzun günlük hayattaki olumlu davranışlarını daha bilinçli fark etmenize ve övgü ile takdir yoluyla etkileşiminizi iyileştirmenize yardımcı olur. Bu sırada olumsuz ilgi ve olumsuz sözler, olumlu geri bildirimlerle karşılaştırılır.'
+			],
+			howTo: [
+				'Etkileşimli şemada olumlu ve olumsuz sözleri seçin. Her söz için bir çocuğun buna nasıl tepki verebileceğini görürsünüz. Ardından günlük hayatınızdan somut bir durumu düşünün. Çocuğunuz hoşunuza giden ne yaptı? Bunu ona nasıl söyleyebileceğinizi düşünün. Övmek istediğiniz davranışı olabildiğince ayrıntılı anlatın. Küçük, gündelik şeyler de bunun için uygundur.'
+			]
+		}
+	},
 	counsellor: {
 		loadError: 'Bu vakanın araçları yüklenemedi.',
 		openFromCase: 'Lütfen araçları bir vakanın içinden açın.',
@@ -328,8 +423,6 @@ export const tr: Catalogue = {
 				counsellorLabel: 'Kişisel hedef'
 			}
 		},
-		start:
-			'Lütfen aşağıdaki soruların yardımıyla mevcut durumunuzu anlatın. Bunu yaparken danışmanlığa başvurma nedeninizi düşünün. Cevaplarınız, hangi alıştırmaların sizin için özellikle yararlı olacağını değerlendirmeye yardımcı olur. Danışmanınızın geri bildirimleri de böylece gerçek durumunuza daha iyi yanıt verebilir.',
 		startButton: 'Başlayalım',
 		summaryTitle: 'Özet',
 		summaryText:
@@ -350,9 +443,6 @@ export const tr: Catalogue = {
 		demoSituation: 'Birkaç aydır neredeyse her akşam içiyorum, genellikle iki üç bira.'
 	},
 	consumptionDiary: {
-		intro:
-			'Günlük, hedeflediğiniz davranış değişikliğiyle ilgili her şeyi her gün not etmek içindir. Düzenli olarak devam etmeniz ve ilgili tüm düşünce ve duygularınızı günlüğe ayrıntılı olarak yazmanız önemlidir. Bu, hedefinize ulaşmanıza yardımcı olur! Danışmanınız durumunuzu ne kadar iyi anlarsa, size o kadar iyi danışmanlık yapılabilir. Bu nedenle kayıtlarınızı danışmanınızın görebileceği şekilde paylaşmanızı öneririz.',
-		about: 'Kullanım günlüğü hakkında',
 		nav: {
 			label: 'Kullanım günlüğü',
 			week: 'Haftam',
@@ -667,11 +757,6 @@ export const tr: Catalogue = {
 		}
 	},
 	relativesDiary: {
-		title: 'Günlüğüm',
-		intro: [
-			'Günlük, günün sizi etkileyen, zorlayan ya da güzel olaylarını ve düşüncelerini yazmak içindir. Kayıtlarınızda, günlük görünümde size gösterilen üç soruyu rehber olarak kullanabilirsiniz. Bir kayıt oluşturmak için örneğin bugünün tarihine tıklayın.',
-			'Yaşadıklarınızı ve düşüncelerinizi yazmak, onları düzene koymak ve “içinizden atmak” çoğu zaman tek başına bile rahatlatıcıdır. Günlüğe yazdıklarınız kişisel danışmanlığınız için de önemlidir: Danışmanınız durumunuzu ne kadar iyi anlarsa, size o kadar iyi danışmanlık yapılabilir. Bu nedenle kayıtlarınızı danışmanınızın görebileceği şekilde paylaşmanızı öneririz.'
-		],
 		questionsToday: [
 			'Bugün sizin için önemli olan neydi?',
 			'Bugün yakınınızla iletişiminiz nasıl geçti?',
@@ -719,30 +804,6 @@ export const tr: Catalogue = {
 		]
 	},
 	balance: {
-		intro:
-			'Kendi alışkanlıklarını değiştirmek her zaman zorlu bir iştir. Her değişiklik yorucudur, güç ister ve sabır gerektirir. Motivasyon terazisi, bağımlılık davranışını bırakmanın artılarını ve eksilerini netleştirmenize yardımcı olur.',
-		howItWorks: 'Motivasyon terazisi nasıl çalışır',
-		howItWorksStep: '{title}:',
-		howItWorksSteps: [
-			{
-				title: 'Gerekçeleri toplayın',
-				text: 'Kendiniz için düşünün: Davranışımı değiştirirsem, örneğin içmeyi, kumar oynamayı veya esrar içmeyi bırakırsam ne olur? Eskisi gibi devam edersem ne olur? Bunu yaparken kendinize karşı dürüst olun!'
-			},
-			{
-				title: 'Değerlendirin',
-				text: 'Her iki durumda da bir değişikliğin etkileri sizin için olumlu ya da olumsuz olabilir. Bu etkilerin sizin için çok mu önemli yoksa daha az mı önemli olduğunu da düşünün.'
-			},
-			{
-				title: 'Sonuca bakın',
-				text: 'Tüm artıları ve eksileri girip değerlendirdiğinizde, motivasyon terazisi seçtiğiniz konu hakkındaki mevcut iç tutumunuzu gösterir.'
-			},
-			{
-				title: 'Bir sonuç çıkarın',
-				text: 'Vardığınız sonuç nedir? Mevcut motivasyonunuzu nasıl değerlendiriyorsunuz? Davranışınızı değiştirmeye içten hazır mısınız? Yoksa daha fazla gerekçeye mi ihtiyacınız var?'
-			}
-		],
-		howItWorksNote:
-			'Aklınıza yeni artılar ve eksiler geldiğinde alıştırmayı istediğiniz zaman yeniden düzenleyebilir ve tamamlayabilirsiniz. İsterseniz danışmanınız bilgilerinizi görebilir ve böylece bu niyetinizde size en iyi şekilde destek olabilir.',
 		workOnExerciseFirst: 'Lütfen önce alıştırmayı yapın.',
 		sides: { pro: 'ARTI', contra: 'EKSİ' },
 		poles: [
@@ -1085,11 +1146,6 @@ export const tr: Catalogue = {
 			}
 		},
 		importance: { veryImportant: 'çok önemli', important: 'önemli' },
-		start:
-			'Yerleşmiş davranışlardan, alışkanlıklardan ve düşünce kalıplarından vazgeçmek zordur. Bu özellikle bağımlılık hastalıkları için geçerlidir. Yoğun madde isteğine (“craving”) direnmek çoğu zaman büyük çaba gerektirir. Kişisel “acil durum çantanızda”, nükslerden kaçınmanıza ve zorluklara hazırlıklı olmanıza yardımcı olacak önemli bilgileri toplarsınız.',
-		more: 'Eski alışkanlıklara geri dönme riski ilk günlerde, haftalarda ve aylarda özellikle yüksektir. Bu alıştırmanın amacı, zor durumlarda işe yarayan stratejileri hazırda bulundurmak ve yoğun madde isteğine uygun şekilde tepki verebilmektir. Kişisel stratejilerinizi hazırlamak ve “acil durum çantanızı” oluşturmak için bu alıştırmadaki soruları ve önerileri kullanın. İsterseniz danışmanınız bu konuda size destek olacaktır.',
-		showInfo: 'Bilgi metnini göster',
-		hideInfo: 'Bilgi metnini gizle',
 		printTitle: 'Acil durum çantasını yazdır',
 		confirmLabel: 'Yine de devam edilsin mi?',
 		confirmEmpty: 'En az bir bölümde kayıt yok. Yine de devam edilsin mi?',
@@ -1201,17 +1257,6 @@ export const tr: Catalogue = {
 		}
 	},
 	active: {
-		intro: [
-			'Kendine özen göstermek, iyi bir yaşam kalitesine büyük ölçüde katkıda bulunur. İyi bir yaşam kalitesi stresi azaltmaya, yoğun madde isteğini (craving) hafifletmeye ve nükslerden kaçınmaya yardımcı olur.',
-			'Özellikle sportif, yaratıcı ve sosyal etkinlikler ruh hâlinizi belirgin şekilde iyileştirmeye veya yoksunluk belirtilerini azaltmaya yardımcı olur. Önceden planlanmış başka olumlu etkinlikler de eski alışkanlıkları veya davranış kalıplarını aşmanıza yardımcı olur. Özellikle de bunları günlük hayatınıza düzenli olarak eklerseniz. Önemli olan, bunları yaparken kendinizi iyi hissetmenizdir. Bu alıştırma, günlük hayatınızı aktif ve keyifli hâle getirmenize destek olur. Önerilerimizi kullanın ya da etkinlikler için kendi fikirlerinizi yazın.'
-		],
-		howToToggle: 'Nasıl ilerlerim?',
-		howTo: [
-			'Planladığınız etkinlikleri aşağıya yazın. “Etkinlik ekle” düğmesine tıkladığınızda kayıt eklenir.',
-			'Planlarınızın uygulanabilir olmasına dikkat edin. Hangi etkinlikleri ne zaman gerçekçi olarak yapabileceğinizi olabildiğince ayrıntılı düşünün.',
-			'Gerekirse size uygun bir etkinlik bulmak için önerilerimizi kullanın.',
-			'Planlanan etkinlikler günlüğünüzde otomatik olarak gösterilir. İsterseniz kayıtlarınızı kişisel takviminize de ekleyebilirsiniz.'
-		],
 		newTitle: 'Yeni etkinlik planla',
 		editTitle: 'Etkinliği düzenle',
 		suggestionsButton: 'Etkinlik önerileri',
@@ -1387,30 +1432,6 @@ export const tr: Catalogue = {
 		}
 	},
 	riskSituations: {
-		start:
-			'Bu alıştırmada risk durumlarınızı yakından ele alır ve uygun kontrol stratejileri geliştirirsiniz.',
-		guideShow: 'Doldurma rehberi',
-		guideHide: 'Rehberi gizle',
-		guideIntro:
-			'Kayıtlarınızı paylaşırsanız danışmanınız bilgilerinizi okuyabilir ve size daha iyi destek olabilir. Kayıtlarınızı elbette istediğiniz zaman değiştirebilir veya silebilirsiniz. Adım adım şu şekilde ilerleyin:',
-		guideSteps: {
-			situation: {
-				title: 'Risk durumlarını girin',
-				text: '{title}: Şimdiye kadar madde kullandığınız veya sorunlu davranışı gösterdiğiniz durumları yazın.'
-			},
-			rating: {
-				title: 'Değerlendirin',
-				text: '{title}: Risk durumlarıyla başa çıkmanın zorluğu farklı olabilir. Her durumu, o durumda kararlı kalmanın sizin için ne kadar zor olacağını tahmin ederek değerlendirin.'
-			},
-			strategies: {
-				title: 'Kontrol stratejileri geliştirin',
-				text: '{title}: Bu durumlarda kontrolü elinizde tutmak ve eski davranış kalıplarına geri dönmemek için hangi olanaklarınız olduğunu düşünün. Bunlar dikkatinizi dağıtan belirli eylemler veya düşünceler olabilir.'
-			},
-			relapse: {
-				title: 'Nüks sonrası iyileştirme',
-				text: '{title}: Eski davranış kalıplarına ve alışkanlıklara geri dönerseniz, bundan çıkardığınız sonuçları önemli bir ders olarak kullanın! Kontrol stratejinizi iyileştirmek için düzenleyin. Danışmanınız bu konuda size destek olabilir.'
-			}
-		},
 		heading: 'Risk durumlarım ve kontrol stratejilerim',
 		empty: 'Henüz bir risk durumu girmediniz.',
 		noSituations: 'Henüz risk durumu girilmedi.',
@@ -1527,14 +1548,6 @@ export const tr: Catalogue = {
 		},
 		levelLabel: '{colour}: {danger}',
 		levelOption: '{danger} ({colour})',
-		intro:
-			'Bu alıştırma, tek tek medya etkinliklerinin sizin için kişisel olarak ne kadar tehlikeli olduğunu değerlendirmenize ve böylece medyayı bilinçli kullanma becerinizi güçlendirmenize yardımcı olur. Trafik ışığı modeliyle medya etkinliklerini “zararsız”, “riskli” ve “kesinlikle kullanılmaması gereken” kategorilerine ayırabilirsiniz. Trafik ışığı sabit değildir; danışmanlık süresince tekrar tekrar güncellenmelidir. Amaç, tek tek etkinliklerin sizin için taşıdığı kişisel bağımlılık potansiyelini danışmanınızla birlikte olabildiğince iyi anlamanızdır.',
-		instructionsTitle: 'Doldurma rehberi:',
-		instructions: [
-			'Bir medya etkinliği girin.',
-			'Bu etkinliğe bir renk vererek bağımlılık tehlikesini değerlendirin.',
-			'Düzenlemek veya silmek için bir kayda tıklayın.'
-		],
 		explanationsTitle: 'Renklerin anlamı:',
 		legendLabel: 'Açıklama',
 		lightLabel: 'Trafik ışığı',
@@ -1578,10 +1591,6 @@ export const tr: Catalogue = {
 		pageOf: 'Sayfa {page} / {count}',
 		back: 'Geri',
 		next: 'İleri',
-		intro: [
-			'Çatışmalar ve tartışmalar her sağlıklı ilişkinin bir parçası olsa da, ailedeki anlaşmazlıklar zamanla ebeveynler ile çocukları arasındaki ilişkiye çok yük olabilir. Bu, en geç olumlu şeylere çok az ilgi gösterildiğinde ya da hiç gösterilmediğinde ortaya çıkar. O zaman ailede çoğu zaman yalnızca olumsuz şeylerden şikâyet edilir; olumlu olaylar sanki hiç yokmuş gibi görünür.',
-			'Bu tür bir “olumsuz ilgi”, çocuklarımızın davranışlarında yalnızca olumsuz yanları fark etmemize yol açabilir: Bir şey yolunda gitmediğinde hemen eleştirilir, iyi giden şeyleri ise çoğu zaman olağan kabul ederiz. Olumsuz yanları hemen fark edip onlara tepki verirken, olumlu yanları belki artık hiç fark etmeyiz.'
-		],
 		schemeIntro: [
 			'Oysa iyi giden şeyleri gözden kaçırmamak yararlıdır. Olumlu şeylere ilgi göstermek, çocuklarda ve gençlerde özgüveni ve kendini koruma becerisini güçlendirir. Birbirinize davranış biçiminizdeki küçük değişiklikler bile ilişki üzerinde büyük bir etki yaratabilir. Olumlu yanlara odaklanmak aile ortamını önemli ölçüde iyileştirebilir.',
 			'Olumsuz ve olumlu sözlerin çocuğunuzda neler uyandırabileceği aşağıdaki şemada açıklanmıştır. Çocuğun tepkisini görmek için sözlere tıklayın.'

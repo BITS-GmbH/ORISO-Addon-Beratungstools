@@ -25,6 +25,7 @@ import {
 	toIcs,
 	type SuggestionCategory
 } from '../../../../shared/tools/active.ts';
+import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import { downloadBlob, Icon, Pill, TimeField } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
@@ -58,7 +59,7 @@ const download = (text: string, fileName: string) =>
  * "Aktiv sein" (section 2.6): plan activities with a level of challenge, see them listed, say
  * afterwards whether they took place, export them for a calendar.
  */
-export function ActiveClient({ tool, entries, store }: ClientViewProps) {
+export function ActiveClient({ entries, store }: ClientViewProps) {
 	const i18n = useI18n();
 	const { m, t } = i18n;
 	const texts = m.active;
@@ -72,7 +73,6 @@ export function ActiveClient({ tool, entries, store }: ClientViewProps) {
 	const today = localToday();
 	const now = localTime();
 	const editing = activities.find((activity) => activity.id === editingId);
-	const customIntro = typeof tool.options.intro === 'string' ? tool.options.intro : '';
 
 	const reset = () => {
 		setDraft(EMPTY);
@@ -112,7 +112,7 @@ export function ActiveClient({ tool, entries, store }: ClientViewProps) {
 
 	return (
 		<div className="bt-stack">
-			<Intro custom={customIntro} />
+			<ToolIntro />
 			<Card>
 				<div className="bt-stack" ref={formRef}>
 					<div className="bt-row bt-row--between">
@@ -311,34 +311,6 @@ export function ActiveClient({ tool, entries, store }: ClientViewProps) {
 				</div>
 			</Card>
 		</div>
-	);
-}
-
-function Intro({ custom }: { custom: string }) {
-	const texts = useI18n().m.active;
-	const [open, setOpen] = useState(false);
-	return (
-		<Card>
-			<div className="bt-stack bt-stack--tight">
-				{custom ? (
-					<p className="bt-pre">{custom}</p>
-				) : (
-					texts.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-				)}
-				<div>
-					<button type="button" className="bt-linkbtn" aria-expanded={open} onClick={() => setOpen(!open)}>
-						{texts.howToToggle}
-					</button>
-				</div>
-				{open && (
-					<ul style={{ paddingLeft: 20, margin: 0 }} className="bt-stack bt-stack--tight">
-						{texts.howTo.map((line) => (
-							<li key={line}>{line}</li>
-						))}
-					</ul>
-				)}
-			</div>
-		</Card>
 	);
 }
 

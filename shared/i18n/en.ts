@@ -138,6 +138,101 @@ export const en: Complete = {
 		shareOff: 'Your entries are only visible to you.',
 		notAvailable: 'This tool is not available yet.'
 	},
+	intros: {
+		exercise: {
+			help: 'How does this exercise help you?',
+			howTo: 'How to use this exercise'
+		},
+		diary: {
+			help: 'How does this diary help you?',
+			howTo: 'How to use this diary'
+		},
+		goals: {
+			help: [
+				'This exercise helps you to describe your current situation and to set personal goals for your counselling. Your answers show which exercises and feedback may be helpful for you.'
+			],
+			howTo: [
+				'Please use the following questions to describe your current situation. Think about the reason you came to counselling. Your answers help to judge which exercises will be most helpful for you. Your counsellor can then also respond even better to your actual situation.'
+			]
+		},
+		'consumption-diary': {
+			help: [
+				'The consumption diary helps you to recognise patterns in your substance use, gambling or media use. You record how often, in which situations and for what reasons you use substances, gamble or use media, and what consequences you notice.'
+			],
+			howTo: [
+				'Try to record every day how often you, for example, drink alcohol or use cannabis, gamble or use media. Describe the situations in which this happens, what you think and feel at the time and what consequences you notice straight away or only later. You can also record several areas at the same time. The clearer the picture your counsellor has of your situation, the better the counselling can support you.'
+			]
+		},
+		'relatives-diary': {
+			help: [
+				'The diary helps you to sort out your experiences and feelings and to reflect on how you deal with the person affected. It can help you to recognise what weighs on you, what does you good and where you need support.'
+			],
+			howTo: [
+				'For your entries, you can use the three questions shown in the day view as a guide. For example, click on today to make an entry. Writing down experiences and thoughts, sorting them and “getting them off your chest” is often a relief in itself. Your diary entries are also important for your personal counselling: the better your counsellor understands your situation, the better they can support you.'
+			]
+		},
+		balance: {
+			help: [
+				'Changing your own habits is always a challenge. Every change takes effort, costs energy and needs staying power. The decisional balance helps you to weigh up the advantages and disadvantages of changing your behaviour. This makes it easier to judge how ready you are for a change right now and which aspects of a change may still be standing in your way.'
+			],
+			howTo: [
+				'Think about what the advantages and disadvantages of changing your behaviour would be for you. Also collect the advantages and disadvantages for you if everything stays as it is. Enter your arguments and rate how important each one is to you. The decisional balance shows you how your arguments are distributed according to your ratings. Then think about what the result means for you.',
+				'Here is how to go about it:',
+				'1. **Collect arguments:** Think about it for yourself: what will happen if I change my behaviour, for example if I stop drinking, gambling or smoking cannabis? What will happen if I carry on as before? Be honest with yourself!',
+				'2. **Rate them:** In both cases, the effects of a change can be positive or negative for you. Also think about whether these effects are especially important to you or less important.',
+				'3. **Look at the result:** Once you have entered and rated all the advantages and disadvantages, the decisional balance shows you your current inner attitude towards the chosen topic.',
+				'4. **Draw a conclusion:** How would you rate your current motivation? Are you ready inside to change your behaviour? Or do you need more arguments?',
+				'You can work on the exercise again and add to it at any time if new advantages or disadvantages occur to you.'
+			]
+		},
+		'emergency-kit': {
+			help: [
+				'The risk of falling back into old habits is especially high in the first days, weeks and months. This is especially true for addictions. It often takes a huge effort to resist the urge to use (known as “craving”). In your personal “emergency kit” you collect important information that helps you to avoid relapses and be prepared for challenges. The aim of this exercise is to have helpful strategies ready for difficult situations and to be able to respond well to cravings.'
+			],
+			howTo: [
+				'Use the questions and suggestions in this exercise to prepare your personal strategies and put together your “emergency kit”. If you like, your counsellor will support you with this.'
+			]
+		},
+		active: {
+			help: [
+				'Taking care of yourself plays a big part in a good quality of life. A good quality of life helps to reduce stress, to lessen the urge to use (known as craving) in those affected and to prevent relapses. Sports, creative and social activities in particular can clearly lift your mood or ease withdrawal symptoms. Other positive activities that you plan firmly also help you to leave old habits and patterns behind, especially if you make them a regular part of your everyday life. What matters is that you feel good doing them. This exercise helps you to make your everyday life active and pleasant.'
+			],
+			howTo: [
+				'Enter your planned activities below. Use our suggestions: click “Add activity” to add the entry. Make sure your plans are doable. Think as precisely as you can about which activities you can realistically do and when. Planned activities are shown automatically in your diary and your DigiSucht calendar. You can also export appointments to your personal calendar. At the end of the week, you can review your plans and draw conclusions for your future planning.'
+			]
+		},
+		'risk-situations': {
+			help: [
+				'This exercise helps you to prepare for situations that you have already experienced as risky. Your own experiences can help you to develop strategies that could be helpful for you in difficult situations.'
+			],
+			howTo: [
+				'1. **Enter risk situations,** that is, situations in which you have used substances or shown the problematic behaviour so far.',
+				'2. **Rate them:** Some risk situations are harder to cope with than others. Rate each situation by how hard you think it will be for you to stay strong in it.',
+				'3. **Develop control strategies:** Think about what you can do to stay in control in these situations and not fall back into old patterns. These can be certain actions or thoughts that take your mind off things.',
+				'4. **Improve after a relapse:** If you fall back into old patterns and habits, use what you learn from it as an important lesson! Edit your control strategy to make it better. Your counsellor can support you with this.'
+			]
+		},
+		'traffic-light': {
+			help: [
+				'The traffic light model helps you to judge the personal risk of different media activities. This lets you see which activities are harmless for you and which ones you want to be especially careful with, and so strengthen your ability to handle media use.'
+			],
+			howTo: [
+				'With the traffic light model, you can sort media activities into the categories “harmless”, “risky” and “not to be used under any circumstances”. The traffic light is not fixed: it should be adjusted again and again during counselling. The aim is for you and your counsellor to understand as precisely as possible how addictive individual activities can be for you.',
+				'Here is how to go about it:',
+				'1. Enter a media activity.',
+				'2. Rate how likely it is to lead to addiction by giving it a colour.',
+				'3. Click an entry to edit or delete it.'
+			]
+		},
+		'positive-perception': {
+			help: [
+				'This exercise helps you to notice your child’s positive behaviour in everyday life more consciously and to improve how you interact through praise and recognition. Negative attention and negative comments are set against positive feedback.'
+			],
+			howTo: [
+				'In the interactive diagram, select the positive and negative comments. For each comment, you can see how a child might react to it. Then think of a specific situation from your everyday life. What did your child do that you liked? Think about how you could tell them. Describe as precisely as possible which behaviour you want to praise. Small, everyday things work well for this too.'
+			]
+		}
+	},
 	counsellor: {
 		loadError: 'The tools of this case could not be loaded.',
 		openFromCase: 'Please open the tools from within a case.',
@@ -327,8 +422,6 @@ export const en: Complete = {
 				counsellorLabel: 'Personal goal'
 			}
 		},
-		start:
-			'Please use the following questions to describe your current situation. Think about the reason you came to counselling. Your answers help to judge which exercises will be most helpful for you. Your counsellor’s feedback can then also respond better to your actual situation.',
 		startButton: 'Let’s start',
 		summaryTitle: 'Summary',
 		summaryText:
@@ -349,9 +442,6 @@ export const en: Complete = {
 		demoSituation: 'For a few months I have been drinking almost every evening, usually two or three beers.'
 	},
 	consumptionDiary: {
-		intro:
-			'The diary is for writing down every day everything connected with the change you are aiming for. It is important to keep at it and to record all relevant thoughts and feelings in detail. This helps you reach your goal! The clearer the picture your counsellor has of your situation, the better the counselling can support you. That is why we recommend sharing your entries with your counsellor.',
-		about: 'About the consumption diary',
 		nav: {
 			label: 'Consumption diary',
 			week: 'My week',
@@ -663,11 +753,6 @@ export const en: Complete = {
 		}
 	},
 	relativesDiary: {
-		title: 'My diary',
-		intro: [
-			'The diary is a place to write down the moving, difficult or happy events and thoughts of your day. For your entries, you can use the three questions shown in the day view as a guide. For example, click on today to make an entry.',
-			'Writing down experiences and thoughts, sorting them and “getting them off your chest” is often a relief in itself. Your diary entries are also important for your personal counselling: the better your counsellor understands your situation, the better they can support you. That is why we recommend making your entries visible to your counsellor.'
-		],
 		questionsToday: [
 			'What was important to you today?',
 			'How did communication with your relative go today?',
@@ -715,30 +800,6 @@ export const en: Complete = {
 		]
 	},
 	balance: {
-		intro:
-			'Changing your own habits is always a challenge. Every change takes effort, costs energy and needs staying power. The decisional balance helps you to get clear about the advantages and disadvantages of overcoming your addictive behaviour.',
-		howItWorks: 'How the decisional balance works',
-		howItWorksStep: '{title}:',
-		howItWorksSteps: [
-			{
-				title: 'Collect arguments',
-				text: 'Think about it for yourself: what will happen if I change my behaviour, for example if I stop drinking, gambling or smoking cannabis? What will happen if I carry on as before? Be honest with yourself!'
-			},
-			{
-				title: 'Rate them',
-				text: 'In both cases, the effects of a change can be positive or negative for you. Also think about whether these effects are especially important to you or less important.'
-			},
-			{
-				title: 'Look at the result',
-				text: 'Once you have entered and rated all the advantages and disadvantages, the decisional balance shows you your current inner attitude towards the chosen topic.'
-			},
-			{
-				title: 'Draw a conclusion',
-				text: 'What is your conclusion? How would you rate your current motivation? Are you ready inside to change your behaviour? Or do you need more arguments?'
-			}
-		],
-		howItWorksNote:
-			'You can work on the exercise again and add to it at any time when you think of new advantages and disadvantages. If you like, your counsellor can see your answers and so support you as well as possible with your plan.',
 		workOnExerciseFirst: 'Please work through the exercise first.',
 		sides: { pro: 'PRO', contra: 'CON' },
 		poles: [
@@ -1081,11 +1142,6 @@ export const en: Complete = {
 			}
 		},
 		importance: { veryImportant: 'very important', important: 'important' },
-		start:
-			'Habits, routines and ways of thinking that have become fixed are hard to give up. This is especially true for addictions. It often takes a huge effort to resist cravings. In your personal “emergency kit” you collect important information that helps you to avoid relapses and be prepared for challenges.',
-		more: 'The risk of falling back into old habits is especially high in the first days, weeks and months. The aim of this exercise is to have helpful strategies ready for difficult situations and to be able to respond well to cravings. Use the questions and suggestions in this exercise to prepare your personal strategies and put together your “emergency kit”. If you like, your counsellor will support you with this.',
-		showInfo: 'Show more information',
-		hideInfo: 'Hide more information',
 		printTitle: 'Print your emergency kit',
 		confirmLabel: 'Continue anyway?',
 		confirmEmpty: 'At least one section has no entries. Continue anyway?',
@@ -1199,17 +1255,6 @@ export const en: Complete = {
 		}
 	},
 	active: {
-		intro: [
-			'Taking care of yourself plays a big part in a good quality of life. A good quality of life helps to reduce stress, to lessen cravings and to prevent relapses.',
-			'Sports, creative and social activities in particular can clearly lift your mood or ease withdrawal symptoms. Other positive activities that you plan firmly also help you to leave old habits and patterns behind, especially if you make them a regular part of your everyday life. What matters is that you feel good doing them. This exercise helps you to make your everyday life active and pleasant. Use our suggestions or enter your own ideas for activities.'
-		],
-		howToToggle: 'How does it work?',
-		howTo: [
-			'Enter your planned activities below. Click “Add activity” to save the entry.',
-			'Make sure your plans are doable. Think as precisely as you can about which activities you can realistically do and when.',
-			'If you like, use our suggestions to find an activity that suits you.',
-			'Planned activities are shown in your diary automatically. If you like, you can also add your entries to your personal calendar.'
-		],
 		newTitle: 'Plan a new activity',
 		editTitle: 'Edit activity',
 		suggestionsButton: 'Ideas for activities',
@@ -1385,30 +1430,6 @@ export const en: Complete = {
 		}
 	},
 	riskSituations: {
-		start:
-			'In this exercise you take a close look at your risk situations and develop suitable control strategies.',
-		guideShow: 'How to fill this in',
-		guideHide: 'Hide instructions',
-		guideIntro:
-			'If you share your entries, your counsellor can read them and support you better. Of course you can change or delete your entries whenever you like. Go through it step by step like this:',
-		guideSteps: {
-			situation: {
-				title: 'Enter risk situations',
-				text: '{title} in which you have used substances or shown the problematic behaviour so far.'
-			},
-			rating: {
-				title: 'Rate them',
-				text: '{title}: Some risk situations are harder to cope with than others. Rate each situation by how hard you think it will be for you to stay strong in it.'
-			},
-			strategies: {
-				title: 'Develop control strategies',
-				text: '{title}: Think about what you can do to stay in control in these situations and not fall back into old patterns. These can be certain actions or thoughts that take your mind off things.'
-			},
-			relapse: {
-				title: 'Improve after a relapse',
-				text: '{title}: If you fall back into old patterns and habits, use what you learn from it as an important lesson! Edit your control strategy to make it better. Your counsellor can support you with this.'
-			}
-		},
 		heading: 'My risk situations and control strategies',
 		empty: 'You have not entered a risk situation yet.',
 		noSituations: 'No risk situations entered yet.',
@@ -1525,14 +1546,6 @@ export const en: Complete = {
 		},
 		levelLabel: '{colour}: {danger}',
 		levelOption: '{danger} ({colour})',
-		intro:
-			'This exercise helps you to judge how dangerous individual media activities are for you personally, and so to strengthen your ability to handle media use. With the traffic light model, you can sort media activities into the categories “harmless”, “risky” and “not to be used under any circumstances”. The traffic light is not fixed: it should be adjusted again and again during counselling. The aim is for you and your counsellor to understand as precisely as possible how addictive individual activities can be for you.',
-		instructionsTitle: 'How to fill it in:',
-		instructions: [
-			'Enter a media activity.',
-			'Rate how likely it is to lead to addiction by giving it a colour.',
-			'Click an entry to edit or delete it.'
-		],
 		explanationsTitle: 'What the colours mean:',
 		legendLabel: 'Legend',
 		lightLabel: 'Traffic light',
@@ -1570,10 +1583,6 @@ export const en: Complete = {
 		pageOf: 'Page {page} of {count}',
 		back: 'Back',
 		next: 'Next',
-		intro: [
-			'Conflicts and arguments are part of every healthy relationship. Still, constant disputes in a family can put a lot of strain on the relationship between parents and their children over time. This happens at the latest when little or no attention is paid to the good things any more. Often the family then only complains about what goes wrong, and positive moments hardly seem to exist at all.',
-			'This kind of “negative attention” can mean that we only notice the negative sides of our children’s behaviour. When something does not work, we criticise it straight away. What goes well, on the other hand, we often take for granted. We notice the negative things at once and react to them, while we may no longer notice the positive things at all.'
-		],
 		schemeIntro: [
 			'That is why it helps to keep an eye on the things that go well. Paying attention to the positive builds self-confidence in children and young people and helps them protect themselves. Even small changes in how you treat each other can make a big difference to your relationship. Focusing on the positive can greatly improve the atmosphere in the family.',
 			'The diagram below shows what negative and positive comments can trigger in your child. Click on a comment to see how the child might react.'

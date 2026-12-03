@@ -16,8 +16,8 @@ describe('goals', () => {
 	});
 
 	it('addresses the client formally or informally', () => {
-		expect(i18n('de', false).m.goals.start).toContain('Bitte beschreiben Sie');
-		expect(i18n('de', true).m.goals.start).toContain('Bitte beschreibe');
+		expect(i18n('de', false).m.intros.goals.howTo[0]).toContain('Bitte beschreiben Sie');
+		expect(i18n('de', true).m.intros.goals.howTo[0]).toContain('Bitte beschreibe');
 		for (const step of Object.values(i18n('de', true).m.goals.steps)) {
 			expect(step.title).not.toMatch(/\b(Sie|Ihre?|Ihnen)\b/);
 			for (const line of step.hint) {

@@ -7,6 +7,7 @@ import {
 	MAX_ACTIVITY_LENGTH,
 	type Level
 } from '../../../../shared/tools/traffic-light.ts';
+import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import type { ClientViewProps } from '../types.ts';
 import { activitiesOf, TrafficLight, type Item } from './parts.tsx';
@@ -15,7 +16,7 @@ import { DangerButton } from '../../ui.tsx';
 type Editing = { item: Item | null };
 
 /** The Ampelmodell as the client uses it (section 2.8): intro, the light with its activities and the input view. */
-export function TrafficLightClient({ tool, entries, store }: ClientViewProps) {
+export function TrafficLightClient({ entries, store }: ClientViewProps) {
 	const { m, t } = useI18n();
 	const texts = m.trafficLight;
 	const [editing, setEditing] = useState<Editing | null>(null);
@@ -35,19 +36,11 @@ export function TrafficLightClient({ tool, entries, store }: ClientViewProps) {
 	if (editing) {
 		return <Editor key={editing.item?.id ?? 'new'} item={editing.item} store={store} onClose={close} />;
 	}
-	const intro =
-		typeof tool.options.intro === 'string' && tool.options.intro ? tool.options.intro : texts.intro;
 	return (
 		<div className="bt-stack">
+			<ToolIntro />
 			<Card>
 				<div className="bt-stack bt-stack--tight">
-					<p className="bt-pre">{intro}</p>
-					<p className="bt-title">{texts.instructionsTitle}</p>
-					<ol className="bt-ol">
-						{texts.instructions.map((line) => (
-							<li key={line}>{line}</li>
-						))}
-					</ol>
 					<p className="bt-title">{texts.explanationsTitle}</p>
 					<ul className="bt-legend bt-legend--long">
 						{LEVEL_VALUES.map((level) => {

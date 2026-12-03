@@ -6,6 +6,7 @@ import {
 	REMARKS,
 	type Remark
 } from '../../../../shared/tools/positive-perception.ts';
+import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import { Icon } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
@@ -15,7 +16,7 @@ const PAGE_COUNT = 4;
 const LAST = PAGE_COUNT - 1;
 
 /** Positives Wahrnehmen (section 2.9): introduction, the interactive scheme, explanation and the praise list. */
-export function PositivePerceptionClient({ tool, entries, store, onDone }: ClientViewProps) {
+export function PositivePerceptionClient({ entries, store, onDone }: ClientViewProps) {
 	const { m, t } = useI18n();
 	const texts = m.positivePerception;
 	const items = behavioursOf(entries);
@@ -31,8 +32,6 @@ export function PositivePerceptionClient({ tool, entries, store, onDone }: Clien
 		headingRef.current?.focus();
 	}, [page]);
 
-	const intro = typeof tool.options.intro === 'string' && tool.options.intro ? tool.options.intro : '';
-
 	return (
 		<Card>
 			<div className="bt-stack">
@@ -45,12 +44,7 @@ export function PositivePerceptionClient({ tool, entries, store, onDone }: Clien
 					<p className="bt-overline">{t(texts.pageOf, { page: page + 1, count: PAGE_COUNT })}</p>
 					<Headline level={3}>{texts.pages[page] as string}</Headline>
 				</div>
-				{page === 0 &&
-					(intro ? (
-						<p className="bt-pre">{intro}</p>
-					) : (
-						texts.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-					))}
+				{page === 0 && <ToolIntro />}
 				{page === 1 && <Scheme />}
 				{page === 2 && <Explanation />}
 				{page === 3 && <Aspects items={items} store={store} />}

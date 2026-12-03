@@ -38,6 +38,8 @@ export interface ClientTool {
 	linked: Partial<Record<ToolId, Entry[]>>;
 	/** Names of the client's counsellors, for tools that show them. */
 	counsellors: string[];
+	/** The client opens the tool for the first time (always in the demo): its introduction starts open. */
+	firstVisit: boolean;
 }
 
 /** One tile of the counsellor's overview. Content-related fields only with an effective share. */

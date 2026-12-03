@@ -23,6 +23,7 @@ import {
 	type TopicId
 } from '../../../../shared/tools/consumption-diary.ts';
 import { PlannedActivities } from '../../core/PlannedActivities.tsx';
+import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import { Icon, Switch, WeekNav } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
@@ -55,8 +56,6 @@ export function ConsumptionClient({ tool, entries, store, openTool }: ClientView
 	const [screen, setScreen] = useState<Screen>(() => ({ name: diary.chosen.length ? 'week' : 'settings' }));
 	const [monday, setMonday] = useState(() => weekStart(today));
 	const [entryDay, setEntryDay] = useState(today);
-	const intro =
-		typeof tool.options.intro === 'string' && tool.options.intro ? tool.options.intro : texts.intro;
 
 	const actions: DiaryActions = {
 		diary,
@@ -104,6 +103,7 @@ export function ConsumptionClient({ tool, entries, store, openTool }: ClientView
 	const firstUse = diary.chosen.length === 0;
 	return (
 		<div className="bt-stack">
+			<ToolIntro />
 			{!firstUse && (
 				<nav className="bt-navtabs" aria-label={texts.nav.label}>
 					{(['week', 'entry', 'settings'] as const).map((name) => (
@@ -122,7 +122,6 @@ export function ConsumptionClient({ tool, entries, store, openTool }: ClientView
 			{screen.name === 'settings' || firstUse ? (
 				<TopicSettings
 					chosen={diary.chosen}
-					intro={firstUse ? intro : null}
 					onChange={(topics) => void store.putKeyed(TOPICS_KIND, TOPICS_KEY, { topics })}
 					onStart={(topics) => {
 						void store.putKeyed(TOPICS_KIND, TOPICS_KEY, { topics });
@@ -141,7 +140,6 @@ export function ConsumptionClient({ tool, entries, store, openTool }: ClientView
 			) : (
 				<Week
 					diary={diary}
-					intro={intro}
 					today={today}
 					monday={monday}
 					onWeek={setMonday}
@@ -156,12 +154,10 @@ export function ConsumptionClient({ tool, entries, store, openTool }: ClientView
 
 function TopicSettings({
 	chosen,
-	intro,
 	onChange,
 	onStart
 }: {
 	chosen: TopicId[];
-	intro: string | null;
 	/** Saves right away; the diary is already in use. */
 	onChange: (topics: TopicId[]) => void;
 	/** First use: starts the diary with the chosen topics. */
@@ -177,14 +173,6 @@ function TopicSettings({
 	const moreTopics = visible.length < TOPIC_IDS.length;
 	return (
 		<>
-			{intro && (
-				<Card>
-					<div className="bt-stack bt-stack--tight">
-						<Headline level={3}>{texts.about}</Headline>
-						<p className="bt-pre">{intro}</p>
-					</div>
-				</Card>
-			)}
 			<Card>
 				<div className="bt-stack">
 					<h3 className="bt-title">{texts.settings.title}</h3>
@@ -325,7 +313,6 @@ function NewEntry({
 
 function Week({
 	diary,
-	intro,
 	today,
 	monday,
 	onWeek,
@@ -334,7 +321,6 @@ function Week({
 	onPlan
 }: {
 	diary: DiaryData;
-	intro: string;
 	today: string;
 	monday: string;
 	onWeek: (monday: string) => void;
@@ -344,23 +330,11 @@ function Week({
 }) {
 	const { m, t, lang } = useI18n();
 	const texts = m.consumptionDiary;
-	const [showIntro, setShowIntro] = useState(false);
 	const topics = diary.chosen;
 	return (
 		<Card>
 			<div className="bt-stack">
-				<div className="bt-row bt-row--between">
-					<Headline level={3}>{texts.week.title}</Headline>
-					<button
-						type="button"
-						className="bt-linkbtn"
-						aria-expanded={showIntro}
-						onClick={() => setShowIntro(!showIntro)}
-					>
-						{texts.about}
-					</button>
-				</div>
-				{showIntro && <p className="bt-pre bt-muted">{intro}</p>}
+				<Headline level={3}>{texts.week.title}</Headline>
 				<WeekNav
 					label={formatWeek(monday, lang)}
 					onPrevious={() => onWeek(addDays(monday, -7))}

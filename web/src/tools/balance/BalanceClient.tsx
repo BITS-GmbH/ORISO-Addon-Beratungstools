@@ -12,6 +12,7 @@ import {
 	type CategoryId,
 	type Half
 } from '../../../../shared/tools/balance.ts';
+import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import { BackButton } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
@@ -48,7 +49,7 @@ export function BalanceClient({ tool, entries, store }: ClientViewProps) {
 	}
 	return (
 		<div className="bt-stack">
-			<Intro intro={typeof tool.options.intro === 'string' ? tool.options.intro : ''} />
+			<ToolIntro />
 			<ScaleCard items={items} poles={tool.options.poles} hint={texts.workOnExerciseFirst} />
 			<Conclusion
 				value={(conclusion?.data as { text: string } | undefined)?.text ?? ''}
@@ -101,36 +102,6 @@ export function BalanceClient({ tool, entries, store }: ClientViewProps) {
 				</Card>
 			))}
 		</div>
-	);
-}
-
-function Intro({ intro }: { intro: string }) {
-	const { m, t } = useI18n();
-	const texts = m.balance;
-	const [open, setOpen] = useState(false);
-	return (
-		<Card>
-			<div className="bt-stack bt-stack--tight">
-				<p className="bt-pre">{intro || texts.intro}</p>
-				<div>
-					<button type="button" className="bt-linkbtn" aria-expanded={open} onClick={() => setOpen(!open)}>
-						{texts.howItWorks}
-					</button>
-				</div>
-				{open && (
-					<ol className="bt-stack bt-stack--tight" style={{ paddingLeft: 20, margin: 0 }}>
-						{texts.howItWorksSteps.map(({ title, text }) => (
-							<li key={title}>
-								<strong>{t(texts.howItWorksStep, { title })}</strong> {text}
-							</li>
-						))}
-						<li style={{ listStyle: 'none', marginLeft: -20 }} className="bt-muted">
-							{texts.howItWorksNote}
-						</li>
-					</ol>
-				)}
-			</div>
-		</Card>
 	);
 }
 

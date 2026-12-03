@@ -53,7 +53,7 @@ describe('Konsumtagebuch', () => {
 			}
 		});
 		open(host);
-		expect(await screen.findByText('Über das Konsumtagebuch')).toBeTruthy();
+		expect(await screen.findByText('Wobei hilft Ihnen das Tagebuch?')).toBeTruthy();
 		expect(screen.getByText('Diese Themen dokumentieren:')).toBeTruthy();
 		expect(screen.queryByText('weiteres Thema hinzufügen')).toBeNull();
 		fireEvent.click(screen.getByText('Tagebuch starten'));

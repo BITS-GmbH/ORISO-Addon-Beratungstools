@@ -26,6 +26,7 @@ import {
 	type SectionId
 } from '../../../../shared/tools/emergency-kit.ts';
 import { difficultyOf, situationsOf, type SituationItem } from '../../../../shared/tools/risk-situations.ts';
+import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import { BackButton, Icon, IconButton } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
@@ -92,7 +93,6 @@ function Overview({
 }) {
 	const { m } = useI18n();
 	const texts = m.emergencyKit;
-	const [more, setMore] = useState(entries.length === 0);
 	const [confirming, setConfirming] = useState(false);
 	const situations = risks ? situationsOf(risks) : undefined;
 	const empty = emptySections(entries, agency, situations);
@@ -100,17 +100,7 @@ function Overview({
 
 	return (
 		<div className="bt-stack">
-			<Card>
-				<div className="bt-stack bt-stack--tight">
-					<p className="bt-lead">{texts.start}</p>
-					<div>
-						<button type="button" className="bt-linkbtn" aria-expanded={more} onClick={() => setMore(!more)}>
-							{more ? texts.hideInfo : texts.showInfo}
-						</button>
-					</div>
-					{more && <p>{texts.more}</p>}
-				</div>
-			</Card>
+			<ToolIntro />
 			<div className="bt-kit">
 				{sections.map((id) => (
 					<button key={id} type="button" className="bt-kit-tile" onClick={() => onOpen(id)}>

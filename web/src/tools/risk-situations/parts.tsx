@@ -67,15 +67,3 @@ export function RelapseDetails({ relapse }: { relapse: Relapse }) {
 		</dl>
 	);
 }
-
-/** A text with one `{title}` placeholder, the title shown in bold. */
-export function WithTitle({ text, title }: { text: string; title: string }) {
-	const [before, after = ''] = text.split('{title}');
-	return (
-		<>
-			{before}
-			<strong>{title}</strong>
-			{after}
-		</>
-	);
-}

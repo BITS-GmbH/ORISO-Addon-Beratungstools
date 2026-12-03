@@ -164,8 +164,8 @@ describe('Aktiv sein', () => {
 		open(host);
 		fireEvent.click(await screen.findByText('Aktivität hinzufügen'));
 		expect(screen.getByRole('alert').textContent).toBe('Bitte trage eine Aktivität ein.');
-		fireEvent.click(screen.getByText('Wie gehe ich vor?'));
-		expect(screen.getByText(/^Trage unten deine geplanten Aktivitäten ein/)).toBeTruthy();
+		fireEvent.click(screen.getByText('So nutzt du die Übung'));
+		expect(screen.getByText(/^Trag unten deine geplanten Aktivitäten ein/)).toBeTruthy();
 	});
 
 	it('asks after a past date whether the activity took place, "offen" until answered', async () => {

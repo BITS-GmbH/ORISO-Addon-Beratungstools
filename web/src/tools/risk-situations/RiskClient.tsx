@@ -16,10 +16,11 @@ import {
 	type Situation,
 	type SituationItem
 } from '../../../../shared/tools/risk-situations.ts';
+import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import { BackButton, DangerButton, IconButton, LabelledTextarea } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
-import { DifficultyBadge, WithTitle } from './parts.tsx';
+import { DifficultyBadge } from './parts.tsx';
 
 type Screen = { name: 'list' } | { name: 'edit'; id: string | null } | { name: 'relapse'; id: string };
 
@@ -91,37 +92,10 @@ function Overview({
 }) {
 	const i18n = useI18n();
 	const texts = i18n.m.riskSituations;
-	const [guide, setGuide] = useState(situations.length === 0);
 	const [confirming, setConfirming] = useState<string | null>(null);
 	return (
 		<div className="bt-stack">
-			<Card>
-				<div className="bt-stack bt-stack--tight">
-					<p>{texts.start}</p>
-					<div>
-						<button
-							type="button"
-							className="bt-linkbtn"
-							aria-expanded={guide}
-							onClick={() => setGuide(!guide)}
-						>
-							{guide ? texts.guideHide : texts.guideShow}
-						</button>
-					</div>
-					{guide && (
-						<div className="bt-stack bt-stack--tight">
-							<p>{texts.guideIntro}</p>
-							<ol className="bt-steps-list">
-								{Object.entries(texts.guideSteps).map(([id, step]) => (
-									<li key={id}>
-										<WithTitle text={step.text} title={step.title} />
-									</li>
-								))}
-							</ol>
-						</div>
-					)}
-				</div>
-			</Card>
+			<ToolIntro />
 			<Card>
 				<div className="bt-stack">
 					<div className="bt-headrow">

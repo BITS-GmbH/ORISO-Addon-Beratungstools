@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { IntroProvider } from '../src/core/ToolIntro.tsx';
 import { PositivePerceptionClient } from '../src/tools/positive-perception/PositivePerceptionClient.tsx';
 import { PositivePerceptionCounsellor } from '../src/tools/positive-perception/PositivePerceptionCounsellor.tsx';
 import { entry, fakeHost, renderWith } from './fakeHost.tsx';
@@ -26,17 +27,19 @@ describe('Positives Wahrnehmen', () => {
 		const onDone = vi.fn();
 		renderWith(
 			fakeHost({}, { informal: true }).host,
-			<PositivePerceptionClient
-				tool={tool as never}
-				entries={[]}
-				store={fakeStore() as never}
-				informal={true}
-				locale="de"
-				download={async () => undefined}
-				onDone={onDone}
-			/>
+			<IntroProvider toolId="positive-perception" custom="" firstVisit>
+				<PositivePerceptionClient
+					tool={tool as never}
+					entries={[]}
+					store={fakeStore() as never}
+					informal={true}
+					locale="de"
+					download={async () => undefined}
+					onDone={onDone}
+				/>
+			</IntroProvider>
 		);
-		expect(screen.getByText(/Auch wenn Konflikte und Streit/)).toBeTruthy();
+		expect(screen.getByText(/positive Verhaltensweisen deines Kindes/)).toBeTruthy();
 		fireEvent.click(screen.getByText('Weiter'));
 		expect(screen.getByText(/Klicke auf die Kommentare/)).toBeTruthy();
 		expect(screen.getByText('Wähle links eine Bemerkung aus.')).toBeTruthy();
@@ -100,18 +103,22 @@ describe('Positives Wahrnehmen in English', () => {
 	it('shows the pages, the scheme and the praise list in English', () => {
 		renderWith(
 			fakeHost({}, { locale: 'en' }).host,
-			<PositivePerceptionClient
-				tool={tool as never}
-				entries={[]}
-				store={fakeStore() as never}
-				informal={false}
-				locale="en"
-				download={async () => undefined}
-				onDone={() => undefined}
-			/>
+			<IntroProvider toolId="positive-perception" custom="" firstVisit={false}>
+				<PositivePerceptionClient
+					tool={tool as never}
+					entries={[]}
+					store={fakeStore() as never}
+					informal={false}
+					locale="en"
+					download={async () => undefined}
+					onDone={() => undefined}
+				/>
+			</IntroProvider>
 		);
 		expect(screen.getByText('Page 1 of 4')).toBeTruthy();
-		expect(screen.getByText(/Conflicts and arguments are part of every healthy relationship/)).toBeTruthy();
+		expect(screen.queryByText(/your child’s positive behaviour/)).toBeNull();
+		fireEvent.click(screen.getByText('How does this exercise help you?'));
+		expect(screen.getByText(/your child’s positive behaviour/)).toBeTruthy();
 		fireEvent.click(screen.getByText('Next'));
 		expect(screen.getByText('Choose a comment on the left.')).toBeTruthy();
 		fireEvent.click(screen.getByText('“I knew you’d forget that again.”'));

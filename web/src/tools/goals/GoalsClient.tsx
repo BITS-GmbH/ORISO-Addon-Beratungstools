@@ -7,6 +7,7 @@ import {
 	type Answer,
 	type StepId
 } from '../../../../shared/tools/goals.ts';
+import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import type { ClientViewProps } from '../types.ts';
 
@@ -15,7 +16,7 @@ type Screen = 'start' | 'summary' | number;
 const SAVE_DELAY_MS = 800;
 
 /** Four questions, the goal and a summary, saved automatically while the client types (section 2.1). */
-export function GoalsClient({ tool, entries, store }: ClientViewProps) {
+export function GoalsClient({ entries, store }: ClientViewProps) {
 	const { m, t } = useI18n();
 	const texts = m.goals;
 	const saved = useCallback(
@@ -72,14 +73,11 @@ export function GoalsClient({ tool, entries, store }: ClientViewProps) {
 		setScreen(next);
 	};
 
-	const intro =
-		typeof tool.options.intro === 'string' && tool.options.intro ? tool.options.intro : texts.start;
-
 	if (screen === 'start') {
 		return (
 			<Card>
 				<div className="bt-stack">
-					<p className="bt-pre">{intro}</p>
+					<ToolIntro />
 					<div>
 						<Button onClick={() => go(0)}>{texts.startButton}</Button>
 					</div>
@@ -92,6 +90,7 @@ export function GoalsClient({ tool, entries, store }: ClientViewProps) {
 		return (
 			<Card>
 				<div className="bt-stack">
+					<ToolIntro />
 					<Headline level={3}>{texts.summaryTitle}</Headline>
 					<p>{texts.summaryText}</p>
 					<p className="bt-title">{texts.overview}</p>

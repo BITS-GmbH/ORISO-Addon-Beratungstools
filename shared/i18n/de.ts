@@ -213,6 +213,237 @@ export const de = {
 		},
 		notAvailable: 'Dieses Tool ist noch nicht verfügbar.'
 	},
+	intros: {
+		exercise: {
+			help: { formal: 'Wobei hilft Ihnen die Übung?', informal: 'Wobei hilft dir die Übung?' },
+			howTo: { formal: 'So nutzen Sie die Übung', informal: 'So nutzt du die Übung' }
+		},
+		diary: {
+			help: { formal: 'Wobei hilft Ihnen das Tagebuch?', informal: 'Wobei hilft dir das Tagebuch?' },
+			howTo: { formal: 'So nutzen Sie das Tagebuch', informal: 'So nutzt du das Tagebuch' }
+		},
+		goals: {
+			help: [
+				{
+					formal:
+						'Die Übung hilft Ihnen, Ihre aktuelle Situation zu beschreiben und persönliche Ziele für die Beratung zu formulieren. Ihre Antworten zeigen, welche Übungen und Rückmeldungen für Sie hilfreich sein können.',
+					informal:
+						'Die Übung hilft dir, deine aktuelle Situation zu beschreiben und persönliche Ziele für die Beratung zu formulieren. Deine Antworten zeigen, welche Übungen und Rückmeldungen für dich hilfreich sein können.'
+				}
+			],
+			howTo: [
+				{
+					formal:
+						'Bitte beschreiben Sie anhand der folgenden Fragen Ihre aktuelle Situation. Denken Sie dabei an den Grund für Ihre Beratung. Ihre Antworten helfen bei der Einschätzung, welche Übungen für Sie besonders hilfreich sind. Auch Ihre Beraterin / Ihr Berater können dann noch besser auf Ihre tatsächliche Situation eingehen.',
+					informal:
+						'Bitte beschreibe anhand der folgenden Fragen deine aktuelle Situation. Denk dabei an den Grund für deine Beratung. Deine Antworten helfen bei der Einschätzung, welche Übungen für dich besonders hilfreich sind. Auch deine Beraterin / dein Berater können dann noch besser auf deine tatsächliche Situation eingehen.'
+				}
+			]
+		},
+		'consumption-diary': {
+			help: [
+				{
+					formal:
+						'Das Konsumtagebuch hilft Ihnen, Muster in Ihrem Konsum, Glücksspiel oder Ihrer Mediennutzung zu erkennen. Sie halten fest, wie oft, in welchen Situationen und aus welchen Gründen Sie konsumieren, spielen oder Medien nutzen und welche Folgen Sie bemerken.',
+					informal:
+						'Das Konsumtagebuch hilft dir, Muster in deinem Konsum, Glücksspiel oder deiner Mediennutzung zu erkennen. Du hältst fest, wie oft, in welchen Situationen und aus welchen Gründen du konsumierst, spielst oder Medien nutzt und welche Folgen du bemerkst.'
+				}
+			],
+			howTo: [
+				{
+					formal:
+						'Halten Sie möglichst täglich fest, wie häufig Sie beispielsweise Alkohol oder Cannabis konsumieren, an Glücksspielen teilnehmen oder Medien nutzen. Beschreiben Sie, in welchen Situationen das passiert, was Sie dabei denken und fühlen und welche Folgen Sie direkt oder erst später bemerken. Sie können auch mehrere Bereiche gleichzeitig dokumentieren. Je genauer Ihre Beraterin / Ihr Berater sich ein Bild von Ihrer Situation machen kann, desto besser können Sie beraten werden.',
+					informal:
+						'Halte möglichst täglich fest, wie häufig du beispielsweise Alkohol oder Cannabis konsumierst, an Glücksspielen teilnimmst oder Medien nutzt. Beschreibe, in welchen Situationen das passiert, was du dabei denkst und fühlst und welche Folgen du direkt oder erst später bemerkst. Du kannst auch mehrere Bereiche gleichzeitig dokumentieren. Je genauer deine Beraterin / dein Berater sich ein Bild von deiner Situation machen kann, desto besser kannst du beraten werden.'
+				}
+			]
+		},
+		'relatives-diary': {
+			help: [
+				{
+					formal:
+						'Das Tagebuch hilft Ihnen, Erlebnisse und Gefühle zu sortieren und Ihren Umgang mit der betroffenen Person zu reflektieren. Sie können dabei erkennen, was Sie belastet, was Ihnen guttut und wo Sie Unterstützung brauchen.',
+					informal:
+						'Das Tagebuch hilft dir, Erlebnisse und Gefühle zu sortieren und deinen Umgang mit der betroffenen Person zu reflektieren. Du kannst dabei erkennen, was dich belastet, was dir guttut und wo du Unterstützung brauchst.'
+				}
+			],
+			howTo: [
+				{
+					formal:
+						'Sie können sich bei Ihren Einträgen an den drei Fragen orientieren, die Ihnen in der Tagesansicht gezeigt werden. Klicken Sie z. B. auf den heutigen Tag, um einen Eintrag vorzunehmen. Häufig ist es bereits eine Erleichterung, Erlebnisse und Gedanken aufzuschreiben, sie dabei zu sortieren und „loszuwerden“. Ihre Eintragungen in das Tagebuch sind aber auch wichtig für Ihre persönliche Beratung: Je genauer Ihre Beraterin / Ihr Berater sich ein Bild von Ihrer Situation machen kann, desto besser können Sie beraten werden.',
+					informal:
+						'Du kannst dich bei deinen Einträgen an den drei Fragen orientieren, die dir in der Tagesansicht gezeigt werden. Klick z. B. auf den heutigen Tag, um einen Eintrag vorzunehmen. Häufig ist es bereits eine Erleichterung, Erlebnisse und Gedanken aufzuschreiben, sie dabei zu sortieren und „loszuwerden“. Deine Eintragungen in das Tagebuch sind aber auch wichtig für deine persönliche Beratung: Je genauer deine Beraterin / dein Berater sich ein Bild von deiner Situation machen kann, desto besser kannst du beraten werden.'
+				}
+			]
+		},
+		balance: {
+			help: [
+				{
+					formal:
+						'Die eigenen Gewohnheiten zu ändern ist immer eine herausfordernde Aufgabe. Jede Veränderung ist anstrengend, kostet Kraft und braucht Durchhaltevermögen. Die Motivationswaage hilft Ihnen, die Vor- und Nachteile einer Verhaltensänderung abzuwägen. So können Sie besser einschätzen, wie bereit Sie gerade für eine Veränderung sind und welche Aspekte einer Veränderung eventuell noch im Wege stehen.',
+					informal:
+						'Die eigenen Gewohnheiten zu ändern ist immer eine herausfordernde Aufgabe. Jede Veränderung ist anstrengend, kostet Kraft und braucht Durchhaltevermögen. Die Motivationswaage hilft dir, die Vor- und Nachteile einer Verhaltensänderung abzuwägen. So kannst du besser einschätzen, wie bereit du gerade für eine Veränderung bist und welche Aspekte einer Veränderung eventuell noch im Wege stehen.'
+				}
+			],
+			howTo: [
+				{
+					formal:
+						'Überlegen Sie, welche Vor- und Nachteile es für Sie hätte, Ihr Verhalten zu ändern. Sammeln Sie auch die Vor- und Nachteile, die es für Sie hätte, wenn alles so bleibt wie bisher. Tragen Sie Ihre Argumente ein und bewerten Sie, wie wichtig Ihnen jedes einzelne ist. Die Motivationswaage zeigt Ihnen, wie sich Ihre Argumente nach Ihrer Bewertung verteilen. Überlegen Sie anschließend, was das Ergebnis für Sie bedeutet.',
+					informal:
+						'Überlege, welche Vor- und Nachteile es für dich hätte, dein Verhalten zu ändern. Sammle auch die Vor- und Nachteile, die es für dich hätte, wenn alles so bleibt wie bisher. Trag deine Argumente ein und bewerte, wie wichtig dir jedes einzelne ist. Die Motivationswaage zeigt dir, wie sich deine Argumente nach deiner Bewertung verteilen. Überlege anschließend, was das Ergebnis für dich bedeutet.'
+				},
+				{ formal: 'So gehen Sie dabei vor:', informal: 'So gehst du dabei vor:' },
+				{
+					formal:
+						'1. **Argumente sammeln:** Überlegen Sie für sich persönlich: Welche Folgen hat es, wenn ich mein Verhalten ändere, also bspw. mit dem Trinken, Spielen oder Kiffen aufhöre? Was passiert, wenn ich weitermache wie bisher? Seien Sie dabei ehrlich zu sich selbst!',
+					informal:
+						'1. **Argumente sammeln:** Überlege für dich persönlich: Welche Folgen hat es, wenn ich mein Verhalten ändere, also bspw. mit dem Trinken, Spielen oder Kiffen aufhöre? Was passiert, wenn ich weitermache wie bisher? Sei dabei ehrlich zu dir selbst!'
+				},
+				{
+					formal:
+						'2. **Bewerten:** In beiden Fällen können die Auswirkungen einer Veränderung für Sie positiv oder negativ sein. Überlegen Sie auch, ob diese Auswirkungen für Sie besonders wichtig oder eher weniger wichtig sind.',
+					informal:
+						'2. **Bewerten:** In beiden Fällen können die Auswirkungen einer Veränderung für dich positiv oder negativ sein. Überlege auch, ob diese Auswirkungen für dich besonders wichtig oder eher weniger wichtig sind.'
+				},
+				{
+					formal:
+						'3. **Ergebnis ansehen:** Wenn Sie alle Vor- und Nachteile eingetragen und bewertet haben, zeigt Ihnen die Motivationswaage Ihre aktuelle innere Haltung zu dem ausgewählten Thema an.',
+					informal:
+						'3. **Ergebnis ansehen:** Wenn du alle Vor- und Nachteile eingetragen und bewertet hast, zeigt dir die Motivationswaage deine aktuelle innere Haltung zu dem ausgewählten Thema an.'
+				},
+				{
+					formal:
+						'4. **Fazit ziehen:** Wie schätzen Sie Ihre aktuelle Motivation ein? Sind Sie innerlich bereit, Ihr Verhalten zu verändern? Oder brauchen Sie weitere Argumente?',
+					informal:
+						'4. **Fazit ziehen:** Wie schätzt du deine aktuelle Motivation ein? Bist du innerlich bereit, dein Verhalten zu verändern? Oder brauchst du weitere Argumente?'
+				},
+				{
+					formal:
+						'Sie können die Übung jederzeit erneut bearbeiten und ergänzen, wenn Ihnen neue Vor- und Nachteile einfallen.',
+					informal:
+						'Du kannst die Übung jederzeit erneut bearbeiten und ergänzen, wenn dir neue Vor- und Nachteile einfallen.'
+				}
+			]
+		},
+		'emergency-kit': {
+			help: [
+				{
+					formal:
+						'Das Risiko, in alte Gewohnheiten zurückzufallen, ist in den ersten Tagen, Wochen und Monaten besonders hoch. Das gilt insbesondere bei Suchterkrankungen. Häufig braucht es enorme Anstrengung, um dem Suchtdruck (dem sogenannten „Craving“) zu widerstehen. In Ihrem persönlichen „Notfallkoffer“ sammeln Sie wichtige Informationen, die Ihnen dabei helfen, Rückfälle zu vermeiden und auf Herausforderungen vorbereitet zu sein. Ziel der Übung ist es, in schwierigen Situationen hilfreiche Strategien parat zu haben und angemessen auf Suchtdruck reagieren zu können.',
+					informal:
+						'Das Risiko, in alte Gewohnheiten zurückzufallen, ist in den ersten Tagen, Wochen und Monaten besonders hoch. Das gilt insbesondere bei Suchterkrankungen. Häufig braucht es enorme Anstrengung, um dem Suchtdruck (dem sogenannten „Craving“) zu widerstehen. In deinem persönlichen „Notfallkoffer“ sammelst du wichtige Informationen, die dir dabei helfen, Rückfälle zu vermeiden und auf Herausforderungen vorbereitet zu sein. Ziel der Übung ist es, in schwierigen Situationen hilfreiche Strategien parat zu haben und angemessen auf Suchtdruck reagieren zu können.'
+				}
+			],
+			howTo: [
+				{
+					formal:
+						'Nutzen Sie die Fragen und Anregungen in dieser Übung, um sich Ihre persönlichen Strategien bereitzulegen und Ihren „Notfallkoffer“ zusammenzustellen. Wenn Sie möchten, wird Ihre Beraterin / Ihr Berater Sie bei der Ausarbeitung unterstützen.',
+					informal:
+						'Nutze die Fragen und Anregungen in dieser Übung, um dir deine persönlichen Strategien bereitzulegen und deinen „Notfallkoffer“ zusammenzustellen. Wenn du möchtest, wird deine Beraterin / dein Berater dich bei der Ausarbeitung unterstützen.'
+				}
+			]
+		},
+		active: {
+			help: [
+				{
+					formal:
+						'Die eigene Fürsorge trägt maßgeblich zu einer guten Lebensqualität bei. Eine gute Lebensqualität hilft dabei, Stress abzubauen, den Suchtdruck (das sogenannte Craving) bei Betroffenen zu verringern und Rückfälle zu vermeiden. Insbesondere sportliche, kreative und soziale Aktivitäten helfen, die eigene Stimmung deutlich zu verbessern oder Entzugserscheinungen zu verringern. Auch andere positive, fest eingeplante Aktivitäten helfen dabei, alte Gewohnheiten oder Verhaltensmuster zu überwinden. Besonders, wenn Sie sie regelmäßig in Ihren Alltag einbauen. Wichtig ist, dass Sie sich dabei gut fühlen. Diese Übung unterstützt Sie dabei, Ihren Alltag aktiv und angenehm zu gestalten.',
+					informal:
+						'Die eigene Fürsorge trägt maßgeblich zu einer guten Lebensqualität bei. Eine gute Lebensqualität hilft dabei, Stress abzubauen, den Suchtdruck (das sogenannte Craving) bei Betroffenen zu verringern und Rückfälle zu vermeiden. Insbesondere sportliche, kreative und soziale Aktivitäten helfen, die eigene Stimmung deutlich zu verbessern oder Entzugserscheinungen zu verringern. Auch andere positive, fest eingeplante Aktivitäten helfen dabei, alte Gewohnheiten oder Verhaltensmuster zu überwinden. Besonders, wenn du sie regelmäßig in deinen Alltag einbaust. Wichtig ist, dass du dich dabei gut fühlst. Diese Übung unterstützt dich dabei, deinen Alltag aktiv und angenehm zu gestalten.'
+				}
+			],
+			howTo: [
+				{
+					formal:
+						'Tragen Sie unten Ihre geplanten Aktivitäten ein. Nutzen Sie unsere Vorschläge: Mit einem Klick auf „Aktivität hinzufügen“ wird der Eintrag übernommen. Achten Sie auf die Umsetzbarkeit Ihrer Pläne. Überlegen Sie möglichst genau, welche Aktivitäten Sie wann realistisch umsetzen können. Geplante Aktivitäten werden automatisch in Ihrem Tagebuch und Ihrem DigiSucht-Kalender angezeigt. Sie können Termine auch für Ihren persönlichen Kalender exportieren. Am Ende der Woche können Sie Ihr Vorhaben resümieren und Schlussfolgerungen für Ihre zukünftige Planung ziehen.',
+					informal:
+						'Trag unten deine geplanten Aktivitäten ein. Nutze unsere Vorschläge: Mit einem Klick auf „Aktivität hinzufügen“ wird der Eintrag übernommen. Achte auf die Umsetzbarkeit deiner Pläne. Überlege möglichst genau, welche Aktivitäten du wann realistisch umsetzen kannst. Geplante Aktivitäten werden automatisch in deinem Tagebuch und deinem DigiSucht-Kalender angezeigt. Du kannst Termine auch für deinen persönlichen Kalender exportieren. Am Ende der Woche kannst du dein Vorhaben resümieren und Schlussfolgerungen für deine zukünftige Planung ziehen.'
+				}
+			]
+		},
+		'risk-situations': {
+			help: [
+				{
+					formal:
+						'Die Übung hilft Ihnen, sich auf Situationen vorzubereiten, die Sie bereits als riskant wahrgenommen haben. Ihre eigenen Erfahrungen können helfen, Strategien zu entwickeln, die in schwierigen Situationen für Sie hilfreich sein könnten.',
+					informal:
+						'Die Übung hilft dir, dich auf Situationen vorzubereiten, die du bereits als riskant wahrgenommen hast. Deine eigenen Erfahrungen können helfen, Strategien zu entwickeln, die in schwierigen Situationen für dich hilfreich sein könnten.'
+				}
+			],
+			howTo: [
+				{
+					formal:
+						'1. **Risikosituationen eintragen,** in denen Sie den Substanzkonsum bzw. das problematische Verhalten bisher gezeigt haben.',
+					informal:
+						'1. **Risikosituationen eintragen,** in denen du den Substanzkonsum bzw. das problematische Verhalten bisher gezeigt hast.'
+				},
+				{
+					formal:
+						'2. **Bewertung vornehmen:** Risikosituationen können unterschiedlich schwer zu bewältigen sein. Bewerten Sie jede Situation danach, wie schwer es Ihnen vermutlich fallen wird, in der Situation standhaft zu bleiben.',
+					informal:
+						'2. **Bewertung vornehmen:** Risikosituationen können unterschiedlich schwer zu bewältigen sein. Bewerte jede Situation danach, wie schwer es dir vermutlich fallen wird, in der Situation standhaft zu bleiben.'
+				},
+				{
+					formal:
+						'3. **Kontrollstrategien entwickeln:** Überlegen Sie, welche Möglichkeiten Sie haben, um in diesen Situationen die Kontrolle zu behalten und nicht in alte Verhaltensmuster zu verfallen. Dies können bestimmte Handlungen oder Gedanken sein, die Sie ablenken.',
+					informal:
+						'3. **Kontrollstrategien entwickeln:** Überlege, welche Möglichkeiten du hast, um in diesen Situationen die Kontrolle zu behalten und nicht in alte Verhaltensmuster zu verfallen. Dies können bestimmte Handlungen oder Gedanken sein, die dich ablenken.'
+				},
+				{
+					formal:
+						'4. **Optimierung bei Rückfall:** Wenn Sie wieder in alte Verhaltensmuster und Gewohnheiten zurückfallen sollten, nutzen Sie die Erkenntnisse als wichtige Lektion! Bearbeiten Sie Ihre Kontrollstrategie, um sie zu optimieren. Ihre Beraterin / Ihr Berater kann Sie hierbei unterstützen.',
+					informal:
+						'4. **Optimierung bei Rückfall:** Wenn du wieder in alte Verhaltensmuster und Gewohnheiten zurückfallen solltest, nutze die Erkenntnisse als wichtige Lektion! Bearbeite deine Kontrollstrategie, um sie zu optimieren. Deine Beraterin / dein Berater kann dich hierbei unterstützen.'
+				}
+			]
+		},
+		'traffic-light': {
+			help: [
+				{
+					formal:
+						'Das Ampelmodell hilft Ihnen, das persönliche Risiko verschiedener Medienaktivitäten einzuschätzen. So können Sie erkennen, welche Aktivitäten für Sie unbedenklich sind und bei welchen Sie besonders aufpassen möchten, und somit Ihre Konsumkompetenz stärken.',
+					informal:
+						'Das Ampelmodell hilft dir, das persönliche Risiko verschiedener Medienaktivitäten einzuschätzen. So kannst du erkennen, welche Aktivitäten für dich unbedenklich sind und bei welchen du besonders aufpassen möchtest, und somit deine Konsumkompetenz stärken.'
+				}
+			],
+			howTo: [
+				{
+					formal:
+						'Mit dem Ampelmodell können Sie Medienaktivitäten in die Kategorien „unbedenklich“, „riskant“ und „keinesfalls zu konsumieren“ einordnen. Die Ampel ist nicht starr, sondern sollte im Verlauf der Beratung immer wieder angepasst werden. Ziel ist es, dass Sie gemeinsam mit Ihrer Beraterin / Ihrem Berater die persönlichen Suchtpotentiale einzelner Aktivitäten möglichst genau verstehen lernen.',
+					informal:
+						'Mit dem Ampelmodell kannst du Medienaktivitäten in die Kategorien „unbedenklich“, „riskant“ und „keinesfalls zu konsumieren“ einordnen. Die Ampel ist nicht starr, sondern sollte im Verlauf der Beratung immer wieder angepasst werden. Ziel ist es, dass du gemeinsam mit deiner Beraterin / deinem Berater die persönlichen Suchtpotentiale einzelner Aktivitäten möglichst genau verstehen lernst.'
+				},
+				{ formal: 'So gehen Sie dabei vor:', informal: 'So gehst du dabei vor:' },
+				{ formal: '1. Tragen Sie eine Medienaktivität ein.', informal: '1. Trag eine Medienaktivität ein.' },
+				{
+					formal: '2. Bewerten Sie diese in Bezug auf ihre Suchtgefahr, indem Sie ihr eine Farbe zuordnen.',
+					informal: '2. Bewerte sie in Bezug auf ihre Suchtgefahr, indem du ihr eine Farbe zuordnest.'
+				},
+				{
+					formal: '3. Klicken Sie einen Eintrag an, um diesen zu bearbeiten oder zu löschen.',
+					informal: '3. Klick einen Eintrag an, um ihn zu bearbeiten oder zu löschen.'
+				}
+			]
+		},
+		'positive-perception': {
+			help: [
+				{
+					formal:
+						'Die Übung hilft Ihnen, positive Verhaltensweisen Ihres Kindes im Alltag bewusster wahrzunehmen und durch Lob sowie Anerkennung die Interaktion zu verbessern. Negative Aufmerksamkeit und negative Kommentare werden dabei den positiven Rückmeldungen gegenübergestellt.',
+					informal:
+						'Die Übung hilft dir, positive Verhaltensweisen deines Kindes im Alltag bewusster wahrzunehmen und durch Lob sowie Anerkennung die Interaktion zu verbessern. Negative Aufmerksamkeit und negative Kommentare werden dabei den positiven Rückmeldungen gegenübergestellt.'
+				}
+			],
+			howTo: [
+				{
+					formal:
+						'Wählen Sie im interaktiven Schema die positiven und negativen Kommentare aus. Zu jedem Kommentar sehen Sie, wie ein Kind darauf reagieren könnte. Denken Sie anschließend an eine konkrete Situation aus Ihrem Alltag. Was hat Ihr Kind getan, das Ihnen gefallen hat? Überlegen Sie, wie Sie ihm das sagen könnten. Beschreiben Sie dabei möglichst genau, welches Verhalten Sie loben möchten. Auch kleine, alltägliche Dinge eignen sich dafür.',
+					informal:
+						'Wähle im interaktiven Schema die positiven und negativen Kommentare aus. Zu jedem Kommentar siehst du, wie ein Kind darauf reagieren könnte. Denk anschließend an eine konkrete Situation aus deinem Alltag. Was hat dein Kind getan, das dir gefallen hat? Überlege, wie du ihm das sagen könntest. Beschreibe dabei möglichst genau, welches Verhalten du loben möchtest. Auch kleine, alltägliche Dinge eignen sich dafür.'
+				}
+			]
+		}
+	},
 	counsellor: {
 		loadError: 'Die Tools des Falls konnten nicht geladen werden.',
 		openFromCase: 'Bitte öffnen Sie die Tools aus einem Fall heraus.',
@@ -438,12 +669,6 @@ export const de = {
 				counsellorLabel: 'Persönliches Ziel'
 			}
 		},
-		start: {
-			formal:
-				'Bitte beschreiben Sie anhand der folgenden Fragen Ihre aktuelle Situation. Denken Sie dabei an den Grund für Ihre Beratung. Ihre Antworten helfen bei der Einschätzung, welche Übungen für Sie besonders hilfreich sind. Auch die Rückmeldungen Ihrer Beraterin / Ihres Beraters können dann noch besser auf Ihre tatsächliche Situation eingehen.',
-			informal:
-				'Bitte beschreibe anhand der folgenden Fragen deine aktuelle Situation. Denk dabei an den Grund für deine Beratung. Deine Antworten helfen bei der Einschätzung, welche Übungen für dich besonders hilfreich sind. Auch die Rückmeldungen deiner Beraterin / deines Beraters können dann noch besser auf deine tatsächliche Situation eingehen.'
-		},
 		startButton: 'Los geht’s',
 		summaryTitle: 'Zusammenfassung',
 		summaryText: {
@@ -471,13 +696,6 @@ export const de = {
 		demoSituation: 'Ich trinke seit einigen Monaten fast jeden Abend, meistens zwei bis drei Bier.'
 	},
 	consumptionDiary: {
-		intro: {
-			formal:
-				'Das Tagebuch dient dazu, alle Aspekte im Zusammenhang mit der angezielten Verhaltensänderung täglich zu notieren. Wichtig ist es, kontinuierlich dabei zu bleiben und alle relevanten Gedanken und Gefühle ausführlich im Tagebuch zu dokumentieren. Das hilft Ihnen, Ihr Ziel zu erreichen! Je genauer Ihre Beraterin / Ihr Berater sich ein Bild von Ihrer Situation machen kann, desto besser können Sie beraten werden. Deshalb empfehlen wir Ihnen, Ihre Einträge für Ihre Beraterin / Ihren Berater sichtbar zu machen.',
-			informal:
-				'Das Tagebuch dient dazu, alle Aspekte im Zusammenhang mit der angezielten Verhaltensänderung täglich zu notieren. Wichtig ist es, kontinuierlich dabei zu bleiben und alle relevanten Gedanken und Gefühle ausführlich im Tagebuch zu dokumentieren. Das hilft dir, dein Ziel zu erreichen! Je genauer deine Beraterin / dein Berater sich ein Bild von deiner Situation machen kann, desto besser kannst du beraten werden. Deshalb empfehlen wir dir, deine Einträge für deine Beraterin / deinen Berater sichtbar zu machen.'
-		},
-		about: 'Über das Konsumtagebuch',
 		nav: {
 			label: 'Konsumtagebuch',
 			week: 'Meine Woche',
@@ -993,21 +1211,6 @@ export const de = {
 		}
 	},
 	relativesDiary: {
-		title: 'Mein Tagebuch',
-		intro: [
-			{
-				formal:
-					'Das Tagebuch dient dazu, bewegende, belastende oder auch schöne Ereignisse und Gedanken des Tages festzuhalten. Sie können sich bei Ihren Einträgen an den drei Fragen orientieren, die Ihnen in der Tagesansicht gezeigt werden. Klicken Sie z.B. auf den heutigen Tag, um einen Eintrag vorzunehmen.',
-				informal:
-					'Das Tagebuch dient dazu, bewegende, belastende oder auch schöne Ereignisse und Gedanken des Tages festzuhalten. Du kannst dich bei deinen Einträgen an den drei Fragen orientieren, die dir in der Tagesansicht gezeigt werden. Klicke z.B. auf den heutigen Tag, um einen Eintrag vorzunehmen.'
-			},
-			{
-				formal:
-					'Häufig ist es bereits eine Erleichterung, Erlebnisse und Gedanken aufzuschreiben, sie dabei zu sortieren und „loszuwerden“. Ihre Eintragungen in das Tagebuch sind aber auch wichtig für Ihre persönliche Beratung: Je genauer Ihre Beraterin / Ihr Berater sich ein Bild von Ihrer Situation machen kann, desto besser können Sie beraten werden. Deshalb empfehlen wir Ihnen, Ihre Einträge für Ihre Beraterin / Ihren Berater sichtbar zu machen.',
-				informal:
-					'Häufig ist es bereits eine Erleichterung, Erlebnisse und Gedanken aufzuschreiben, sie dabei zu sortieren und „loszuwerden“. Deine Eintragungen in das Tagebuch sind aber auch wichtig für deine persönliche Beratung: Je genauer deine Beraterin / dein Berater sich ein Bild von deiner Situation machen kann, desto besser kannst du beraten werden. Deshalb empfehlen wir dir, deine Einträge für deine Beraterin / deinen Berater sichtbar zu machen.'
-			}
-		],
 		questionsToday: [
 			{ formal: 'Was war heute für Sie wichtig?', informal: 'Was war heute für dich wichtig?' },
 			{
@@ -1073,58 +1276,6 @@ export const de = {
 		]
 	},
 	balance: {
-		intro: {
-			formal:
-				'Die eigenen Gewohnheiten zu ändern ist immer eine herausfordernde Aufgabe. Jede Veränderung ist anstrengend, kostet Kraft und braucht Durchhaltevermögen. Die Motivationswaage hilft Ihnen dabei, sich über die Vor- und Nachteile einer Überwindung des Suchtverhaltens im Klaren zu sein.',
-			informal:
-				'Die eigenen Gewohnheiten zu ändern ist immer eine herausfordernde Aufgabe. Jede Veränderung ist anstrengend, kostet Kraft und braucht Durchhaltevermögen. Die Motivationswaage hilft dir dabei, dir über die Vor- und Nachteile einer Überwindung des Suchtverhaltens im Klaren zu sein.'
-		},
-		howItWorks: 'So funktioniert die Motivationswaage',
-		howItWorksStep: '{title}:',
-		howItWorksSteps: [
-			{
-				title: 'Argumente sammeln',
-				text: {
-					formal:
-						'Überlegen Sie für sich persönlich: Welche Folgen hat es, wenn ich mein Verhalten ändere, also bspw. mit dem Trinken, Spielen oder Kiffen aufhöre? Was passiert, wenn ich weitermache wie bisher? Seien Sie dabei ehrlich zu sich selbst!',
-					informal:
-						'Überlege für dich persönlich: Welche Folgen hat es, wenn ich mein Verhalten ändere, also bspw. mit dem Trinken, Spielen oder Kiffen aufhöre? Was passiert, wenn ich weitermache wie bisher? Sei dabei ehrlich zu dir selbst!'
-				}
-			},
-			{
-				title: 'Bewerten',
-				text: {
-					formal:
-						'In beiden Fällen können die Auswirkungen einer Veränderung für Sie positiv oder negativ sein. Überlegen Sie auch, ob diese Auswirkungen für Sie besonders wichtig oder eher weniger wichtig sind.',
-					informal:
-						'In beiden Fällen können die Auswirkungen einer Veränderung für dich positiv oder negativ sein. Überlege auch, ob diese Auswirkungen für dich besonders wichtig oder eher weniger wichtig sind.'
-				}
-			},
-			{
-				title: 'Ergebnis ansehen',
-				text: {
-					formal:
-						'Wenn Sie alle Vor- und Nachteile eingetragen und bewertet haben, zeigt Ihnen die Motivationswaage Ihre aktuelle innere Haltung zu dem ausgewählten Thema an.',
-					informal:
-						'Wenn du alle Vor- und Nachteile eingetragen und bewertet hast, zeigt dir die Motivationswaage deine aktuelle innere Haltung zu dem ausgewählten Thema an.'
-				}
-			},
-			{
-				title: 'Fazit ziehen',
-				text: {
-					formal:
-						'Was ist Ihr Fazit? Wie schätzen Sie Ihre aktuelle Motivation ein? Sind Sie innerlich bereit, Ihr Verhalten zu verändern? Oder brauchen Sie weitere Argumente?',
-					informal:
-						'Was ist dein Fazit? Wie schätzt du deine aktuelle Motivation ein? Bist du innerlich bereit, dein Verhalten zu verändern? Oder brauchst du weitere Argumente?'
-				}
-			}
-		],
-		howItWorksNote: {
-			formal:
-				'Sie können die Übung jederzeit erneut bearbeiten und ergänzen, wenn Ihnen neue Vor- und Nachteile einfallen. Wenn Sie möchten, kann Ihre Beraterin / Ihr Berater Ihre Angaben einsehen und Sie so bei Ihrem Vorhaben optimal unterstützen.',
-			informal:
-				'Du kannst die Übung jederzeit erneut bearbeiten und ergänzen, wenn dir neue Vor- und Nachteile einfallen. Wenn du möchtest, kann deine Beraterin / dein Berater deine Angaben einsehen und dich so bei deinem Vorhaben optimal unterstützen.'
-		},
 		workOnExerciseFirst: {
 			formal: 'Bitte bearbeiten Sie zunächst die Übung.',
 			informal: 'Bitte bearbeite zunächst die Übung.'
@@ -1525,20 +1676,6 @@ export const de = {
 			}
 		},
 		importance: { veryImportant: 'sehr wichtig', important: 'wichtig' },
-		start: {
-			formal:
-				'Eingefahrene Verhaltensweisen, Gewohnheiten und Denkmuster sind nur schwer abzulegen. Das gilt insbesondere bei Suchterkrankungen. Häufig braucht es enorme Anstrengung, um dem Suchtdruck (dem sogenannten „Craving“) zu widerstehen. In Ihrem persönlichen „Notfallkoffer“ sammeln Sie wichtige Informationen, die Ihnen dabei helfen, Rückfälle zu vermeiden und auf Herausforderungen vorbereitet zu sein.',
-			informal:
-				'Eingefahrene Verhaltensweisen, Gewohnheiten und Denkmuster sind nur schwer abzulegen. Das gilt insbesondere bei Suchterkrankungen. Häufig braucht es enorme Anstrengung, um dem Suchtdruck (dem sogenannten „Craving“) zu widerstehen. In deinem persönlichen „Notfallkoffer“ sammelst du wichtige Informationen, die dir dabei helfen, Rückfälle zu vermeiden und auf Herausforderungen vorbereitet zu sein.'
-		},
-		more: {
-			formal:
-				'Das Risiko, in alte Gewohnheiten zurückzufallen, ist in den ersten Tagen, Wochen und Monaten besonders hoch. Ziel der Übung ist es, in schwierigen Situationen hilfreiche Strategien parat zu haben und angemessen auf Suchtdruck reagieren zu können. Nutzen Sie die Fragen und Anregungen in dieser Übung, um sich Ihre persönlichen Strategien bereitzulegen und Ihren „Notfallkoffer“ zusammenzustellen. Wenn Sie möchten, wird Ihre Beraterin / Ihr Berater Sie bei der Ausarbeitung unterstützen.',
-			informal:
-				'Das Risiko, in alte Gewohnheiten zurückzufallen, ist in den ersten Tagen, Wochen und Monaten besonders hoch. Ziel der Übung ist es, in schwierigen Situationen hilfreiche Strategien parat zu haben und angemessen auf Suchtdruck reagieren zu können. Nutze die Fragen und Anregungen in dieser Übung, um dir deine persönlichen Strategien bereitzulegen und deinen „Notfallkoffer“ zusammenzustellen. Wenn du möchtest, wird deine Beraterin / dein Berater dich bei der Ausarbeitung unterstützen.'
-		},
-		showInfo: 'Infotext einblenden',
-		hideInfo: 'Infotext ausblenden',
 		printTitle: 'Notfallkoffer ausdrucken',
 		confirmLabel: 'Trotzdem fortfahren?',
 		confirmEmpty: 'Zu mindestens einer Rubrik liegen keine Einträge vor. Trotzdem fortfahren?',
@@ -1700,40 +1837,6 @@ export const de = {
 		}
 	},
 	active: {
-		intro: [
-			'Die eigene Fürsorge trägt maßgeblich zu einer guten Lebensqualität bei. Eine gute Lebensqualität hilft dabei, Stress abzubauen, den Suchtdruck (das sogenannte Craving) bei Betroffenen zu verringern und Rückfälle zu vermeiden.',
-			{
-				formal:
-					'Insbesondere sportliche, kreative und soziale Aktivitäten helfen, die eigene Stimmung deutlich zu verbessern oder Entzugserscheinungen zu verringern. Auch andere positive, fest eingeplante Aktivitäten helfen dabei, alte Gewohnheiten oder Verhaltensmuster zu überwinden. Besonders, wenn Sie sie regelmäßig in Ihren Alltag einbauen. Wichtig ist, dass Sie sich dabei gut fühlen. Diese Übung unterstützt Sie dabei, Ihren Alltag aktiv und angenehm zu gestalten. Nutzen Sie unsere Vorschläge oder tragen Sie Ihre eigenen Ideen für Aktivitäten ein.',
-				informal:
-					'Insbesondere sportliche, kreative und soziale Aktivitäten helfen, die eigene Stimmung deutlich zu verbessern oder Entzugserscheinungen zu verringern. Auch andere positive, fest eingeplante Aktivitäten helfen dabei, alte Gewohnheiten oder Verhaltensmuster zu überwinden. Besonders, wenn du sie regelmäßig in deinen Alltag einbaust. Wichtig ist, dass du dich dabei gut fühlst. Diese Übung unterstützt dich dabei, deinen Alltag aktiv und angenehm zu gestalten. Nutze unsere Vorschläge oder trage deine eigenen Ideen für Aktivitäten ein.'
-			}
-		],
-		howToToggle: 'Wie gehe ich vor?',
-		howTo: [
-			{
-				formal:
-					'Tragen Sie unten Ihre geplanten Aktivitäten ein. Mit einem Klick auf „Aktivität hinzufügen“ wird der Eintrag übernommen.',
-				informal:
-					'Trage unten deine geplanten Aktivitäten ein. Mit einem Klick auf „Aktivität hinzufügen“ wird der Eintrag übernommen.'
-			},
-			{
-				formal:
-					'Achten Sie auf die Umsetzbarkeit Ihrer Pläne. Überlegen Sie möglichst genau, welche Aktivitäten Sie wann realistisch umsetzen können.',
-				informal:
-					'Achte auf die Umsetzbarkeit deiner Pläne. Überlege möglichst genau, welche Aktivitäten du wann realistisch umsetzen kannst.'
-			},
-			{
-				formal: 'Nutzen Sie ggf. unsere Vorschläge, um eine passende Aktivität zu finden.',
-				informal: 'Nutze ggf. unsere Vorschläge, um eine passende Aktivität zu finden.'
-			},
-			{
-				formal:
-					'Geplante Aktivitäten werden automatisch in Ihrem Tagebuch angezeigt. Wenn Sie möchten, können Sie Ihre Einträge auch in Ihren persönlichen Terminkalender übernehmen.',
-				informal:
-					'Geplante Aktivitäten werden automatisch in deinem Tagebuch angezeigt. Wenn du möchtest, kannst du deine Einträge auch in deinen persönlichen Terminkalender übernehmen.'
-			}
-		],
 		newTitle: 'Neue Aktivität planen',
 		editTitle: 'Aktivität bearbeiten',
 		suggestionsButton: 'Vorschläge für Aktivitäten',
@@ -1931,58 +2034,6 @@ export const de = {
 		}
 	},
 	riskSituations: {
-		start: {
-			formal:
-				'In dieser Übung setzen Sie sich gezielt mit Ihren Risikosituationen auseinander und entwickeln passende Kontrollstrategien.',
-			informal:
-				'In dieser Übung setzt du dich gezielt mit deinen Risikosituationen auseinander und entwickelst passende Kontrollstrategien.'
-		},
-		guideShow: 'Anleitung zum Ausfüllen',
-		guideHide: 'Anleitung ausblenden',
-		guideIntro: {
-			formal:
-				'Wenn Sie Ihre Einträge freigeben, kann Ihre Beraterin / Ihr Berater Ihre Angaben lesen und Sie besser unterstützen. Sie können die Einträge selbstverständlich nach Ihrem Ermessen verändern oder löschen. Gehen Sie Schritt-für-Schritt folgendermaßen vor:',
-			informal:
-				'Wenn du deine Einträge freigibst, kann deine Beraterin / dein Berater deine Angaben lesen und dich besser unterstützen. Du kannst die Einträge selbstverständlich nach deinem Ermessen verändern oder löschen. Geh Schritt-für-Schritt folgendermaßen vor:'
-		},
-		guideSteps: {
-			situation: {
-				title: 'Risikosituation eintragen',
-				text: {
-					formal:
-						'{title}, in denen Sie den Substanzkonsum bzw. das problematische Verhalten bisher gezeigt haben.',
-					informal:
-						'{title}, in denen du den Substanzkonsum bzw. das problematische Verhalten bisher gezeigt hast.'
-				}
-			},
-			rating: {
-				title: 'Bewertung vornehmen',
-				text: {
-					formal:
-						'{title}: Risikosituationen können unterschiedlich schwer zu bewältigen sein. Bewerten Sie jede Situation danach, wie schwer es Ihnen vermutlich fallen wird, in der Situation standhaft zu bleiben.',
-					informal:
-						'{title}: Risikosituationen können unterschiedlich schwer zu bewältigen sein. Bewerte jede Situation danach, wie schwer es dir vermutlich fallen wird, in der Situation standhaft zu bleiben.'
-				}
-			},
-			strategies: {
-				title: 'Kontrollstrategien entwickeln',
-				text: {
-					formal:
-						'{title}: Überlegen Sie, welche Möglichkeiten Sie haben, um in diesen Situationen die Kontrolle zu behalten und nicht in alte Verhaltensmuster zu verfallen. Dies können bestimmte Handlungen oder Gedanken sein, die Sie ablenken.',
-					informal:
-						'{title}: Überlege, welche Möglichkeiten du hast, um in diesen Situationen die Kontrolle zu behalten und nicht in alte Verhaltensmuster zu verfallen. Dies können bestimmte Handlungen oder Gedanken sein, die dich ablenken.'
-				}
-			},
-			relapse: {
-				title: 'Optimierung bei Rückfall',
-				text: {
-					formal:
-						'{title}: Wenn Sie wieder in alte Verhaltensmuster und Gewohnheiten zurückfallen sollten, nutzen Sie die Erkenntnisse als wichtige Lektion! Bearbeiten Sie Ihre Kontrollstrategie, um sie zu optimieren. Ihre Beraterin / Ihr Berater kann Sie hierbei unterstützen.',
-					informal:
-						'{title}: Wenn du wieder in alte Verhaltensmuster und Gewohnheiten zurückfallen solltest, nutze die Erkenntnisse als wichtige Lektion! Bearbeite deine Kontrollstrategie, um sie zu optimieren. Deine Beraterin / dein Berater kann dich hierbei unterstützen.'
-				}
-			}
-		},
 		heading: 'Meine Risikosituationen und Kontrollstrategien',
 		empty: {
 			formal: 'Sie haben noch keine Risikosituation eingetragen.',
@@ -2154,24 +2205,6 @@ export const de = {
 		},
 		levelLabel: '{colour}: {danger}',
 		levelOption: '{danger} ({colour})',
-		intro: {
-			formal:
-				'Diese Übung hilft Ihnen dabei, die Gefährlichkeit einzelner Medienaktivitäten für Sie persönlich einzuschätzen und somit Ihre Konsumkompetenz zu stärken. Mit dem Ampelmodell können Sie Medienaktivitäten in die Kategorien „unbedenklich“, „riskant“ und „keinesfalls zu konsumieren“ einordnen. Die Ampel ist nicht starr, sondern sollte im Verlauf der Beratung immer wieder angepasst werden. Ziel ist es, dass Sie, gemeinsam mit Ihrer Beraterin / Ihrem Berater, die persönlichen Suchtpotentiale einzelner Aktivitäten möglichst genau verstehen lernen.',
-			informal:
-				'Diese Übung hilft dir dabei, die Gefährlichkeit einzelner Medienaktivitäten für dich persönlich einzuschätzen und somit deine Konsumkompetenz zu stärken. Mit dem Ampelmodell kannst du Medienaktivitäten in die Kategorien „unbedenklich“, „riskant“ und „keinesfalls zu konsumieren“ einordnen. Die Ampel ist nicht starr, sondern sollte im Verlauf der Beratung immer wieder angepasst werden. Ziel ist es, dass du, gemeinsam mit deiner Beraterin / deinem Berater, die persönlichen Suchtpotentiale einzelner Aktivitäten möglichst genau verstehen lernst.'
-		},
-		instructionsTitle: 'Anleitung zum Ausfüllen:',
-		instructions: [
-			{ formal: 'Tragen Sie eine Medienaktivität ein.', informal: 'Trage eine Medienaktivität ein.' },
-			{
-				formal: 'Bewerten Sie diese in Bezug auf ihre Suchtgefahr, indem Sie ihr eine Farbe zuordnen.',
-				informal: 'Bewerte diese in Bezug auf ihre Suchtgefahr, indem du ihr eine Farbe zuordnest.'
-			},
-			{
-				formal: 'Klicken Sie einen Eintrag an, um diesen zu bearbeiten oder zu löschen.',
-				informal: 'Klicke einen Eintrag an, um diesen zu bearbeiten oder zu löschen.'
-			}
-		],
 		explanationsTitle: 'Farberläuterungen:',
 		legendLabel: 'Legende',
 		lightLabel: 'Ampel',
@@ -2224,10 +2257,6 @@ export const de = {
 		pageOf: 'Seite {page} von {count}',
 		back: 'Zurück',
 		next: 'Weiter',
-		intro: [
-			'Auch wenn Konflikte und Streit zu jeder gesunden Beziehung dazu gehören, können Auseinandersetzungen in der Familie die Beziehung zwischen Eltern und ihren Kindern auf Dauer sehr belasten. Dies ist spätestens dann der Fall, wenn den positiven Dingen wenig oder gar keine Aufmerksamkeit mehr geschenkt wird. Häufig wird dann in der Familie nur noch über negative Aspekte geschimpft; positive Ereignisse scheinen praktisch gar nicht mehr zu existieren.',
-			'Eine „negative Aufmerksamkeit“ kann dazu führen, dass wir nur noch negative Aspekte im Verhalten unserer Kinder wahrnehmen: Wenn etwas nicht funktioniert, wird dies sofort kritisiert, was gut funktioniert, nehmen wir hingegen häufig als selbstverständlich hin. Während wir negative Aspekte sofort registrieren und darauf reagieren, nehmen wir positive Aspekte vielleicht schon gar nicht mehr wahr.'
-		],
 		schemeIntro: [
 			'Dabei ist es sinnvoll, gut funktionierende Dinge im Auge zu behalten. Die Aufmerksamkeit auf Positives fördert bei Kindern und Jugendlichen das Selbstvertrauen und den Selbstschutz. Und bereits kleine Veränderungen im Umgang miteinander können eine große Wirkung auf die Beziehung haben. Die familiäre Atmosphäre kann sich durch die Konzentration auf positive Aspekte wesentlich verbessern.',
 			{

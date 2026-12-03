@@ -58,13 +58,11 @@ export const registerOwnerRoutes = (app: FastifyInstance, core: Core, mode: Mode
 		if (!isOffered(settings, tool)) {
 			throw new HttpError(404, 'tool not offered');
 		}
-		if (!owner.demo) {
-			const release = await store.releaseOf(owner.tenantId, owner.ownerId, tool.id);
-			if (!isActive(release)) {
-				throw new HttpError(403, 'not released');
-			}
+		const release = owner.demo ? null : await store.releaseOf(owner.tenantId, owner.ownerId, tool.id);
+		if (!owner.demo && !isActive(release)) {
+			throw new HttpError(403, 'not released');
 		}
-		return { owner, tool, settings };
+		return { owner, tool, settings, release };
 	};
 
 	const kindOf = (tool: ServerTool, kind: string): EntryKind => {
@@ -185,7 +183,7 @@ export const registerOwnerRoutes = (app: FastifyInstance, core: Core, mode: Mode
 	}
 
 	app.get(`${prefix}/tools/:tool`, async (request): Promise<ClientTool> => {
-		const { owner, tool, settings } = await access(request);
+		const { owner, tool, settings, release } = await access(request);
 		const language = languageOf(request);
 		const entries = await entriesOf(owner, tool, language);
 		const [share, linked, counsellors] = await Promise.all([
@@ -205,7 +203,8 @@ export const registerOwnerRoutes = (app: FastifyInstance, core: Core, mode: Mode
 			options: optionsOf(settings, tool),
 			entries,
 			linked,
-			counsellors
+			counsellors,
+			firstVisit: owner.demo || !release?.openedAt
 		};
 	});
 

@@ -140,6 +140,101 @@ export const fr: Catalogue = {
 		shareOff: 'Vos entrées sont visibles uniquement par vous.',
 		notAvailable: 'Cet outil n’est pas encore disponible.'
 	},
+	intros: {
+		exercise: {
+			help: 'En quoi cet exercice vous aide-t-il ?',
+			howTo: 'Comment utiliser cet exercice'
+		},
+		diary: {
+			help: 'En quoi ce journal vous aide-t-il ?',
+			howTo: 'Comment utiliser ce journal'
+		},
+		goals: {
+			help: [
+				'Cet exercice vous aide à décrire votre situation actuelle et à formuler des objectifs personnels pour votre accompagnement. Vos réponses montrent quels exercices et quels retours peuvent vous être utiles.'
+			],
+			howTo: [
+				'Veuillez décrire votre situation actuelle à l’aide des questions suivantes. Pensez à la raison pour laquelle vous avez sollicité un accompagnement. Vos réponses aident à évaluer quels exercices vous seront particulièrement utiles. Votre conseillère ou votre conseiller pourra alors aussi tenir encore mieux compte de votre situation réelle.'
+			]
+		},
+		'consumption-diary': {
+			help: [
+				'Le journal de consommation vous aide à repérer des schémas dans votre consommation, votre pratique des jeux d’argent ou votre usage des médias. Vous notez à quelle fréquence, dans quelles situations et pour quelles raisons vous consommez, jouez ou utilisez des médias, et quelles conséquences vous remarquez.'
+			],
+			howTo: [
+				'Notez si possible chaque jour à quelle fréquence vous consommez par exemple de l’alcool ou du cannabis, participez à des jeux d’argent ou utilisez des médias. Décrivez dans quelles situations cela se produit, ce que vous pensez et ressentez à ce moment-là et quelles conséquences vous remarquez immédiatement ou seulement plus tard. Vous pouvez aussi documenter plusieurs domaines en même temps. Plus votre conseillère ou votre conseiller peut se faire une idée précise de votre situation, mieux elle ou il peut vous accompagner.'
+			]
+		},
+		'relatives-diary': {
+			help: [
+				'Le journal vous aide à mettre de l’ordre dans vos expériences et vos émotions et à réfléchir à votre manière d’agir avec la personne concernée. Vous pouvez ainsi repérer ce qui vous pèse, ce qui vous fait du bien et là où vous avez besoin de soutien.'
+			],
+			howTo: [
+				'Pour vos entrées, vous pouvez vous appuyer sur les trois questions affichées dans la vue du jour. Cliquez par exemple sur la journée d’aujourd’hui pour faire une entrée. Souvent, le simple fait d’écrire ses expériences et ses pensées, de les mettre en ordre et de « s’en libérer » apporte déjà un soulagement. Vos entrées dans le journal sont aussi importantes pour votre accompagnement personnel : plus votre conseillère ou votre conseiller peut se faire une idée précise de votre situation, mieux elle ou il peut vous accompagner.'
+			]
+		},
+		balance: {
+			help: [
+				'Changer ses propres habitudes est toujours un défi. Tout changement est exigeant, demande de l’énergie et de la persévérance. La balance décisionnelle vous aide à peser les avantages et les inconvénients d’un changement de comportement. Vous pouvez ainsi mieux évaluer dans quelle mesure vous êtes prêt ou prête à changer en ce moment et quels aspects d’un changement vous font peut-être encore obstacle.'
+			],
+			howTo: [
+				'Réfléchissez aux avantages et aux inconvénients qu’aurait pour vous un changement de comportement. Rassemblez aussi les avantages et les inconvénients qu’il y aurait pour vous si tout restait comme avant. Saisissez vos arguments et évaluez l’importance de chacun d’eux pour vous. La balance décisionnelle vous montre comment vos arguments se répartissent selon votre évaluation. Réfléchissez ensuite à ce que ce résultat signifie pour vous.',
+				'Voici comment procéder :',
+				'1. **Rassembler des arguments :** réfléchissez pour vous-même : quelles seront les conséquences si je change mon comportement, par exemple si j’arrête de boire, de jouer ou de fumer du cannabis ? Que se passera-t-il si je continue comme avant ? Soyez honnête avec vous-même !',
+				'2. **Évaluer :** dans les deux cas, les effets d’un changement peuvent être positifs ou négatifs pour vous. Demandez-vous aussi si ces effets sont particulièrement importants pour vous ou plutôt moins importants.',
+				'3. **Regarder le résultat :** lorsque vous avez saisi et évalué tous les avantages et inconvénients, la balance décisionnelle vous montre votre attitude intérieure actuelle vis-à-vis du thème choisi.',
+				'4. **Tirer un bilan :** comment évaluez-vous votre motivation actuelle ? Êtes-vous intérieurement prêt ou prête à changer votre comportement ? Ou avez-vous besoin d’autres arguments ?',
+				'Vous pouvez reprendre et compléter l’exercice à tout moment si de nouveaux avantages ou inconvénients vous viennent à l’esprit.'
+			]
+		},
+		'emergency-kit': {
+			help: [
+				'Le risque de retomber dans d’anciennes habitudes est particulièrement élevé pendant les premiers jours, les premières semaines et les premiers mois. C’est particulièrement vrai pour les addictions. Il faut souvent un effort énorme pour résister à l’envie irrépressible de consommer (ce qu’on appelle le « craving »). Dans votre « trousse d’urgence » personnelle, vous rassemblez des informations importantes qui vous aident à éviter les rechutes et à être préparé ou préparée face aux difficultés. Le but de cet exercice est d’avoir sous la main des stratégies utiles dans les situations difficiles et de pouvoir réagir de manière adaptée à l’envie de consommer.'
+			],
+			howTo: [
+				'Utilisez les questions et les suggestions de cet exercice pour préparer vos stratégies personnelles et composer votre « trousse d’urgence ». Si vous le souhaitez, votre conseillère ou votre conseiller vous aidera à l’élaborer.'
+			]
+		},
+		active: {
+			help: [
+				'Prendre soin de soi contribue largement à une bonne qualité de vie. Une bonne qualité de vie aide à réduire le stress, à diminuer l’envie irrépressible de consommer (ce qu’on appelle le craving) chez les personnes concernées et à éviter les rechutes. Les activités sportives, créatives et sociales, en particulier, aident à améliorer nettement l’humeur ou à atténuer les symptômes de sevrage. D’autres activités positives, planifiées de manière fixe, aident aussi à surmonter d’anciennes habitudes ou d’anciens schémas de comportement, surtout si vous les intégrez régulièrement à votre quotidien. L’important est que vous vous y sentiez bien. Cet exercice vous aide à rendre votre quotidien actif et agréable.'
+			],
+			howTo: [
+				'Saisissez ci-dessous les activités que vous prévoyez. Utilisez nos suggestions : un clic sur « Ajouter l’activité » permet d’enregistrer l’entrée. Veillez à ce que vos projets soient réalisables. Réfléchissez aussi précisément que possible aux activités que vous pouvez réellement faire, et à quel moment. Les activités prévues s’affichent automatiquement dans votre journal et dans votre calendrier DigiSucht. Vous pouvez aussi exporter les rendez-vous vers votre agenda personnel. À la fin de la semaine, vous pouvez faire le bilan de vos projets et en tirer des conclusions pour votre planification future.'
+			]
+		},
+		'risk-situations': {
+			help: [
+				'Cet exercice vous aide à vous préparer à des situations que vous avez déjà perçues comme risquées. Vos propres expériences peuvent vous aider à élaborer des stratégies qui pourraient vous être utiles dans les situations difficiles.'
+			],
+			howTo: [
+				'1. **Saisir des situations à risque,** c’est-à-dire les situations dans lesquelles vous avez jusqu’ici consommé des substances ou adopté le comportement problématique.',
+				'2. **Évaluer :** certaines situations à risque sont plus difficiles à surmonter que d’autres. Évaluez chaque situation selon la difficulté que vous aurez probablement à tenir bon dans cette situation.',
+				'3. **Élaborer des stratégies de contrôle :** réfléchissez aux possibilités que vous avez de garder le contrôle dans ces situations et de ne pas retomber dans d’anciens schémas de comportement. Il peut s’agir de certaines actions ou de certaines pensées qui vous changent les idées.',
+				'4. **Améliorer après une rechute :** si vous deviez retomber dans d’anciens schémas de comportement et d’anciennes habitudes, utilisez ce que vous en apprenez comme une leçon importante ! Retravaillez votre stratégie de contrôle pour l’améliorer. Votre conseillère ou votre conseiller peut vous soutenir dans cette démarche.'
+			]
+		},
+		'traffic-light': {
+			help: [
+				'Le modèle des feux tricolores vous aide à évaluer le risque personnel de différentes activités médiatiques. Vous pouvez ainsi repérer quelles activités sont sans danger pour vous et celles pour lesquelles vous souhaitez être particulièrement vigilant ou vigilante, et renforcer ainsi votre capacité à gérer votre usage des médias.'
+			],
+			howTo: [
+				'Avec le modèle des feux tricolores, vous pouvez classer les activités médiatiques dans les catégories « sans danger », « à risque » et « à éviter absolument ». Le feu n’est pas figé : il devrait être ajusté régulièrement au cours de l’accompagnement. Le but est que vous appreniez, avec votre conseillère ou votre conseiller, à comprendre aussi précisément que possible le potentiel addictif personnel de chaque activité.',
+				'Voici comment procéder :',
+				'1. Saisissez une activité médiatique.',
+				'2. Évaluez son risque d’addiction en lui attribuant une couleur.',
+				'3. Cliquez sur une entrée pour la modifier ou la supprimer.'
+			]
+		},
+		'positive-perception': {
+			help: [
+				'Cet exercice vous aide à percevoir plus consciemment les comportements positifs de votre enfant au quotidien et à améliorer vos échanges grâce aux éloges et à la reconnaissance. L’attention négative et les commentaires négatifs y sont mis en regard des retours positifs.'
+			],
+			howTo: [
+				'Dans le schéma interactif, sélectionnez les commentaires positifs et négatifs. Pour chaque commentaire, vous voyez comment un enfant pourrait y réagir. Pensez ensuite à une situation concrète de votre quotidien. Qu’a fait votre enfant qui vous a plu ? Réfléchissez à la manière dont vous pourriez le lui dire. Décrivez le plus précisément possible le comportement que vous souhaitez féliciter. Les petites choses du quotidien s’y prêtent aussi.'
+			]
+		}
+	},
 	counsellor: {
 		loadError: 'Les outils de ce dossier n’ont pas pu être chargés.',
 		openFromCase: 'Veuillez ouvrir les outils depuis un dossier.',
@@ -332,8 +427,6 @@ export const fr: Catalogue = {
 				counsellorLabel: 'Objectif personnel'
 			}
 		},
-		start:
-			'Veuillez décrire votre situation actuelle à l’aide des questions suivantes. Pensez à la raison pour laquelle vous avez sollicité un accompagnement. Vos réponses aident à évaluer quels exercices vous seront particulièrement utiles. Les retours de votre conseillère ou de votre conseiller pourront aussi mieux tenir compte de votre situation réelle.',
 		startButton: 'C’est parti',
 		summaryTitle: 'Récapitulatif',
 		summaryText:
@@ -355,9 +448,6 @@ export const fr: Catalogue = {
 			'Depuis quelques mois, je bois presque tous les soirs, le plus souvent deux ou trois bières.'
 	},
 	consumptionDiary: {
-		intro:
-			'Le journal sert à noter chaque jour tout ce qui est lié au changement de comportement que vous visez. Il est important de le tenir régulièrement et d’y noter en détail toutes les pensées et émotions importantes. Cela vous aide à atteindre votre objectif ! Plus votre conseillère ou votre conseiller peut se faire une idée précise de votre situation, mieux elle ou il peut vous accompagner. C’est pourquoi nous vous recommandons de rendre vos entrées visibles pour votre conseillère ou votre conseiller.',
-		about: 'À propos du journal de consommation',
 		nav: {
 			label: 'Journal de consommation',
 			week: 'Ma semaine',
@@ -681,11 +771,6 @@ export const fr: Catalogue = {
 		}
 	},
 	relativesDiary: {
-		title: 'Mon journal',
-		intro: [
-			'Le journal sert à noter les événements et les pensées de la journée, qu’ils soient émouvants, pesants ou agréables. Pour vos entrées, vous pouvez vous appuyer sur les trois questions affichées dans la vue du jour. Cliquez par exemple sur la journée d’aujourd’hui pour faire une entrée.',
-			'Souvent, le simple fait d’écrire ses expériences et ses pensées, de les mettre en ordre et de « s’en libérer » apporte déjà un soulagement. Vos entrées dans le journal sont aussi importantes pour votre accompagnement personnel : plus votre conseillère ou votre conseiller peut se faire une idée précise de votre situation, mieux elle ou il peut vous accompagner. C’est pourquoi nous vous recommandons de rendre vos entrées visibles pour votre conseillère ou votre conseiller.'
-		],
 		questionsToday: [
 			'Qu’est-ce qui a été important pour vous aujourd’hui ?',
 			'Comment s’est passée la communication avec votre proche aujourd’hui ?',
@@ -733,30 +818,6 @@ export const fr: Catalogue = {
 		]
 	},
 	balance: {
-		intro:
-			'Changer ses propres habitudes est toujours un défi. Tout changement est exigeant, demande de l’énergie et de la persévérance. La balance décisionnelle vous aide à y voir clair sur les avantages et les inconvénients d’un arrêt du comportement addictif.',
-		howItWorks: 'Comment fonctionne la balance décisionnelle',
-		howItWorksStep: '{title} :',
-		howItWorksSteps: [
-			{
-				title: 'Rassembler des arguments',
-				text: 'Réfléchissez pour vous-même : quelles seront les conséquences si je change mon comportement, par exemple si j’arrête de boire, de jouer ou de fumer du cannabis ? Que se passera-t-il si je continue comme avant ? Soyez honnête avec vous-même !'
-			},
-			{
-				title: 'Évaluer',
-				text: 'Dans les deux cas, les effets d’un changement peuvent être positifs ou négatifs pour vous. Demandez-vous aussi si ces effets sont particulièrement importants pour vous ou plutôt moins importants.'
-			},
-			{
-				title: 'Regarder le résultat',
-				text: 'Lorsque vous avez saisi et évalué tous les avantages et inconvénients, la balance décisionnelle vous montre votre attitude intérieure actuelle vis-à-vis du thème choisi.'
-			},
-			{
-				title: 'Tirer un bilan',
-				text: 'Quel est votre bilan ? Comment évaluez-vous votre motivation actuelle ? Êtes-vous intérieurement prêt ou prête à changer votre comportement ? Ou avez-vous besoin d’autres arguments ?'
-			}
-		],
-		howItWorksNote:
-			'Vous pouvez reprendre l’exercice et le compléter à tout moment lorsque de nouveaux avantages ou inconvénients vous viennent à l’esprit. Si vous le souhaitez, votre conseillère ou votre conseiller peut consulter vos réponses et ainsi vous soutenir au mieux dans votre projet.',
 		workOnExerciseFirst: 'Veuillez d’abord faire l’exercice.',
 		sides: { pro: 'POUR', contra: 'CONTRE' },
 		poles: [
@@ -1101,11 +1162,6 @@ export const fr: Catalogue = {
 			}
 		},
 		importance: { veryImportant: 'très important', important: 'important' },
-		start:
-			'Il est difficile de se défaire de comportements, d’habitudes et de façons de penser bien ancrés. C’est particulièrement vrai pour les addictions. Il faut souvent un effort énorme pour résister à l’envie irrépressible de consommer (ce qu’on appelle le « craving »). Dans votre « trousse d’urgence » personnelle, vous rassemblez des informations importantes qui vous aident à éviter les rechutes et à être préparé ou préparée face aux difficultés.',
-		more: 'Le risque de retomber dans d’anciennes habitudes est particulièrement élevé pendant les premiers jours, les premières semaines et les premiers mois. Le but de cet exercice est d’avoir sous la main des stratégies utiles dans les situations difficiles et de pouvoir réagir de manière adaptée à l’envie de consommer. Utilisez les questions et les suggestions de cet exercice pour préparer vos stratégies personnelles et composer votre « trousse d’urgence ». Si vous le souhaitez, votre conseillère ou votre conseiller vous aidera à l’élaborer.',
-		showInfo: 'Afficher le texte d’information',
-		hideInfo: 'Masquer le texte d’information',
 		printTitle: 'Imprimer la trousse d’urgence',
 		confirmLabel: 'Continuer quand même ?',
 		confirmEmpty: 'Au moins une rubrique ne contient aucune entrée. Continuer quand même ?',
@@ -1220,17 +1276,6 @@ export const fr: Catalogue = {
 		}
 	},
 	active: {
-		intro: [
-			'Prendre soin de soi contribue largement à une bonne qualité de vie. Une bonne qualité de vie aide à réduire le stress, à diminuer l’envie irrépressible de consommer (ce qu’on appelle le craving) chez les personnes concernées et à éviter les rechutes.',
-			'Les activités sportives, créatives et sociales, en particulier, aident à améliorer nettement l’humeur ou à atténuer les symptômes de sevrage. D’autres activités positives, planifiées de manière fixe, aident aussi à surmonter d’anciennes habitudes ou d’anciens schémas de comportement, surtout si vous les intégrez régulièrement à votre quotidien. L’important est que vous vous y sentiez bien. Cet exercice vous aide à rendre votre quotidien actif et agréable. Utilisez nos suggestions ou saisissez vos propres idées d’activités.'
-		],
-		howToToggle: 'Comment procéder ?',
-		howTo: [
-			'Saisissez ci-dessous les activités que vous prévoyez. Cliquez sur « Ajouter l’activité » pour enregistrer l’entrée.',
-			'Veillez à ce que vos projets soient réalisables. Réfléchissez aussi précisément que possible aux activités que vous pouvez réellement faire, et à quel moment.',
-			'Si besoin, utilisez nos suggestions pour trouver une activité qui vous convient.',
-			'Les activités prévues s’affichent automatiquement dans votre journal. Si vous le souhaitez, vous pouvez aussi reporter vos entrées dans votre agenda personnel.'
-		],
 		newTitle: 'Planifier une nouvelle activité',
 		editTitle: 'Modifier l’activité',
 		suggestionsButton: 'Idées d’activités',
@@ -1407,30 +1452,6 @@ export const fr: Catalogue = {
 		}
 	},
 	riskSituations: {
-		start:
-			'Dans cet exercice, vous examinez de près vos situations à risque et élaborez des stratégies de contrôle adaptées.',
-		guideShow: 'Mode d’emploi',
-		guideHide: 'Masquer le mode d’emploi',
-		guideIntro:
-			'Si vous partagez vos entrées, votre conseillère ou votre conseiller peut lire vos réponses et mieux vous soutenir. Vous pouvez bien sûr modifier ou supprimer vos entrées comme bon vous semble. Procédez étape par étape de la manière suivante :',
-		guideSteps: {
-			situation: {
-				title: 'Saisir des situations à risque',
-				text: '{title} : les situations dans lesquelles vous avez jusqu’ici consommé des substances ou adopté le comportement problématique.'
-			},
-			rating: {
-				title: 'Évaluer',
-				text: '{title} : certaines situations à risque sont plus difficiles à surmonter que d’autres. Évaluez chaque situation selon la difficulté que vous aurez probablement à tenir bon dans cette situation.'
-			},
-			strategies: {
-				title: 'Élaborer des stratégies de contrôle',
-				text: '{title} : réfléchissez aux possibilités que vous avez de garder le contrôle dans ces situations et de ne pas retomber dans d’anciens schémas de comportement. Il peut s’agir de certaines actions ou de certaines pensées qui vous changent les idées.'
-			},
-			relapse: {
-				title: 'Améliorer après une rechute',
-				text: '{title} : si vous deviez retomber dans d’anciens schémas de comportement et d’anciennes habitudes, utilisez ce que vous en apprenez comme une leçon importante ! Retravaillez votre stratégie de contrôle pour l’améliorer. Votre conseillère ou votre conseiller peut vous soutenir dans cette démarche.'
-			}
-		},
 		heading: 'Mes situations à risque et stratégies de contrôle',
 		empty: 'Vous n’avez pas encore saisi de situation à risque.',
 		noSituations: 'Aucune situation à risque saisie pour le moment.',
@@ -1550,14 +1571,6 @@ export const fr: Catalogue = {
 		},
 		levelLabel: '{colour} : {danger}',
 		levelOption: '{danger} ({colour})',
-		intro:
-			'Cet exercice vous aide à évaluer la dangerosité de chaque activité médiatique pour vous personnellement, et ainsi à renforcer votre capacité à gérer votre usage des médias. Avec le modèle des feux tricolores, vous pouvez classer les activités médiatiques dans les catégories « sans danger », « à risque » et « à éviter absolument ». Le feu n’est pas figé : il devrait être ajusté régulièrement au cours de l’accompagnement. Le but est que vous appreniez, avec votre conseillère ou votre conseiller, à comprendre aussi précisément que possible le potentiel addictif personnel de chaque activité.',
-		instructionsTitle: 'Mode d’emploi :',
-		instructions: [
-			'Saisissez une activité médiatique.',
-			'Évaluez son risque d’addiction en lui attribuant une couleur.',
-			'Cliquez sur une entrée pour la modifier ou la supprimer.'
-		],
 		explanationsTitle: 'Signification des couleurs :',
 		legendLabel: 'Légende',
 		lightLabel: 'Feu tricolore',
@@ -1606,10 +1619,6 @@ export const fr: Catalogue = {
 		pageOf: 'Page {page} sur {count}',
 		back: 'Retour',
 		next: 'Suivant',
-		intro: [
-			'Même si les conflits et les disputes font partie de toute relation saine, les affrontements au sein de la famille peuvent, à la longue, peser lourdement sur la relation entre les parents et leurs enfants. C’est le cas, au plus tard, lorsque l’on n’accorde plus que peu, voire plus du tout, d’attention aux choses positives. Souvent, on ne fait alors plus que se plaindre des aspects négatifs au sein de la famille, et les moments positifs semblent pratiquement ne plus exister.',
-			'Une « attention négative » peut nous amener à ne plus percevoir que les aspects négatifs du comportement de nos enfants : quand quelque chose ne va pas, on le critique aussitôt, alors que ce qui fonctionne bien est souvent considéré comme allant de soi. Tandis que nous remarquons immédiatement les aspects négatifs et que nous y réagissons, il se peut que nous ne percevions même plus les aspects positifs.'
-		],
 		schemeIntro: [
 			'Il est pourtant utile de garder un œil sur ce qui fonctionne bien. Porter attention au positif renforce la confiance en soi des enfants et des adolescents et les aide à se protéger. Et de petits changements dans la manière d’être ensemble peuvent déjà avoir un grand effet sur la relation. L’ambiance familiale peut s’améliorer nettement lorsque l’on se concentre sur les aspects positifs.',
 			'Le schéma ci-dessous explique ce que les commentaires négatifs et positifs peuvent provoquer chez votre enfant. Cliquez sur les commentaires pour voir la réaction de l’enfant.'

@@ -87,8 +87,10 @@ describe('release', () => {
 			shared: false,
 			allowSharing: true,
 			entries: [],
-			options: { intro: '' }
+			options: { intro: '' },
+			firstVisit: true
 		});
+		expect((await t.call('GET', '/api/me/tools/goals', asker)).body.firstVisit).toBe(false);
 		expect((await t.call('GET', '/visibility', asker)).body.apps.tools).toEqual({ visible: true });
 		expect(
 			(await t.call('GET', '/api/me/tools', tokens.asker('asker-1', { tenantId: 2 }))).body.tools

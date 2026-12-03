@@ -202,7 +202,8 @@ describe('Notfallkoffer', () => {
 	it('addresses the client informally where the host says so', async () => {
 		const { host } = fakeHost({ 'GET /me/tools/emergency-kit': () => tool([]) }, { informal: true });
 		renderWith(host, page());
-		expect(await screen.findByText(/In deinem persönlichen „Notfallkoffer“ sammelst du/)).toBeTruthy();
+		fireEvent.click(await screen.findByText('Wobei hilft dir die Übung?'));
+		expect(screen.getByText(/In deinem persönlichen „Notfallkoffer“ sammelst du/)).toBeTruthy();
 		fireEvent.click(screen.getByText('Meine Motivation: Darum bleibe ich dabei'));
 		fireEvent.click(screen.getByText('Beispiele anzeigen'));
 		fireEvent.click(screen.getByText('Endlich wieder frei sein'));

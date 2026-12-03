@@ -53,7 +53,7 @@ describe('Tagebuch für Angehörige', () => {
 				})
 		});
 		open(host);
-		expect(await screen.findByText('Mein Tagebuch')).toBeTruthy();
+		expect(await screen.findByText('Wobei hilft Ihnen das Tagebuch?')).toBeTruthy();
 		expect(screen.getByText(/^Heute war ein langer Tag\..* …$/)).toBeTruthy();
 		const snippet = screen.getByText(/^Heute war ein langer Tag\./);
 		const mood = screen.getByText('eher gut');
@@ -69,7 +69,7 @@ describe('Tagebuch für Angehörige', () => {
 	it('hides planned activities while "Aktiv sein" is not released', async () => {
 		const { host } = fakeHost({ 'GET /me/tools/relatives-diary': () => tool([]) });
 		open(host);
-		await screen.findByText('Mein Tagebuch');
+		await screen.findByText('Wobei hilft Ihnen das Tagebuch?');
 		expect(screen.queryByText('Geplante Aktivitäten diese Woche')).toBeNull();
 	});
 
@@ -136,8 +136,8 @@ describe('Tagebuch für Angehörige', () => {
 			{ locale: 'en' }
 		);
 		open(host);
-		expect(await screen.findByText('My diary')).toBeTruthy();
-		expect(screen.getByText(/^The diary is a place to write down/)).toBeTruthy();
+		fireEvent.click(await screen.findByText('How does this diary help you?'));
+		expect(screen.getByText(/^The diary helps you to sort out/)).toBeTruthy();
 		expect(screen.getByText('Diary entries')).toBeTruthy();
 		expect(screen.getByText('quite bad')).toBeTruthy();
 		fireEvent.click(screen.getByLabelText(`Open entry: ${formatDayLong(today, 'en')}`));
@@ -155,7 +155,7 @@ describe('Tagebuch für Angehörige', () => {
 		const yesterday = addDays(today, -1);
 		const { host } = fakeHost({ 'GET /me/tools/relatives-diary': () => tool([]) });
 		open(host);
-		await screen.findByText('Mein Tagebuch');
+		await screen.findByText('Wobei hilft Ihnen das Tagebuch?');
 		if (weekStart(today) === today) {
 			fireEvent.click(screen.getByLabelText('Woche zurück'));
 		}

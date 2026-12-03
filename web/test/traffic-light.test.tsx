@@ -23,7 +23,8 @@ describe('Ampelmodell', () => {
 	it('shows the instructions in the chosen form of address and an empty light', async () => {
 		const { host } = fakeHost({ 'GET /me/tools/traffic-light': () => tool([]) }, { informal: true });
 		renderWith(host, page());
-		expect(await screen.findByText('Trage eine Medienaktivität ein.')).toBeTruthy();
+		fireEvent.click(await screen.findByText('So nutzt du die Übung'));
+		expect(screen.getByText('Trag eine Medienaktivität ein.')).toBeTruthy();
 		expect(within(field(/Rot: große Gefahr/)).getByText('Keine Aktivitäten.')).toBeTruthy();
 		expect(screen.getByText('Grün:').parentElement?.textContent).toContain('kannst du ohne Probleme');
 		fireEvent.click(screen.getByText('+ Neue Aktivität eintragen'));
@@ -36,8 +37,8 @@ describe('Ampelmodell', () => {
 		const activity = entry('activity', { text: 'Instagram', level: 2 });
 		const { host } = fakeHost({ 'GET /me/tools/traffic-light': () => tool([activity]) }, { locale: 'en' });
 		renderWith(host, page());
-		expect(await screen.findByText('Enter a media activity.')).toBeTruthy();
-		expect(screen.getByText('How to fill it in:')).toBeTruthy();
+		fireEvent.click(await screen.findByText('How to use this exercise'));
+		expect(screen.getByText('Here is how to go about it:')).toBeTruthy();
 		expect(within(field(/Red: great danger/)).getByText('No activities.')).toBeTruthy();
 		expect(within(field(/Yellow: possible danger/)).getByText('1 activity')).toBeTruthy();
 		expect(screen.getByRole('list', { name: 'Legend' }).textContent).toContain('Green = no danger');

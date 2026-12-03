@@ -27,7 +27,7 @@ describe('Meine Tools', () => {
 					{ id: 'goals', releasedAt: '2026-11-20T09:00:00Z', opened: false, shared: false, hasEntries: false }
 				]
 			}),
-			'GET /me/tools/goals': () => goalsTool(),
+			'GET /me/tools/goals': () => ({ ...goalsTool(), firstVisit: true }),
 			'PUT /me/tools/goals/share': (body) => body
 		});
 		renderWith(host, <ClientApp />);
@@ -36,6 +36,7 @@ describe('Meine Tools', () => {
 		expect(screen.queryByText(/Betroffene/)).toBeNull();
 		fireEvent.click(screen.getByText('Ausgangssituation und Ziele'));
 		expect(await screen.findByText(/Bitte beschreiben Sie anhand der folgenden Fragen/)).toBeTruthy();
+		expect(screen.getByText(/Ihre aktuelle Situation zu beschreiben und persönliche Ziele/)).toBeTruthy();
 		const visibility = screen.getByRole('button', { name: /Sichtbarkeit für Berater\/in/ });
 		expect(visibility.getAttribute('aria-expanded')).toBe('true');
 		fireEvent.click(screen.getByRole('switch'));
@@ -94,7 +95,14 @@ describe('Ausgangssituation und Ziele', () => {
 		});
 		renderWith(host, <ClientApp />);
 		fireEvent.click(await screen.findByText('Ausgangssituation und Ziele'));
-		fireEvent.click(await screen.findByLabelText('Bearbeiten: Ihre aktuelle Situation'));
+		const help = await screen.findByRole('button', { name: 'Wobei hilft Ihnen die Übung?' });
+		expect(help.getAttribute('aria-expanded')).toBe('false');
+		expect(
+			screen.getByRole('button', { name: 'So nutzen Sie die Übung' }).getAttribute('aria-expanded')
+		).toBe('false');
+		fireEvent.click(help);
+		expect(screen.getByText(/Ihre aktuelle Situation zu beschreiben und persönliche Ziele/)).toBeTruthy();
+		fireEvent.click(screen.getByLabelText('Bearbeiten: Ihre aktuelle Situation'));
 		fireEvent.change(screen.getByLabelText('Ihre aktuelle Situation'), { target: { value: '' } });
 		fireEvent.click(screen.getByText('Weiter'));
 		await waitFor(() => expect(calls.some((c) => c.method === 'DELETE')).toBe(true));

@@ -17,6 +17,7 @@ import {
 	type Back
 } from '../ui.tsx';
 import { useEntryStore } from './entryStore.ts';
+import { IntroProvider } from './ToolIntro.tsx';
 
 interface Props {
 	toolId: string;
@@ -132,16 +133,22 @@ function LoadedTool({
 			{tool.allowSharing && <ShareSetting shared={shared} onChange={changeShare} />}
 			{module ? (
 				<BackTarget.Provider value={setInner}>
-					<module.ClientView
-						tool={tool}
-						entries={entries}
-						store={store}
-						informal={host.informal}
-						locale={host.locale}
-						onDone={onBack}
-						download={download}
-						openTool={onOpenTool}
-					/>
+					<IntroProvider
+						toolId={tool.id}
+						custom={typeof tool.options.intro === 'string' ? tool.options.intro.trim() : ''}
+						firstVisit={Boolean(tool.firstVisit)}
+					>
+						<module.ClientView
+							tool={tool}
+							entries={entries}
+							store={store}
+							informal={host.informal}
+							locale={host.locale}
+							onDone={onBack}
+							download={download}
+							openTool={onOpenTool}
+						/>
+					</IntroProvider>
 				</BackTarget.Provider>
 			) : (
 				<Notice type="info" title={m.toolPage.notAvailable} />

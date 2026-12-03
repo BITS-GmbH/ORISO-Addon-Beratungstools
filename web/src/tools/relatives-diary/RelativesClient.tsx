@@ -18,6 +18,7 @@ import {
 	type DiaryEntry
 } from '../../../../shared/tools/relatives-diary.ts';
 import { PlannedActivities } from '../../core/PlannedActivities.tsx';
+import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import { BackButton, DangerButton, WeekNav } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
@@ -38,7 +39,6 @@ export function RelativesClient({ tool, entries, store, openTool }: ClientViewPr
 	const [monday, setMonday] = useState(() => weekStart(today));
 	const [openDay, setOpenDay] = useState<string | null>(null);
 	const byDay = entriesByDay(entries);
-	const customIntro = typeof tool.options.intro === 'string' ? tool.options.intro : '';
 
 	if (openDay) {
 		return (
@@ -55,16 +55,7 @@ export function RelativesClient({ tool, entries, store, openTool }: ClientViewPr
 
 	return (
 		<div className="bt-stack">
-			<Card>
-				<div className="bt-stack bt-stack--tight">
-					<Headline level={3}>{texts.title}</Headline>
-					{customIntro ? (
-						<p className="bt-pre">{customIntro}</p>
-					) : (
-						texts.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-					)}
-				</div>
-			</Card>
+			<ToolIntro />
 			<Card>
 				<div className="bt-stack">
 					<WeekNav
