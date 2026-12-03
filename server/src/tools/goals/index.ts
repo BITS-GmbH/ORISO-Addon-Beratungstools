@@ -17,7 +17,7 @@ export const goals: ServerTool = {
 		intro: {
 			type: 'string',
 			title: 'Einleitung',
-			description: 'Steht über den Fragen. Leer lassen für den Standardtext.',
+			description: 'Ersetzt den Text unter „Wobei hilft Ihnen die Übung?“. Leer lassen für den Standardtext.',
 			maxLength: 1500,
 			format: 'textarea',
 			default: ''

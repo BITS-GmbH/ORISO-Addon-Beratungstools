@@ -18,7 +18,7 @@ export const positivePerception: ServerTool = {
 		intro: {
 			type: 'string',
 			title: 'Einführung',
-			description: 'Ersetzt den Einführungstext der ersten Seite. Leer lassen für den Standardtext.',
+			description: 'Ersetzt den Text unter „Wobei hilft Ihnen die Übung?“. Leer lassen für den Standardtext.',
 			maxLength: 2000,
 			format: 'textarea',
 			default: ''

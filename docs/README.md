@@ -57,8 +57,10 @@ Je Träger und je Beratungsstelle:
 - **Motivationswaage:** eigener Einleitungstext und die Beschriftung der Waage: „CONTRA / PRO Veränderung“, „keine Veränderung / Ich möchte etwas ändern!“ oder „gut so, wie es ist / es muss sich was ändern!“.
 - **Notfallkoffer:** die Kontaktdaten der Beratungsstelle (Name, Adresse, Telefon, Webseite, Sprechzeiten) für „Meine Beratungsstelle“, am besten je Beratungsstelle. ORISO stellt diese Angaben dem Add-on bisher nicht bereit, nur die Namen der Beratenden.
 - **Ampelmodell:** eigener Einleitungstext.
-- **Positives Wahrnehmen:** eigener Einführungstext für die erste Seite.
+- **Positives Wahrnehmen:** eigener Einleitungstext.
 - **Konsumtagebuch, Tagebuch für Angehörige, Aktiv sein:** je ein eigener Einleitungstext.
+
+Jedes Tool beginnt mit zwei aufklappbaren Bereichen, „Wobei hilft Ihnen die Übung?“ und „So nutzen Sie die Übung“ (bei den Tagebüchern „das Tagebuch“). Beim ersten Aufruf eines Tools durch die ratsuchende Person sind beide offen, danach eingeklappt. Ein eigener Einleitungstext ersetzt den Text im ersten Bereich.
 
 ## Statistik
 

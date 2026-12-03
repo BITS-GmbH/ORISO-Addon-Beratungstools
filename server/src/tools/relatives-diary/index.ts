@@ -32,7 +32,8 @@ export const relativesDiary: ServerTool = {
 		intro: {
 			type: 'string',
 			title: 'Einleitung',
-			description: 'Steht über der Wochenansicht. Leer lassen für den Standardtext.',
+			description:
+				'Ersetzt den Text unter „Wobei hilft Ihnen das Tagebuch?“. Leer lassen für den Standardtext.',
 			maxLength: 2000,
 			format: 'textarea',
 			default: ''
