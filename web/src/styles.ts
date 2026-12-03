@@ -351,6 +351,15 @@ export const CSS = `
 .bt-review .bt-pill { margin: 0 2px; }
 .bt-plainlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .bt-plainlist li { display: flex; flex-direction: column; }
+.bt-series-dates { flex-basis: 100%; }
+.bt-series-list { gap: 2px; }
+.bt-series-list li.bt-series-date { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 2px 0; border-bottom: 1px solid var(--bt-outline-soft); }
+.bt-series-list li.bt-series-date:last-child { border-bottom: 0; }
+.bt-series-date__when { flex: 1; min-width: 150px; display: flex; flex-direction: column; }
+.bt-series-date__actions { display: inline-flex; }
+.bt-series-date--skipped .bt-series-date__when { text-decoration: line-through; color: var(--bt-muted); }
+.bt-series-date--editing { background: var(--bt-primary-soft); }
+.bt-series-every { max-width: 220px; }
 .bt-figures { display: grid; gap: 12px; grid-template-columns: 1fr; }
 @container (min-width: 620px) { .bt-figures { grid-template-columns: 1fr 1fr; } }
 .bt-figure { margin: 0; display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--bt-outline-soft); border-radius: 12px; padding: 12px 14px; background: var(--bt-surface); }

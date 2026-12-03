@@ -1,29 +1,52 @@
 import { z } from 'zod';
-import type { Activity } from '../../../../shared/activities.ts';
+import type { Activity, Weekday } from '../../../../shared/activities.ts';
 import {
 	ACTIVITY_KIND,
 	activitiesOf,
-	lastPastDay,
+	CUSTOM_KINDS,
+	datesBetween,
+	defaultUntil,
+	isSeries,
+	isoWeekday,
+	lastPastDate,
 	LEVELS,
 	OUTCOMES,
 	REPEATS,
-	reviewOf
+	reviewOf,
+	WEEKDAYS
 } from '../../../../shared/activities.ts';
 import { addDays, formatDayLong, isDay, localTime, localToday } from '../../../../shared/days.ts';
 import { localized, type I18n } from '../../../../shared/i18n/index.ts';
 import {
+	continuesBeyondList,
+	dateDescription,
+	dateStatus,
+	dateStatusText,
+	listedDates,
 	MAX_ACTIVITIES,
 	MAX_COMPANION_LENGTH,
+	MAX_COUNT,
 	MAX_CUSTOM_DATES,
+	MAX_EVERY,
+	MAX_EXCEPTIONS,
 	MAX_REVIEW_NOTE_LENGTH,
 	MAX_REVIEWS,
+	MAX_SERIES_DAYS,
 	MAX_TITLE_LENGTH,
 	nextLabel,
-	upcomingDays
+	ruleText
 } from '../../../../shared/tools/active.ts';
 import type { CalendarEntry, ServerTool } from '../types.ts';
 
 const day = z.string().refine(isDay, 'invalid day');
+const optionalDay = z
+	.union([day, z.literal('')])
+	.optional()
+	.transform((value) => value || undefined);
+const optionalTime = z
+	.union([z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/), z.literal('')])
+	.optional()
+	.transform((value) => value || undefined);
 const optionalText = (max: number) =>
 	z
 		.string()
@@ -31,6 +54,8 @@ const optionalText = (max: number) =>
 		.max(max)
 		.optional()
 		.transform((value) => value || undefined);
+const title = z.string().trim().min(1).max(MAX_TITLE_LENGTH);
+const level = z.literal(LEVELS).optional();
 
 const reviewSchema = z.object({
 	day,
@@ -38,36 +63,90 @@ const reviewSchema = z.object({
 	note: optionalText(MAX_REVIEW_NOTE_LENGTH)
 });
 
-export const activitySchema = z
-	.object({
-		title: z.string().trim().min(1).max(MAX_TITLE_LENGTH),
-		date: z
-			.union([day, z.literal('')])
-			.optional()
-			.transform((value) => value || undefined),
-		time: z
-			.union([z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/), z.literal('')])
-			.optional()
-			.transform((value) => value || undefined),
-		repeat: z.enum(REPEATS).default('none'),
-		dates: z.array(day).max(MAX_CUSTOM_DATES).optional(),
-		companion: optionalText(MAX_COMPANION_LENGTH),
-		level: z.literal(LEVELS).optional(),
-		reviews: z.array(reviewSchema).max(MAX_REVIEWS).optional()
-	})
+const changeSchema = z.object({
+	day,
+	date: day,
+	time: optionalTime,
+	title,
+	companion: optionalText(MAX_COMPANION_LENGTH),
+	level
+});
+
+const unique = <T>(items: T[] | undefined, keyOf: (item: T) => string): T[] =>
+	[...new Map((items ?? []).map((item) => [keyOf(item), item])).values()].sort((a, b) =>
+		keyOf(a).localeCompare(keyOf(b))
+	);
+
+/** The fields of the activity's repetition, without those its kind of repetition does not use. */
+const repetitionOf = (activity: z.infer<typeof activityFields>): Partial<Activity> => {
+	const { repeat, date } = activity;
+	if (repeat === 'none' || !date) {
+		return {};
+	}
+	const kind = repeat === 'custom' ? (activity.custom ?? 'dates') : null;
+	const exceptions = {
+		...(activity.skipped?.length ? { skipped: unique(activity.skipped, (d) => d) } : {}),
+		...(activity.changes?.length ? { changes: unique(activity.changes, (c) => c.day) } : {})
+	};
+	if (kind === 'dates') {
+		const further = [...new Set(activity.dates ?? [])].filter((d) => d !== date).sort();
+		return { custom: 'dates', ...(further.length ? { dates: further } : {}), ...exceptions };
+	}
+	const end = activity.until ? { until: activity.until } : activity.count ? { count: activity.count } : {};
+	if (kind === 'days') {
+		return { custom: 'days', every: activity.every ?? 1, ...end, ...exceptions };
+	}
+	if (kind === 'weeks') {
+		const weekdays = [...new Set(activity.weekdays ?? [])].sort() as Weekday[];
+		return {
+			custom: 'weeks',
+			every: activity.every ?? 1,
+			weekdays: weekdays.length ? weekdays : [isoWeekday(date)],
+			...end,
+			...exceptions
+		};
+	}
+	return { ...end, ...exceptions };
+};
+
+const activityFields = z.object({
+	title,
+	date: optionalDay,
+	time: optionalTime,
+	repeat: z.enum(REPEATS).default('none'),
+	custom: z.enum(CUSTOM_KINDS).optional(),
+	every: z.number().int().min(1).max(MAX_EVERY).optional(),
+	weekdays: z.array(z.literal(WEEKDAYS)).max(WEEKDAYS.length).optional(),
+	dates: z.array(day).max(MAX_CUSTOM_DATES).optional(),
+	until: optionalDay,
+	count: z.number().int().min(1).max(MAX_COUNT).optional(),
+	skipped: z.array(day).max(MAX_EXCEPTIONS).optional(),
+	changes: z.array(changeSchema).max(MAX_EXCEPTIONS).optional(),
+	companion: optionalText(MAX_COMPANION_LENGTH),
+	level,
+	reviews: z.array(reviewSchema).max(MAX_REVIEWS).optional()
+});
+
+export const activitySchema = activityFields
 	.refine((activity) => activity.date || (activity.repeat === 'none' && !activity.time), {
 		message: 'a time or a repetition needs a date'
 	})
-	.transform(({ dates, reviews, ...rest }): Activity => {
-		const activity = rest as Activity;
-		const further =
-			activity.repeat === 'custom' ? [...new Set(dates ?? [])].filter((d) => d !== activity.date).sort() : [];
-		const answered = [...new Map((reviews ?? []).map((review) => [review.day, review])).values()].sort(
-			(a, b) => b.day.localeCompare(a.day)
-		);
+	.refine((activity) => !(activity.until && activity.count), { message: 'an end date or a count, not both' })
+	.refine(
+		({ date, until }) => !date || !until || (until >= date && until <= addDays(date, MAX_SERIES_DAYS)),
+		{ message: 'the end of a series lies after its start, within two years' }
+	)
+	.transform((activity): Activity => {
+		const { title, date, time, repeat, companion, level, reviews } = activity;
+		const answered = unique(reviews, (review) => review.day).reverse();
 		return {
-			...activity,
-			...(further.length ? { dates: further } : {}),
+			title,
+			repeat,
+			...(date ? { date } : {}),
+			...(time ? { time } : {}),
+			...repetitionOf(activity),
+			...(companion ? { companion } : {}),
+			...(level ? { level } : {}),
 			...(answered.length ? { reviews: answered } : {})
 		};
 	});
@@ -100,15 +179,36 @@ export const zonedIso = (dayText: string, time: string, timeZone: string): strin
 	return new Date(naive - offsetMinutes(new Date(shifted), timeZone) * 60_000).toISOString();
 };
 
+const noteLines = (note: string | undefined, { m, t }: I18n) =>
+	note ? [t(m.active.reviewNoteLine, { note })] : [];
+
 /** The answered dates, newest first, and the latest past date as "offen" while unanswered. */
-const reviewLines = (activity: Activity, today: string, now: string, { lang, m, t }: I18n): string[] => {
+const reviewLines = (activity: Activity, today: string, now: string, i18n: I18n): string[] => {
+	const { lang, m, t } = i18n;
 	const texts = m.active;
-	const pastDay = lastPastDay(activity, today, now);
-	const open = pastDay && !reviewOf(activity, pastDay) ? [{ day: pastDay, outcome: 'open' as const }] : [];
+	const past = lastPastDate(activity, today, now);
+	const open = past && !reviewOf(activity, past.key) ? [{ day: past.day, outcome: 'open' as const }] : [];
 	return [...open, ...(activity.reviews ?? [])].flatMap((review) => [
 		t(texts.reviewLine, { day: formatDayLong(review.day, lang), outcome: texts.outcomes[review.outcome] }),
-		...('note' in review && review.note ? [t(texts.reviewNoteLine, { note: review.note })] : [])
+		...noteLines('note' in review ? review.note : undefined, i18n)
 	]);
+};
+
+/** Every date of a series with its state and the client's reflection. */
+const seriesLines = (activity: Activity, today: string, now: string, i18n: I18n): string[] => {
+	const { m, t } = i18n;
+	const texts = m.active;
+	return [
+		texts.datesLine,
+		...listedDates(activity, today).flatMap((date) => [
+			t(texts.dateLine, {
+				day: dateDescription(date, activity, i18n),
+				status: dateStatusText(dateStatus(activity, date, today, now), i18n)
+			}),
+			...noteLines(date.skipped ? undefined : reviewOf(activity, date.key)?.note, i18n)
+		]),
+		...(continuesBeyondList(activity) ? [texts.datesMore] : [])
+	];
 };
 
 const CALENDAR_PAST_DAYS = 7;
@@ -135,7 +235,7 @@ export const active: ServerTool = {
 		}
 	},
 	exportPdf(pdf, { entries, i18n }) {
-		const { lang, m, t } = i18n;
+		const { m, t } = i18n;
 		const texts = m.active;
 		const activities = activitiesOf(entries);
 		if (activities.length === 0) {
@@ -149,17 +249,10 @@ export const active: ServerTool = {
 			pdf.subheading(data.title);
 			const details = [
 				t(texts.nextLine, { next: nextLabel(data, today, i18n) }),
-				t(texts.repeatLine, { repeat: texts.repeatOptions[data.repeat] }),
-				...(data.repeat === 'custom' && data.dates?.length
-					? [
-							t(texts.furtherDatesLine, {
-								dates: data.dates.map((day) => formatDayLong(day, lang)).join('; ')
-							})
-						]
-					: []),
+				t(texts.repeatLine, { repeat: ruleText(data, i18n) }),
 				t(texts.companionLine, { companion: data.companion ?? texts.noCompanion }),
 				...(data.level ? [t(texts.levelLine, { level: data.level })] : []),
-				...reviewLines(data, today, now, i18n)
+				...(isSeries(data) ? seriesLines(data, today, now, i18n) : reviewLines(data, today, now, i18n))
 			];
 			pdf.paragraph(details.join('\n'));
 		}
@@ -174,6 +267,7 @@ export const active: ServerTool = {
 					date: addDays(today, 1),
 					time: '18:00',
 					repeat: 'weekly',
+					until: defaultUntil(addDays(today, 1)),
 					companion: 'Marie',
 					level: 2
 				}
@@ -193,18 +287,22 @@ export const active: ServerTool = {
 		];
 	},
 	calendar({ entries, now, timeZone }) {
-		const from = addDays(todayIn(now, timeZone), -CALENDAR_PAST_DAYS);
+		const today = todayIn(now, timeZone);
 		const result: CalendarEntry[] = [];
 		for (const entry of activitiesOf(entries)) {
-			const { data } = entry;
-			for (const occurrence of upcomingDays(data, from, CALENDAR_PAST_DAYS + CALENDAR_FUTURE_DAYS)) {
+			const dates = datesBetween(
+				entry.data,
+				addDays(today, -CALENDAR_PAST_DAYS),
+				addDays(today, CALENDAR_FUTURE_DAYS)
+			);
+			for (const date of dates) {
 				result.push({
-					id: `active-${entry.id}-${occurrence}`,
+					id: `active-${entry.id}-${date.key}`,
 					kind: 'reminder',
-					title: localized(() => data.title),
-					...(data.time
-						? { start: zonedIso(occurrence, data.time, timeZone), allDay: false }
-						: { start: `${occurrence}T00:00:00.000Z`, allDay: true })
+					title: localized(() => date.title),
+					...(date.time
+						? { start: zonedIso(date.day, date.time, timeZone), allDay: false }
+						: { start: `${date.day}T00:00:00.000Z`, allDay: true })
 				});
 			}
 		}

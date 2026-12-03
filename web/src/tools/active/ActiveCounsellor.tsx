@@ -1,6 +1,21 @@
-import { activitiesOf, lastPastDay, reviewOf, type Activity } from '../../../../shared/activities.ts';
+import {
+	activitiesOf,
+	isSeries,
+	lastPastDate,
+	reviewOf,
+	type Activity,
+	type ActivityDate
+} from '../../../../shared/activities.ts';
 import { formatDayLong, localTime, localToday } from '../../../../shared/days.ts';
-import { nextLabel } from '../../../../shared/tools/active.ts';
+import {
+	continuesBeyondList,
+	dateDescription,
+	dateStatus,
+	dateStatusText,
+	listedDates,
+	nextLabel,
+	ruleText
+} from '../../../../shared/tools/active.ts';
 import { useI18n } from '../../host.ts';
 import { Pill } from '../../ui.tsx';
 import type { CounsellorViewProps } from '../types.ts';
@@ -11,7 +26,7 @@ import type { CounsellorViewProps } from '../types.ts';
  */
 export function ActiveCounsellor({ entries, isNew }: CounsellorViewProps) {
 	const i18n = useI18n();
-	const { lang, t } = i18n;
+	const { t } = i18n;
 	const texts = i18n.m.active;
 	const labels = texts.counsellor;
 	const activities = activitiesOf(entries);
@@ -35,22 +50,16 @@ export function ActiveCounsellor({ entries, isNew }: CounsellorViewProps) {
 							<dt>{labels.next}</dt>
 							<dd>{nextLabel(data, today, i18n)}</dd>
 							<dt>{labels.repeat}</dt>
-							<dd>
-								{data.repeat === 'custom' && data.dates?.length
-									? t(labels.repeatWithDates, {
-											repeat: texts.repeatOptions[data.repeat],
-											dates: [data.date, ...data.dates]
-												.filter((day): day is string => Boolean(day))
-												.map((day) => formatDayLong(day, lang))
-												.join('; ')
-										})
-									: texts.repeatOptions[data.repeat]}
-							</dd>
+							<dd>{ruleText(data, i18n)}</dd>
 							<dt>{labels.companion}</dt>
 							<dd>{data.companion ?? '–'}</dd>
 							<dt>{labels.level}</dt>
 							<dd>{data.level ? t(labels.levelValue, { level: data.level }) : labels.noLevel}</dd>
-							<Reviews activity={data} pastDay={lastPastDay(data, today, now)} />
+							{isSeries(data) ? (
+								<SeriesDates activity={data} today={today} now={now} />
+							) : (
+								<Reviews activity={data} past={lastPastDate(data, today, now)} />
+							)}
 							<dt>{labels.lastChanged}</dt>
 							<dd>{i18n.date(entry.updatedAt, { withTime: true })}</dd>
 						</dl>
@@ -62,11 +71,11 @@ export function ActiveCounsellor({ entries, isNew }: CounsellorViewProps) {
 }
 
 /** The answered dates, newest first, and the latest past date as "offen" while unanswered. */
-function Reviews({ activity, pastDay }: { activity: Activity; pastDay: string | null }) {
+function Reviews({ activity, past }: { activity: Activity; past: ActivityDate | null }) {
 	const { lang, m, t } = useI18n();
 	const texts = m.active;
 	const reviews = [
-		...(pastDay && !reviewOf(activity, pastDay) ? [{ day: pastDay, outcome: 'open' as const }] : []),
+		...(past && !reviewOf(activity, past.key) ? [{ day: past.day, outcome: 'open' as const }] : []),
 		...(activity.reviews ?? [])
 	];
 	if (reviews.length === 0) {
@@ -89,6 +98,35 @@ function Reviews({ activity, pastDay }: { activity: Activity; pastDay: string | 
 						</li>
 					))}
 				</ul>
+			</dd>
+		</>
+	);
+}
+
+/** Every date of a series with its state and the client's reflection. */
+function SeriesDates({ activity, today, now }: { activity: Activity; today: string; now: string }) {
+	const i18n = useI18n();
+	const { m, t } = i18n;
+	const texts = m.active;
+	return (
+		<>
+			<dt>{texts.counsellor.dates}</dt>
+			<dd>
+				<ul className="bt-plainlist">
+					{listedDates(activity, today).map((date) => {
+						const note = date.skipped ? undefined : reviewOf(activity, date.key)?.note;
+						return (
+							<li key={date.key}>
+								{t(texts.counsellor.reviewDay, {
+									day: dateDescription(date, activity, i18n),
+									outcome: dateStatusText(dateStatus(activity, date, today, now), i18n)
+								})}
+								{note && <span className="bt-pre bt-muted">{t(texts.reviewNoteLine, { note })}</span>}
+							</li>
+						);
+					})}
+				</ul>
+				{continuesBeyondList(activity) && <p className="bt-small bt-muted">{texts.datesMore}</p>}
 			</dd>
 		</>
 	);

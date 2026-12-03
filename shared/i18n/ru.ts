@@ -1348,8 +1348,75 @@ export const ru: Catalogue = {
 			none: 'никогда',
 			daily: 'ежедневно',
 			weekly: 'еженедельно',
-			custom: 'в выбранные дни'
+			custom: 'индивидуально'
 		},
+		customLabel: 'Как должно повторяться занятие?',
+		customKinds: {
+			days: 'раз в несколько дней',
+			weeks: 'по определённым дням недели',
+			dates: 'в отдельные дни'
+		},
+		everyDaysLabel: 'Через сколько дней?',
+		everyWeeksLabel: 'Через сколько недель?',
+		weekdaysLabel: 'По каким дням недели?',
+		endLabel: 'Окончание повторения',
+		endKinds: {
+			until: 'заканчивается',
+			count: 'заканчивается после нескольких дат'
+		},
+		untilLabel: 'Последний день',
+		countLabel: 'Количество дат',
+		defaultEnd: 'Если ничего не указано, повторение заканчивается через 12 недель, {date}.',
+		rule: {
+			daily: 'ежедневно',
+			weekly: 'еженедельно: {days}',
+			everyDays: {
+				one: 'каждый {count} день',
+				few: 'каждые {count} дня',
+				many: 'каждые {count} дней',
+				other: 'каждые {count} дня'
+			},
+			everyWeeks: {
+				one: 'каждую {count} неделю: {days}',
+				few: 'каждые {count} недели: {days}',
+				many: 'каждые {count} недель: {days}',
+				other: 'каждые {count} недели: {days}'
+			},
+			dates: 'в отдельные дни',
+			until: '{rule}, до {date}',
+			count: {
+				one: '{rule}, {count} дата',
+				few: '{rule}, {count} даты',
+				many: '{rule}, {count} дат',
+				other: '{rule}, {count} даты'
+			}
+		},
+		missingWeekdays: 'Пожалуйста, выберите хотя бы один день недели.',
+		invalidEvery: 'Пожалуйста, укажите число от 1 до {max}.',
+		invalidCount: 'Пожалуйста, укажите количество дат от 1 до {max}.',
+		invalidUntil: 'Последний день должен быть между первой датой и {date}.',
+		scopeLabel: 'Что вы хотите изменить?',
+		scopeOne: 'Только дату {day}',
+		scopeFollowing: 'Эту и все следующие даты',
+		scopeOneHint: 'Повторение останется без изменений.',
+		datesToggle: {
+			one: '{count} дата',
+			few: 'Все {count} даты',
+			many: 'Все {count} дат',
+			other: 'Все {count} даты'
+		},
+		datesMore: 'Дальше будут ещё даты.',
+		plannedStatus: 'запланировано',
+		skippedStatus: 'отменено',
+		movedFrom: 'перенесено с {day}',
+		editDateLabel: 'Изменить дату: {day}',
+		deleteDateLabel: 'Удалить дату: {day}',
+		confirmDeleteSeries: 'Какие даты удалить?',
+		deleteOne: 'Только дату {day}',
+		deleteFollowing: 'Эту и все следующие',
+		deleteAll: 'Все даты',
+		datesLine: 'Даты:',
+		dateLine: '{day}: {status}',
 		furtherDateLabel: 'Ещё одна дата',
 		addDate: 'Добавить дату',
 		furtherDatesLabel: 'Другие даты',
@@ -1381,9 +1448,7 @@ export const ru: Catalogue = {
 		noFurtherDate: 'больше нет дат',
 		dayAndTime: '{day}, {time}',
 		nextLine: 'Следующая дата: {next}',
-		nextLineWithRepeat: 'Следующая дата: {next} ({repeat})',
 		repeatLine: 'Повторение: {repeat}',
-		furtherDatesLine: 'Другие даты: {dates}',
 		companionLine: 'Компания: {companion}',
 		noCompanion: 'не указано',
 		reviewQuestion: 'Вы выполнили занятие {day}?',
@@ -1407,7 +1472,7 @@ export const ru: Catalogue = {
 			reviewDay: '{day}: {outcome}',
 			next: 'Следующая дата',
 			repeat: 'Повторение',
-			repeatWithDates: '{repeat}: {dates}',
+			dates: 'Даты',
 			companion: 'Компания',
 			lastChanged: 'Последнее изменение',
 			new: 'Новое'

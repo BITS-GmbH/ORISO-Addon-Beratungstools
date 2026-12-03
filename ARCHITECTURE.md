@@ -35,7 +35,11 @@ Links between tools go through the core, not through imports between tool module
 - `active` owns planned activities; both diaries read them (same records, no copies, `reads`):
   the client sees them in a diary only while "Aktiv sein" is released, counsellors only while it
   is shared as well, as for every `reads` link. The shape of an activity and the expansion of
-  repetitions live in `shared/activities.ts`, so neither diary imports the tool module.
+  repetitions live in `shared/activities.ts`, so neither diary imports the tool module. A
+  repeating activity is one record: its rule (daily, weekly, every n days, every n weeks on
+  weekdays, or single dates), its end (`until` or `count`) and its exceptions (`skipped`,
+  `changes`), expanded when listed. Answers and exceptions name a date by the day the rule gives
+  it. "This and all following" ends the record the day before and starts a new one.
 - `emergency-kit` shows the entries of `risk-situations` when that tool is released (`reads`).
 - The consumption diary's topics can be preset from the registration (`registrationRef` of the
   `user.registered` event), once Los 2 delivers it.

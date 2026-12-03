@@ -140,7 +140,8 @@ describe('Aktiv sein', () => {
 			{ locale: 'en' }
 		);
 		open(host);
-		expect(await screen.findByText('Next date: Monday, 05/01/2099, 18:00 (weekly)')).toBeTruthy();
+		expect(await screen.findByText('Next date: Monday, 05/01/2099, 18:00')).toBeTruthy();
+		expect(screen.getByText('Repeats: weekly on Monday')).toBeTruthy();
 		expect(screen.getByText('Company: Marie')).toBeTruthy();
 		expect(screen.getByText('Export dates')).toBeTruthy();
 		fireEvent.click(screen.getByText('Add activity'));
@@ -206,7 +207,7 @@ describe('Aktiv sein', () => {
 		const past = entry('activity', {
 			title: 'Lesen',
 			date: '2026-01-05',
-			repeat: 'weekly',
+			repeat: 'none',
 			level: 2,
 			reviews
 		});
@@ -272,7 +273,142 @@ describe('Aktiv sein', () => {
 		);
 		expect(screen.getByText('Next date')).toBeTruthy();
 		expect(screen.getByText('Monday, 05/01/2099')).toBeTruthy();
-		expect(screen.getByText('on chosen dates: Monday, 05/01/2099; Monday, 12/01/2099')).toBeTruthy();
+		expect(screen.getByText('on single dates')).toBeTruthy();
+		expect(screen.getByText('Monday, 05/01/2099: planned')).toBeTruthy();
+		expect(screen.getByText('Monday, 12/01/2099: planned')).toBeTruthy();
 		expect(screen.getByText('New')).toBeTruthy();
+	});
+
+	it('plans a series every two weeks on chosen weekdays, ending after 12 weeks without an end', async () => {
+		let created: any = null;
+		const { host } = fakeHost({
+			'GET /me/tools/active': () => tool([]),
+			'POST /me/tools/active/entries': (body) => {
+				created = body;
+				return entry(body.kind, body.data);
+			}
+		});
+		open(host);
+		fireEvent.change(await screen.findByLabelText('Aktivität eintragen'), { target: { value: 'Schwimmen' } });
+		fireEvent.change(screen.getByLabelText('Datum auswählen (optional)'), {
+			target: { value: '2099-01-07' }
+		});
+		fireEvent.change(screen.getByLabelText('Aktivität wiederholen?'), { target: { value: 'custom' } });
+		expect(
+			screen.getByText('Ohne Angabe endet die Wiederholung nach 12 Wochen, am 31.03.2099.')
+		).toBeTruthy();
+		fireEvent.change(screen.getByLabelText('Alle wie viele Wochen?'), { target: { value: '2' } });
+		fireEvent.click(screen.getByRole('checkbox', { name: 'Montag' }));
+		expect(
+			screen.getByText('Wiederholung: alle 2 Wochen am Montag und Mittwoch, bis 31.03.2099')
+		).toBeTruthy();
+		fireEvent.click(screen.getByRole('checkbox', { name: 'Mittwoch' }));
+		fireEvent.click(screen.getByRole('checkbox', { name: 'Donnerstag' }));
+		fireEvent.click(screen.getByLabelText('endet nach einer Anzahl von Terminen'));
+		fireEvent.change(screen.getByLabelText('Anzahl der Termine'), { target: { value: '6' } });
+		fireEvent.click(screen.getByRole('radio', { name: '3 von 5' }));
+		fireEvent.click(screen.getByText('Aktivität hinzufügen'));
+		await waitFor(() =>
+			expect(created?.data).toEqual({
+				title: 'Schwimmen',
+				date: '2099-01-07',
+				repeat: 'custom',
+				custom: 'weeks',
+				every: 2,
+				weekdays: [1, 4],
+				count: 6,
+				level: 3
+			})
+		);
+		expect(
+			await screen.findByText('Wiederholung: alle 2 Wochen am Montag und Donnerstag, 6 Termine')
+		).toBeTruthy();
+		fireEvent.click(screen.getByText('Alle 6 Termine'));
+		expect(screen.getAllByText('geplant')).toHaveLength(6);
+	});
+
+	it('changes only one date of a series or this and all following dates', async () => {
+		const series = entry('activity', {
+			title: 'Laufen',
+			date: '2099-01-05',
+			time: '18:00',
+			repeat: 'weekly',
+			until: '2099-01-26',
+			level: 2
+		});
+		const updates: any[] = [];
+		const creates: any[] = [];
+		const { host } = fakeHost({
+			'GET /me/tools/active': () => tool([series]),
+			[`PUT /me/tools/active/entries/${series.id}`]: (body) => {
+				updates.push(body.data);
+				return { ...series, data: body.data };
+			},
+			'POST /me/tools/active/entries': (body) => {
+				creates.push(body.data);
+				return entry(body.kind, body.data);
+			}
+		});
+		open(host);
+		fireEvent.click(await screen.findByText('Alle 4 Termine'));
+		fireEvent.click(screen.getByLabelText('Termin bearbeiten: Montag, 12.01.2099'));
+		expect(screen.getByLabelText('Nur den Termin am Montag, 12.01.2099')).toHaveProperty('checked', true);
+		expect(screen.queryByLabelText('Aktivität wiederholen?')).toBeNull();
+		fireEvent.change(screen.getByLabelText('Datum auswählen (optional)'), {
+			target: { value: '2099-01-13' }
+		});
+		fireEvent.click(screen.getByText('Änderung speichern'));
+		await waitFor(() =>
+			expect(updates.at(-1)?.changes).toEqual([
+				{ day: '2099-01-12', date: '2099-01-13', time: '18:00', title: 'Laufen', level: 2 }
+			])
+		);
+		expect(creates).toHaveLength(0);
+
+		fireEvent.click(screen.getByLabelText('Termin bearbeiten: Montag, 19.01.2099'));
+		fireEvent.click(screen.getByLabelText('Diesen und alle folgenden Termine'));
+		fireEvent.change(screen.getByLabelText('Uhrzeit auswählen (optional)'), { target: { value: '07:30' } });
+		fireEvent.click(screen.getByText('Änderung speichern'));
+		await waitFor(() => expect(creates).toHaveLength(1));
+		expect(updates.at(-1)).toMatchObject({ date: '2099-01-05', until: '2099-01-18' });
+		expect(creates[0]).toEqual({
+			title: 'Laufen',
+			date: '2099-01-19',
+			time: '07:30',
+			repeat: 'weekly',
+			until: '2099-01-26',
+			level: 2
+		});
+	});
+
+	it('deletes one date of a series or this and all following', async () => {
+		const series = entry('activity', {
+			title: 'Laufen',
+			date: '2099-01-05',
+			repeat: 'weekly',
+			count: 4,
+			level: 2
+		});
+		const updates: any[] = [];
+		const { host } = fakeHost({
+			'GET /me/tools/active': () => tool([series]),
+			[`PUT /me/tools/active/entries/${series.id}`]: (body) => {
+				updates.push(body.data);
+				return { ...series, data: body.data };
+			}
+		});
+		open(host);
+		fireEvent.click(await screen.findByText('Alle 4 Termine'));
+		fireEvent.click(screen.getByLabelText('Termin löschen: Montag, 12.01.2099'));
+		expect(screen.getByText('Welche Termine löschen?')).toBeTruthy();
+		fireEvent.click(screen.getByText('Nur den Termin am Montag, 12.01.2099'));
+		await waitFor(() => expect(updates.at(-1)?.skipped).toEqual(['2099-01-12']));
+		expect(await screen.findByText('entfällt')).toBeTruthy();
+		fireEvent.click(screen.getByLabelText('Termin löschen: Montag, 19.01.2099'));
+		fireEvent.click(screen.getByText('Diesen und alle folgenden'));
+		await waitFor(() =>
+			expect(updates.at(-1)).toMatchObject({ until: '2099-01-18', skipped: ['2099-01-12'] })
+		);
+		expect(updates.at(-1).count).toBeUndefined();
 	});
 });

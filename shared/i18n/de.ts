@@ -1887,11 +1887,70 @@ export const de = {
 		timeLabel: 'Uhrzeit auswählen (optional)',
 		repeatLabel: 'Aktivität wiederholen?',
 		repeatOptions: {
-			none: 'keine',
+			none: 'nie',
 			daily: 'täglich',
 			weekly: 'wöchentlich',
-			custom: 'individueller Termin'
+			custom: 'individuell'
 		},
+		customLabel: 'Wie soll sich die Aktivität wiederholen?',
+		customKinds: {
+			days: 'alle paar Tage',
+			weeks: 'an bestimmten Wochentagen',
+			dates: 'an einzelnen Tagen'
+		},
+		everyDaysLabel: 'Alle wie viele Tage?',
+		everyWeeksLabel: 'Alle wie viele Wochen?',
+		weekdaysLabel: 'An welchen Wochentagen?',
+		endLabel: 'Ende der Wiederholung',
+		endKinds: {
+			until: 'endet am',
+			count: 'endet nach einer Anzahl von Terminen'
+		},
+		untilLabel: 'Letzter Tag',
+		countLabel: 'Anzahl der Termine',
+		defaultEnd: 'Ohne Angabe endet die Wiederholung nach 12 Wochen, am {date}.',
+		rule: {
+			daily: 'täglich',
+			weekly: 'wöchentlich am {days}',
+			everyDays: { one: 'täglich', other: 'alle {count} Tage' },
+			everyWeeks: { one: 'wöchentlich am {days}', other: 'alle {count} Wochen am {days}' },
+			dates: 'an einzelnen Tagen',
+			until: '{rule}, bis {date}',
+			count: { one: '{rule}, {count} Termin', other: '{rule}, {count} Termine' }
+		},
+		missingWeekdays: {
+			formal: 'Bitte wählen Sie mindestens einen Wochentag aus.',
+			informal: 'Bitte wähle mindestens einen Wochentag aus.'
+		},
+		invalidEvery: {
+			formal: 'Bitte geben Sie eine Zahl von 1 bis {max} an.',
+			informal: 'Bitte gib eine Zahl von 1 bis {max} an.'
+		},
+		invalidCount: {
+			formal: 'Bitte geben Sie eine Anzahl von 1 bis {max} Terminen an.',
+			informal: 'Bitte gib eine Anzahl von 1 bis {max} Terminen an.'
+		},
+		invalidUntil: 'Der letzte Tag muss zwischen dem ersten Termin und dem {date} liegen.',
+		scopeLabel: {
+			formal: 'Was möchten Sie ändern?',
+			informal: 'Was möchtest du ändern?'
+		},
+		scopeOne: 'Nur den Termin am {day}',
+		scopeFollowing: 'Diesen und alle folgenden Termine',
+		scopeOneHint: 'Die Wiederholung bleibt, wie sie ist.',
+		datesToggle: { one: '{count} Termin', other: 'Alle {count} Termine' },
+		datesMore: 'Weitere Termine folgen.',
+		plannedStatus: 'geplant',
+		skippedStatus: 'entfällt',
+		movedFrom: 'verschoben vom {day}',
+		editDateLabel: 'Termin bearbeiten: {day}',
+		deleteDateLabel: 'Termin löschen: {day}',
+		confirmDeleteSeries: 'Welche Termine löschen?',
+		deleteOne: 'Nur den Termin am {day}',
+		deleteFollowing: 'Diesen und alle folgenden',
+		deleteAll: 'Alle Termine',
+		datesLine: 'Termine:',
+		dateLine: '{day}: {status}',
 		furtherDateLabel: 'Weiterer Termin',
 		addDate: 'Termin hinzufügen',
 		furtherDatesLabel: 'Weitere Termine',
@@ -1935,9 +1994,7 @@ export const de = {
 		noFurtherDate: 'kein weiterer Termin',
 		dayAndTime: '{day}, {time}',
 		nextLine: 'Nächster Termin: {next}',
-		nextLineWithRepeat: 'Nächster Termin: {next} ({repeat})',
 		repeatLine: 'Wiederholung: {repeat}',
-		furtherDatesLine: 'Weitere Termine: {dates}',
 		companionLine: 'Begleitung: {companion}',
 		noCompanion: 'keine Angabe',
 		reviewQuestion: {
@@ -1967,7 +2024,7 @@ export const de = {
 			reviewDay: '{day}: {outcome}',
 			next: 'Nächster Termin',
 			repeat: 'Wiederholung',
-			repeatWithDates: '{repeat}: {dates}',
+			dates: 'Termine',
 			companion: 'Begleitung',
 			lastChanged: 'Zuletzt geändert',
 			new: 'Neu'

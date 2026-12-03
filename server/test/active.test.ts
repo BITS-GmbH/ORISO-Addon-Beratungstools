@@ -1,13 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { i18n } from '../../shared/i18n/index.ts';
 import {
+	changeDate,
+	continueFrom,
+	countFrom,
+	datesBetween,
+	defaultUntil,
+	endBefore,
 	lastPastDay,
 	nextOccurrence,
 	occurrenceDays,
 	occurrencesBetween,
-	withReview
+	skipDate,
+	withReview,
+	type Activity
 } from '../../shared/activities.ts';
-import { nextLabel, SUGGESTION_CATEGORIES, toIcs } from '../../shared/tools/active.ts';
+import { nextLabel, ruleText, SUGGESTION_CATEGORIES, toIcs } from '../../shared/tools/active.ts';
 import { active, activitySchema, zonedIso } from '../src/tools/active/index.ts';
 import { createWriter } from './pdfWriter.ts';
 
@@ -41,6 +49,7 @@ describe('active', () => {
 			date: '2026-11-24',
 			time: '20:00',
 			repeat: 'custom',
+			custom: 'dates',
 			dates: ['2026-12-01'],
 			companion: 'Peter'
 		});
@@ -225,8 +234,8 @@ describe('active', () => {
 		});
 		expect(text()).toContain('# Your activities');
 		expect(text()).toContain('Company: Peter, Marie');
-		expect(text()).toContain('Repeats: on chosen dates');
-		expect(text()).toContain('Other dates: Monday, 12/01/2099');
+		expect(text()).toContain('Repeats: on single dates');
+		expect(text()).toContain('Monday, 12/01/2099: planned');
 		expect(text()).toContain('Company: not given');
 		expect(text()).not.toMatch(/Begleitung|Nächster|Wiederholung/);
 	});
@@ -333,5 +342,216 @@ describe('active', () => {
 		expect(text()).toContain('Durchführung am Montag, 05.01.2026: teilweise durchgeführt');
 		expect(text()).toContain('Reflexion: Nur kurz.');
 		expect(text()).toContain('Durchführung am Dienstag, 06.01.2026: offen');
+	});
+
+	describe('series', () => {
+		const twoWeekly: Activity = {
+			title: 'Schwimmen',
+			date: '2026-12-02',
+			time: '18:00',
+			repeat: 'custom',
+			custom: 'weeks',
+			every: 2,
+			weekdays: [1, 4],
+			until: '2026-12-31'
+		};
+
+		it('keeps the rule of "individuell" and only the fields of its kind', () => {
+			expect(
+				activitySchema.parse({
+					...twoWeekly,
+					weekdays: [4, 1, 4],
+					dates: ['2026-12-24'],
+					count: undefined,
+					skipped: ['2026-12-14', '2026-12-14']
+				})
+			).toEqual({ ...twoWeekly, skipped: ['2026-12-14'] });
+			expect(
+				activitySchema.parse({
+					title: 'Yoga',
+					date: '2026-12-02',
+					repeat: 'custom',
+					custom: 'days',
+					every: 3,
+					weekdays: [1],
+					count: 5
+				})
+			).toEqual({ title: 'Yoga', date: '2026-12-02', repeat: 'custom', custom: 'days', every: 3, count: 5 });
+			expect(
+				activitySchema.parse({ title: 'Yoga', date: '2026-12-02', repeat: 'custom', custom: 'weeks' })
+			).toMatchObject({ every: 1, weekdays: [3] });
+			expect(
+				activitySchema.parse({
+					title: 'Yoga',
+					date: '2026-12-02',
+					repeat: 'none',
+					until: '2026-12-09',
+					skipped: ['2026-12-02']
+				})
+			).toEqual({ title: 'Yoga', date: '2026-12-02', repeat: 'none' });
+		});
+
+		it('rejects an end before the start, too far ahead or twice', () => {
+			expect(activitySchema.safeParse({ ...twoWeekly, until: '2026-12-01' }).success).toBe(false);
+			expect(activitySchema.safeParse({ ...twoWeekly, until: '2029-01-01' }).success).toBe(false);
+			expect(activitySchema.safeParse({ ...twoWeekly, count: 3 }).success).toBe(false);
+			expect(activitySchema.safeParse({ ...twoWeekly, every: 0 }).success).toBe(false);
+			expect(activitySchema.safeParse({ ...twoWeekly, weekdays: [8] }).success).toBe(false);
+		});
+
+		it('expands every n weeks on chosen weekdays, up to the end date or the number of dates', () => {
+			expect(occurrenceDays(twoWeekly, '2026-11-01', '2027-02-01')).toEqual([
+				'2026-12-03',
+				'2026-12-14',
+				'2026-12-17',
+				'2026-12-28',
+				'2026-12-31'
+			]);
+			const counted = { ...twoWeekly, until: undefined, count: 3 };
+			expect(occurrenceDays(counted, '2026-11-01', '2027-02-01')).toEqual([
+				'2026-12-03',
+				'2026-12-14',
+				'2026-12-17'
+			]);
+			const everyThird: Activity = {
+				title: 'Yoga',
+				date: '2026-12-01',
+				repeat: 'custom',
+				custom: 'days',
+				every: 3,
+				until: '2026-12-10'
+			};
+			expect(occurrenceDays(everyThird, '2026-11-01', '2027-02-01')).toEqual([
+				'2026-12-01',
+				'2026-12-04',
+				'2026-12-07',
+				'2026-12-10'
+			]);
+			expect(defaultUntil('2026-12-07')).toBe('2027-02-28');
+			expect(
+				occurrenceDays(
+					{ title: 'Lauf', date: '2026-12-07', repeat: 'weekly', until: defaultUntil('2026-12-07') },
+					'2026-01-01',
+					'2028-01-01'
+				)
+			).toHaveLength(12);
+		});
+
+		it('leaves out cancelled dates and moves changed ones, also for the diaries', () => {
+			const series: Activity = {
+				...twoWeekly,
+				skipped: ['2026-12-14'],
+				changes: [{ day: '2026-12-17', date: '2026-12-19', time: '10:00', title: 'Schwimmen mit Ali' }]
+			};
+			expect(
+				datesBetween(series, '2026-12-10', '2026-12-20').map((d) => [d.key, d.day, d.time, d.title])
+			).toEqual([['2026-12-17', '2026-12-19', '10:00', 'Schwimmen mit Ali']]);
+			const [moved] = occurrencesBetween([entry('s', series)], '2026-12-14', '2026-12-20');
+			expect(moved).toMatchObject({ day: '2026-12-19', time: '10:00', id: 's:2026-12-17' });
+			expect(moved?.activity.title).toBe('Schwimmen mit Ali');
+			expect(lastPastDay(series, '2026-12-20', '12:00')).toBe('2026-12-17');
+			expect(nextOccurrence(series, '2026-12-04')).toBe('2026-12-19');
+		});
+
+		it('changes or cancels one date and ends or continues a series from a date on', () => {
+			const series: Activity = {
+				...twoWeekly,
+				reviews: [
+					{ day: '2026-12-14', outcome: 'done' },
+					{ day: '2026-12-03', outcome: 'not' }
+				]
+			};
+			expect(skipDate(series, '2026-12-14')).toEqual({
+				...twoWeekly,
+				skipped: ['2026-12-14'],
+				reviews: [{ day: '2026-12-03', outcome: 'not' }]
+			});
+			const change = { day: '2026-12-17', date: '2026-12-18', time: '18:00', title: 'Schwimmen' };
+			expect(changeDate(twoWeekly, change).changes).toEqual([change]);
+			expect(changeDate(changeDate(twoWeekly, change), { ...change, date: '2026-12-17' })).toEqual(twoWeekly);
+			expect(endBefore(series, '2026-12-17')).toEqual({ ...series, until: '2026-12-16' });
+			expect(endBefore(series, '2026-12-03')).toBeNull();
+			const next = continueFrom(series, '2026-12-14', { ...twoWeekly, date: '2026-12-14', time: '19:00' });
+			expect(next).toEqual({
+				...twoWeekly,
+				date: '2026-12-14',
+				time: '19:00',
+				reviews: [{ day: '2026-12-14', outcome: 'done' }]
+			});
+			expect(countFrom({ ...twoWeekly, until: undefined, count: 5 }, '2026-12-17')).toBe(3);
+		});
+
+		it('describes the rule in words', () => {
+			const de = i18n('de');
+			expect(ruleText(twoWeekly, de)).toBe('alle 2 Wochen am Montag und Donnerstag, bis 31.12.2026');
+			expect(ruleText({ ...twoWeekly, every: 1, until: undefined, count: 4 }, de)).toBe(
+				'wöchentlich am Montag und Donnerstag, 4 Termine'
+			);
+			expect(ruleText({ title: 'Lauf', date: '2026-12-01', repeat: 'weekly' }, de)).toBe(
+				'wöchentlich am Dienstag'
+			);
+			expect(
+				ruleText({ title: 'Yoga', date: '2026-12-01', repeat: 'custom', custom: 'days', every: 3 }, de)
+			).toBe('alle 3 Tage');
+			expect(ruleText({ title: 'Lauf', repeat: 'none' }, de)).toBe('nie');
+			expect(ruleText(twoWeekly, i18n('en'))).toBe('every 2 weeks on Monday and Thursday, until 31/12/2026');
+			expect(ruleText({ ...twoWeekly, every: 5 }, i18n('ru'))).toContain('каждые 5 недель');
+		});
+
+		it('exports a series as one event with its rule, exceptions and changed dates', () => {
+			const ics = toIcs(
+				[
+					{
+						id: 's',
+						data: {
+							...twoWeekly,
+							skipped: ['2026-12-14'],
+							changes: [{ day: '2026-12-17', date: '2026-12-19', time: '10:00', title: 'Schwimmen mit Ali' }]
+						}
+					},
+					{
+						id: 'c',
+						data: { title: 'Yoga', date: '2026-12-01', repeat: 'custom', custom: 'days', every: 3, count: 4 }
+					}
+				],
+				new Date('2026-11-20T09:00:00Z'),
+				i18n('de')
+			);
+			const lines = ics.split('\r\n');
+			expect(lines.filter((line) => line === 'BEGIN:VEVENT')).toHaveLength(3);
+			expect(lines).toContain('DTSTART:20261203T180000');
+			expect(lines).toContain('RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,TH;WKST=MO;UNTIL=20261231T235959');
+			expect(lines).toContain('EXDATE:20261214T180000,20261217T180000');
+			expect(lines).toContain('UID:s-2026-12-17@beratungstools');
+			expect(lines).toContain('DTSTART:20261219T100000');
+			expect(lines).toContain('SUMMARY:Schwimmen mit Ali');
+			expect(lines).toContain('DTSTART;VALUE=DATE:20261201');
+			expect(lines).toContain('RRULE:FREQ=DAILY;INTERVAL=3;COUNT=4');
+		});
+
+		it('exports every date of a series with its state for the PDF', () => {
+			const { writer, text } = createWriter();
+			active.exportPdf(writer, {
+				entries: [
+					entry('s', {
+						...twoWeekly,
+						date: '2026-01-05',
+						weekdays: [1],
+						until: '2026-01-19',
+						skipped: ['2026-01-19'],
+						reviews: [{ day: '2026-01-05', outcome: 'done', note: 'Schön.' }]
+					})
+				],
+				options: {},
+				linked: {},
+				counsellors: [],
+				i18n: i18n('de')
+			});
+			expect(text()).toContain('Wiederholung: alle 2 Wochen am Montag, bis 19.01.2026');
+			expect(text()).toContain('Termine:');
+			expect(text()).toContain('Montag, 05.01.2026, 18:00 Uhr: durchgeführt');
+			expect(text()).toContain('Reflexion: Schön.');
+			expect(text()).toContain('Montag, 19.01.2026, 18:00 Uhr: entfällt');
+		});
 	});
 });
