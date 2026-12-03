@@ -249,9 +249,9 @@ export const CSS = `
 .bt-kit-row--plain { align-items: center; }
 .bt-kit-row--plain .bt-kit-row__fields { align-items: end; }
 .bt-kit-row--plain .bt-iconbtn { margin-top: 0; }
-.bt-field { width: 100%; box-sizing: border-box; min-height: 64px; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--m3-outline, #8a939c); background: var(--bt-surface); color: inherit; font: inherit; resize: vertical; }
-.bt-field:hover { border-color: var(--bt-text); }
-.bt-field:focus { outline: 2px solid var(--bt-primary); outline-offset: -2px; border-color: var(--bt-primary); }
+.bt-entryfield { width: 100%; box-sizing: border-box; min-height: 64px; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--m3-outline, #8a939c); background: var(--bt-surface); color: inherit; font: inherit; resize: vertical; }
+.bt-entryfield:hover { border-color: var(--bt-text); }
+.bt-entryfield:focus { outline: 2px solid var(--bt-primary); outline-offset: -2px; border-color: var(--bt-primary); }
 .bt-request svg { fill: var(--bt-outline); }
 .bt-done { display: inline-flex; gap: 6px; align-items: center; color: #1e6b2b; font-weight: 600; }
 .bt-done svg { width: 20px; height: 20px; fill: #2e7d32; flex: none; }

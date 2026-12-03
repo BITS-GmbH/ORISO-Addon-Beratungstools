@@ -14,7 +14,7 @@ import {
 } from '../../../../shared/tools/balance.ts';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
-import { BackButton, IconButton, SaveStatus, type SaveState } from '../../ui.tsx';
+import { BackButton, IconButton, LabelledTextarea, SaveStatus, type SaveState } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
 import {
 	AreaCaption,
@@ -176,7 +176,7 @@ function Conclusion({
 					<p className="bt-muted">{texts.workOnExerciseFirst}</p>
 				) : (
 					<>
-						<Textarea
+						<LabelledTextarea
 							id="balance-conclusion"
 							label={texts.conclusionQuestion}
 							placeholder={texts.conclusionPrompt}

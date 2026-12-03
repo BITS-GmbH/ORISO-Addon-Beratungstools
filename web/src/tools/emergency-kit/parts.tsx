@@ -103,7 +103,7 @@ export function EntryTextarea({
 	return (
 		<textarea
 			id={id}
-			className="bt-field"
+			className="bt-entryfield"
 			aria-label={label}
 			rows={2}
 			value={value}
