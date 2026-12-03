@@ -78,6 +78,28 @@ const writeRelapse = (pdf: PdfWriter, i18n: I18n, relapse: RelapseItem) => {
 	pdf.field(texts.newStrategy, relapse.newStrategy || texts.noAnswer);
 };
 
+const writeAll = (pdf: PdfWriter, i18n: I18n, entries: Entry[]) => {
+	const texts = i18n.m.riskSituations;
+	const situations = situationsOf(entries);
+	if (situations.length === 0) {
+		pdf.paragraph(texts.noSituations, { muted: true });
+		return;
+	}
+	pdf.heading(i18n.m.catalog['risk-situations'].title);
+	writeTable(pdf, i18n, situations, entries);
+	for (const item of situations) {
+		const relapses = relapsesOf(entries, item.id);
+		if (relapses.length === 0) {
+			continue;
+		}
+		pdf.heading(i18n.t(texts.pdfRelapses, { situation: item.situation }));
+		for (const relapse of relapses) {
+			pdf.subheading(i18n.t(texts.analysisOf, { date: formatDay(i18n, relapse.entry.createdAt) }));
+			writeRelapse(pdf, i18n, relapse);
+		}
+	}
+};
+
 const DEMO_DIFFICULTIES: Difficulty[] = ['hard', 'medium'];
 
 export const riskSituations: ServerTool = {
@@ -87,56 +109,13 @@ export const riskSituations: ServerTool = {
 		[RELAPSE_KIND]: { schema: relapseSchema, max: MAX_RELAPSES }
 	},
 	exportPdf(pdf, { entries, i18n }) {
-		const texts = i18n.m.riskSituations;
-		const situations = situationsOf(entries);
-		if (situations.length === 0) {
-			pdf.paragraph(texts.noSituations, { muted: true });
-			return;
-		}
-		pdf.heading(i18n.m.catalog['risk-situations'].title);
-		writeTable(pdf, i18n, situations, entries);
-		for (const item of situations) {
-			const relapses = relapsesOf(entries, item.id);
-			if (relapses.length === 0) {
-				continue;
-			}
-			pdf.heading(i18n.t(texts.pdfRelapses, { situation: item.situation }));
-			for (const relapse of relapses) {
-				pdf.subheading(i18n.t(texts.analysisOf, { date: formatDay(i18n, relapse.entry.createdAt) }));
-				writeRelapse(pdf, i18n, relapse);
-			}
-		}
+		writeAll(pdf, i18n, entries);
 	},
 	clientExports: {
 		table: {
 			title: ({ m }) => m.riskSituations.heading,
 			write(pdf, { entries, i18n }) {
-				const situations = situationsOf(entries);
-				if (situations.length === 0) {
-					pdf.paragraph(i18n.m.riskSituations.noSituations, { muted: true });
-					return;
-				}
-				writeTable(pdf, i18n, situations, entries);
-			}
-		},
-		relapse: {
-			title: ({ m }) => m.riskSituations.analyseRelapse,
-			write(pdf, { entries, params, i18n }) {
-				const texts = i18n.m.riskSituations;
-				const relapse = entries.find((e) => e.kind === RELAPSE_KIND && e.id === params.id);
-				const data = relapse
-					? relapsesOf([relapse], (relapse.data as { situationId: string }).situationId)[0]
-					: undefined;
-				if (!data) {
-					pdf.paragraph(texts.analysisGone, { muted: true });
-					return;
-				}
-				const situation = situationsOf(entries).find((item) => item.id === data.situationId);
-				pdf.field(texts.mySituation, situation?.situation ?? texts.deleted);
-				pdf.paragraph(i18n.t(texts.analysisOf, { date: formatDay(i18n, data.entry.createdAt) }), {
-					muted: true
-				});
-				writeRelapse(pdf, i18n, data);
+				writeAll(pdf, i18n, entries);
 			}
 		}
 	},

@@ -1,4 +1,4 @@
-import { Button, Card, Headline, Select, Textarea } from '@oriso/web-kit';
+import { Button, Card, Headline, Select } from '@oriso/web-kit';
 import { useState } from 'react';
 import {
 	DIFFICULTIES,
@@ -17,9 +17,9 @@ import {
 	type SituationItem
 } from '../../../../shared/tools/risk-situations.ts';
 import { useI18n } from '../../host.ts';
-import { BackButton, DangerButton, IconButton } from '../../ui.tsx';
+import { BackButton, DangerButton, IconButton, LabelledTextarea } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
-import { DifficultyBadge, RelapseDetails, WithTitle } from './parts.tsx';
+import { DifficultyBadge, WithTitle } from './parts.tsx';
 
 type Screen = { name: 'list' } | { name: 'edit'; id: string | null } | { name: 'relapse'; id: string };
 
@@ -124,7 +124,10 @@ function Overview({
 			</Card>
 			<Card>
 				<div className="bt-stack">
-					<Headline level={3}>{texts.heading}</Headline>
+					<div className="bt-headrow">
+						<Headline level={3}>{texts.heading}</Headline>
+						{situations.length > 0 && <PdfButton onClick={onPdf} />}
+					</div>
 					{situations.length === 0 ? (
 						<p className="bt-muted">{texts.empty}</p>
 					) : (
@@ -164,9 +167,6 @@ function Overview({
 												</div>
 												<div className="bt-risk__cell">
 													<span className="bt-overline">{texts.columns.relapse}</span>
-													<button type="button" className="bt-linkbtn" onClick={() => onRelapse(item.id)}>
-														{texts.analyseRelapse}
-													</button>
 													<span className="bt-small bt-muted">
 														{last
 															? i18n.t(texts.relapseState, { date: i18n.date(last.entry.createdAt) })
@@ -174,6 +174,11 @@ function Overview({
 													</span>
 												</div>
 												<div className="bt-risk__actions">
+													<IconButton
+														icon="view"
+														label={i18n.t(texts.relapsesLabel, { situation: item.situation })}
+														onClick={() => onRelapse(item.id)}
+													/>
 													<IconButton
 														icon="edit"
 														label={i18n.t(texts.editLabel, { situation: item.situation })}
@@ -194,11 +199,6 @@ function Overview({
 					)}
 					<div className="bt-row">
 						<Button onClick={() => onEdit(null)}>{texts.add}</Button>
-						{situations.length > 0 && (
-							<Button variant="secondary" onClick={onPdf}>
-								{texts.tablePdf}
-							</Button>
-						)}
 					</div>
 				</div>
 			</Card>
@@ -263,10 +263,10 @@ function SituationEditor({
 			<Card>
 				<div className="bt-stack">
 					<Headline level={3}>{situation ? texts.editTitle : texts.createTitle}</Headline>
-					<Textarea
+					<LabelledTextarea
 						id="risk-situation"
 						label={texts.columns.situation}
-						helperText={texts.situationHint}
+						hint={texts.situationHint}
 						value={text}
 						maxLength={MAX_SITUATION_LENGTH}
 						minRows={3}
@@ -284,10 +284,10 @@ function SituationEditor({
 						]}
 						onChange={setDifficulty}
 					/>
-					<Textarea
+					<LabelledTextarea
 						id="risk-strategy"
 						label={texts.strategyLabel}
-						helperText={texts.strategyQuestion}
+						hint={texts.strategyQuestion}
 						value={strategy}
 						maxLength={MAX_STRATEGY_LENGTH}
 						minRows={4}
@@ -336,7 +336,6 @@ function RelapsePage({
 	const [editing, setEditing] = useState<RelapseItem | null>(null);
 	const [answers, setAnswers] = useState(EMPTY_ANSWERS);
 	const [problem, setProblem] = useState<string | null>(null);
-	const [open, setOpen] = useState<string | null>(null);
 	const [formOpen, setFormOpen] = useState(relapses.length === 0);
 	const [confirming, setConfirming] = useState<string | null>(null);
 	const previousStrategy = editing ? editing.previousStrategy : situation.strategy;
@@ -358,13 +357,13 @@ function RelapsePage({
 		setProblem(null);
 	};
 
-	const save = async (): Promise<string | null> => {
+	const save = async () => {
 		const trimmed = Object.fromEntries(
 			Object.entries(answers).map(([key, value]) => [key, value.trim()])
 		) as typeof answers;
 		if (Object.values(trimmed).every((value) => !value)) {
 			setProblem(texts.missingAnswer);
-			return null;
+			return;
 		}
 		const data: Relapse = { situationId: situation.id, ...trimmed, previousStrategy };
 		const isLatest = !editing || editing.id === relapses[0]?.id;
@@ -378,9 +377,7 @@ function RelapsePage({
 		}
 		if (saved) {
 			closeForm();
-			setOpen(saved.id);
 		}
-		return saved?.id ?? null;
 	};
 
 	const closeForm = () => {
@@ -420,7 +417,7 @@ function RelapsePage({
 								</p>
 							)}
 							{RELAPSE_ANSWERS.map((id) => (
-								<Textarea
+								<LabelledTextarea
 									key={id}
 									id={`relapse-${id}`}
 									label={texts.questions[id]}
@@ -436,10 +433,10 @@ function RelapsePage({
 									{previousStrategy || texts.noPreviousStrategy}
 								</p>
 							</div>
-							<Textarea
+							<LabelledTextarea
 								id="relapse-newStrategy"
 								label={texts.questions.newStrategy}
-								placeholder={texts.newStrategyPlaceholder}
+								hint={texts.newStrategyHint}
 								value={answers.newStrategy}
 								maxLength={MAX_STRATEGY_LENGTH}
 								minRows={4}
@@ -452,17 +449,6 @@ function RelapsePage({
 							)}
 							<div className="bt-row">
 								<Button onClick={() => void save()}>{texts.save}</Button>
-								<Button
-									variant="secondary"
-									onClick={async () => {
-										const id = await save();
-										if (id) {
-											await download('relapse', { id });
-										}
-									}}
-								>
-									{texts.pagePdf}
-								</Button>
 								{(editing || relapses.length > 0) && (
 									<Button variant="secondary" onClick={closeForm}>
 										{i18n.m.common.cancel}
@@ -482,10 +468,13 @@ function RelapsePage({
 			{relapses.length > 0 && (
 				<Card>
 					<div className="bt-stack bt-stack--tight">
-						<h3 className="bt-title">{texts.allRelapses}</h3>
+						<div className="bt-headrow">
+							<h3 className="bt-title">{texts.allRelapses}</h3>
+							<PdfButton onClick={() => void download('table')} />
+						</div>
 						<ul className="bt-list">
 							{relapses.map((relapse) => {
-								const expanded = open === relapse.id;
+								const date = i18n.date(relapse.entry.createdAt);
 								if (confirming === relapse.id) {
 									return (
 										<li key={relapse.id} className="bt-confirm">
@@ -500,42 +489,20 @@ function RelapsePage({
 								return (
 									<li key={relapse.id} className="bt-entry">
 										<div className="bt-row bt-row--between">
-											<strong>
-												{i18n.t(texts.analysisOf, { date: i18n.date(relapse.entry.createdAt) })}
-											</strong>
+											<strong>{i18n.t(texts.analysisOf, { date })}</strong>
 											<div className="bt-row">
-												<button
-													type="button"
-													className="bt-linkbtn bt-small"
-													aria-expanded={expanded}
-													onClick={() => setOpen(expanded ? null : relapse.id)}
-												>
-													{expanded ? texts.close : texts.open}
-												</button>
-												<button
-													type="button"
-													className="bt-linkbtn bt-small"
+												<IconButton
+													icon="edit"
+													label={i18n.t(texts.editAnalysisLabel, { date })}
 													onClick={() => startEdit(relapse)}
-												>
-													{texts.edit}
-												</button>
-												<button
-													type="button"
-													className="bt-linkbtn bt-small"
-													onClick={() => void download('relapse', { id: relapse.id })}
-												>
-													{texts.pagePdf}
-												</button>
-												<button
-													type="button"
-													className="bt-linkbtn bt-small"
+												/>
+												<IconButton
+													icon="delete"
+													label={i18n.t(texts.deleteAnalysisLabel, { date })}
 													onClick={() => setConfirming(relapse.id)}
-												>
-													{texts.delete}
-												</button>
+												/>
 											</div>
 										</div>
-										{expanded && <RelapseDetails relapse={relapse} />}
 									</li>
 								);
 							})}
@@ -545,4 +512,9 @@ function RelapsePage({
 			)}
 		</div>
 	);
+}
+
+function PdfButton({ onClick }: { onClick: () => void }) {
+	const texts = useI18n().m.riskSituations;
+	return <IconButton icon="download" label={texts.pdfAll} tooltip={texts.pdfShort} onClick={onClick} />;
 }

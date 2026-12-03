@@ -2003,8 +2003,12 @@ export const de = {
 		notEdited: 'noch nicht bearbeitet',
 		editLabel: 'Bearbeiten: {situation}',
 		deleteLabel: 'Löschen: {situation}',
+		relapsesLabel: 'Rückfälle analysieren: {situation}',
+		pdfAll: 'Alle Risikosituationen und Rückfallanalysen als PDF herunterladen',
+		pdfShort: 'PDF herunterladen',
+		editAnalysisLabel: 'Bearbeiten: Analyse vom {date}',
+		deleteAnalysisLabel: 'Löschen: Analyse vom {date}',
 		add: 'Neue Risikosituation eintragen',
-		tablePdf: 'Tabelle als PDF ausgeben',
 		noStrategy: 'Noch keine Strategie',
 		showMore: 'mehr anzeigen',
 		showLess: 'weniger anzeigen',
@@ -2077,9 +2081,9 @@ export const de = {
 		},
 		previousStrategyOverline: 'Meine zuvor eingetragene Kontrollstrategie:',
 		noPreviousStrategy: 'Noch keine Strategie eingetragen.',
-		newStrategyPlaceholder: {
-			formal: 'Beschreiben Sie möglichst genau Ihre neue Kontrollstrategie',
-			informal: 'Beschreibe möglichst genau deine neue Kontrollstrategie'
+		newStrategyHint: {
+			formal: 'Beschreiben Sie möglichst genau Ihre neue Kontrollstrategie.',
+			informal: 'Beschreibe möglichst genau deine neue Kontrollstrategie.'
 		},
 		missingAnswer: {
 			formal: 'Bitte beantworten Sie mindestens eine der Fragen.',
@@ -2087,12 +2091,8 @@ export const de = {
 		},
 		newAnalysis: 'Weiteren Rückfall analysieren',
 		deleteAnalysisQuestion: 'Diese Rückfallanalyse löschen?',
-		pagePdf: 'Seite als PDF ausgeben',
 		allRelapses: 'Alle Rückfälle',
 		analysisOf: 'Analyse vom {date}',
-		open: 'Öffnen',
-		close: 'Schließen',
-		edit: 'Bearbeiten',
 		answers: {
 			circumstances: 'Umstände und Begleiterscheinungen',
 			feelings: 'Gefühle und Gedanken',
@@ -2114,8 +2114,6 @@ export const de = {
 		hideEarlierRelapses: 'Frühere Rückfälle ausblenden',
 		analysedOn: 'Analysiert am {date}',
 		pdfRelapses: 'Rückfälle: {situation}',
-		analysisGone: 'Diese Analyse ist nicht mehr vorhanden.',
-		deleted: 'Gelöscht',
 		demo: [
 			{
 				situation: 'Freitagabend nach der Arbeit, wenn die Kollegen noch etwas trinken gehen.',

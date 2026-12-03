@@ -39,37 +39,17 @@ const input = (lang: 'de' | 'en', params: Record<string, string> = {}) => ({
 });
 
 describe('Risikosituationen und Kontrollstrategien in other languages', () => {
-	it('writes the table in English', () => {
-		const { writer, text } = createWriter();
-		riskSituations.clientExports?.table?.write(writer, input('en'));
-		expect(text()).toBe(
-			'Risk situation | Rating | Control strategy | Relapse\nParty | very hard | Leave early | As of 20/11/2026'
-		);
-		expect(riskSituations.clientExports?.table?.title(i18n('en'))).toBe(
-			'My risk situations and control strategies'
-		);
-	});
-
-	it('keeps the German table and relapse analysis', () => {
-		const table = createWriter();
-		riskSituations.clientExports?.table?.write(table.writer, input('de'));
-		expect(table.text()).toBe(
-			'Risikosituation | Bewertung | Kontrollstrategie | Rückfall\nParty | sehr schwer | Leave early | Stand 20.11.2026'
-		);
-		const analysis = createWriter();
-		riskSituations.clientExports?.relapse?.write(analysis.writer, input('de', { id: 'r1' }));
-		expect(analysis.text()).toContain('Analyse vom 20.11.2026\nUmstände und Begleiterscheinungen: Birthday');
-		expect(analysis.text()).toContain('Gefühle und Gedanken: Keine Angabe');
-		expect(riskSituations.clientExports?.relapse?.title(i18n('de'))).toBe('Rückfall analysieren');
-	});
-
-	it('writes the relapse analysis and the counsellor export in English', () => {
-		const analysis = createWriter();
-		riskSituations.clientExports?.relapse?.write(analysis.writer, input('en', { id: 'r1' }));
-		expect(analysis.text()).toBe(
+	it('exports all situations with every relapse analysis for the client, as for counsellors', () => {
+		const client = createWriter();
+		riskSituations.clientExports?.table?.write(client.writer, input('en'));
+		expect(client.text()).toBe(
 			[
-				'My risk situation: Party',
-				'Analysis from 20/11/2026',
+				'# Risk situations and control strategies',
+				'Risk situation | Rating | Control strategy | Relapse',
+				'Party | very hard | Leave early | As of 20/11/2026',
+				'',
+				'# Relapses: Party',
+				'## Analysis from 20/11/2026',
 				'Circumstances and surroundings: Birthday',
 				'Feelings and thoughts: No answer',
 				'Main reason: Pressure',
@@ -78,13 +58,25 @@ describe('Risikosituationen und Kontrollstrategien in other languages', () => {
 				'New control strategy: Stay at home'
 			].join('\n')
 		);
-		const gone = createWriter();
-		riskSituations.clientExports?.relapse?.write(gone.writer, input('en', { id: 'gone' }));
-		expect(gone.text()).toBe('This analysis no longer exists.');
+		expect(riskSituations.clientExports?.table?.title(i18n('en'))).toBe(
+			'My risk situations and control strategies'
+		);
 		const counsellor = createWriter();
 		riskSituations.exportPdf(counsellor.writer, input('en'));
-		expect(counsellor.text()).toContain('# Risk situations and control strategies');
-		expect(counsellor.text()).toContain('# Relapses: Party\n## Analysis from 20/11/2026');
+		expect(counsellor.text()).toBe(client.text());
+	});
+
+	it('offers no PDF of a single relapse analysis', () => {
+		expect(Object.keys(riskSituations.clientExports ?? {})).toEqual(['table']);
+	});
+
+	it('keeps the German table', () => {
+		const table = createWriter();
+		riskSituations.clientExports?.table?.write(table.writer, input('de'));
+		expect(table.text()).toContain(
+			'Risikosituation | Bewertung | Kontrollstrategie | Rückfall\nParty | sehr schwer | Leave early | Stand 20.11.2026'
+		);
+		expect(table.text()).toContain('## Analyse vom 20.11.2026\nUmstände und Begleiterscheinungen: Birthday');
 	});
 
 	it('seeds the demo in the counsellor’s language', () => {

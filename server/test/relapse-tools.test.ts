@@ -75,7 +75,7 @@ describe('Risikosituationen und Kontrollstrategien', () => {
 		expect(relapsesOf(entries, 'other')).toEqual([]);
 	});
 
-	it('renders the table and one relapse analysis for the client', async () => {
+	it('renders the table with the relapse analyses for the client', async () => {
 		const situation = entry('situation', { situation: 'Feier', difficulty: 'hard', strategy: 'Gehen' });
 		const relapse = entry('relapse', {
 			situationId: situation.id,
@@ -93,14 +93,10 @@ describe('Risikosituationen und Kontrollstrategien', () => {
 			counsellors: [],
 			i18n: i18n('de')
 		};
-		for (const [name, params] of [
-			['table', {}],
-			['relapse', { id: relapse.id }],
-			['relapse', { id: 'gone' }]
-		] as const) {
-			const format = riskSituations.clientExports?.[name];
-			expect(await pdfText((pdf) => format?.write(pdf, { ...input, params }))).toEqual(Buffer.from('%PDF-'));
-		}
+		const format = riskSituations.clientExports?.table;
+		expect(await pdfText((pdf) => format?.write(pdf, { ...input, params: {} }))).toEqual(
+			Buffer.from('%PDF-')
+		);
 	});
 });
 

@@ -39,6 +39,11 @@ describe('Risikosituationen und Kontrollstrategien', () => {
 		expect(await screen.findByText('Anleitung ausblenden')).toBeTruthy();
 		expect(screen.getByText(/Geh Schritt-für-Schritt folgendermaßen vor/)).toBeTruthy();
 		fireEvent.click(screen.getByText('Neue Risikosituation eintragen'));
+		const field = screen.getByLabelText('Risikosituation') as HTMLTextAreaElement;
+		expect(field.value).toBe('');
+		expect(document.getElementById(field.getAttribute('aria-describedby')!)?.textContent).toMatch(
+			/^Beschreibe eine typische Situation/
+		);
 		fireEvent.click(screen.getByText('Speichern'));
 		expect(screen.getByRole('alert').textContent).toBe('Bitte beschreibe die Risikosituation.');
 		fireEvent.change(screen.getByLabelText('Risikosituation'), { target: { value: 'Feier' } });
@@ -73,8 +78,11 @@ describe('Risikosituationen und Kontrollstrategien', () => {
 			}
 		});
 		renderWith(host, page());
-		fireEvent.click(await screen.findByText('Rückfall analysieren'));
+		fireEvent.click(await screen.findByRole('button', { name: 'Rückfälle analysieren: Feier' }));
 		expect(screen.getByText('Bewältigungsstrategien verfeinern')).toBeTruthy();
+		expect(screen.getByLabelText(/^5\. Wie könnten Sie/).getAttribute('aria-describedby')).toBe(
+			'relapse-newStrategy-hint'
+		);
 		fireEvent.click(screen.getByText('Speichern'));
 		expect(screen.getByRole('alert').textContent).toBe('Bitte beantworten Sie mindestens eine der Fragen.');
 		fireEvent.change(screen.getByLabelText(/^1\. Welche Umstände/), { target: { value: 'Geburtstag' } });
@@ -96,8 +104,41 @@ describe('Risikosituationen und Kontrollstrategien', () => {
 		});
 		expect(await screen.findByText('Alle Rückfälle')).toBeTruthy();
 		expect(screen.queryByLabelText(/^1\. Welche Umstände/)).toBeNull();
-		expect(screen.getByText('Geburtstag')).toBeTruthy();
+		const listed = screen.getByText(/^Analyse vom /).closest('li') as HTMLElement;
+		expect(
+			within(listed)
+				.getAllByRole('button')
+				.map((button) => button.getAttribute('aria-label'))
+		).toEqual([
+			expect.stringMatching(/^Bearbeiten: Analyse vom /),
+			expect.stringMatching(/^Löschen: Analyse vom /)
+		]);
+		expect(screen.queryByText(/als PDF ausgeben/)).toBeNull();
 		expect(screen.getByText('Weiteren Rückfall analysieren')).toBeTruthy();
+	});
+
+	it('offers the actions as icons and one PDF of all situations with their analyses', async () => {
+		const { host, calls } = fakeHost({
+			'GET /me/tools/risk-situations': () => tool([situation('Feier')]),
+			'GET /me/tools/risk-situations/export/table': () => new Blob(['%PDF-'])
+		});
+		renderWith(host, page());
+		const row = (await screen.findByText('Feier')).closest('li') as HTMLElement;
+		expect(
+			within(row)
+				.getAllByRole('button')
+				.map((button) => button.getAttribute('aria-label'))
+		).toEqual(['Rückfälle analysieren: Feier', 'Bearbeiten: Feier', 'Löschen: Feier']);
+		expect(within(row).getByRole('button', { name: 'Bearbeiten: Feier' }).textContent).toBe('Bearbeiten');
+		expect(screen.queryByText('Tabelle als PDF ausgeben')).toBeNull();
+		const pdf = screen.getByRole('button', {
+			name: 'Alle Risikosituationen und Rückfallanalysen als PDF herunterladen'
+		});
+		expect(pdf.textContent).toBe('PDF herunterladen');
+		fireEvent.click(pdf);
+		await waitFor(() =>
+			expect(calls.some((call) => call.path.startsWith('/me/tools/risk-situations/export/table'))).toBe(true)
+		);
 	});
 
 	it('deletes an analysis after asking', async () => {
@@ -116,14 +157,15 @@ describe('Risikosituationen und Kontrollstrategien', () => {
 			[`DELETE /me/tools/risk-situations/entries/${analysis.id}`]: () => undefined
 		});
 		renderWith(host, page());
-		fireEvent.click(await screen.findByText('Rückfall analysieren'));
+		fireEvent.click(await screen.findByRole('button', { name: 'Rückfälle analysieren: Feier' }));
 		expect(screen.queryByLabelText(/^1\. Welche Umstände/)).toBeNull();
-		fireEvent.click(screen.getByText('Löschen'));
+		const remove = () => screen.getByRole('button', { name: /^Löschen: Analyse vom / });
+		fireEvent.click(remove());
 		expect(screen.getByText('Diese Rückfallanalyse löschen?')).toBeTruthy();
 		fireEvent.click(screen.getByText('Abbrechen'));
 		expect(calls.some((c) => c.method === 'DELETE')).toBe(false);
-		fireEvent.click(screen.getByText('Löschen'));
-		fireEvent.click(screen.getByText('Löschen'));
+		fireEvent.click(remove());
+		fireEvent.click(screen.getByRole('button', { name: 'Löschen' }));
 		await waitFor(() => expect(screen.queryByText('Alle Rückfälle')).toBeNull());
 		expect(calls.filter((c) => c.method === 'DELETE').map((c) => c.path)).toEqual([
 			`/me/tools/risk-situations/entries/${analysis.id}`
@@ -175,7 +217,7 @@ describe('Risikosituationen und Kontrollstrategien', () => {
 		expect(screen.getByText('Enter risk situations').closest('li')?.textContent).toBe(
 			'Enter risk situations in which you have used substances or shown the problematic behaviour so far.'
 		);
-		fireEvent.click(screen.getByText('Analyse a relapse'));
+		fireEvent.click(screen.getByRole('button', { name: 'Analyse relapses: Party' }));
 		expect(screen.getByText('Improve your coping strategies')).toBeTruthy();
 		expect(screen.getByLabelText(/^5\. How could you master the situation/)).toBeTruthy();
 		fireEvent.click(screen.getByText('Save'));

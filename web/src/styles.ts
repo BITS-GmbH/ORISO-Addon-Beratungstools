@@ -32,6 +32,8 @@ export const CSS = `
 .bt-stack--tight { gap: 8px; }
 .bt-row { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: center; }
 .bt-row--between { justify-content: space-between; }
+.bt-headrow { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+.bt-headrow > :first-child { min-width: 0; }
 .bt-muted { color: var(--bt-muted); }
 .bt-small { font-size: 13px; }
 .bt-overline { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bt-muted); }
@@ -242,16 +244,14 @@ export const CSS = `
 	.bt-risk--kit .bt-risk__cell:empty { display: flex; }
 }
 .bt-level { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; white-space: nowrap; }
-.bt-level__bars { display: inline-flex; gap: 2px; align-items: flex-end; }
-.bt-level__bars span { width: 4px; border-radius: 2px; background: var(--bt-outline-soft); }
-.bt-level__bars span:nth-child(1) { height: 6px; }
-.bt-level__bars span:nth-child(2) { height: 9px; }
-.bt-level__bars span:nth-child(3) { height: 12px; }
-.bt-level__bars span:nth-child(4) { height: 15px; }
-.bt-level--1 .is-on { background: #2e7d32; }
-.bt-level--2 .is-on { background: #c48a00; }
-.bt-level--3 .is-on { background: #c25e22; }
-.bt-level--4 .is-on { background: var(--bt-error); }
+.bt-level__gauge { width: 36px; height: 22px; flex: none; overflow: visible; }
+.bt-level__segment { fill: none; stroke: var(--bt-outline-soft); stroke-width: 4; }
+.bt-level__segment--1.is-on { stroke: #2e7d32; }
+.bt-level__segment--2.is-on { stroke: #c48a00; }
+.bt-level__segment--3.is-on { stroke: #c25e22; }
+.bt-level__segment--4.is-on { stroke: var(--bt-error); }
+.bt-level__needle { stroke: var(--bt-text); stroke-width: 2; stroke-linecap: round; }
+.bt-level__hub { fill: var(--bt-text); }
 /* Diaries and Aktiv sein */
 .bt-timefield { position: relative; min-width: 0; }
 .bt-timefield input { box-sizing: border-box; display: block; width: 100%; height: 56px; padding: 16px; border: 0; border-radius: 4px; background: var(--bt-surface); color: var(--bt-text); font: inherit; font-size: 16px; line-height: 24px; letter-spacing: .5px; }

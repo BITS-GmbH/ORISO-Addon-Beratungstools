@@ -49,7 +49,8 @@ export type IconName = keyof typeof ICONS;
 
 /**
  * A round button showing only an icon. `label` is the accessible name; the tooltip shown on hover
- * and keyboard focus is `tooltip`, else the part of `label` before a colon ("Bearbeiten: Text").
+ * and keyboard focus is `tooltip`, else the part of `label` before a colon ("Bearbeiten: Text";
+ * Tigrinya uses `፦`).
  */
 export const IconButton = ({
 	icon,
@@ -73,7 +74,7 @@ export const IconButton = ({
 	>
 		<Icon name={icon} />
 		<span className="bt-tip" aria-hidden="true">
-			{tooltip ?? label.split(':')[0]}
+			{tooltip ?? label.split(/\s*[:፦]/)[0]}
 		</span>
 	</button>
 );
