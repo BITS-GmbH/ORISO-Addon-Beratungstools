@@ -30,7 +30,7 @@ import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import { BackButton, Icon, IconButton } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
-import { SectionPreview } from './parts.tsx';
+import { EntryTextarea, SectionPreview } from './parts.tsx';
 
 type Screen = 'overview' | SectionId | 'trusted' | 'agency' | 'self-help';
 
@@ -259,14 +259,13 @@ function ListEditor({
 						<h4 className="bt-title">{section.fieldLabel}</h4>
 						<ul className="bt-list">
 							{rows.map((row, index) => (
-								<li key={row.key} className="bt-kit-row">
+								<li key={row.key} className="bt-kit-row bt-kit-row--plain">
 									<div className="bt-kit-row__fields">
-										<Textarea
+										<EntryTextarea
 											id={`kit-${kind}-${row.key}`}
 											label={entryLabel(index)}
 											value={row.text}
 											maxLength={MAX_TEXT_LENGTH}
-											minRows={2}
 											onChange={(text) => change(row.key, { text })}
 										/>
 										{withImportance && (

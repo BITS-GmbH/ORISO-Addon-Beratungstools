@@ -79,6 +79,17 @@ describe('Notfallkoffer', () => {
 		expect(await screen.findByText('Endlich wieder frei sein')).toBeTruthy();
 	});
 
+	it('starts a new entry with an empty field and no numbered label inside it', async () => {
+		const { host } = fakeHost({ 'GET /me/tools/emergency-kit': () => tool([]) });
+		renderWith(host, page());
+		fireEvent.click(await screen.findByText('Meine Strategien für den Alltag'));
+		const field = screen.getByLabelText('Eintrag 1') as HTMLTextAreaElement;
+		expect(field.value).toBe('');
+		expect(screen.queryByText('Eintrag 1')).toBeNull();
+		fireEvent.click(screen.getByText('+ Neuer Eintrag'));
+		expect((screen.getByLabelText('Eintrag 2') as HTMLTextAreaElement).value).toBe('');
+	});
+
 	it('offers topic examples for critical situations', async () => {
 		const { host } = fakeHost({ 'GET /me/tools/emergency-kit': () => tool([]) });
 		renderWith(host, page());

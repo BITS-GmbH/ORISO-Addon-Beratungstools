@@ -82,3 +82,33 @@ export function SectionPreview({
 		</span>
 	);
 }
+
+/**
+ * A text field without a visible label: the host's floating label would sit inside the empty
+ * field and read like prefilled text ("Eintrag 1"); the section heading names the list instead.
+ */
+export function EntryTextarea({
+	id,
+	label,
+	value,
+	maxLength,
+	onChange
+}: {
+	id: string;
+	label: string;
+	value: string;
+	maxLength: number;
+	onChange: (value: string) => void;
+}) {
+	return (
+		<textarea
+			id={id}
+			className="bt-field"
+			aria-label={label}
+			rows={2}
+			value={value}
+			maxLength={maxLength}
+			onChange={(event) => onChange(event.target.value)}
+		/>
+	);
+}
