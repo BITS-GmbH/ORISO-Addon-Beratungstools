@@ -1,21 +1,26 @@
 import { Card } from '@oriso/web-kit';
 import { useState } from 'react';
 import type { Entry } from '../../../../shared/api.ts';
-import { CATEGORIES, HALVES, ratingLabel } from '../../../../shared/tools/balance.ts';
+import { CATEGORIES, ratingLabel } from '../../../../shared/tools/balance.ts';
 import { useI18n } from '../../host.ts';
 import { Pill } from '../../ui.tsx';
 import type { CounsellorViewProps } from '../types.ts';
-import { argumentsOf, conclusionOf, ScaleCard, SideBadge, Stars, type Item } from './parts.tsx';
+import { AreaCaption, argumentsOf, conclusionOf, ResultCard, Stars, type Item } from './parts.tsx';
 
-/** Read only: scale, conclusion and the four lists as cards with relevance and "Öffnen" (section 2.4). */
+/** Read only: the result with the arguments grouped by CONTRA and PRO, then the conclusion (section 2.4). */
 export function BalanceCounsellor({ entries, options, isNew }: CounsellorViewProps) {
-	const { m, t } = useI18n();
+	const { m } = useI18n();
 	const texts = m.balance;
 	const items = argumentsOf(entries);
 	const conclusion = conclusionOf(entries);
 	return (
 		<div className="bt-stack">
-			<ScaleCard items={items} poles={options.poles} hint={texts.counsellor.noArguments} />
+			<ResultCard
+				items={items}
+				poles={options.poles}
+				hint={texts.counsellor.noArguments}
+				renderItems={(list) => <EntryCards items={list} isNew={isNew} />}
+			/>
 			<Card>
 				<div className="bt-stack bt-stack--tight">
 					<div className="bt-row bt-row--between">
@@ -29,24 +34,6 @@ export function BalanceCounsellor({ entries, options, isNew }: CounsellorViewPro
 					)}
 				</div>
 			</Card>
-			{(['change', 'keep'] as const).map((half) => (
-				<Card key={half}>
-					<div className="bt-stack bt-stack--tight">
-						<h3 className="bt-title">{texts.halves[half]}</h3>
-						<div className="bt-columns">
-							{HALVES[half].map((category) => (
-								<div key={category} className="bt-column">
-									<div className="bt-row bt-row--between">
-										<strong>{t(texts.categoryInHalf, { title: texts.categories[category].title })}</strong>
-										<SideBadge category={category} />
-									</div>
-									<EntryCards items={items.filter((item) => item.category === category)} isNew={isNew} />
-								</div>
-							))}
-						</div>
-					</div>
-				</Card>
-			))}
 		</div>
 	);
 }
@@ -68,7 +55,10 @@ function EntryCards({ items, isNew }: { items: Item[]; isNew: (entry: Entry) => 
 				return (
 					<li key={item.id} className={`bt-entry${fresh ? ' bt-entry--new' : ''}`}>
 						<div className="bt-row bt-row--between" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }}>
-							<span className={`bt-item__text${expanded ? '' : ' bt-clamp'}`}>{item.text}</span>
+							<span className="bt-item__text bt-item__body">
+								<span className={expanded ? undefined : 'bt-clamp'}>{item.text}</span>
+								<AreaCaption category={item.category} />
+							</span>
 							{fresh && <Pill tone="new">{texts.new}</Pill>}
 						</div>
 						<div className="bt-row bt-row--between">

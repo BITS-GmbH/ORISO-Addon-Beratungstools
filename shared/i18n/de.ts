@@ -1298,11 +1298,30 @@ export const de = {
 			formal: 'Wie wichtig ist dieser Aspekt für Sie?',
 			informal: 'Wie wichtig ist dieser Aspekt für dich?'
 		},
-		halves: {
-			change: 'Wenn ich mein Ziel erreiche / mein Verhalten ändere, habe ich folgende …',
-			keep: 'Wenn ich mein Verhalten nicht ändere / mein Ziel nicht erreiche, habe ich folgende …'
+		areas: {
+			change: 'Wenn ich mein Verhalten ändere …',
+			keep: 'Wenn ich mein Verhalten nicht ändere …'
 		},
-		categoryInHalf: '… {title}',
+		areaTitles: {
+			A: 'Dafür spricht …',
+			B: 'Dagegen spricht …',
+			C: 'Dafür spricht …',
+			D: 'Dagegen spricht …'
+		},
+		areaHints: {
+			A: 'Was wird besser? Was gewinne ich?',
+			B: 'Was wird schwieriger? Worauf verzichte ich?',
+			C: 'Was bleibt angenehm? Was behalte ich?',
+			D: 'Was bleibt schwierig? Was könnte sich verschlimmern?'
+		},
+		hintLabel: 'Hinweis: {area}',
+		editArea: 'Bearbeiten: {area}',
+		addArea: 'Hinzufügen: {area}',
+		entryCount: { one: '{count} Eintrag', other: '{count} Einträge' },
+		groups: {
+			contra: 'Was spricht gegen eine Veränderung?',
+			pro: 'Was spricht für eine Veränderung?'
+		},
 		categoryWithSide: '{category} ({side})',
 		categories: {
 			A: {
@@ -1417,6 +1436,7 @@ export const de = {
 		valueWithTendency: '{value}, {tendency}',
 		miniInactive: 'Waage noch inaktiv',
 		conclusionTitle: 'Mein Fazit',
+		conclusionQuestion: 'Was bedeutet das Ergebnis für mich?',
 		conclusionPrompt: {
 			formal:
 				'Welches Bild ergibt sich für Sie, nachdem Sie alle Argumente gesammelt haben? Welche Schlussfolgerungen ziehen Sie für sich zum momentanen Zeitpunkt?',
@@ -1424,8 +1444,6 @@ export const de = {
 				'Welches Bild ergibt sich für dich, nachdem du alle Argumente gesammelt hast? Welche Schlussfolgerungen ziehst du für dich zum momentanen Zeitpunkt?'
 		},
 		saveConclusion: 'Fazit speichern',
-		edit: 'Bearbeiten',
-		add: 'Hinzufügen',
 		noEntriesYet: 'Noch keine Einträge.',
 		backToOverview: 'Zur Übersicht der Motivationswaage',
 		argumentType: 'Art des Arguments',
@@ -1442,7 +1460,7 @@ export const de = {
 		delete: 'Löschen',
 		editItem: 'Bearbeiten: {text}',
 		deleteItem: 'Löschen: {text}',
-		finish: 'Beenden',
+		finish: 'Zur Übersicht',
 		counsellor: {
 			noArguments: 'Noch keine Argumente eingetragen.',
 			conclusion: 'Fazit',

@@ -29,6 +29,10 @@ export const conclusionSchema = z.object({ text: z.string().trim().min(1).max(MA
 const PRO_COLOR = '#225e65';
 const CONTRA_COLOR = '#c25e22';
 
+const CONTRA_FIRST = [...CATEGORY_IDS].sort(
+	(a, b) => Number(CATEGORIES[a].side === 'pro') - Number(CATEGORIES[b].side === 'pro')
+);
+
 const withSide = (label: string, side: string) => (label.includes(side) ? label : `${label} (${side})`);
 
 export const balance: ServerTool = {
@@ -66,27 +70,25 @@ export const balance: ServerTool = {
 		pdf.drawing(64, (doc, { x, y, width }) => {
 			const barY = y + 22;
 			const gradient = doc.linearGradient(x, 0, x + width, 0);
-			gradient.stop(0, PRO_COLOR).stop(0.5, '#e7eaec').stop(1, CONTRA_COLOR);
+			gradient.stop(0, CONTRA_COLOR).stop(0.5, '#e7eaec').stop(1, PRO_COLOR);
 			doc.roundedRect(x, barY, width, 8, 4).fill(gradient);
 			doc
 				.font('bold')
 				.fontSize(9)
-				.fillColor(PRO_COLOR)
-				.text(withSide(poles.pro, texts.sides.pro), x, y, { width: width / 2 });
-			doc.fillColor(CONTRA_COLOR).text(withSide(poles.contra, texts.sides.contra), x + width / 2, y, {
+				.fillColor(CONTRA_COLOR)
+				.text(withSide(poles.contra, texts.sides.contra), x, y, { width: width / 2 });
+			doc.fillColor(PRO_COLOR).text(withSide(poles.pro, texts.sides.pro), x + width / 2, y, {
 				width: width / 2,
 				align: 'right'
 			});
 			doc.font('regular').fontSize(8).fillColor('#545f63');
-			doc.text('+10', x, barY + 14, { width: 40 });
+			doc.text('−10', x, barY + 14, { width: 40 });
 			doc.text('0', x + width / 2 - 20, barY + 14, { width: 40, align: 'center' });
-			doc.text('−10', x + width - 40, barY + 14, { width: 40, align: 'right' });
+			doc.text('+10', x + width - 40, barY + 14, { width: 40, align: 'right' });
 			if (result.value !== null) {
-				const markerX = x + ((10 - result.value) / 20) * width;
-				doc
-					.circle(markerX, barY + 4, 8)
-					.lineWidth(3)
-					.fillAndStroke('#ffffff', '#1a1c1e');
+				const markerX = x + ((result.value + 10) / 20) * width;
+				doc.rect(markerX - 1.5, barY - 6, 3, 20).fill('#1a1c1e');
+				doc.polygon([markerX - 5, barY - 12], [markerX + 5, barY - 12], [markerX, barY - 6]).fill('#1a1c1e');
 			}
 		});
 		pdf.paragraph(
@@ -104,7 +106,7 @@ export const balance: ServerTool = {
 		pdf.paragraph(conclusion?.text ?? texts.pdf.noConclusion, { muted: !conclusion });
 
 		pdf.heading(texts.pdf.arguments);
-		for (const category of CATEGORY_IDS) {
+		for (const category of CONTRA_FIRST) {
 			pdf.subheading(
 				t(texts.categoryWithSide, {
 					category: texts.categories[category].long,

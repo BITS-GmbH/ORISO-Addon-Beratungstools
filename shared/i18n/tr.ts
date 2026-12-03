@@ -820,11 +820,30 @@ export const tr: Catalogue = {
 		notImportant: 'önemli değil',
 		ratingOption: '{label} ({stars})',
 		ratingQuestion: 'Bu konu sizin için ne kadar önemli?',
-		halves: {
-			change: 'Hedefime ulaşırsam / davranışımı değiştirirsem, bunun şu …',
-			keep: 'Davranışımı değiştirmezsem / hedefime ulaşamazsam, bunun şu …'
+		areas: {
+			change: 'Davranışımı değiştirirsem …',
+			keep: 'Davranışımı değiştirmezsem …'
 		},
-		categoryInHalf: '… {title}',
+		areaTitles: {
+			A: 'Lehine olanlar …',
+			B: 'Aleyhine olanlar …',
+			C: 'Lehine olanlar …',
+			D: 'Aleyhine olanlar …'
+		},
+		areaHints: {
+			A: 'Ne daha iyi olur? Ne kazanırım?',
+			B: 'Ne daha zor olur? Neyden vazgeçerim?',
+			C: 'Ne hoş kalmaya devam eder? Neyi korurum?',
+			D: 'Ne zor kalmaya devam eder? Ne daha da kötüleşebilir?'
+		},
+		hintLabel: 'İpucu: {area}',
+		editArea: 'Düzenle: {area}',
+		addArea: 'Ekle: {area}',
+		entryCount: { one: '{count} kayıt', other: '{count} kayıt' },
+		groups: {
+			contra: 'Bir değişikliğe karşı ne var?',
+			pro: 'Bir değişiklikten yana ne var?'
+		},
 		categoryWithSide: '{category} ({side})',
 		categories: {
 			A: {
@@ -914,11 +933,10 @@ export const tr: Catalogue = {
 		valueWithTendency: '{value}, {tendency}',
 		miniInactive: 'Terazi henüz etkin değil',
 		conclusionTitle: 'Vardığım sonuç',
+		conclusionQuestion: 'Bu sonuç benim için ne anlama geliyor?',
 		conclusionPrompt:
 			'Tüm gerekçeleri topladıktan sonra nasıl bir tablo ortaya çıkıyor? Şu an için kendiniz adına hangi sonuçları çıkarıyorsunuz?',
 		saveConclusion: 'Sonucu kaydet',
-		edit: 'Düzenle',
-		add: 'Ekle',
 		noEntriesYet: 'Henüz kayıt yok.',
 		backToOverview: 'Motivasyon terazisine genel bakışa dön',
 		argumentType: 'Gerekçe türü',
@@ -932,7 +950,7 @@ export const tr: Catalogue = {
 		delete: 'Sil',
 		editItem: 'Düzenle: {text}',
 		deleteItem: 'Sil: {text}',
-		finish: 'Bitir',
+		finish: 'Genel bakışa',
 		counsellor: {
 			noArguments: 'Henüz gerekçe girilmedi.',
 			conclusion: 'Sonuç',

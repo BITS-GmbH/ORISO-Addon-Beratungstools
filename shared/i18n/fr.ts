@@ -834,11 +834,30 @@ export const fr: Catalogue = {
 		notImportant: 'pas important',
 		ratingOption: '{label} ({stars})',
 		ratingQuestion: 'Quelle importance cet aspect a-t-il pour vous ?',
-		halves: {
-			change: 'Si j’atteins mon objectif / si je change mon comportement, j’aurai les …',
-			keep: 'Si je ne change pas mon comportement / si je n’atteins pas mon objectif, j’aurai les …'
+		areas: {
+			change: 'Si je change mon comportement …',
+			keep: 'Si je ne change pas mon comportement …'
 		},
-		categoryInHalf: '… {title}',
+		areaTitles: {
+			A: 'Ce qui plaide pour …',
+			B: 'Ce qui plaide contre …',
+			C: 'Ce qui plaide pour …',
+			D: 'Ce qui plaide contre …'
+		},
+		areaHints: {
+			A: 'Qu’est-ce qui va s’améliorer ? Qu’est-ce que je gagne ?',
+			B: 'Qu’est-ce qui va devenir plus difficile ? À quoi est-ce que je renonce ?',
+			C: 'Qu’est-ce qui reste agréable ? Qu’est-ce que je garde ?',
+			D: 'Qu’est-ce qui reste difficile ? Qu’est-ce qui pourrait empirer ?'
+		},
+		hintLabel: 'Remarque : {area}',
+		editArea: 'Modifier : {area}',
+		addArea: 'Ajouter : {area}',
+		entryCount: { one: '{count} entrée', other: '{count} entrées' },
+		groups: {
+			contra: 'Qu’est-ce qui plaide contre un changement ?',
+			pro: 'Qu’est-ce qui plaide pour un changement ?'
+		},
 		categoryWithSide: '{category} ({side})',
 		categories: {
 			A: {
@@ -929,11 +948,10 @@ export const fr: Catalogue = {
 		valueWithTendency: '{value}, {tendency}',
 		miniInactive: 'Balance pas encore active',
 		conclusionTitle: 'Mon bilan',
+		conclusionQuestion: 'Que signifie ce résultat pour moi ?',
 		conclusionPrompt:
 			'Quelle image se dégage pour vous, maintenant que vous avez rassemblé tous les arguments ? Quelles conclusions en tirez-vous pour vous-même à ce stade ?',
 		saveConclusion: 'Enregistrer le bilan',
-		edit: 'Modifier',
-		add: 'Ajouter',
 		noEntriesYet: 'Pas encore d’entrées.',
 		backToOverview: 'Retour à la vue d’ensemble de la balance décisionnelle',
 		argumentType: 'Type d’argument',
@@ -947,7 +965,7 @@ export const fr: Catalogue = {
 		delete: 'Supprimer',
 		editItem: 'Modifier : {text}',
 		deleteItem: 'Supprimer : {text}',
-		finish: 'Terminer',
+		finish: 'Vers la vue d’ensemble',
 		counsellor: {
 			noArguments: 'Aucun argument saisi pour le moment.',
 			conclusion: 'Bilan',

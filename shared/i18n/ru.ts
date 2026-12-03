@@ -843,11 +843,35 @@ export const ru: Catalogue = {
 		notImportant: 'не важно',
 		ratingOption: '{label} ({stars})',
 		ratingQuestion: 'Насколько это для Вас важно?',
-		halves: {
-			change: 'Если я достигну своей цели / изменю своё поведение, у меня будут следующие …',
-			keep: 'Если я не изменю своё поведение / не достигну своей цели, у меня будут следующие …'
+		areas: {
+			change: 'Если я изменю своё поведение …',
+			keep: 'Если я не изменю своё поведение …'
 		},
-		categoryInHalf: '… {title}',
+		areaTitles: {
+			A: 'За это говорит …',
+			B: 'Против этого говорит …',
+			C: 'За это говорит …',
+			D: 'Против этого говорит …'
+		},
+		areaHints: {
+			A: 'Что станет лучше? Что я приобрету?',
+			B: 'Что станет труднее? От чего я откажусь?',
+			C: 'Что останется приятным? Что я сохраню?',
+			D: 'Что останется трудным? Что может ухудшиться?'
+		},
+		hintLabel: 'Подсказка: {area}',
+		editArea: 'Изменить: {area}',
+		addArea: 'Добавить: {area}',
+		entryCount: {
+			one: '{count} запись',
+			few: '{count} записи',
+			many: '{count} записей',
+			other: '{count} записи'
+		},
+		groups: {
+			contra: 'Что говорит против изменений?',
+			pro: 'Что говорит в пользу изменений?'
+		},
 		categoryWithSide: '{category} ({side})',
 		categories: {
 			A: {
@@ -942,11 +966,10 @@ export const ru: Catalogue = {
 		valueWithTendency: '{value}, {tendency}',
 		miniInactive: 'Весы пока не активны',
 		conclusionTitle: 'Мой вывод',
+		conclusionQuestion: 'Что этот результат значит для меня?',
 		conclusionPrompt:
 			'Какая картина складывается у Вас после того, как Вы собрали все аргументы? Какие выводы Вы делаете для себя на данный момент?',
 		saveConclusion: 'Сохранить вывод',
-		edit: 'Изменить',
-		add: 'Добавить',
 		noEntriesYet: 'Записей пока нет.',
 		backToOverview: 'Назад к обзору весов мотивации',
 		argumentType: 'Вид аргумента',
@@ -960,7 +983,7 @@ export const ru: Catalogue = {
 		delete: 'Удалить',
 		editItem: 'Изменить: {text}',
 		deleteItem: 'Удалить: {text}',
-		finish: 'Завершить',
+		finish: 'К обзору',
 		counsellor: {
 			noArguments: 'Аргументы пока не внесены.',
 			conclusion: 'Вывод',

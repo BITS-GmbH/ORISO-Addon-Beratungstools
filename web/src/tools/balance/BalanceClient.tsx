@@ -14,14 +14,14 @@ import {
 } from '../../../../shared/tools/balance.ts';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
-import { BackButton } from '../../ui.tsx';
+import { BackButton, IconButton, SaveStatus, type SaveState } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
 import {
+	AreaCaption,
 	argumentsOf,
 	conclusionOf,
-	IconButton,
 	MiniResult,
-	ScaleCard,
+	ResultCard,
 	SideBadge,
 	Stars,
 	type Item
@@ -29,7 +29,7 @@ import {
 
 /** The Motivationswaage as the client uses it (section 2.4): overview with scale, conclusion and lists, and the editor. */
 export function BalanceClient({ tool, entries, store }: ClientViewProps) {
-	const { m, t } = useI18n();
+	const { m } = useI18n();
 	const texts = m.balance;
 	const [editing, setEditing] = useState<{ half: Half; category: CategoryId } | null>(null);
 	const items = argumentsOf(entries);
@@ -50,57 +50,96 @@ export function BalanceClient({ tool, entries, store }: ClientViewProps) {
 	return (
 		<div className="bt-stack">
 			<ToolIntro />
-			<ScaleCard items={items} poles={tool.options.poles} hint={texts.workOnExerciseFirst} />
+			<ResultCard
+				items={items}
+				poles={tool.options.poles}
+				hint={texts.workOnExerciseFirst}
+				renderItems={(list) => (
+					<ul className="bt-list">
+						{list.map((item) => (
+							<li key={item.id} className="bt-item">
+								<span className="bt-item__text bt-item__body">
+									{item.text}
+									<AreaCaption category={item.category} />
+								</span>
+								<Stars rating={item.rating} />
+							</li>
+						))}
+					</ul>
+				)}
+			/>
 			<Conclusion
 				value={(conclusion?.data as { text: string } | undefined)?.text ?? ''}
 				hasArguments={items.length > 0}
 				onSave={(text) =>
 					text
-						? store.putKeyed(CONCLUSION_KIND, CONCLUSION_KEY, { text })
+						? store.putKeyed(CONCLUSION_KIND, CONCLUSION_KEY, { text }).then(Boolean)
 						: store.removeKeyed(CONCLUSION_KIND, CONCLUSION_KEY)
 				}
 			/>
 			{(['change', 'keep'] as const).map((half) => (
 				<Card key={half}>
 					<div className="bt-stack bt-stack--tight">
-						<h3 className="bt-title">{texts.halves[half]}</h3>
+						<h3 className="bt-title">{texts.areas[half]}</h3>
 						<div className="bt-columns">
-							{HALVES[half].map((category) => {
-								const list = items.filter((item) => item.category === category);
-								return (
-									<div key={category} className="bt-column">
-										<div className="bt-row bt-row--between">
-											<strong>{t(texts.categoryInHalf, { title: texts.categories[category].title })}</strong>
-											<SideBadge category={category} />
-										</div>
-										{list.length === 0 ? (
-											<p className="bt-muted bt-small">{texts.noEntriesYet}</p>
-										) : (
-											<ul className="bt-list">
-												{list.map((item) => (
-													<li key={item.id} className="bt-item">
-														<span className="bt-item__text">{item.text}</span>
-														<Stars rating={item.rating} />
-													</li>
-												))}
-											</ul>
-										)}
-										<div>
-											<button
-												type="button"
-												className="bt-linkbtn"
-												onClick={() => setEditing({ half, category })}
-											>
-												{list.length ? texts.edit : texts.add}
-											</button>
-										</div>
-									</div>
-								);
-							})}
+							{HALVES[half].map((category) => (
+								<Area
+									key={category}
+									half={half}
+									category={category}
+									count={items.filter((item) => item.category === category).length}
+									onEdit={() => setEditing({ half, category })}
+								/>
+							))}
 						</div>
 					</div>
 				</Card>
 			))}
+		</div>
+	);
+}
+
+function Area({
+	half,
+	category,
+	count,
+	onEdit
+}: {
+	half: Half;
+	category: CategoryId;
+	count: number;
+	onEdit: () => void;
+}) {
+	const { m, t } = useI18n();
+	const texts = m.balance;
+	const [showHint, setShowHint] = useState(false);
+	const title = texts.areaTitles[category];
+	const area = `${texts.areas[half]} ${title}`;
+	return (
+		<div className="bt-column">
+			<div className="bt-row bt-row--between" style={{ flexWrap: 'nowrap' }}>
+				<span className="bt-row" style={{ gap: 2, flexWrap: 'nowrap' }}>
+					<strong>{title}</strong>
+					<IconButton
+						icon="info"
+						label={t(texts.hintLabel, { area })}
+						aria-expanded={showHint}
+						onClick={() => setShowHint(!showHint)}
+					/>
+				</span>
+				<SideBadge category={category} />
+			</div>
+			{showHint && <p className="bt-small bt-hint">{texts.areaHints[category]}</p>}
+			<div className="bt-row bt-row--between" style={{ flexWrap: 'nowrap' }}>
+				<span className="bt-small bt-muted">
+					{count ? t(texts.entryCount, { count }) : texts.noEntriesYet}
+				</span>
+				<IconButton
+					icon={count ? 'edit' : 'add'}
+					label={t(count ? texts.editArea : texts.addArea, { area })}
+					onClick={onEdit}
+				/>
+			</div>
 		</div>
 	);
 }
@@ -112,54 +151,52 @@ function Conclusion({
 }: {
 	value: string;
 	hasArguments: boolean;
-	onSave: (text: string) => void;
+	onSave: (text: string) => Promise<boolean>;
 }) {
 	const { m } = useI18n();
 	const texts = m.balance;
 	const [draft, setDraft] = useState<string | null>(null);
-	const prompt = texts.conclusionPrompt;
+	const [state, setState] = useState<SaveState>('idle');
+	const text = draft ?? value;
+	const save = async () => {
+		setState('saving');
+		const saved = await onSave(text.trim());
+		setState(saved ? 'saved' : 'error');
+		if (saved) {
+			setDraft(null);
+		}
+	};
 	return (
 		<Card>
-			<div className="bt-stack bt-stack--tight">
-				<div className="bt-row bt-row--between">
-					<h3 className="bt-title">{texts.conclusionTitle}</h3>
-					{hasArguments && draft === null && (
-						<button type="button" className="bt-linkbtn" onClick={() => setDraft(value)}>
-							{texts.edit}
-						</button>
-					)}
-				</div>
+			<section className="bt-stack bt-stack--tight" aria-labelledby="balance-conclusion-title">
+				<h3 id="balance-conclusion-title" className="bt-title bt-title--large">
+					{texts.conclusionTitle}
+				</h3>
 				{!hasArguments ? (
 					<p className="bt-muted">{texts.workOnExerciseFirst}</p>
-				) : draft !== null ? (
+				) : (
 					<>
 						<Textarea
-							label={prompt}
-							value={draft}
+							id="balance-conclusion"
+							label={texts.conclusionQuestion}
+							placeholder={texts.conclusionPrompt}
+							value={text}
 							maxLength={MAX_CONCLUSION_LENGTH}
 							minRows={4}
-							onChange={setDraft}
+							onChange={(next) => {
+								setDraft(next);
+								setState('idle');
+							}}
 						/>
 						<div className="bt-row">
-							<Button
-								onClick={() => {
-									onSave(draft.trim());
-									setDraft(null);
-								}}
-							>
+							<Button disabled={draft === null || draft.trim() === value} onClick={() => void save()}>
 								{texts.saveConclusion}
 							</Button>
-							<Button variant="secondary" onClick={() => setDraft(null)}>
-								{m.common.cancel}
-							</Button>
+							<SaveStatus state={state} />
 						</div>
 					</>
-				) : value ? (
-					<p className="bt-pre">{value}</p>
-				) : (
-					<p className="bt-muted">{prompt}</p>
 				)}
-			</div>
+			</section>
 		</Card>
 	);
 }
@@ -223,13 +260,13 @@ function Editor({ half, initialCategory, items, store, onClose }: EditorProps) {
 			<BackButton onClick={onClose}>{texts.backToOverview}</BackButton>
 			<Card>
 				<div className="bt-stack" ref={formRef}>
-					<Headline level={3}>{texts.halves[half]}</Headline>
+					<Headline level={3}>{texts.areas[half]}</Headline>
 					<Select
 						label={texts.argumentType}
 						value={category}
 						options={HALVES[half].map((id) => ({
 							value: id,
-							label: t(texts.categoryInHalf, { title: texts.categories[id].title })
+							label: texts.areaTitles[id]
 						}))}
 						onChange={(value) => {
 							setCategory(value as CategoryId);

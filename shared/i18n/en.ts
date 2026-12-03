@@ -816,11 +816,25 @@ export const en: Complete = {
 		notImportant: 'not important',
 		ratingOption: '{label} ({stars})',
 		ratingQuestion: 'How important is this to you?',
-		halves: {
-			change: 'If I reach my goal / change my behaviour, I will have the following …',
-			keep: 'If I do not change my behaviour / do not reach my goal, I will have the following …'
+		areas: {
+			change: 'If I change my behaviour …',
+			keep: 'If I do not change my behaviour …'
 		},
-		categoryInHalf: '… {title}',
+		areaTitles: { A: 'In favour of it …', B: 'Against it …', C: 'In favour of it …', D: 'Against it …' },
+		areaHints: {
+			A: 'What gets better? What do I gain?',
+			B: 'What gets harder? What do I give up?',
+			C: 'What stays pleasant? What do I keep?',
+			D: 'What stays difficult? What could get worse?'
+		},
+		hintLabel: 'Hint: {area}',
+		editArea: 'Edit: {area}',
+		addArea: 'Add: {area}',
+		entryCount: { one: '{count} entry', other: '{count} entries' },
+		groups: {
+			contra: 'What speaks against a change?',
+			pro: 'What speaks for a change?'
+		},
 		categoryWithSide: '{category} ({side})',
 		categories: {
 			A: {
@@ -910,11 +924,10 @@ export const en: Complete = {
 		valueWithTendency: '{value}, {tendency}',
 		miniInactive: 'Scale not active yet',
 		conclusionTitle: 'My conclusion',
+		conclusionQuestion: 'What does the result mean for me?',
 		conclusionPrompt:
 			'What picture do you get after collecting all the arguments? What conclusions do you draw for yourself at the moment?',
 		saveConclusion: 'Save conclusion',
-		edit: 'Edit',
-		add: 'Add',
 		noEntriesYet: 'No entries yet.',
 		backToOverview: 'Back to the decisional balance overview',
 		argumentType: 'Type of argument',
@@ -928,7 +941,7 @@ export const en: Complete = {
 		delete: 'Delete',
 		editItem: 'Edit: {text}',
 		deleteItem: 'Delete: {text}',
-		finish: 'Finish',
+		finish: 'To the overview',
 		counsellor: {
 			noArguments: 'No arguments entered yet.',
 			conclusion: 'Conclusion',

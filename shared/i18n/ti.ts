@@ -780,11 +780,25 @@ export const ti: Catalogue = {
 		notImportant: 'ኣገዳሲ ኣይኮነን',
 		ratingOption: '{label} ({stars})',
 		ratingQuestion: 'እዚ ንዓኹም ክንደይ ኣገዳሲ እዩ?',
-		halves: {
-			change: 'ዕላማይ እንተ በጺሐ / ጠባየይ እንተ ቐየርኩ፣ እዞም ዝስዕቡ ክህልዉኒ እዮም …',
-			keep: 'ጠባየይ እንተ ዘይቀየርኩ / ዕላማይ እንተ ዘይበጻሕኩ፣ እዞም ዝስዕቡ ክህልዉኒ እዮም …'
+		areas: {
+			change: 'ባህሪየ እንተ ቐየርኩ …',
+			keep: 'ባህሪየ እንተ ዘይቀየርኩ …'
 		},
-		categoryInHalf: '… {title}',
+		areaTitles: { A: 'ዝድግፎ …', B: 'ዝቃወሞ …', C: 'ዝድግፎ …', D: 'ዝቃወሞ …' },
+		areaHints: {
+			A: 'እንታይ ይሓይሽ? እንታይ እረብሕ?',
+			B: 'እንታይ ይኸብድ? ካብ እንታይ እሓድግ?',
+			C: 'እንታይ ጽቡቕ ኮይኑ ይጸንሕ? እንታይ እዕቅብ?',
+			D: 'እንታይ ከቢድ ኮይኑ ይጸንሕ? እንታይ ክገድድ ይኽእል?'
+		},
+		hintLabel: 'ሓበሬታ፦ {area}',
+		editArea: 'ኣርትዕ፦ {area}',
+		addArea: 'ወስኽ፦ {area}',
+		entryCount: { one: '{count} ምዝገባ', other: '{count} ምዝገባታት' },
+		groups: {
+			contra: 'ንለውጢ እንታይ ይቃወሞ?',
+			pro: 'ንለውጢ እንታይ ይድግፎ?'
+		},
 		categoryWithSide: '{category} ({side})',
 		categories: {
 			A: {
@@ -874,10 +888,9 @@ export const ti: Catalogue = {
 		valueWithTendency: '{value}፣ {tendency}',
 		miniInactive: 'ሚዛን ገና ኣይነጥፈን',
 		conclusionTitle: 'መደምደምታይ',
+		conclusionQuestion: 'እዚ ውጽኢት ንዓይ እንታይ ማለት እዩ?',
 		conclusionPrompt: 'ኩሎም ምኽንያታት ምስ ኣኻኸብኩም እንታይ ስእሊ ይረኣየኩም? ኣብዚ እዋን ንገዛእ ርእስኹም እንታይ መደምደምታ ትወስዱ?',
 		saveConclusion: 'መደምደምታ ዓቅብ',
-		edit: 'ኣርትዕ',
-		add: 'ወስኽ',
 		noEntriesYet: 'ገና ምዝገባ የለን።',
 		backToOverview: 'ናብ ሓፈሻዊ ትሕዝቶ ሚዛን ውሳነ ተመለስ',
 		argumentType: 'ዓይነት ምኽንያት',
@@ -891,7 +904,7 @@ export const ti: Catalogue = {
 		delete: 'ደምስስ',
 		editItem: 'ኣርትዕ፦ {text}',
 		deleteItem: 'ደምስስ፦ {text}',
-		finish: 'ዛዝም',
+		finish: 'ናብ ሓፈሻዊ ትሕዝቶ',
 		counsellor: {
 			noArguments: 'ገና ዝኣተወ ምኽንያት የለን።',
 			conclusion: 'መደምደምታ',

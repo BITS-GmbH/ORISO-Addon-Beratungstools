@@ -59,9 +59,8 @@ const tick = (value: number, length: number) => {
 };
 
 /**
- * The scale: a beam that tips towards the heavier side and a dial whose needle shows the value
- * (−10 … +10). PRO on the left, CONTRA on the right, as in the tool description's figure; level
- * and without a needle while inactive.
+ * The scale: a beam that tips towards the heavier side and a dial whose needle shows the value,
+ * CONTRA (−10) on the left, PRO (+10) on the right; level and without a needle while inactive.
  */
 export function Scale({
 	result,
@@ -76,7 +75,7 @@ export function Scale({
 	const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
 	const active = result.value !== null;
 	const value = result.value ?? 0;
-	const tilt = -(value / 10) * MAX_TILT;
+	const tilt = (value / 10) * MAX_TILT;
 	const radians = (tilt * Math.PI) / 180;
 	const dx = Math.cos(radians) * HALF_BEAM;
 	const dy = Math.sin(radians) * HALF_BEAM;
@@ -85,9 +84,9 @@ export function Scale({
 		<svg viewBox="0 6 640 334" role="img" aria-label={title}>
 			<defs>
 				<linearGradient id={`${id}-dial`} x1={0} x2={1} y1={0} y2={0}>
-					<stop offset="0%" stopColor="var(--bt-primary)" />
+					<stop offset="0%" stopColor="var(--bt-contra)" />
 					<stop offset="50%" stopColor="var(--bt-surface-high)" />
-					<stop offset="100%" stopColor="var(--bt-contra)" />
+					<stop offset="100%" stopColor="var(--bt-primary)" />
 				</linearGradient>
 			</defs>
 			<ellipse cx={320} cy={334} rx={150} ry={6} fill="var(--bt-outline-soft)" />
@@ -118,17 +117,17 @@ export function Scale({
 			<Pan
 				x={PIVOT.x - dx}
 				y={PIVOT.y - dy}
-				side="pro"
-				points={result.pro}
-				label={poles.pro}
+				side="contra"
+				points={result.contra}
+				label={poles.contra}
 				active={active}
 			/>
 			<Pan
 				x={PIVOT.x + dx}
 				y={PIVOT.y + dy}
-				side="contra"
-				points={result.contra}
-				label={poles.contra}
+				side="pro"
+				points={result.pro}
+				label={poles.pro}
 				active={active}
 			/>
 			<path
@@ -150,9 +149,12 @@ export function Scale({
 				textAnchor="end"
 				fontSize={13}
 				fontWeight={700}
-				fill="var(--bt-primary)"
+				fill="var(--bt-contra)"
 			>
-				{sides.pro}
+				{sides.contra}
+			</text>
+			<text x={DIAL.x - DIAL.r - 8} y={DIAL.y + 12} textAnchor="end" fontSize={12} fill="var(--bt-muted)">
+				−10
 			</text>
 			<text
 				x={DIAL.x + DIAL.r + 8}
@@ -160,9 +162,12 @@ export function Scale({
 				textAnchor="start"
 				fontSize={13}
 				fontWeight={700}
-				fill="var(--bt-contra)"
+				fill="var(--bt-primary)"
 			>
-				{sides.contra}
+				{sides.pro}
+			</text>
+			<text x={DIAL.x + DIAL.r + 8} y={DIAL.y + 12} textAnchor="start" fontSize={12} fill="var(--bt-muted)">
+				+10
 			</text>
 			{[-10, -5, 0, 5, 10].map((v) => (
 				<line
@@ -177,7 +182,7 @@ export function Scale({
 				<g
 					className="bt-needle"
 					style={{
-						transform: `rotate(${-(value / 10) * 90}deg)`,
+						transform: `rotate(${(value / 10) * 90}deg)`,
 						transformOrigin: `${DIAL.x}px ${DIAL.y}px`
 					}}
 				>

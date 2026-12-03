@@ -1,5 +1,5 @@
 import { Card } from '@oriso/web-kit';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import type { Entry } from '../../../../shared/api.ts';
 import {
 	ARGUMENT_KIND,
@@ -53,7 +53,23 @@ export function SideBadge({ category }: { category: CategoryId }) {
 	return <span className={`bt-side bt-side--${side}`}>{m.balance.sides[side]}</span>;
 }
 
-export function ScaleCard({ items, poles, hint }: { items: Item[]; poles: unknown; hint: string }) {
+export const SIDES_LEFT_TO_RIGHT = ['contra', 'pro'] as const;
+
+/**
+ * The result: the scale with its value, and below it the arguments grouped by what they mean,
+ * CONTRA on the left and PRO on the right. `renderItems` draws the list of one side.
+ */
+export function ResultCard({
+	items,
+	poles,
+	hint,
+	renderItems
+}: {
+	items: Item[];
+	poles: unknown;
+	hint: string;
+	renderItems: (items: Item[]) => ReactNode;
+}) {
 	const i18n = useI18n();
 	const { m, t } = i18n;
 	const texts = m.balance;
@@ -67,39 +83,44 @@ export function ScaleCard({ items, poles, hint }: { items: Item[]; poles: unknow
 				: 'bt-value--contra';
 	return (
 		<Card>
-			<section className="bt-stack bt-stack--tight" aria-label={texts.resultLabel}>
-				<div className={`bt-scale${active ? '' : ' bt-scale--inactive'}`}>
-					<Scale
-						result={result}
-						poles={polesOf(poles, m)}
-						title={
-							active
-								? t(texts.scaleTitle, {
-										value: formatValue(result.value, i18n),
-										tendency: tendency(result.value, i18n)
-									})
-								: texts.scaleInactiveTitle
-						}
-					/>
-				</div>
-				<div className="bt-row" style={{ justifyContent: 'center' }}>
-					{active ? (
-						<>
-							<span className={`bt-value ${tone}`}>{formatValue(result.value, i18n)}</span>
-							<span className="bt-title">{tendency(result.value, i18n)}</span>
-						</>
-					) : (
-						<span className="bt-muted">{items.length > 0 ? texts.allRatedZero : hint}</span>
-					)}
-				</div>
-				{active && (
+			<section className="bt-stack" aria-label={texts.resultLabel}>
+				<div className="bt-stack bt-stack--tight">
+					<div className={`bt-scale${active ? '' : ' bt-scale--inactive'}`}>
+						<Scale
+							result={result}
+							poles={polesOf(poles, m)}
+							title={
+								active
+									? t(texts.scaleTitle, {
+											value: formatValue(result.value, i18n),
+											tendency: tendency(result.value, i18n)
+										})
+									: texts.scaleInactiveTitle
+							}
+						/>
+					</div>
 					<div className="bt-row" style={{ justifyContent: 'center' }}>
-						<span className="bt-sum bt-sum--pro">
-							{t(texts.sidePoints, { side: texts.sides.pro, count: result.pro })}
-						</span>
-						<span className="bt-sum bt-sum--contra">
-							{t(texts.sidePoints, { side: texts.sides.contra, count: result.contra })}
-						</span>
+						{active ? (
+							<>
+								<span className={`bt-value ${tone}`}>{formatValue(result.value, i18n)}</span>
+								<span className="bt-title">{tendency(result.value, i18n)}</span>
+							</>
+						) : (
+							<span className="bt-muted">{items.length > 0 ? texts.allRatedZero : hint}</span>
+						)}
+					</div>
+				</div>
+				{items.length > 0 && (
+					<div className="bt-sides">
+						{SIDES_LEFT_TO_RIGHT.map((side) => (
+							<div key={side} className={`bt-sidegroup bt-sidegroup--${side}`}>
+								<span className={`bt-side bt-side--${side}`}>
+									{t(texts.sidePoints, { side: texts.sides[side], count: result[side] })}
+								</span>
+								<h4 className="bt-title">{texts.groups[side]}</h4>
+								{renderItems(items.filter((item) => CATEGORIES[item.category].side === side))}
+							</div>
+						))}
 					</div>
 				)}
 			</section>
@@ -107,19 +128,36 @@ export function ScaleCard({ items, poles, hint }: { items: Item[]; poles: unknow
 	);
 }
 
+/** What an argument stands for, such as "Vorteil einer Veränderung". */
+export const AreaCaption = ({ category }: { category: CategoryId }) => {
+	const { m } = useI18n();
+	return <span className="bt-small bt-muted">{m.balance.categories[category].long}</span>;
+};
+
+/** The value on a fixed scale from CONTRA (−10) to PRO (+10); the marker is not a control. */
 export function MiniResult({ items }: { items: Item[] }) {
 	const i18n = useI18n();
 	const texts = i18n.m.balance;
 	const result = calculate(items);
 	return (
 		<div className="bt-mini" aria-live="polite">
-			<span className="bt-small bt-muted">{texts.sides.pro}</span>
-			<div className="bt-mini__bar" aria-hidden>
-				{result.value !== null && (
-					<span className="bt-mini__dot" style={{ left: `${((10 - result.value) / 20) * 100}%` }} />
-				)}
+			<span className="bt-small bt-mini__pole bt-mini__pole--contra">{texts.sides.contra}</span>
+			<div className="bt-mini__scale" aria-hidden>
+				<div className="bt-mini__bar">
+					{[0, 25, 50, 75, 100].map((at) => (
+						<span key={at} className="bt-mini__tick" style={{ left: `${at}%` }} />
+					))}
+					{result.value !== null && (
+						<span className="bt-mini__marker" style={{ left: `${((result.value + 10) / 20) * 100}%` }} />
+					)}
+				</div>
+				<div className="bt-mini__numbers bt-small bt-muted">
+					<span>−10</span>
+					<span>0</span>
+					<span>+10</span>
+				</div>
 			</div>
-			<span className="bt-small bt-muted">{texts.sides.contra}</span>
+			<span className="bt-small bt-mini__pole bt-mini__pole--pro">{texts.sides.pro}</span>
 			<span className="bt-small" style={{ fontWeight: 600, minWidth: '11em' }}>
 				{result.value !== null
 					? i18n.t(texts.valueWithTendency, {
@@ -131,5 +169,3 @@ export function MiniResult({ items }: { items: Item[] }) {
 		</div>
 	);
 }
-
-export { IconButton } from '../../ui.tsx';
