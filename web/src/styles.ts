@@ -182,15 +182,23 @@ export const CSS = `
 .bt-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .bt-legend li { display: flex; gap: 8px; align-items: flex-start; }
 .bt-legend li .bt-lamp { margin-top: 3px; }
-.bt-light-wrap { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
-@container (min-width: 620px) { .bt-light-wrap { grid-template-columns: 11em minmax(0, 1fr); } }
 .bt-light { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 22px; background: #33393c; max-width: 560px; width: 100%; }
 .bt-light__field { border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; border: 2px solid; }
 .bt-light__field--red { background: #fdecea; border-color: #d32f2f; }
 .bt-light__field--yellow { background: #fff6d6; border-color: #e0ad00; }
 .bt-light__field--green { background: #e6f3e7; border-color: #2e7d32; }
 .bt-light__head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 15px; font-weight: 700; color: #1a1c1e; }
-.bt-light__count { margin-left: auto; font-size: 12px; font-weight: 600; color: #4a5357; }
+.bt-light__top { display: flex; justify-content: flex-end; margin: -4px -4px -6px 0; }
+.bt-iconbtn--on-dark { color: #fff; }
+.bt-iconbtn--on-dark:hover, .bt-iconbtn--on-dark[aria-expanded='true'] { background: rgba(255, 255, 255, .18); color: #fff; }
+.bt-iconbtn--on-dark .bt-tip { background: #fff; color: #1a1c1e; }
+.bt-light__info { border-radius: 14px; padding: 10px 12px; background: #fff; color: #1a1c1e; display: flex; flex-direction: column; gap: 8px; }
+.bt-light__add { display: flex; gap: 8px; align-items: center; width: calc(100% + 8px); margin: -4px; padding: 4px; border: 0; border-radius: 10px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.bt-light__add:hover { background: rgba(255, 255, 255, .7); }
+.bt-light__plus { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: #fff; border: 1px solid rgba(0, 0, 0, .25); flex: none; }
+.bt-light__plus svg { width: 18px; height: 18px; fill: currentColor; }
+.bt-light__label { flex: 1; min-width: 0; }
+.bt-light__count { margin-left: auto; font-size: 12px; font-weight: 600; color: #4a5357; white-space: nowrap; }
 .bt-light__field .bt-muted { color: #4a5357; }
 .bt-light__list { list-style: none; padding: 0 2px 0 0; margin: 0; display: flex; flex-direction: column; gap: 6px; max-height: 232px; overflow-y: auto; }
 .bt-activity { display: flex; gap: 8px; align-items: flex-start; width: 100%; text-align: left; font: inherit; color: #1a1c1e; background: #fff; border: 1px solid rgba(0, 0, 0, .14); border-radius: 10px; padding: 8px 10px; }

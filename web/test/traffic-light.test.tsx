@@ -24,10 +24,20 @@ describe('Ampelmodell', () => {
 		const { host } = fakeHost({ 'GET /me/tools/traffic-light': () => tool([]) }, { informal: true });
 		renderWith(host, page());
 		fireEvent.click(await screen.findByText('So nutzt du die Übung'));
-		expect(screen.getByText('Trag eine Medienaktivität ein.')).toBeTruthy();
+		expect(
+			screen.getByText('Klick in der Ampel auf eine Farbe, um eine Medienaktivität einzutragen.')
+		).toBeTruthy();
 		expect(within(field(/Rot: große Gefahr/)).getByText('Keine Aktivitäten.')).toBeTruthy();
-		expect(screen.getByText('Grün:').parentElement?.textContent).toContain('kannst du ohne Probleme');
-		fireEvent.click(screen.getByText('+ Neue Aktivität eintragen'));
+		expect(screen.queryByText('Grün:')).toBeNull();
+		const info = screen.getByRole('button', { name: 'Farberläuterungen' });
+		expect(info.getAttribute('aria-expanded')).toBe('false');
+		fireEvent.click(info);
+		expect(info.getAttribute('aria-expanded')).toBe('true');
+		expect(document.getElementById(info.getAttribute('aria-controls')!)?.textContent).toContain(
+			'Grün: Diese Medienaktivität kannst du ohne Probleme anwenden.'
+		);
+		expect(screen.queryByText('+ Neue Aktivität eintragen')).toBeNull();
+		fireEvent.click(screen.getByRole('button', { name: 'Neue Aktivität eintragen: Rot: große Gefahr' }));
 		expect(screen.getByText('Gib eine neue Medienaktivität ein')).toBeTruthy();
 		fireEvent.click(screen.getByText('Speichern'));
 		expect(screen.getByRole('alert').textContent).toBe('Bitte trage eine Medienaktivität ein.');
@@ -38,10 +48,11 @@ describe('Ampelmodell', () => {
 		const { host } = fakeHost({ 'GET /me/tools/traffic-light': () => tool([activity]) }, { locale: 'en' });
 		renderWith(host, page());
 		fireEvent.click(await screen.findByText('How to use this exercise'));
-		expect(screen.getByText('Here is how to go about it:')).toBeTruthy();
+		expect(screen.getByText('Click a colour in the traffic light to enter a media activity.')).toBeTruthy();
 		expect(within(field(/Red: great danger/)).getByText('No activities.')).toBeTruthy();
 		expect(within(field(/Yellow: possible danger/)).getByText('1 activity')).toBeTruthy();
-		expect(screen.getByRole('list', { name: 'Legend' }).textContent).toContain('Green = no danger');
+		expect(screen.getByRole('button', { name: 'What the colours mean' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Add a new activity: Green: no danger' })).toBeTruthy();
 		fireEvent.click(screen.getByLabelText('Instagram, possible danger: edit or delete'));
 		expect(screen.getByText('Edit activity')).toBeTruthy();
 		expect((screen.getByLabelText('possible danger (Yellow)') as HTMLInputElement).checked).toBe(true);
@@ -52,7 +63,7 @@ describe('Ampelmodell', () => {
 		);
 	});
 
-	it('adds an activity with a danger level and shows it in the matching field', async () => {
+	it('adds an activity in the colour clicked, which can still be changed', async () => {
 		let created: unknown = null;
 		const { host } = fakeHost({
 			'GET /me/tools/traffic-light': () => tool([]),
@@ -62,13 +73,14 @@ describe('Ampelmodell', () => {
 			}
 		});
 		renderWith(host, page());
-		fireEvent.click(await screen.findByText('+ Neue Aktivität eintragen'));
+		fireEvent.click(
+			await screen.findByRole('button', { name: 'Neue Aktivität eintragen: Grün: keine Gefahr' })
+		);
 		expect(screen.getByText('Geben Sie eine neue Medienaktivität ein')).toBeTruthy();
+		expect((screen.getByLabelText('keine Gefahr (Grün)') as HTMLInputElement).checked).toBe(true);
 		fireEvent.click(screen.getByText('Speichern'));
 		expect(screen.getByRole('alert').textContent).toBe('Bitte tragen Sie eine Medienaktivität ein.');
 		fireEvent.click(screen.getByText('Einen Film gucken'));
-		fireEvent.click(screen.getByText('Speichern'));
-		expect(screen.getByRole('alert').textContent).toBe('Bitte wählen Sie aus, wie hoch die Gefahr ist.');
 		fireEvent.click(screen.getByLabelText('mögliche Gefahr (Gelb)'));
 		fireEvent.click(screen.getByText('Speichern'));
 		await waitFor(() =>
@@ -107,7 +119,7 @@ describe('Ampelmodell', () => {
 });
 
 describe('Ampelmodell for counsellors', () => {
-	it('shows the light read only with a legend and marks new activities', () => {
+	it('shows the light read only without legends and marks new activities', () => {
 		const seen = entry('activity', { text: 'E-Mails schreiben', level: 1 });
 		const fresh = entry('activity', { text: 'Ein Computerspiel spielen', level: 3 });
 		render(
@@ -119,7 +131,8 @@ describe('Ampelmodell for counsellors', () => {
 				linked={{}}
 			/>
 		);
-		expect(screen.getByRole('list', { name: 'Legende' }).textContent).toContain('Rot = große Gefahr');
+		expect(screen.queryByText(/= große Gefahr/)).toBeNull();
+		expect(screen.queryByText(/Finger weg/)).toBeNull();
 		expect(within(field(/Rot: große Gefahr/)).getByText('Ein Computerspiel spielen')).toBeTruthy();
 		expect(within(field(/Grün: keine Gefahr/)).getByText('E-Mails schreiben')).toBeTruthy();
 		expect(screen.getAllByText('Neu')).toHaveLength(1);

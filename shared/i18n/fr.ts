@@ -221,8 +221,8 @@ export const fr: Catalogue = {
 			howTo: [
 				'Avec le modèle des feux tricolores, vous pouvez classer les activités médiatiques dans les catégories « sans danger », « à risque » et « à éviter absolument ». Le feu n’est pas figé : il devrait être ajusté régulièrement au cours de l’accompagnement. Le but est que vous appreniez, avec votre conseillère ou votre conseiller, à comprendre aussi précisément que possible le potentiel addictif personnel de chaque activité.',
 				'Voici comment procéder :',
-				'1. Saisissez une activité médiatique.',
-				'2. Évaluez son risque d’addiction en lui attribuant une couleur.',
+				'1. Cliquez sur une couleur du feu tricolore pour saisir une activité médiatique.',
+				'2. La couleur évalue le risque d’addiction de l’activité. Vous pouvez encore la modifier avant d’enregistrer.',
 				'3. Cliquez sur une entrée pour la modifier ou la supprimer.'
 			]
 		},
@@ -1590,12 +1590,12 @@ export const fr: Catalogue = {
 		levelLabel: '{colour} : {danger}',
 		levelOption: '{danger} ({colour})',
 		explanationsTitle: 'Signification des couleurs :',
-		legendLabel: 'Légende',
+		explanationsButton: 'Signification des couleurs',
 		lightLabel: 'Feu tricolore',
 		activityCount: { one: '{count} activité', other: '{count} activités' },
 		noActivities: 'Aucune activité.',
 		editActivityLabel: '{text}, {danger} : modifier ou supprimer',
-		add: '+ Saisir une nouvelle activité',
+		addToLevel: 'Saisir une nouvelle activité : {level}',
 		newTitle: 'Saisissez une nouvelle activité médiatique',
 		editTitle: 'Modifier l’activité',
 		activityLabel: 'Activité médiatique',

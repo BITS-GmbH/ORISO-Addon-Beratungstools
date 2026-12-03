@@ -220,8 +220,8 @@ export const tr: Catalogue = {
 			howTo: [
 				'Trafik ışığı modeliyle medya etkinliklerini “zararsız”, “riskli” ve “kesinlikle kullanılmaması gereken” kategorilerine ayırabilirsiniz. Trafik ışığı sabit değildir; danışmanlık süresince tekrar tekrar güncellenmelidir. Amaç, tek tek etkinliklerin sizin için taşıdığı kişisel bağımlılık potansiyelini danışmanınızla birlikte olabildiğince iyi anlamanızdır.',
 				'Şöyle ilerleyin:',
-				'1. Bir medya etkinliği girin.',
-				'2. Bu etkinliğe bir renk vererek bağımlılık tehlikesini değerlendirin.',
+				'1. Bir medya etkinliği girmek için trafik ışığında bir renge tıklayın.',
+				'2. Renk, etkinliğin bağımlılık tehlikesini gösterir. Kaydetmeden önce rengi değiştirebilirsiniz.',
 				'3. Düzenlemek veya silmek için bir kayda tıklayın.'
 			]
 		},
@@ -1567,12 +1567,12 @@ export const tr: Catalogue = {
 		levelLabel: '{colour}: {danger}',
 		levelOption: '{danger} ({colour})',
 		explanationsTitle: 'Renklerin anlamı:',
-		legendLabel: 'Açıklama',
+		explanationsButton: 'Renklerin anlamı',
 		lightLabel: 'Trafik ışığı',
 		activityCount: { one: '{count} etkinlik', other: '{count} etkinlik' },
 		noActivities: 'Etkinlik yok.',
 		editActivityLabel: '{text}, {danger}: düzenle veya sil',
-		add: '+ Yeni etkinlik gir',
+		addToLevel: 'Yeni etkinlik gir: {level}',
 		newTitle: 'Yeni bir medya etkinliği girin',
 		editTitle: 'Etkinliği düzenle',
 		activityLabel: 'Medya etkinliği',

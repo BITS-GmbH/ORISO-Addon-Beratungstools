@@ -1,5 +1,5 @@
 import { Button, Card, Headline, RadioGroup, TextField } from '@oriso/web-kit';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
 	ACTIVITY_KIND,
 	LEVEL_COLOURS,
@@ -13,73 +13,66 @@ import type { ClientViewProps } from '../types.ts';
 import { activitiesOf, TrafficLight, type Item } from './parts.tsx';
 import { DangerButton } from '../../ui.tsx';
 
-type Editing = { item: Item | null };
+type Editing = { item: Item | null; level: Level };
 
 /** The Ampelmodell as the client uses it (section 2.8): intro, the light with its activities and the input view. */
 export function TrafficLightClient({ entries, store }: ClientViewProps) {
 	const { m, t } = useI18n();
 	const texts = m.trafficLight;
 	const [editing, setEditing] = useState<Editing | null>(null);
-	const returnFocus = useRef<HTMLElement | null>(null);
 	const items = activitiesOf(entries);
 
-	const open = (item: Item | null) => {
-		returnFocus.current = document.activeElement as HTMLElement | null;
-		setEditing({ item });
-	};
 	const close = () => {
+		if (!editing) {
+			return;
+		}
+		const ids = [
+			editing.item ? `traffic-light-item-${editing.item.id}` : '',
+			`traffic-light-add-${LEVEL_COLOURS[editing.level]}`
+		];
 		setEditing(null);
-		const target = returnFocus.current;
-		setTimeout(() => (target?.isConnected ? target : document.getElementById('traffic-light-add'))?.focus());
+		setTimeout(() =>
+			ids
+				.map((id) => document.getElementById(id))
+				.find(Boolean)
+				?.focus()
+		);
 	};
 
 	if (editing) {
-		return <Editor key={editing.item?.id ?? 'new'} item={editing.item} store={store} onClose={close} />;
+		return (
+			<Editor
+				key={editing.item?.id ?? 'new'}
+				item={editing.item}
+				level={editing.level}
+				store={store}
+				onClose={close}
+			/>
+		);
 	}
 	return (
 		<div className="bt-stack">
 			<ToolIntro />
 			<Card>
-				<div className="bt-stack bt-stack--tight">
-					<p className="bt-title">{texts.explanationsTitle}</p>
-					<ul className="bt-legend bt-legend--long">
-						{LEVEL_VALUES.map((level) => {
-							const colour = LEVEL_COLOURS[level];
-							return (
-								<li key={level}>
-									<span className={`bt-lamp bt-lamp--${colour}`} aria-hidden />
-									<span>
-										<strong>{texts.levels[colour].colourName}:</strong> {texts.levels[colour].explanation}
-									</span>
-								</li>
-							);
-						})}
-					</ul>
-				</div>
-			</Card>
-			<Card>
 				<div className="bt-stack">
 					<TrafficLight
 						items={items}
+						onAdd={(level) => setEditing({ item: null, level })}
 						renderItem={(item) => (
 							<button
 								type="button"
+								id={`traffic-light-item-${item.id}`}
 								className="bt-activity bt-activity--button"
 								aria-label={t(texts.editActivityLabel, {
 									text: item.text,
 									danger: texts.levels[LEVEL_COLOURS[item.level]].danger
 								})}
-								onClick={() => open(item)}
+								onClick={() => setEditing({ item, level: item.level })}
 							>
 								<span className="bt-item__text">{item.text}</span>
 							</button>
 						)}
 					/>
-					<div>
-						<Button id="traffic-light-add" onClick={() => open(null)}>
-							{texts.add}
-						</Button>
-					</div>
 				</div>
 			</Card>
 		</div>
@@ -88,15 +81,16 @@ export function TrafficLightClient({ entries, store }: ClientViewProps) {
 
 interface EditorProps {
 	item: Item | null;
+	level: Level;
 	store: ClientViewProps['store'];
 	onClose: () => void;
 }
 
-function Editor({ item, store, onClose }: EditorProps) {
+function Editor({ item, level: initialLevel, store, onClose }: EditorProps) {
 	const { m, t } = useI18n();
 	const texts = m.trafficLight;
 	const [text, setText] = useState(item?.text ?? '');
-	const [level, setLevel] = useState<string>(item ? String(item.level) : '');
+	const [level, setLevel] = useState(String(initialLevel));
 	const [problem, setProblem] = useState<string | null>(null);
 	const [confirming, setConfirming] = useState(false);
 

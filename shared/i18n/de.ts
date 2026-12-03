@@ -414,10 +414,15 @@ export const de = {
 						'Mit dem Ampelmodell kannst du Medienaktivitäten in die Kategorien „unbedenklich“, „riskant“ und „keinesfalls zu konsumieren“ einordnen. Die Ampel ist nicht starr, sondern sollte im Verlauf der Beratung immer wieder angepasst werden. Ziel ist es, dass du gemeinsam mit deiner Beraterin / deinem Berater die persönlichen Suchtpotentiale einzelner Aktivitäten möglichst genau verstehen lernst.'
 				},
 				{ formal: 'So gehen Sie dabei vor:', informal: 'So gehst du dabei vor:' },
-				{ formal: '1. Tragen Sie eine Medienaktivität ein.', informal: '1. Trag eine Medienaktivität ein.' },
 				{
-					formal: '2. Bewerten Sie diese in Bezug auf ihre Suchtgefahr, indem Sie ihr eine Farbe zuordnen.',
-					informal: '2. Bewerte sie in Bezug auf ihre Suchtgefahr, indem du ihr eine Farbe zuordnest.'
+					formal: '1. Klicken Sie in der Ampel auf eine Farbe, um eine Medienaktivität einzutragen.',
+					informal: '1. Klick in der Ampel auf eine Farbe, um eine Medienaktivität einzutragen.'
+				},
+				{
+					formal:
+						'2. Die Farbe bewertet die Suchtgefahr der Aktivität. Sie können sie vor dem Speichern noch ändern.',
+					informal:
+						'2. Die Farbe bewertet die Suchtgefahr der Aktivität. Du kannst sie vor dem Speichern noch ändern.'
 				},
 				{
 					formal: '3. Klicken Sie einen Eintrag an, um diesen zu bearbeiten oder zu löschen.',
@@ -2224,12 +2229,12 @@ export const de = {
 		levelLabel: '{colour}: {danger}',
 		levelOption: '{danger} ({colour})',
 		explanationsTitle: 'Farberläuterungen:',
-		legendLabel: 'Legende',
+		explanationsButton: 'Farberläuterungen',
 		lightLabel: 'Ampel',
 		activityCount: { one: '{count} Aktivität', other: '{count} Aktivitäten' },
 		noActivities: 'Keine Aktivitäten.',
 		editActivityLabel: '{text}, {danger}: bearbeiten oder löschen',
-		add: '+ Neue Aktivität eintragen',
+		addToLevel: 'Neue Aktivität eintragen: {level}',
 		newTitle: {
 			formal: 'Geben Sie eine neue Medienaktivität ein',
 			informal: 'Gib eine neue Medienaktivität ein'

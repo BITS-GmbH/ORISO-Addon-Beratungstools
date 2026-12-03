@@ -219,8 +219,8 @@ export const en: Complete = {
 			howTo: [
 				'With the traffic light model, you can sort media activities into the categories “harmless”, “risky” and “not to be used under any circumstances”. The traffic light is not fixed: it should be adjusted again and again during counselling. The aim is for you and your counsellor to understand as precisely as possible how addictive individual activities can be for you.',
 				'Here is how to go about it:',
-				'1. Enter a media activity.',
-				'2. Rate how likely it is to lead to addiction by giving it a colour.',
+				'1. Click a colour in the traffic light to enter a media activity.',
+				'2. The colour rates how likely the activity is to lead to addiction. You can still change it before saving.',
 				'3. Click an entry to edit or delete it.'
 			]
 		},
@@ -1560,12 +1560,12 @@ export const en: Complete = {
 		levelLabel: '{colour}: {danger}',
 		levelOption: '{danger} ({colour})',
 		explanationsTitle: 'What the colours mean:',
-		legendLabel: 'Legend',
+		explanationsButton: 'What the colours mean',
 		lightLabel: 'Traffic light',
 		activityCount: { one: '{count} activity', other: '{count} activities' },
 		noActivities: 'No activities.',
 		editActivityLabel: '{text}, {danger}: edit or delete',
-		add: '+ Add a new activity',
+		addToLevel: 'Add a new activity: {level}',
 		newTitle: 'Enter a new media activity',
 		editTitle: 'Edit activity',
 		activityLabel: 'Media activity',
