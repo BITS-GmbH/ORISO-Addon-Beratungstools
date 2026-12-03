@@ -25,7 +25,7 @@ import {
 import { PlannedActivities } from '../../core/PlannedActivities.tsx';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
-import { Icon, Switch, WeekNav } from '../../ui.tsx';
+import { IconButton, Switch, WeekNav } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
 import { DayView } from './DayView.tsx';
 import { PhaseSnippet, YesNo } from './parts.tsx';
@@ -288,15 +288,11 @@ function NewEntry({
 											{phases.map((phase) => (
 												<li key={phase.id} className="bt-item">
 													<PhaseSnippet phase={phase} />
-													<button
-														type="button"
-														className="bt-iconbtn"
-														title={texts.day.editTitle}
-														aria-label={texts.day.editTitle}
+													<IconButton
+														icon="edit"
+														label={texts.day.editTitle}
 														onClick={() => onEdit(shown, topic, phase.id)}
-													>
-														<Icon name="edit" />
-													</button>
+													/>
 												</li>
 											))}
 										</ul>

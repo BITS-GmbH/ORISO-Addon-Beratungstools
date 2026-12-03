@@ -1,4 +1,4 @@
-import { Button, Card, Headline, Textarea } from '@oriso/web-kit';
+import { Button, Card, Headline } from '@oriso/web-kit';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
 	ANSWER_KIND,
@@ -9,6 +9,7 @@ import {
 } from '../../../../shared/tools/goals.ts';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
+import { IconButton, LabelledTextarea } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
 
 type Screen = 'start' | 'summary' | number;
@@ -98,14 +99,11 @@ export function GoalsClient({ entries, store }: ClientViewProps) {
 						{STEP_IDS.map((id, index) => (
 							<div key={id}>
 								<strong>{texts.steps[id].summary}</strong>
-								<button
-									type="button"
-									className="bt-linkbtn"
+								<IconButton
+									icon="edit"
+									label={t(texts.editLabel, { label: texts.steps[id].summary })}
 									onClick={() => go(index)}
-									aria-label={t(texts.editLabel, { label: texts.steps[id].summary })}
-								>
-									{texts.edit}
-								</button>
+								/>
 								<p
 									className={`bt-pre${drafts[id]?.trim() ? '' : ' bt-muted'}`}
 									style={{ gridColumn: '1 / -1' }}
@@ -142,7 +140,7 @@ export function GoalsClient({ entries, store }: ClientViewProps) {
 						</p>
 					))}
 				</div>
-				<Textarea
+				<LabelledTextarea
 					id={`goals-${id}`}
 					label={step.summary}
 					value={drafts[id] ?? ''}

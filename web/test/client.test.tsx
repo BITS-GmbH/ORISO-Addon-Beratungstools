@@ -102,7 +102,10 @@ describe('Ausgangssituation und Ziele', () => {
 		).toBe('false');
 		fireEvent.click(help);
 		expect(screen.getByText(/Ihre aktuelle Situation zu beschreiben und persönliche Ziele/)).toBeTruthy();
-		fireEvent.click(screen.getByLabelText('Bearbeiten: Ihre aktuelle Situation'));
+		const edit = screen.getByRole('button', { name: 'Bearbeiten: Ihre aktuelle Situation' });
+		expect(edit.className).toBe('bt-iconbtn');
+		expect(edit.textContent).toBe('Bearbeiten');
+		fireEvent.click(edit);
 		fireEvent.change(screen.getByLabelText('Ihre aktuelle Situation'), { target: { value: '' } });
 		fireEvent.click(screen.getByText('Weiter'));
 		await waitFor(() => expect(calls.some((c) => c.method === 'DELETE')).toBe(true));

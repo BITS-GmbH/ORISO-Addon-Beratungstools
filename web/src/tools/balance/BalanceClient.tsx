@@ -1,4 +1,4 @@
-import { Button, Card, Headline, RadioGroup, Select, Textarea } from '@oriso/web-kit';
+import { Button, Card, Headline, RadioGroup, Select } from '@oriso/web-kit';
 import { useRef, useState } from 'react';
 import {
 	ARGUMENT_KIND,
@@ -179,7 +179,7 @@ function Conclusion({
 						<LabelledTextarea
 							id="balance-conclusion"
 							label={texts.conclusionQuestion}
-							placeholder={texts.conclusionPrompt}
+							hint={texts.conclusionPrompt}
 							value={text}
 							maxLength={MAX_CONCLUSION_LENGTH}
 							minRows={4}
@@ -273,12 +273,12 @@ function Editor({ half, initialCategory, items, store, onClose }: EditorProps) {
 							reset();
 						}}
 					/>
-					<Textarea
+					<LabelledTextarea
 						id="balance-argument"
 						label={editingId ? kind.edit : kind.add}
+						hint={kind.placeholder}
 						value={text}
 						maxLength={MAX_TEXT_LENGTH}
-						placeholder={kind.placeholder}
 						helperText={`${text.length} / ${MAX_TEXT_LENGTH}`}
 						onChange={setText}
 					/>

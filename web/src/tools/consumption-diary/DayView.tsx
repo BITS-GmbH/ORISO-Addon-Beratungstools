@@ -1,4 +1,4 @@
-import { Button, Card, Headline, RadioGroup, Textarea } from '@oriso/web-kit';
+import { Button, Card, Headline, RadioGroup } from '@oriso/web-kit';
 import { useState } from 'react';
 import { formatDayLong } from '../../../../shared/days.ts';
 import {
@@ -9,7 +9,7 @@ import {
 	type TopicId
 } from '../../../../shared/tools/consumption-diary.ts';
 import { useI18n } from '../../host.ts';
-import { BackButton, DangerButton, Icon } from '../../ui.tsx';
+import { BackButton, DangerButton, IconButton, LabelledTextarea } from '../../ui.tsx';
 import type { DiaryActions } from './ConsumptionClient.tsx';
 import { PhaseSnippet } from './parts.tsx';
 
@@ -134,24 +134,18 @@ export function DayView({
 										) : (
 											<>
 												<PhaseSnippet phase={phase} />
-												<button
-													type="button"
-													className="bt-iconbtn"
-													title={texts.day.editTitle}
-													aria-label={text.editPhase}
+												<IconButton
+													icon="edit"
+													label={text.editPhase}
+													tooltip={texts.day.editTitle}
 													onClick={() => actions.go({ name: 'phase', day, topic, id: phase.id })}
-												>
-													<Icon name="edit" />
-												</button>
-												<button
-													type="button"
-													className="bt-iconbtn"
-													title={texts.day.deleteTitle}
-													aria-label={text.deletePhase}
+												/>
+												<IconButton
+													icon="delete"
+													label={text.deletePhase}
+													tooltip={texts.day.deleteTitle}
 													onClick={() => setDeleting(phase.id)}
-												>
-													<Icon name="delete" />
-												</button>
+												/>
 											</>
 										)}
 									</li>
@@ -170,18 +164,18 @@ export function DayView({
 				<Card>
 					<div className="bt-stack">
 						<p className="bt-overline">{texts.day.summary}</p>
-						<Textarea
+						<LabelledTextarea
 							id="consumption-rating"
 							label={isToday ? text.ratingQuestion : text.pastRatingQuestion}
-							placeholder={texts.day.ratingHint}
+							hint={texts.day.ratingHint}
 							value={rating}
 							maxLength={MAX_TEXT_LENGTH}
 							onChange={setRating}
 						/>
-						<Textarea
+						<LabelledTextarea
 							id="consumption-plan"
 							label={texts.day.planQuestion}
-							placeholder={text.planHint}
+							hint={text.planHint}
 							value={plan}
 							maxLength={MAX_TEXT_LENGTH}
 							onChange={setPlan}

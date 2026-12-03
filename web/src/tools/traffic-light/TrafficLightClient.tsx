@@ -1,4 +1,4 @@
-import { Button, Card, Headline, RadioGroup, TextField } from '@oriso/web-kit';
+import { Button, Card, Headline, RadioGroup } from '@oriso/web-kit';
 import { useEffect, useState } from 'react';
 import {
 	ACTIVITY_KIND,
@@ -11,7 +11,7 @@ import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import type { ClientViewProps } from '../types.ts';
 import { activitiesOf, TrafficLight, type Item } from './parts.tsx';
-import { DangerButton } from '../../ui.tsx';
+import { DangerButton, LabelledTextField } from '../../ui.tsx';
 
 type Editing = { item: Item | null; level: Level };
 
@@ -122,7 +122,7 @@ function Editor({ item, level: initialLevel, store, onClose }: EditorProps) {
 				}}
 			>
 				<Headline level={3}>{item ? texts.editTitle : texts.newTitle}</Headline>
-				<TextField
+				<LabelledTextField
 					id="traffic-light-activity"
 					label={texts.activityLabel}
 					value={text}

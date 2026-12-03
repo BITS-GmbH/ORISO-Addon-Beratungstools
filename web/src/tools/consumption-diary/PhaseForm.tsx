@@ -21,7 +21,7 @@ import {
 	type TopicId
 } from '../../../../shared/tools/consumption-diary.ts';
 import { useI18n } from '../../host.ts';
-import { BackButton, Icon, TimeField } from '../../ui.tsx';
+import { BackButton, IconButton, TimeField } from '../../ui.tsx';
 import type { DiaryActions } from './ConsumptionClient.tsx';
 
 type Item = AlcoholItem | CannabisItem | DurationItem;
@@ -110,17 +110,12 @@ export function PhaseForm({
 								{items.map((item, index) => (
 									<li key={index} className="bt-item">
 										<span className="bt-item__text">{itemLabel(topic, item, i18n)}</span>
-										<button
-											type="button"
-											className="bt-iconbtn"
-											title={texts.phase.deleteItem}
-											aria-label={i18n.t(texts.phase.deleteItemLabel, {
-												item: itemLabel(topic, item, i18n)
-											})}
+										<IconButton
+											icon="delete"
+											label={i18n.t(texts.phase.deleteItemLabel, { item: itemLabel(topic, item, i18n) })}
+											tooltip={texts.phase.deleteItem}
 											onClick={() => setItems(items.filter((_, i) => i !== index))}
-										>
-											<Icon name="delete" />
-										</button>
+										/>
 									</li>
 								))}
 							</ul>

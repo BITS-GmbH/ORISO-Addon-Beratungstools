@@ -1,4 +1,4 @@
-import { Button, Card, Headline, Textarea } from '@oriso/web-kit';
+import { Button, Card, Headline } from '@oriso/web-kit';
 import { useState } from 'react';
 import type { Entry } from '../../../../shared/api.ts';
 import {
@@ -20,7 +20,7 @@ import {
 import { PlannedActivities } from '../../core/PlannedActivities.tsx';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
-import { BackButton, DangerButton, WeekNav } from '../../ui.tsx';
+import { BackButton, DangerButton, IconButton, LabelledTextarea, WeekNav } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
 import { MoodIndicator, MoodPicker } from './Mood.tsx';
 
@@ -85,18 +85,25 @@ export function RelativesClient({ tool, entries, store, openTool }: ClientViewPr
 									<span className="bt-relweek__mood">
 										<MoodIndicator mood={entry?.data.mood} />
 									</span>
-									{!future && (
-										<button
-											type="button"
-											className="bt-linkbtn bt-relweek__action"
-											aria-label={t(entry ? texts.openEntryLabel : texts.createEntryLabel, {
-												day: formatDayLong(day, lang)
-											})}
-											onClick={() => setOpenDay(day)}
-										>
-											{entry ? texts.openEntry : texts.createEntry}
-										</button>
-									)}
+									{!future &&
+										(entry ? (
+											<span className="bt-relweek__action">
+												<IconButton
+													icon="edit"
+													label={t(texts.editEntryLabel, { day: formatDayLong(day, lang) })}
+													onClick={() => setOpenDay(day)}
+												/>
+											</span>
+										) : (
+											<button
+												type="button"
+												className="bt-linkbtn bt-relweek__action"
+												aria-label={t(texts.createEntryLabel, { day: formatDayLong(day, lang) })}
+												onClick={() => setOpenDay(day)}
+											>
+												{texts.createEntry}
+											</button>
+										))}
 								</div>
 							);
 						})}
@@ -160,7 +167,7 @@ function DayEntry({
 							</p>
 						))}
 					</div>
-					<Textarea
+					<LabelledTextarea
 						id="relatives-diary-text"
 						label={texts.entryLabel}
 						value={text}

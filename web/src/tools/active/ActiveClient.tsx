@@ -1,4 +1,4 @@
-import { Button, Card, DatePicker, Headline, Select, Textarea, TextField } from '@oriso/web-kit';
+import { Button, Card, DatePicker, Headline, Select } from '@oriso/web-kit';
 import { useRef, useState } from 'react';
 import {
 	ACTIVITY_KIND,
@@ -27,7 +27,7 @@ import {
 } from '../../../../shared/tools/active.ts';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
-import { downloadBlob, Icon, Pill, TimeField } from '../../ui.tsx';
+import { downloadBlob, IconButton, LabelledTextarea, LabelledTextField, Pill, TimeField } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
 
 interface Draft {
@@ -135,10 +135,10 @@ export function ActiveClient({ entries, store }: ClientViewProps) {
 							}}
 						/>
 					)}
-					<TextField
+					<LabelledTextField
 						id="active-title"
 						label={texts.titleLabel}
-						placeholder={texts.titlePlaceholder}
+						hint={texts.titlePlaceholder}
 						value={draft.title}
 						maxLength={MAX_TITLE_LENGTH}
 						error={Boolean(problem) && !draft.title.trim()}
@@ -169,9 +169,10 @@ export function ActiveClient({ entries, store }: ClientViewProps) {
 							first={draft.date}
 						/>
 					)}
-					<TextField
+					<LabelledTextField
+						id="active-companion"
 						label={texts.companionLabel}
-						placeholder={texts.companionPlaceholder}
+						hint={texts.companionPlaceholder}
 						value={draft.companion}
 						maxLength={MAX_COMPANION_LENGTH}
 						onChange={(companion) => setDraft({ ...draft, companion })}
@@ -250,17 +251,7 @@ export function ActiveClient({ entries, store }: ClientViewProps) {
 											</div>
 										) : (
 											<>
-												<button
-													type="button"
-													className="bt-plan"
-													aria-label={t(texts.editLabel, { title: data.title })}
-													onClick={() => {
-														setDraft(draftOf(data));
-														setEditingId(id);
-														setProblem(null);
-														formRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-													}}
-												>
+												<div className="bt-plan">
 													<strong className="bt-item__text">{data.title}</strong>
 													<span className="bt-small bt-muted">
 														{data.repeat === 'none'
@@ -278,16 +269,23 @@ export function ActiveClient({ entries, store }: ClientViewProps) {
 															{t(texts.levelLine, { level: data.level })}
 														</span>
 													)}
-												</button>
-												<button
-													type="button"
-													className="bt-iconbtn"
-													title={texts.deleteTitle}
-													aria-label={t(texts.deleteLabel, { title: data.title })}
+												</div>
+												<IconButton
+													icon="edit"
+													label={t(texts.editLabel, { title: data.title })}
+													onClick={() => {
+														setDraft(draftOf(data));
+														setEditingId(id);
+														setProblem(null);
+														formRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+													}}
+												/>
+												<IconButton
+													icon="delete"
+													label={t(texts.deleteLabel, { title: data.title })}
+													tooltip={texts.deleteTitle}
 													onClick={() => setConfirming(id)}
-												>
-													<Icon name="delete" />
-												</button>
+												/>
 												{pastDay && (
 													<Review
 														key={pastDay}
@@ -507,9 +505,10 @@ function Review({
 			</span>
 			{outcome && (
 				<>
-					<Textarea
+					<LabelledTextarea
+						id={`review-note-${day}`}
 						label={texts.reviewNoteLabel}
-						placeholder={texts.reviewNotePlaceholder}
+						hint={texts.reviewNotePlaceholder}
 						value={note}
 						maxLength={MAX_REVIEW_NOTE_LENGTH}
 						minRows={2}

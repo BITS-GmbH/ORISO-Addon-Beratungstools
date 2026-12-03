@@ -427,7 +427,7 @@ export const FieldLabel = ({
 	);
 };
 
-type Labelled<P> = Omit<P, 'label' | 'id'> & { id: string; label: string; hint?: ReactNode };
+type Labelled<P> = Omit<P, 'label' | 'id' | 'placeholder'> & { id: string; label: string; hint?: ReactNode };
 
 export const LabelledTextarea = ({ id, label, hint, ...props }: Labelled<KitTextareaProps>) => (
 	<FieldLabel id={id} label={label} hint={hint}>

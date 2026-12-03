@@ -1,4 +1,4 @@
-import { Button, Card, Checkbox, Headline, Select, Textarea, TextField } from '@oriso/web-kit';
+import { Button, Card, Checkbox, Headline, Select, Textarea } from '@oriso/web-kit';
 import { useState } from 'react';
 import type { Entry } from '../../../../shared/api.ts';
 import {
@@ -28,7 +28,7 @@ import {
 import { difficultyOf, situationsOf, type SituationItem } from '../../../../shared/tools/risk-situations.ts';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
-import { BackButton, Icon, IconButton } from '../../ui.tsx';
+import { BackButton, Icon, IconButton, LabelledTextarea, LabelledTextField } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
 import { EntryTextarea, SectionPreview } from './parts.tsx';
 
@@ -500,10 +500,9 @@ function TrustedEditor({ entries, store, onClose }: { entries: Entry[]; store: S
 						{rows.map((row, index) => (
 							<li key={row.key} className="bt-kit-row">
 								<div className="bt-kit-row__fields">
-									<TextField
+									<LabelledTextField
 										id={`kit-trusted-${row.key}`}
 										label={t(texts.trustedField, { number: index + 1 })}
-										placeholder={texts.trustedPlaceholder}
 										value={row.text}
 										maxLength={MAX_NAME_LENGTH}
 										onChange={(text) =>
@@ -642,10 +641,10 @@ function SelfHelpEditor({
 							{texts.nakosLink}
 						</a>
 					</p>
-					<Textarea
+					<LabelledTextarea
 						id="kit-self-help"
 						label={texts.selfHelpField}
-						placeholder={texts.selfHelpPlaceholder}
+						hint={texts.selfHelpPlaceholder}
 						value={text}
 						maxLength={MAX_LONG_TEXT_LENGTH}
 						minRows={4}

@@ -13,7 +13,7 @@ import {
 import { assetUrl } from '../../assets.ts';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
-import { Icon } from '../../ui.tsx';
+import { Icon, IconButton } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
 import { behavioursOf, planOf, type Item } from './parts.tsx';
 
@@ -395,7 +395,7 @@ function Aspects({ items, store }: { items: Item[]; store: ClientViewProps['stor
 										<span className="bt-item__text">{item.text}</span>
 										<IconButton
 											icon="edit"
-											title={texts.edit}
+											tooltip={texts.edit}
 											label={t(texts.editLabel, { text: item.text })}
 											onClick={() => {
 												setText(item.text);
@@ -406,7 +406,7 @@ function Aspects({ items, store }: { items: Item[]; store: ClientViewProps['stor
 										/>
 										<IconButton
 											icon="delete"
-											title={texts.delete}
+											tooltip={texts.delete}
 											label={t(texts.deleteLabel, { text: item.text })}
 											onClick={() => setConfirming(item.id)}
 										/>
@@ -420,19 +420,3 @@ function Aspects({ items, store }: { items: Item[]; store: ClientViewProps['stor
 		</div>
 	);
 }
-
-const IconButton = ({
-	icon,
-	title,
-	label,
-	onClick
-}: {
-	icon: 'edit' | 'delete';
-	title: string;
-	label: string;
-	onClick: () => void;
-}) => (
-	<button type="button" className="bt-iconbtn" title={title} aria-label={label} onClick={onClick}>
-		<Icon name={icon} />
-	</button>
-);

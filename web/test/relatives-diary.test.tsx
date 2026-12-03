@@ -57,7 +57,7 @@ describe('Tagebuch für Angehörige', () => {
 		expect(screen.getByText(/^Heute war ein langer Tag\..* …$/)).toBeTruthy();
 		const snippet = screen.getByText(/^Heute war ein langer Tag\./);
 		const mood = screen.getByText('eher gut');
-		const action = screen.getByLabelText(`Eintrag öffnen: ${formatDayLong(today)}`);
+		const action = screen.getByRole('button', { name: `Bearbeiten: Eintrag vom ${formatDayLong(today)}` });
 		expect(mood.closest('.bt-relweek__mood')).toBeTruthy();
 		expect(snippet.compareDocumentPosition(mood) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		expect(mood.compareDocumentPosition(action) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -140,7 +140,7 @@ describe('Tagebuch für Angehörige', () => {
 		expect(screen.getByText(/^The diary helps you to sort out/)).toBeTruthy();
 		expect(screen.getByText('Diary entries')).toBeTruthy();
 		expect(screen.getByText('quite bad')).toBeTruthy();
-		fireEvent.click(screen.getByLabelText(`Open entry: ${formatDayLong(today, 'en')}`));
+		fireEvent.click(screen.getByRole('button', { name: `Edit: entry of ${formatDayLong(today, 'en')}` }));
 		expect(screen.getByText('What was important to you today?')).toBeTruthy();
 		expect(screen.getByText('How did communication with your relative go today?')).toBeTruthy();
 		expect(screen.getByText('How would you rate today?')).toBeTruthy();
