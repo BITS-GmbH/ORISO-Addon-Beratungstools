@@ -340,8 +340,6 @@ export const fr: Catalogue = {
 		edit: 'Modifier',
 		editLabel: 'Modifier : {label}',
 		empty: 'Pas encore de réponse',
-		restart: 'Tout reprendre depuis le début',
-		home: 'Ma page d’accueil',
 		autosave: 'Vos réponses sont enregistrées automatiquement.',
 		back: 'Retour',
 		toSummary: 'Vers le récapitulatif',

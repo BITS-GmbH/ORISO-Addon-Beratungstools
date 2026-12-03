@@ -335,8 +335,6 @@ export const en: Complete = {
 		edit: 'Edit',
 		editLabel: 'Edit: {label}',
 		empty: 'No answer yet',
-		restart: 'Go through it again',
-		home: 'My start page',
 		autosave: 'Your answers are saved automatically.',
 		back: 'Back',
 		toSummary: 'Go to summary',

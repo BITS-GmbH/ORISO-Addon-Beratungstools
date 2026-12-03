@@ -313,8 +313,6 @@ export const ti: Catalogue = {
 		edit: 'ኣርትዕ',
 		editLabel: 'ኣርትዕ፦ {label}',
 		empty: 'ገና መልሲ የለን',
-		restart: 'ደጊምካ ጀምር',
-		home: 'መበገሲ ገጸይ',
 		autosave: 'መልሲታትኩም ብኣውቶማቲክ ይዕቀቡ።',
 		back: 'ተመለስ',
 		toSummary: 'ናብ ጽማቕ ኪድ',

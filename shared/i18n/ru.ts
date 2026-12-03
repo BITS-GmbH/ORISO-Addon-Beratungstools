@@ -340,8 +340,6 @@ export const ru: Catalogue = {
 		edit: 'Изменить',
 		editLabel: 'Изменить: {label}',
 		empty: 'Ответа пока нет',
-		restart: 'Пройти заново',
-		home: 'Моя главная страница',
 		autosave: 'Ваши ответы сохраняются автоматически.',
 		back: 'Назад',
 		toSummary: 'К итогу',

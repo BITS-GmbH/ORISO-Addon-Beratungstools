@@ -454,8 +454,6 @@ export const de = {
 		edit: 'Bearbeiten',
 		editLabel: 'Bearbeiten: {label}',
 		empty: 'Noch keine Angabe',
-		restart: 'Von vorn durchgehen',
-		home: 'Meine Startseite',
 		autosave: {
 			formal: 'Ihre Angaben werden automatisch gespeichert.',
 			informal: 'Deine Angaben werden automatisch gespeichert.'

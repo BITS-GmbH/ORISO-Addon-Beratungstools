@@ -70,6 +70,8 @@ describe('Ausgangssituation und Ziele', () => {
 		fireEvent.click(screen.getByText('Zur Zusammenfassung'));
 		expect(screen.getByText('Viel Stress')).toBeTruthy();
 		expect(screen.getAllByText('Noch keine Angabe')).toHaveLength(4);
+		expect(screen.queryByText('Meine Startseite')).toBeNull();
+		expect(screen.queryByText('Von vorn durchgehen')).toBeNull();
 		vi.useRealTimers();
 	});
 

@@ -336,8 +336,6 @@ export const tr: Catalogue = {
 		edit: 'Düzenle',
 		editLabel: 'Düzenle: {label}',
 		empty: 'Henüz bilgi yok',
-		restart: 'Baştan yeniden geç',
-		home: 'Ana sayfam',
 		autosave: 'Bilgileriniz otomatik olarak kaydedilir.',
 		back: 'Geri',
 		toSummary: 'Özete git',

@@ -15,7 +15,7 @@ type Screen = 'start' | 'summary' | number;
 const SAVE_DELAY_MS = 800;
 
 /** Four questions, the goal and a summary, saved automatically while the client types (section 2.1). */
-export function GoalsClient({ tool, entries, store, onDone }: ClientViewProps) {
+export function GoalsClient({ tool, entries, store }: ClientViewProps) {
 	const { m, t } = useI18n();
 	const texts = m.goals;
 	const saved = useCallback(
@@ -115,14 +115,6 @@ export function GoalsClient({ tool, entries, store, onDone }: ClientViewProps) {
 								</p>
 							</div>
 						))}
-					</div>
-					<div className="bt-row">
-						<Button variant="secondary" onClick={() => go(0)}>
-							{texts.restart}
-						</Button>
-						<Button variant="secondary" onClick={onDone}>
-							{texts.home}
-						</Button>
 					</div>
 				</div>
 			</Card>
