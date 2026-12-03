@@ -125,9 +125,12 @@ export const CSS = `
 .bt-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .bt-item { display: flex; gap: 8px; align-items: flex-start; background: var(--bt-surface); border: 1px solid var(--bt-outline-soft); border-radius: 10px; padding: 8px 10px; }
 .bt-item__text { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
-.bt-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; border: 0; background: transparent; color: var(--bt-muted); cursor: pointer; flex: none; }
+.bt-iconbtn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; border: 0; background: transparent; color: var(--bt-muted); cursor: pointer; flex: none; }
 .bt-iconbtn:hover { background: var(--bt-surface-high); color: var(--bt-text); }
 .bt-iconbtn svg { width: 18px; height: 18px; fill: currentColor; }
+.bt-tip { display: none; position: absolute; z-index: 30; top: calc(100% + 4px); right: 0; padding: 3px 8px; border-radius: 6px; background: var(--bt-text); color: var(--bt-surface); font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.bt-iconbtn:hover .bt-tip, .bt-iconbtn:focus-visible .bt-tip { display: block; }
+.bt-iconbtn:disabled .bt-tip { display: none; }
 .bt-stars { display: inline-flex; gap: 1px; align-items: center; color: #c48a00; white-space: nowrap; }
 .bt-stars svg { width: 15px; height: 15px; fill: currentColor; }
 .bt-stars .is-off { fill: var(--bt-outline-soft); }

@@ -13,11 +13,15 @@ const ICONS = {
 	previous: 'M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z',
 	next: 'M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z',
 	bell: 'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z',
+	view: 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z',
+	download: 'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
+	info: 'M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z',
+	add: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
 	calendar:
 		'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z'
 } as const;
 
-export const Icon = ({ name, label }: { name: keyof typeof ICONS; label?: string }) => (
+export const Icon = ({ name, label }: { name: IconName; label?: string }) => (
 	<svg
 		viewBox="0 0 24 24"
 		className="bt-icon"
@@ -29,23 +33,36 @@ export const Icon = ({ name, label }: { name: keyof typeof ICONS; label?: string
 	</svg>
 );
 
+export type IconName = keyof typeof ICONS;
+
+/**
+ * A round button showing only an icon. `label` is the accessible name; the tooltip shown on hover
+ * and keyboard focus is `tooltip`, else the part of `label` before a colon ("Bearbeiten: Text").
+ */
 export const IconButton = ({
 	icon,
 	label,
-	onClick
+	tooltip,
+	onClick,
+	className,
+	...rest
 }: {
-	icon: 'edit' | 'delete';
+	icon: IconName;
 	label: string;
+	tooltip?: string;
 	onClick: () => void;
-}) => (
+} & Omit<ComponentProps<'button'>, 'type' | 'onClick' | 'aria-label' | 'title' | 'children'>) => (
 	<button
+		{...rest}
 		type="button"
-		className="bt-iconbtn"
-		title={label.split(':')[0]}
+		className={className ? `bt-iconbtn ${className}` : 'bt-iconbtn'}
 		aria-label={label}
 		onClick={onClick}
 	>
 		<Icon name={icon} />
+		<span className="bt-tip" aria-hidden="true">
+			{tooltip ?? label.split(':')[0]}
+		</span>
 	</button>
 );
 
