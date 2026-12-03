@@ -1614,7 +1614,9 @@ export const fr: Catalogue = {
 			'Introduction',
 			'Faire des compliments',
 			'Faire des compliments',
-			'Percevoir les aspects positifs'
+			'Percevoir les aspects positifs',
+			'Percevoir les aspects positifs',
+			'Résumé'
 		],
 		pageOf: 'Page {page} sur {count}',
 		back: 'Retour',
@@ -1664,6 +1666,17 @@ export const fr: Catalogue = {
 			'Les commentaires négatifs peuvent avoir des conséquences négatives sur l’image que votre enfant a de lui-même et sur son comportement.',
 			'Les commentaires positifs et les compliments renforcent au contraire la confiance en soi de votre enfant.'
 		],
+		illustrations: {
+			negative: {
+				title: 'Commentaire négatif',
+				alt: 'Un parent gronde d’un air fâché, l’enfant croise les bras, contrarié.'
+			},
+			positive: {
+				title: 'Commentaire positif',
+				alt: 'Un parent pose le bras sur l’épaule de l’enfant pour le féliciter, tous deux sourient.'
+			}
+		},
+		reactionLabel: 'Réaction de l’enfant',
 		explanationClosing:
 			'Dans le cadre de cet outil, ces aspects positifs doivent donc être remis au premier plan. Le but est d’améliorer le contact et les échanges avec votre enfant grâce aux compliments et à la reconnaissance.',
 		aspectsIntro:
@@ -1689,14 +1702,39 @@ export const fr: Catalogue = {
 		save: 'Enregistrer',
 		saveChange: 'Enregistrer la modification',
 		cancel: 'Annuler',
-		savedTitle: 'Vos comportements enregistrés',
+		savedTitle: 'Comportements positifs de mon enfant',
 		noEntries: 'Pas encore d’entrées.',
 		confirmDelete: 'Supprimer cette entrée ?',
 		delete: 'Supprimer',
 		edit: 'Modifier',
 		editLabel: 'Modifier : {text}',
 		deleteLabel: 'Supprimer : {text}',
+		planIntro: [
+			'En vous concentrant sur les comportements positifs de votre enfant, vous avez peut-être déjà appris quelque chose sur vous-même et sur votre enfant. Réfléchir aux comportements positifs n’est cependant qu’une première étape. Nous souhaitons donc vous encourager à féliciter réellement votre enfant pour au moins l’un des comportements cités et à lui faire des compliments ciblés.',
+			'Surtout si la communication avec votre enfant est plutôt difficile depuis un certain temps, il peut être utile de planifier cette démarche de manière un peu plus concrète. Choisissez pour cela l’un des comportements que vous avez cités et réfléchissez à une formulation aussi concrète que possible de votre compliment.'
+		],
+		planIllustrationAlt: 'Un parent réfléchit, une bulle de pensée vide flotte au-dessus de sa tête.',
+		planBehaviourLabel: 'Quel comportement, quelle activité de mon enfant pourrais-je féliciter ?',
+		planBehaviourPlaceholder: 'Veuillez choisir',
+		planNoBehaviours: 'Saisissez d’abord, à la page précédente, des comportements positifs de votre enfant.',
+		planPraiseLabel: 'Comment puis-je féliciter mon enfant ? Que veux-je dire exactement ?',
+		planSave: 'Enregistrer',
+		planSaved: 'Enregistré',
+		planEmpty: 'Veuillez choisir un comportement ou écrire un compliment.',
+		planClosing:
+			'Prenez la ferme résolution de faire un compliment à votre enfant la prochaine fois qu’il montrera ce comportement. Évitez alors les reproches déguisés (« Enfin … », « Il était temps … »). N’hésitez pas à partager votre expérience avec votre conseillère ou votre conseiller.',
+		summaryIntro: 'Voici de quoi parlait cet outil :',
+		summaryPoints: [
+			'Une « attention négative » fait que l’on ne perçoit plus que les aspects négatifs. Le comportement positif n’est alors presque plus remarqué ni encouragé. Cela peut peser lourdement sur le climat familial.',
+			'Les commentaires négatifs et les critiques constantes peuvent avoir des conséquences négatives sur l’image de soi et le comportement de votre enfant.',
+			'Les commentaires positifs et les éloges renforcent au contraire la confiance en soi de votre enfant.',
+			'C’est pourquoi vous devriez soutenir votre enfant au quotidien par des compliments et des remarques positives.'
+		],
 		counsellorTitle: 'Comportements et activités à féliciter',
+		planTitle: 'Compliment prévu',
+		planBehaviour: 'Comportement ou activité',
+		planPraise: 'Formulation du compliment',
+		notGiven: 'non renseigné',
 		new: 'Nouveau',
 		lastChanged: 'Dernière modification le {date}',
 		demoBehaviours: [

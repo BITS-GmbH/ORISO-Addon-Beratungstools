@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { i18n } from '../../shared/i18n/index.ts';
 import { REMARKS } from '../../shared/tools/positive-perception.ts';
-import { behaviourSchema, positivePerception } from '../src/tools/positive-perception/index.ts';
+import { behaviourSchema, planSchema, positivePerception } from '../src/tools/positive-perception/index.ts';
 import { createWriter } from './pdfWriter.ts';
 
 describe('Positives Wahrnehmen input', () => {
@@ -64,5 +64,41 @@ describe('Positives Wahrnehmen input', () => {
 			i18n: i18n(lang)
 		});
 		expect(blank.text()).toBe(`# ${heading}\n${empty}`);
+	});
+
+	it('keeps a praise plan with a behaviour, a praise or both', () => {
+		expect(planSchema.parse({ behaviour: ' Abwasch ', praise: ' Danke! ' })).toEqual({
+			behaviour: 'Abwasch',
+			praise: 'Danke!'
+		});
+		expect(planSchema.parse({ praise: 'Danke!', behaviour: '' })).toEqual({ praise: 'Danke!' });
+		expect(planSchema.safeParse({ behaviour: ' ', praise: '' }).success).toBe(false);
+		expect(planSchema.safeParse({ praise: 'x'.repeat(1001) }).success).toBe(false);
+		expect(positivePerception.kinds['praise-plan']?.keys?.('main')).toBe(true);
+		expect(positivePerception.kinds['praise-plan']?.keys?.('other')).toBe(false);
+	});
+
+	it('exports the praise plan below the behaviours', () => {
+		const { writer, text } = createWriter();
+		positivePerception.exportPdf(writer, {
+			entries: [
+				{
+					id: 'p1',
+					kind: 'praise-plan',
+					key: 'main',
+					day: null,
+					data: { behaviour: 'Hausaufgaben gemacht' },
+					createdAt: '2026-11-20T09:00:00.000Z',
+					updatedAt: '2026-11-20T09:00:00.000Z'
+				}
+			],
+			options: {},
+			linked: {},
+			counsellors: [],
+			i18n: i18n('de')
+		});
+		expect(text()).toContain('# Geplantes Lob');
+		expect(text()).toContain('Hausaufgaben gemacht');
+		expect(text()).toContain('keine Angabe');
 	});
 });

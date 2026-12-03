@@ -1579,7 +1579,14 @@ export const en: Complete = {
 		}
 	},
 	positivePerception: {
-		pages: ['Introduction', 'Giving compliments', 'Giving compliments', 'Noticing the positive'],
+		pages: [
+			'Introduction',
+			'Giving compliments',
+			'Giving compliments',
+			'Noticing the positive',
+			'Noticing the positive',
+			'Summary'
+		],
 		pageOf: 'Page {page} of {count}',
 		back: 'Back',
 		next: 'Next',
@@ -1628,6 +1635,17 @@ export const en: Complete = {
 			'Negative comments can harm how your child sees themselves and how they behave.',
 			'Positive comments and praise, on the other hand, build your child’s self-confidence.'
 		],
+		illustrations: {
+			negative: {
+				title: 'Negative comment',
+				alt: 'A parent scolds with an angry look, the child crosses their arms in annoyance.'
+			},
+			positive: {
+				title: 'Positive comment',
+				alt: 'A parent puts an arm around the child’s shoulder in praise, both are smiling.'
+			}
+		},
+		reactionLabel: 'The child’s reaction',
 		explanationClosing:
 			'This tool is here to bring these positive things back into focus. The aim is to improve your contact and your everyday life with your child through praise and appreciation.',
 		aspectsIntro:
@@ -1653,14 +1671,39 @@ export const en: Complete = {
 		save: 'Save',
 		saveChange: 'Save changes',
 		cancel: 'Cancel',
-		savedTitle: 'Your saved behaviours',
+		savedTitle: 'Positive behaviours of my child',
 		noEntries: 'No entries yet.',
 		confirmDelete: 'Delete this entry?',
 		delete: 'Delete',
 		edit: 'Edit',
 		editLabel: 'Edit: {text}',
 		deleteLabel: 'Delete: {text}',
+		planIntro: [
+			'Focusing on your child’s positive behaviours may already have taught you something about yourself and your child. Thinking about positive behaviour is only a first step, though. We would therefore like to encourage you to actually praise at least one of the behaviours you named and to pay your child specific compliments.',
+			'Especially if communication with your child has been rather difficult for some time, it can help to plan this a little more concretely. Choose one of the behaviours you named and think of a wording for your praise that is as concrete as possible.'
+		],
+		planIllustrationAlt: 'A parent is thinking, an empty thought bubble floats above their head.',
+		planBehaviourLabel: 'Which behaviour or activity of my child could I praise?',
+		planBehaviourPlaceholder: 'Please choose',
+		planNoBehaviours: 'First enter positive behaviours of your child on the previous page.',
+		planPraiseLabel: 'How can I praise my child? What exactly do I want to say?',
+		planSave: 'Save',
+		planSaved: 'Saved',
+		planEmpty: 'Please choose a behaviour or write your praise.',
+		planClosing:
+			'Make a firm resolution to pay your child a compliment the next time they show this behaviour. Avoid hidden reproaches when you do so (“Finally …”, “About time …”). Feel free to share your experiences with your counsellor.',
+		summaryIntro: 'This is what the tool was about:',
+		summaryPoints: [
+			'“Negative attention” means that only negative aspects are noticed. Positive behaviour is then hardly noticed any more and not encouraged. This can put a heavy strain on the family atmosphere.',
+			'Negative comments and constant criticism can have negative effects on your child’s self-image and behaviour.',
+			'Positive comments and praise, on the other hand, strengthen your child’s self-confidence.',
+			'That is why you should support your child in everyday life with compliments and positive remarks.'
+		],
 		counsellorTitle: 'Behaviours and activities to praise',
+		planTitle: 'Planned praise',
+		planBehaviour: 'Behaviour or activity',
+		planPraise: 'Wording of the praise',
+		notGiven: 'not given',
 		new: 'New',
 		lastChanged: 'Last changed on {date}',
 		demoBehaviours: ['Cleared the table without being asked.', 'Went to football practice at the weekend.']

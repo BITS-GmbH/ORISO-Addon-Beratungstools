@@ -1,26 +1,36 @@
-import { Button, Card, Headline, Textarea } from '@oriso/web-kit';
+import { Button, Card, Headline, Select, Textarea } from '@oriso/web-kit';
 import { useEffect, useRef, useState } from 'react';
 import {
 	BEHAVIOUR_KIND,
 	MAX_BEHAVIOUR_LENGTH,
+	MAX_PRAISE_LENGTH,
+	PLAN_KEY,
+	PLAN_KIND,
 	REMARKS,
-	type Remark
+	type Remark,
+	type RemarkId
 } from '../../../../shared/tools/positive-perception.ts';
+import { assetUrl } from '../../assets.ts';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
 import { Icon } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
-import { behavioursOf, type Item } from './parts.tsx';
+import { behavioursOf, planOf, type Item } from './parts.tsx';
 
-const PAGE_COUNT = 4;
+const PAGE_COUNT = 6;
 const LAST = PAGE_COUNT - 1;
+const ASPECTS_PAGE = 3;
+const PLAN_PAGE = 4;
 
-/** Positives Wahrnehmen (section 2.9): introduction, the interactive scheme, explanation and the praise list. */
+/**
+ * Positives Wahrnehmen (section 2.9): introduction, the interactive scheme, explanation, the list
+ * of praiseworthy behaviours, a plan for one praise and a summary.
+ */
 export function PositivePerceptionClient({ entries, store, onDone }: ClientViewProps) {
 	const { m, t } = useI18n();
 	const texts = m.positivePerception;
 	const items = behavioursOf(entries);
-	const [page, setPage] = useState(() => (items.length > 0 ? LAST : 0));
+	const [page, setPage] = useState(() => (planOf(entries) ? PLAN_PAGE : items.length > 0 ? ASPECTS_PAGE : 0));
 	const headingRef = useRef<HTMLDivElement>(null);
 	const firstRender = useRef(true);
 
@@ -47,7 +57,9 @@ export function PositivePerceptionClient({ entries, store, onDone }: ClientViewP
 				{page === 0 && <ToolIntro />}
 				{page === 1 && <Scheme />}
 				{page === 2 && <Explanation />}
-				{page === 3 && <Aspects items={items} store={store} />}
+				{page === ASPECTS_PAGE && <Aspects items={items} store={store} />}
+				{page === PLAN_PAGE && <Plan items={items} entries={entries} store={store} />}
+				{page === LAST && <Summary />}
 				<div className="bt-row bt-row--between">
 					{page > 0 ? (
 						<Button variant="secondary" onClick={() => setPage(page - 1)}>
@@ -116,16 +128,142 @@ function Scheme() {
 	);
 }
 
+const ILLUSTRATED: Array<{ tone: Remark['tone']; image: string; remark: RemarkId; point: number }> = [
+	{ tone: 'negative', image: 'illustrations/elternteil-schimpft.png', remark: 'clumsy', point: 1 },
+	{ tone: 'positive', image: 'illustrations/elternteil-lobt.png', remark: 'skilful', point: 2 }
+];
+
+/** Each kind of comment beside its illustration, with the child's reaction and what follows from it. */
 function Explanation() {
+	const { m, t } = useI18n();
+	const texts = m.positivePerception;
+	return (
+		<div className="bt-stack">
+			<p>{texts.explanationPoints[0]}</p>
+			<div className="bt-figures">
+				{ILLUSTRATED.map(({ tone, image, remark, point }) => {
+					const example = texts.remarks[remark];
+					return (
+						<figure key={tone} className={`bt-figure bt-figure--${tone}`}>
+							<img src={assetUrl(image)} alt={texts.illustrations[tone].alt} width={160} height={160} />
+							<figcaption className="bt-stack bt-stack--tight">
+								<span className={`bt-remark--${tone}`}>
+									<span className="bt-remark__tone">{texts.illustrations[tone].title}</span>
+								</span>
+								<strong>{t(texts.quotedRemark, { remark: example.remark })}</strong>
+								<span className="bt-small">
+									{texts.reactionLabel}: {example.selfImage}, {example.feeling}, {example.behaviour}
+								</span>
+								<span>{texts.explanationPoints[point]}</span>
+							</figcaption>
+						</figure>
+					);
+				})}
+			</div>
+			<p>{texts.explanationClosing}</p>
+		</div>
+	);
+}
+
+/** Page 5: pick one saved behaviour and word the praise; saved as the client's one plan. */
+function Plan({
+	items,
+	entries,
+	store
+}: {
+	items: Item[];
+	entries: ClientViewProps['entries'];
+	store: ClientViewProps['store'];
+}) {
+	const texts = useI18n().m.positivePerception;
+	const saved = planOf(entries)?.data;
+	const [behaviour, setBehaviour] = useState(saved?.behaviour ?? '');
+	const [praise, setPraise] = useState(saved?.praise ?? '');
+	const [state, setState] = useState<'idle' | 'saved' | 'empty'>('idle');
+	const options = [
+		...new Set([...items.map((item) => item.text), ...(saved?.behaviour ? [saved.behaviour] : [])])
+	];
+
+	const save = () => {
+		if (!behaviour && !praise.trim()) {
+			setState('empty');
+			return;
+		}
+		void store.putKeyed(PLAN_KIND, PLAN_KEY, {
+			...(behaviour ? { behaviour } : {}),
+			...(praise.trim() ? { praise: praise.trim() } : {})
+		});
+		setState('saved');
+	};
+
+	return (
+		<div className="bt-stack">
+			<div className="bt-withfigure">
+				<div className="bt-stack bt-stack--tight">
+					{texts.planIntro.map((paragraph) => (
+						<p key={paragraph}>{paragraph}</p>
+					))}
+				</div>
+				<img
+					src={assetUrl('illustrations/elternteil-macht-sich-gedanken.png')}
+					alt={texts.planIllustrationAlt}
+					width={120}
+					height={177}
+				/>
+			</div>
+			{options.length === 0 ? (
+				<p className="bt-muted">{texts.planNoBehaviours}</p>
+			) : (
+				<Select
+					label={texts.planBehaviourLabel}
+					value={behaviour}
+					options={[
+						{ value: '', label: texts.planBehaviourPlaceholder },
+						...options.map((text) => ({ value: text, label: text }))
+					]}
+					onChange={(value) => {
+						setBehaviour(value);
+						setState('idle');
+					}}
+				/>
+			)}
+			<Textarea
+				id="positive-perception-praise"
+				label={texts.planPraiseLabel}
+				value={praise}
+				maxLength={MAX_PRAISE_LENGTH}
+				minRows={3}
+				error={state === 'empty'}
+				helperText={state === 'empty' ? texts.planEmpty : undefined}
+				onChange={(value) => {
+					setPraise(value);
+					setState('idle');
+				}}
+			/>
+			<div className="bt-row">
+				<Button onClick={save}>{texts.planSave}</Button>
+				{state === 'saved' && (
+					<span className="bt-saving" role="status">
+						<Icon name="check" />
+						{texts.planSaved}
+					</span>
+				)}
+			</div>
+			<p>{texts.planClosing}</p>
+		</div>
+	);
+}
+
+function Summary() {
 	const texts = useI18n().m.positivePerception;
 	return (
 		<div className="bt-stack">
+			<p>{texts.summaryIntro}</p>
 			<ul className="bt-points">
-				{texts.explanationPoints.map((point) => (
+				{texts.summaryPoints.map((point) => (
 					<li key={point}>{point}</li>
 				))}
 			</ul>
-			<p>{texts.explanationClosing}</p>
 		</div>
 	);
 }

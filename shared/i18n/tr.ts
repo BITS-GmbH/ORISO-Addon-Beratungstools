@@ -1587,7 +1587,14 @@ export const tr: Catalogue = {
 		}
 	},
 	positivePerception: {
-		pages: ['Giriş', 'İltifat etmek', 'İltifat etmek', 'Olumlu yanları fark etmek'],
+		pages: [
+			'Giriş',
+			'İltifat etmek',
+			'İltifat etmek',
+			'Olumlu yanları fark etmek',
+			'Olumlu yanları fark etmek',
+			'Özet'
+		],
 		pageOf: 'Sayfa {page} / {count}',
 		back: 'Geri',
 		next: 'İleri',
@@ -1636,6 +1643,17 @@ export const tr: Catalogue = {
 			'Olumsuz sözler çocuğunuzun kendini algılayışı ve davranışı üzerinde olumsuz sonuçlar doğurabilir.',
 			'Olumlu sözler ve övgü ise çocuğunuzun özgüvenini güçlendirir.'
 		],
+		illustrations: {
+			negative: {
+				title: 'Olumsuz yorum',
+				alt: 'Bir ebeveyn öfkeli bir bakışla azarlıyor, çocuk kızgın bir şekilde kollarını kavuşturuyor.'
+			},
+			positive: {
+				title: 'Olumlu yorum',
+				alt: 'Bir ebeveyn övgüyle kolunu çocuğun omzuna koyuyor, ikisi de gülümsüyor.'
+			}
+		},
+		reactionLabel: 'Çocuğun tepkisi',
 		explanationClosing:
 			'Bu nedenle bu araç, bu olumlu yanları yeniden ön plana çıkarmayı amaçlar. Amaç, övgü ve takdir yoluyla çocuğunuzla bağınızı ve etkileşiminizi iyileştirmektir.',
 		aspectsIntro:
@@ -1661,14 +1679,39 @@ export const tr: Catalogue = {
 		save: 'Kaydet',
 		saveChange: 'Değişikliği kaydet',
 		cancel: 'İptal',
-		savedTitle: 'Kaydettiğiniz davranışlar',
+		savedTitle: 'Çocuğumun olumlu davranışları',
 		noEntries: 'Henüz kayıt yok.',
 		confirmDelete: 'Bu kayıt silinsin mi?',
 		delete: 'Sil',
 		edit: 'Düzenle',
 		editLabel: 'Düzenle: {text}',
 		deleteLabel: 'Sil: {text}',
+		planIntro: [
+			'Belki de çocuğunuzun olumlu davranışlarına odaklanarak kendiniz ve çocuğunuz hakkında bir şeyler öğrendiniz. Ancak olumlu davranışlar üzerine düşünmek yalnızca ilk adımdır. Bu nedenle sizi, çocuğunuzun saydığınız davranışlarından en az birini gerçekten övmeye ve çocuğunuza bilinçli olarak iltifat etmeye teşvik etmek istiyoruz.',
+			'Özellikle çocuğunuzla iletişim bir süredir daha çok sorunlu geçiyorsa, bu niyeti biraz daha somut planlamak yardımcı olabilir. Bunun için saydığınız davranışlardan birini seçin ve övgünüz için mümkün olduğunca somut bir ifade düşünün.'
+		],
+		planIllustrationAlt: 'Bir ebeveyn düşünüyor, başının üzerinde boş bir düşünce balonu var.',
+		planBehaviourLabel: 'Çocuğumun hangi davranışını, hangi etkinliğini övebilirim?',
+		planBehaviourPlaceholder: 'Lütfen seçin',
+		planNoBehaviours: 'Önce önceki sayfada çocuğunuzun olumlu davranışlarını girin.',
+		planPraiseLabel: 'Çocuğumu nasıl övebilirim? Tam olarak ne söylemek istiyorum?',
+		planSave: 'Kaydet',
+		planSaved: 'Kaydedildi',
+		planEmpty: 'Lütfen bir davranış seçin veya bir övgü yazın.',
+		planClosing:
+			'Çocuğunuz bu davranışı bir sonraki gösterdiğinde ona iltifat etmeye kesin karar verin. Bunu yaparken üstü kapalı sitemlerden kaçının (“Nihayet …”, “Artık zamanıydı …”). Deneyimlerinizi danışmanınızla paylaşabilirsiniz.',
+		summaryIntro: 'Bu araç şunlarla ilgiliydi:',
+		summaryPoints: [
+			'“Olumsuz dikkat”, her zaman yalnızca olumsuz yönlerin fark edilmesine yol açar. Olumlu davranış o zaman neredeyse hiç fark edilmez ve desteklenmez. Bu, aile ortamını çok zorlayabilir.',
+			'Olumsuz yorumlar ve sürekli eleştiri, çocuğunuzun kendilik algısı ve davranışı üzerinde olumsuz etkiler bırakabilir.',
+			'Olumlu yorumlar ve övgü ise çocuğunuzun özgüvenini güçlendirir.',
+			'Bu nedenle çocuğunuzu günlük hayatta iltifatlarla ve olumlu sözlerle desteklemelisiniz.'
+		],
 		counsellorTitle: 'Övülecek davranışlar ve etkinlikler',
+		planTitle: 'Planlanan övgü',
+		planBehaviour: 'Davranış veya etkinlik',
+		planPraise: 'Övgünün ifadesi',
+		notGiven: 'bilgi yok',
 		new: 'Yeni',
 		lastChanged: 'Son değişiklik: {date}',
 		demoBehaviours: ['Kendisine söylenmeden sofrayı topladı.', 'Hafta sonu futbol antrenmanına gitti.']

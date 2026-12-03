@@ -1,18 +1,34 @@
 import { z } from 'zod';
-import type { Behaviour } from '../../../../shared/tools/positive-perception.ts';
+import type { Behaviour, PraisePlan } from '../../../../shared/tools/positive-perception.ts';
 import {
 	BEHAVIOUR_KIND,
 	MAX_BEHAVIOUR_LENGTH,
-	MAX_BEHAVIOURS
+	MAX_BEHAVIOURS,
+	MAX_PRAISE_LENGTH,
+	PLAN_KEY,
+	PLAN_KIND
 } from '../../../../shared/tools/positive-perception.ts';
 import type { ServerTool } from '../types.ts';
 
 export const behaviourSchema = z.object({ text: z.string().trim().min(1).max(MAX_BEHAVIOUR_LENGTH) });
 
+const optionalText = (max: number) =>
+	z
+		.string()
+		.trim()
+		.max(max)
+		.optional()
+		.transform((value) => value || undefined);
+
+export const planSchema = z
+	.object({ behaviour: optionalText(MAX_BEHAVIOUR_LENGTH), praise: optionalText(MAX_PRAISE_LENGTH) })
+	.refine((plan) => plan.behaviour || plan.praise, { message: 'a plan needs a behaviour or a praise' });
+
 export const positivePerception: ServerTool = {
 	id: 'positive-perception',
 	kinds: {
-		[BEHAVIOUR_KIND]: { schema: behaviourSchema, max: MAX_BEHAVIOURS }
+		[BEHAVIOUR_KIND]: { schema: behaviourSchema, max: MAX_BEHAVIOURS },
+		[PLAN_KIND]: { schema: planSchema, keys: (key) => key === PLAN_KEY }
 	},
 	options: {
 		intro: {
@@ -33,6 +49,12 @@ export const positivePerception: ServerTool = {
 		}
 		for (const behaviour of behaviours) {
 			pdf.item(behaviour.text);
+		}
+		const plan = entries.find((e) => e.kind === PLAN_KIND)?.data as PraisePlan | undefined;
+		if (plan) {
+			pdf.heading(texts.planTitle);
+			pdf.field(texts.planBehaviour, plan.behaviour ?? texts.notGiven);
+			pdf.field(texts.planPraise, plan.praise ?? texts.notGiven);
 		}
 	},
 	demo: ({ m }) =>

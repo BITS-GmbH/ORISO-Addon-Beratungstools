@@ -38,4 +38,21 @@ describe('Positives Wahrnehmen', () => {
 		]);
 		expect((await t.call('GET', '/api/case/tools/positive-perception/export', counsellor)).status).toBe(200);
 	});
+
+	it('keeps one praise plan per client and shows it to counsellors', async () => {
+		const plan = { behaviour: 'Hausaufgaben gemacht', praise: 'Toll, wie selbstständig du warst!' };
+		const path = '/api/me/tools/positive-perception/keyed/praise-plan/main';
+		expect((await t.call('PUT', path, asker, { data: { praise: 'Erster Entwurf' } })).status).toBe(200);
+		expect((await t.call('PUT', path, asker, { data: plan })).status).toBe(200);
+		expect(
+			(
+				await t.call('PUT', '/api/me/tools/positive-perception/keyed/praise-plan/other', asker, {
+					data: plan
+				})
+			).status
+		).toBe(400);
+		const shared = (await t.call('GET', '/api/case/tools/positive-perception/entries', counsellor)).body;
+		const plans = shared.entries.filter((e: { kind: string }) => e.kind === 'praise-plan');
+		expect(plans.map((e: { data: unknown }) => e.data)).toEqual([plan]);
+	});
 });

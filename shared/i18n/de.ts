@@ -2253,7 +2253,14 @@ export const de = {
 		}
 	},
 	positivePerception: {
-		pages: ['Einführung', 'Komplimente machen', 'Komplimente machen', 'Positive Aspekte wahrnehmen'],
+		pages: [
+			'Einführung',
+			'Komplimente machen',
+			'Komplimente machen',
+			'Positive Aspekte wahrnehmen',
+			'Positive Aspekte wahrnehmen',
+			'Zusammenfassung'
+		],
 		pageOf: 'Seite {page} von {count}',
 		back: 'Zurück',
 		next: 'Weiter',
@@ -2318,6 +2325,17 @@ export const de = {
 				informal: 'Positive Kommentare und Lob fördern hingegen das Selbstvertrauen deines Kindes.'
 			}
 		],
+		illustrations: {
+			negative: {
+				title: 'Negativer Kommentar',
+				alt: 'Ein Elternteil schimpft mit verärgertem Blick, das Kind verschränkt verärgert die Arme.'
+			},
+			positive: {
+				title: 'Positiver Kommentar',
+				alt: 'Ein Elternteil legt dem Kind lobend den Arm um die Schulter, beide lächeln.'
+			}
+		},
+		reactionLabel: 'Reaktion des Kindes',
 		explanationClosing: {
 			formal:
 				'Im Rahmen dieses Tools sollen diese positiven Aspekte deshalb wieder in den Vordergrund gerückt werden. Ziel ist es, durch Lob und Anerkennung den Kontakt und die Interaktion mit Ihrem Kind zu verbessern.',
@@ -2364,17 +2382,72 @@ export const de = {
 		save: 'Speichern',
 		saveChange: 'Änderung speichern',
 		cancel: 'Abbrechen',
-		savedTitle: {
-			formal: 'Ihre gespeicherten Verhaltensweisen',
-			informal: 'Deine gespeicherten Verhaltensweisen'
-		},
+		savedTitle: 'Positive Verhaltensweisen meines Kindes',
 		noEntries: 'Noch keine Einträge.',
 		confirmDelete: 'Diesen Eintrag löschen?',
 		delete: 'Löschen',
 		edit: 'Bearbeiten',
 		editLabel: 'Bearbeiten: {text}',
 		deleteLabel: 'Löschen: {text}',
+		planIntro: [
+			{
+				formal:
+					'Vielleicht haben Sie bereits durch die Konzentration auf positive Verhaltensweisen Ihres Kindes etwas über sich selbst und Ihr Kind gelernt. Das Nachdenken über positives Verhalten ist jedoch nur ein erster Schritt. Wir wollen Sie deswegen dazu ermutigen, mindestens eine der genannten Verhaltensweisen Ihres Kindes auch tatsächlich zu loben und Ihrem Kind gezielt Komplimente zu machen.',
+				informal:
+					'Vielleicht hast du bereits durch die Konzentration auf positive Verhaltensweisen deines Kindes etwas über dich selbst und dein Kind gelernt. Das Nachdenken über positives Verhalten ist jedoch nur ein erster Schritt. Wir wollen dich deswegen dazu ermutigen, mindestens eine der genannten Verhaltensweisen deines Kindes auch tatsächlich zu loben und deinem Kind gezielt Komplimente zu machen.'
+			},
+			{
+				formal:
+					'Insbesondere wenn die Kommunikation mit Ihrem Kind bereits seit einiger Zeit eher problemgeladen ist, kann es hilfreich sein, das Vorhaben etwas konkreter zu planen. Wählen Sie dafür eine der von Ihnen benannten Verhaltensweisen aus und überlegen Sie sich eine möglichst konkrete Formulierung eines Lobes.',
+				informal:
+					'Insbesondere wenn die Kommunikation mit deinem Kind bereits seit einiger Zeit eher problemgeladen ist, kann es hilfreich sein, das Vorhaben etwas konkreter zu planen. Wähle dafür eine der von dir benannten Verhaltensweisen aus und überlege dir eine möglichst konkrete Formulierung eines Lobes.'
+			}
+		],
+		planIllustrationAlt: 'Ein Elternteil denkt nach, eine leere Gedankenblase schwebt über dem Kopf.',
+		planBehaviourLabel: 'Welches Verhalten, welche Aktivität meines Kindes könnte ich loben?',
+		planBehaviourPlaceholder: 'Bitte auswählen',
+		planNoBehaviours: {
+			formal: 'Tragen Sie zuerst auf der vorigen Seite positive Verhaltensweisen Ihres Kindes ein.',
+			informal: 'Trage zuerst auf der vorigen Seite positive Verhaltensweisen deines Kindes ein.'
+		},
+		planPraiseLabel: 'Wie kann ich mein Kind loben? Was genau möchte ich sagen?',
+		planSave: 'Speichern',
+		planSaved: 'Gespeichert',
+		planEmpty: {
+			formal: 'Bitte wählen Sie ein Verhalten aus oder schreiben Sie ein Lob.',
+			informal: 'Bitte wähle ein Verhalten aus oder schreibe ein Lob.'
+		},
+		planClosing: {
+			formal:
+				'Nehmen Sie sich fest vor, Ihrem Kind bei der nächsten Gelegenheit, in der es dieses Verhalten zeigt, ein Kompliment zu machen. Vermeiden Sie bei der Umsetzung versteckte Vorwürfe („Na endlich …“, „Wurde aber auch Zeit …“). Teilen Sie Ihre Erfahrungen gerne mit Ihrer Beraterin oder Ihrem Berater.',
+			informal:
+				'Nimm dir fest vor, deinem Kind bei der nächsten Gelegenheit, in der es dieses Verhalten zeigt, ein Kompliment zu machen. Vermeide bei der Umsetzung versteckte Vorwürfe („Na endlich …“, „Wurde aber auch Zeit …“). Teile deine Erfahrungen gerne mit deiner Beraterin oder deinem Berater.'
+		},
+		summaryIntro: 'Darum ging es in dem Tool:',
+		summaryPoints: [
+			'Eine „negative Aufmerksamkeit“ führt dazu, dass immer nur negative Aspekte wahrgenommen werden. Positives Verhalten wird dann kaum noch beachtet und nicht gefördert. Dies kann das familiäre Klima stark belasten.',
+			{
+				formal:
+					'Negative Kommentare und ständige Kritik können negative Folgen für das Selbstbild und das Verhalten Ihres Kindes haben.',
+				informal:
+					'Negative Kommentare und ständige Kritik können negative Folgen für das Selbstbild und das Verhalten deines Kindes haben.'
+			},
+			{
+				formal: 'Positive Kommentare und Lob fördern hingegen das Selbstvertrauen Ihres Kindes.',
+				informal: 'Positive Kommentare und Lob fördern hingegen das Selbstvertrauen deines Kindes.'
+			},
+			{
+				formal:
+					'Deshalb sollten Sie Ihr Kind im Alltag mit Komplimenten und positiven Äußerungen unterstützen.',
+				informal:
+					'Deshalb solltest du dein Kind im Alltag mit Komplimenten und positiven Äußerungen unterstützen.'
+			}
+		],
 		counsellorTitle: 'Verhaltensweisen und Aktivitäten, die gelobt werden sollen',
+		planTitle: 'Geplantes Lob',
+		planBehaviour: 'Verhalten oder Aktivität',
+		planPraise: 'Formulierung des Lobes',
+		notGiven: 'keine Angabe',
 		new: 'Neu',
 		lastChanged: 'Zuletzt geändert am {date}',
 		demoBehaviours: ['Hat ohne Aufforderung den Tisch abgeräumt.', 'War am Wochenende beim Fußballtraining.']
