@@ -184,6 +184,9 @@ nothing server-only, it is bundled into the UI.
   `de`).
 - `clientExports`: PDFs the client makes of their own entries (`GET /me/tools/<tool>/export/<format>`,
   query parameters as `params`), with the common header or `bare` for an own layout; `title(i18n)`.
+  With `counsellors: true` counsellors get the same PDF while the client shares the tool
+  (`GET /case/tools/<tool>/export/<format>`, header with the case, audited like the export), e.g.
+  the "Verlauf" of the consumption diary.
 - `reads`: other tools whose entries this tool shows. The core hands them over as `linked`: to the
   client while that tool is released (in demo mode the counsellor's demo data), to counsellors
   only while the client shares that tool as well. Tools never import each other.
@@ -206,8 +209,8 @@ storage and validation, notifications, seen markers, demo, audit, statistics, de
   fetches one of the tool's client PDFs. Changes go through `store` (`create`, `update`, `remove`, `putKeyed`,
   `removeKeyed`), which saves at once, updates `entries` and drives the core's autosave
   indicator. The core renders the header, the share switch and the demo banner.
-- `CounsellorView({ entries, options, isNew, locale, linked })`: read only; `isNew(entry)` tells what the
-  counsellor has not seen yet. The core renders the header, the PDF export and marks the entries
+- `CounsellorView({ entries, options, isNew, locale, linked, download })`: read only; `isNew(entry)` tells what the
+  counsellor has not seen yet; `download(format, params)` fetches a PDF of `clientExports` marked for counsellors. The core renders the header, the PDF export and marks the entries
   as seen.
 
 Generic API used by the modules through the core (`/api` behind the AddonService):
@@ -227,6 +230,7 @@ Generic API used by the modules through the core (`/api` behind the AddonService
 | `POST /case/tools/release` `{ tools }` | counsellor in a case | release several tools, one notification to the client |
 | `GET /case/tools/<tool>/entries`, `POST .../seen` | counsellor in a case | shared entries, seen marker |
 | `GET /case/tools/<tool>/export?from=&to=` | counsellor in a case | PDF |
+| `GET /case/tools/<tool>/export/<format>` | counsellor in a case | a tool PDF of `clientExports` with `counsellors` |
 | `GET`/`PUT /counsellor/notification-prefs` | counsellor | own notification preferences |
 
 Besides the API: `/.well-known/oriso-addon.json`, `/schema/settings.json`, `/health`, `/ui/**`,
@@ -338,7 +342,7 @@ and `INTL_LOCALES` in `shared/i18n/index.ts` and a catalogue file.
   shown yet.
 - Consumption diary: topics preset from the registration (Los 2) and further topics activated
   by counsellors are not implemented; clients choose alcohol, cannabis, gambling and media
-  themselves.
+  themselves and add own areas (substance with a unit, or behaviour with durations).
 - Notifications by mail in addition to the platform.
 - Export formats besides PDF; storing exports in the documentation (Los 4).
 - Responsive behaviour on narrow screens and for archived cases.

@@ -437,38 +437,49 @@ export const ti: Catalogue = {
 		nav: {
 			label: 'መዓልታዊ ማስታወሻ ኣጠቓቕማ',
 			week: 'ሰሙነይ',
-			entry: 'ምዝገባ ማስታወሻ',
-			settings: 'ቅጥዕታት'
+			settings: 'ቅጥዕታት',
+			history: 'ኣካይዳ'
 		},
 		settings: {
 			title: 'ነዞም ኣርእስትታት መዝግቡ፦',
 			addTopic: 'ካልእ ኣርእስቲ ወስኽ',
 			pickTopic: 'በጃኹም እንተ ወሓደ ሓደ ኣርእስቲ ምረጹ።',
 			save: 'ዓቅብ',
-			start: 'ማስታወሻ ጀምር'
-		},
-		newEntry: {
-			title: 'ምዝገባ ማስታወሻ',
-			date: 'ዕለት',
-			add: 'ምዝገባ ወስኽ፦ {topic}',
-			dayEntries: 'ምዝገባታት ናይ {date}',
-			none: 'ንዚ መዓልቲ እዚ ገና ምዝገባ የለን።',
-			openDay: 'ናብ ጠቕላላ ትሕዝቶ መዓልቲ ኺድ',
-			noConsumption: 'ዝተመዝገበ ኣጠቓቕማ የለን'
+			start: 'ማስታወሻ ጀምር',
+			customTitle: 'ናይ ገዛእ ርእስኹም ዓውድታት',
+			customIntro: 'ክትምዝግብዎም እትደልዩ ካልኦት ኣደንዘዝቲ ነገራት ወይ ጠባያት ወስኹ።',
+			customAdd: 'ናይ ገዛእ ርእስኹም ዓውዲ ፍጠሩ',
+			customType: 'ዓይነት ዓውዲ',
+			substance: 'ኣደንዛዚ ነገር',
+			behaviour: 'ጠባይ',
+			customName: 'ስም',
+			customNameHint: 'ንኣብነት ኒኮቲን፣ ኮካይን፣ ኦንላይን ዕድጊ',
+			customUnit: 'መለክዒ',
+			customUnitHint: 'እዚ መለክዒ ንኩሎም ምዝገባታት ናይዚ ዓውዲ ይሰርሕ፣ ድሕሪኡ ክቕየር ኣይክእልን።',
+			create: 'ፍጠር',
+			cancel: 'ሰርዝ',
+			nameMissing: 'በጃኹም ስም ኣእትዉ።',
+			unitMissing: 'በጃኹም መለክዒ ምረጹ።',
+			substanceSummary: 'ኣደንዛዚ ነገር፣ መለክዒ፦ {unit}',
+			behaviourSummary: 'ጠባይ፣ ምስ ግዜ',
+			rename: 'ስም ቀይር',
+			renameLabel: 'ስም ቀይር፦ {name}',
+			deleteArea: 'ደምስስ',
+			deleteLabel: 'ደምስስ፦ {name}',
+			deleteQuestion: 'ዓውዲ «{name}» ይደምሰስ ዶ? ደጊሙ ኣይክርአን እዩ፣ ዝሓለፉ ምዝገባታት ግን ይዕቀቡ።'
 		},
 		week: {
 			title: 'ሰሙነይ',
-			cell: '{day}፦ {question}'
+			cell: '{day}፦ {question}',
+			openDay: 'ትሕዝቶ መዓልቲ {day}',
+			noneMark: 'ኣጠቓቕማ የለን'
 		},
 		yes: 'እወ',
 		no: 'ኣይፋል',
 		day: {
-			back: 'ናብቲ ሰሙን ተመለስ',
-			overline: 'ማስታወሻ | {topic}',
 			deleteAll: 'ምዝገባታት ደምስስ',
 			cancel: 'ሰርዝ',
 			more: 'ተወሳኺ ሓበሬታ',
-			logged: 'ነዛ መዓልቲ ዝተመዝገበ፦',
 			noPhase: 'ገና ምዝገባ የለን',
 			delete: 'ደምስስ',
 			editTitle: 'ኣርትዕ',
@@ -476,10 +487,18 @@ export const ti: Catalogue = {
 			summary: 'ገምጋም ናይታ መዓልቲ',
 			ratingHint: 'ሎሚ እንታይ ጽቡቕ ከይዱልኩም? እንታይ ድማ ጽቡቕ ኣይከደን? ውልቃዊ ዕላማኹም ሕሰቡ።',
 			planQuestion: 'ንጽባሕ እንታይ መዲብኩም ኣለኹም?',
-			save: 'ዓቅብ'
+			save: 'ዓቅብ',
+			add: 'ወስኽ',
+			notAnswered: 'ንዛ መዓልቲ ገና ዝተመዝገበ የለን።',
+			infoLabel: 'ተወሳኺ ሓበሬታ፦ {area}',
+			ratingQuestion: 'ነዛ ሎሚ ከመይ ትገምግምዋ?',
+			pastRatingQuestion: 'ነዛ መዓልቲ ከመይ ትገምግምዋ?',
+			planHint:
+				'ንጽባሕ ፍሉይ ዕማም ወይ ንእሽቶ ዕላማ ከተቐምጡ ትደልዩ ዶ? ንኣብነት ዘይምጥቃም፣ ሓደ ጠባይ ብግዜ ምድራት፣ ሓጋዚ ሜላ ምጥቃም፣ ሓደ ዕማም ምፍጻም ወይ ደስ ዘብል ነገር ምግባር ክትውስኑ ትኽእሉ ኢኹም።',
+			saved: 'ተዓቂቡ',
+			addLabel: 'ወስኽ፦ {area}'
 		},
 		phase: {
-			back: 'ናብታ መዓልቲ ተመለስ',
 			date: 'ዕለት',
 			start: 'ሰዓት (መጀመርታ)',
 			end: 'ሰዓት (መወዳእታ)',
@@ -505,7 +524,11 @@ export const ti: Catalogue = {
 			timeRange: '{start} ክሳብ {end}',
 			time: 'ሰዓት {time}',
 			when: '{time}፦',
-			noItems: 'ብዛዕባ ኣጠቓቕማ ዝርዝር የለን'
+			noItems: 'ብዛዕባ ኣጠቓቕማ ዝርዝር የለን',
+			timeHint: 'ኣማራጺ፦ ሓንቲ ሰዓት፣ ወይ መጀመርታን መወዳእታን።',
+			amount: 'መጠን ({unit})',
+			amountMissing: 'በጃኹም ካብ 0 ዝዓቢ መጠን ኣእትዉ።',
+			activity: 'ንጥፈት'
 		},
 		topics: {
 			alcohol: {
@@ -513,9 +536,6 @@ export const ti: Catalogue = {
 				weekQuestion: 'ኣልኮል ሰቲኹም ዶ?',
 				dayQuestion: 'ሎሚ ኣልኮል ሰቲኹም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ ኣልኮል ሰቲኹም ዶ?',
-				ratingQuestion: 'ብዛዕባ ምስታይ ኣልኮል፣ ነዛ ሎሚ ከመይ ትገምግምዋ?',
-				pastRatingQuestion: 'ብዛዕባ ምስታይ ኣልኮል፣ ነዛ መዓልቲ ከመይ ትገምግምዋ?',
-				planHint: 'ንዝመጽእ መዓልቲ ዕማም ወይ ንእሽቶ ዕላማ ከተቐምጡ ዲኹም? (ንኣብነት፦ ዘይምስታይ፣ ሓደ ዕማም ምፍጻም፣ ደስ ዘብል ነገር ምግባር፣ ወዘተ።)',
 				yesIntro: 'ምስታይኩም ኣብዚ መዝግቡ። በጃኹም ንነፍሲ ወከፍ ዝሰተኹምሉ ኩነታት ወይ እዋን ሓድሽ ምዝገባ ግበሩ።',
 				yesMore:
 					'ንኣብነት ኣብ ፋዱስን ምሸትን እንተ ሰቲኹም፣ ክልተ ምዝገባታት ግበሩ። ኣብ ውሽጢ ሓደ እዋን ብዙሓት መስተታት እንተ ሰቲኹም፣ ከም ሓደ እዋን ክተእትውዎ ትኽእሉ። ዕላማ ናይዚ ማስታወሻ፣ ንስኹምን ኣማኻሪኹምን ኣሰታትያኹም ብዝተኻእለ መጠን ብንጹር ክትርድእዎ እዩ፣ ብዓወት ክትቕይርዎ ምእንቲ።',
@@ -527,23 +547,19 @@ export const ti: Catalogue = {
 				contextQuestion: 'ምስ መን ነበርኩም፣ ኣበይ ድማ ሰቲኹም?',
 				triggerQuestion: 'ስለምንታይ? ምኽንያት ወይ ቀስቃሲ ናይቲ ምጥቃም እንታይ ነበረ?',
 				phaseTitle: 'ኣልኮል፦ እዋን ምስታይ ወስኽ',
-				newPhase: 'ሓድሽ እዋን ወስኽ',
 				editPhase: 'እዋን ኣርትዕ',
 				deletePhase: 'እዋን ደምስስ',
 				deletePhaseQuestion: 'እዚ እዋን ይደምሰስ ዶ?',
 				deleteAllQuestion: 'ነዛ መዓልቲ ዝተመዝገቡ ኩሎም እዋናት ክድምሰሱ እዮም። ብዘየገድስ ክትቅጽሉ ትደልዩ ዶ?',
 				saveLabel: 'እዋን ዓቅብ',
-				loggedLabel: 'ዝተመዝገቡ መስተታት፦'
+				loggedLabel: 'ዝተመዝገቡ መስተታት፦',
+				none: 'በዛ መዓልቲ ኣጠቓቕማ ኣይነበረን።'
 			},
 			cannabis: {
 				label: 'ካናቢስ',
 				weekQuestion: 'ካናቢስ ተጠቒምኩም ዶ?',
 				dayQuestion: 'ሎሚ ካናቢስ ተጠቒምኩም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ ካናቢስ ተጠቒምኩም ዶ?',
-				ratingQuestion: 'ብዛዕባ ኣጠቓቕማ ካናቢስ፣ ነዛ ሎሚ ከመይ ትገምግምዋ?',
-				pastRatingQuestion: 'ብዛዕባ ኣጠቓቕማ ካናቢስ፣ ነዛ መዓልቲ ከመይ ትገምግምዋ?',
-				planHint:
-					'ንዝመጽእ መዓልቲ ዕማም ወይ ንእሽቶ ዕላማ ከተቐምጡ ዲኹም? (ንኣብነት፦ ካናቢስ ዘይምትካኽ፣ ሓደ ዕማም ምፍጻም፣ ደስ ዘብል ነገር ምግባር፣ ወዘተ።)',
 				yesIntro: 'ኣጠቓቕማ ካናቢስኩም ኣብዚ መዝግቡ። በጃኹም ንነፍሲ ወከፍ ዝተጠቐምኩምሉ ኩነታት ወይ እዋን ሓድሽ ምዝገባ ግበሩ።',
 				yesMore:
 					'ንኣብነት ኣብ ፋዱስን ምሸትን እንተ ኣትኪኽኩም፣ ክልተ ምዝገባታት ግበሩ። ኣብ ውሽጢ ሓደ እዋን ብዙሕ ግዜ እንተ ተጠቒምኩም፣ ከም ሓደ እዋን ክተእትውዎ ትኽእሉ። ዕላማ ናይዚ ማስታወሻ፣ ንስኹምን ኣማኻሪኹምን ኣጠቓቕማኹም ብዝተኻእለ መጠን ብንጹር ክትርድእዎ እዩ፣ ብዓወት ክትቕይርዎ ምእንቲ።',
@@ -554,23 +570,19 @@ export const ti: Catalogue = {
 				contextQuestion: 'ምስ መን ነበርኩም፣ ኣበይ ድማ ኣትኪኽኩም?',
 				triggerQuestion: 'ስለምንታይ? ምኽንያት ወይ ቀስቃሲ ናይቲ ምጥቃም እንታይ ነበረ?',
 				phaseTitle: 'ካናቢስ፦ ኣጠቓቕማ ወስኽ',
-				newPhase: 'ሓድሽ እዋን ወስኽ',
 				editPhase: 'እዋን ኣርትዕ',
 				deletePhase: 'እዋን ደምስስ',
 				deletePhaseQuestion: 'እዚ እዋን ይደምሰስ ዶ?',
 				deleteAllQuestion: 'ነዛ መዓልቲ ዝተመዝገቡ ኩሎም እዋናት ክድምሰሱ እዮም። ብዘየገድስ ክትቅጽሉ ትደልዩ ዶ?',
 				saveLabel: 'እዋን ዓቅብ',
-				loggedLabel: 'ዝተመዝገበ ኣጠቓቕማ፦'
+				loggedLabel: 'ዝተመዝገበ ኣጠቓቕማ፦',
+				none: 'በዛ መዓልቲ ኣጠቓቕማ ኣይነበረን።'
 			},
 			gambling: {
 				label: 'ቁማር',
 				weekQuestion: 'ቁማር ተጻዊትኩም ዶ?',
 				dayQuestion: 'ሎሚ ቁማር ተጻዊትኩም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ ቁማር ተጻዊትኩም ዶ?',
-				ratingQuestion: 'ብዛዕባ ቁማርኩም፣ ነዛ ሎሚ ከመይ ትገምግምዋ?',
-				pastRatingQuestion: 'ብዛዕባ ቁማርኩም፣ ነዛ መዓልቲ ከመይ ትገምግምዋ?',
-				planHint:
-					'ንዝመጽእ መዓልቲ ዕማም ወይ ንእሽቶ ዕላማ ከተቐምጡ ዲኹም? (ንኣብነት፦ ቁማር ዘይምጽዋት፣ ሓደ ዕማም ምፍጻም፣ ደስ ዘብል ነገር ምግባር፣ ወዘተ።)',
 				yesIntro: 'ቁማርኩም ኣብዚ መዝግቡ። በጃኹም ንነፍሲ ወከፍ ቁማር ዝተጻወትኩምሉ እዋን ሓድሽ ምዝገባ ግበሩ።',
 				yesMore:
 					'ንኣብነት ኣብ ፋዱስን ምሸትን እንተ ተጻዊትኩም፣ ክልተ ምዝገባታት ግበሩ። ኣብ ውሽጢ ሓደ እዋን ዝተፈላለዩ ዓይነት ጸወታታት እንተ ተጻዊትኩም፣ ከም ሓደ እዋን ቁማር ክተእትውዎም ትኽእሉ። ዕላማ ናይዚ ማስታወሻ፣ ንስኹምን ኣማኻሪኹምን ጠባይኩም ብዝተኻእለ መጠን ብንጹር ክትርድእዎ እዩ፣ ብዓወት ክትቕይርዎ ምእንቲ።',
@@ -582,23 +594,19 @@ export const ti: Catalogue = {
 				contextQuestion: 'ኣበይን ምስ መንን ቁማር ተጻዊትኩም?',
 				triggerQuestion: 'ስለምንታይ? ምኽንያት ወይ ቀስቃሲ ናይቲ ቁማር እንታይ ነበረ?',
 				phaseTitle: 'ቁማር ወስኽ',
-				newPhase: 'ሓድሽ እዋን ቁማር ወስኽ',
 				editPhase: 'እዋን ቁማር ኣርትዕ',
 				deletePhase: 'እዋን ቁማር ደምስስ',
 				deletePhaseQuestion: 'እዚ እዋን ቁማር ይደምሰስ ዶ?',
 				deleteAllQuestion: 'ነዛ መዓልቲ ዝተመዝገቡ ኩሎም እዋናት ቁማር ክድምሰሱ እዮም። ብዘየገድስ ክትቅጽሉ ትደልዩ ዶ?',
 				saveLabel: 'ምዝገባ ዓቅብ',
-				loggedLabel: 'ዝተመዝገበ ቁማር፦'
+				loggedLabel: 'ዝተመዝገበ ቁማር፦',
+				none: 'በዛ መዓልቲ ቁማር ኣይተጻወትኩምን።'
 			},
 			media: {
 				label: 'ሚድያ',
 				weekQuestion: 'ሚድያ ተጠቒምኩም ዶ?',
 				dayQuestion: 'ሎሚ ሚድያ ተጠቒምኩም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ ሚድያ ተጠቒምኩም ዶ?',
-				ratingQuestion: 'ብዛዕባ ኣጠቓቕማ ሚድያ፣ ነዛ ሎሚ ከመይ ትገምግምዋ?',
-				pastRatingQuestion: 'ብዛዕባ ኣጠቓቕማ ሚድያ፣ ነዛ መዓልቲ ከመይ ትገምግምዋ?',
-				planHint:
-					'ንዝመጽእ መዓልቲ ዕማም ወይ ንእሽቶ ዕላማ ከተቐምጡ ዲኹም? (ንኣብነት፦ ጸወታ ዘይምጽዋት፣ ሓደ ዕማም ምፍጻም፣ ደስ ዘብል ነገር ምግባር፣ ወዘተ።)',
 				yesIntro: 'ኣጠቓቕማ ሚድያኹም ኣብዚ መዝግቡ። በጃኹም ንነፍሲ ወከፍ ኩነታት ወይ እዋን ኣጠቓቕማ ሓድሽ ምዝገባ ግበሩ።',
 				yesMore:
 					'ንኣብነት ኣብ ፋዱስን ምሸትን ሚድያ እንተ ተጠቒምኩም፣ ክልተ ምዝገባታት ግበሩ። ኣብ ውሽጢ ሓደ እዋን ብዙሓት ሚድያ እንተ ተጠቒምኩም፣ ከም ሓደ እዋን ክተእትውዎ ትኽእሉ። ዕላማ ናይዚ ማስታወሻ፣ ንስኹምን ኣማኻሪኹምን ኣጠቓቕማ ሚድያኹም ብዝተኻእለ መጠን ብንጹር ክትርድእዎ እዩ፣ ብዓወት ክትቕይርዎ ምእንቲ።',
@@ -609,14 +617,109 @@ export const ti: Catalogue = {
 				contextQuestion: 'ኣበይን ምስ መንን ሚድያ ተጠቒምኩም?',
 				triggerQuestion: 'ስለምንታይ? ምኽንያት ወይ ቀስቃሲ ናይቲ ኣጠቓቕማ ሚድያ እንታይ ነበረ?',
 				phaseTitle: 'ኣጠቓቕማ ሚድያ ወስኽ',
-				newPhase: 'ሓድሽ እዋን ሚድያ ወስኽ',
 				editPhase: 'እዋን ሚድያ ኣርትዕ',
 				deletePhase: 'እዋን ሚድያ ደምስስ',
 				deletePhaseQuestion: 'እዚ እዋን ሚድያ ይደምሰስ ዶ?',
 				deleteAllQuestion: 'ነዛ መዓልቲ ዝተመዝገቡ ኩሎም እዋናት ሚድያ ክድምሰሱ እዮም። ብዘየገድስ ክትቅጽሉ ትደልዩ ዶ?',
 				saveLabel: 'ምዝገባ ዓቅብ',
-				loggedLabel: 'ዝተመዝገበ ኣጠቓቕማ ሚድያ፦'
+				loggedLabel: 'ዝተመዝገበ ኣጠቓቕማ ሚድያ፦',
+				none: 'በዛ መዓልቲ ሚድያ ኣይተጠቐምኩምን።'
 			}
+		},
+		custom: {
+			substance: {
+				label: '{name}',
+				weekQuestion: '{name} ተጠቒምኩም ዶ?',
+				dayQuestion: 'ሎሚ {name} ተጠቒምኩም ዶ?',
+				pastDayQuestion: 'በዛ መዓልቲ {name} ተጠቒምኩም ዶ?',
+				yesIntro: 'ኣጠቓቕማኹም ኣብዚ መዝግቡ። በጃኹም ንነፍሲ ወከፍ ኩነታት ወይ እዋን ኣጠቓቕማ ሓድሽ ምዝገባ ግበሩ።',
+				yesMore:
+					'ንኣብነት ኣብ ፋዱስን ምሸትን እንተ ተጠቒምኩም፣ ክልተ ምዝገባታት ግበሩ። ዕላማ ናይዚ ማስታወሻ፣ ንስኹምን ኣማኻሪኹምን ኣጠቓቕማኹም ብዝተኻእለ መጠን ብንጹር ክትርድእዎ እዩ፣ ብዓወት ክትቕይርዎ ምእንቲ።',
+				noIntro: 'ሎሚ ኣይተጠቐምኩምን? ኣዝዩ ጽቡቕ! ርሒቕኩም ክትጸንሑ እንታይ ከም ዝሓገዘኩምን ብኸመይ ከም ዝተሰምዓኩምን ጽሓፉ።',
+				pastNoIntro: 'በዛ መዓልቲ ኣይተጠቐምኩምን? ኣዝዩ ጽቡቕ! ርሒቕኩም ክትጸንሑ እንታይ ከም ዝሓገዘኩምን ብኸመይ ከም ዝተሰምዓኩምን ጽሓፉ።',
+				noMore:
+					'ምናልባት ሜላታት ምቁጽጻርኩም ብዓወት ክትጥቀሙሎም ክኢልኩም ትኾኑ? ኣብዚ ማስታወሻ ዝጸሓፍኩምዎ፣ ንስኹምን ኣማኻሪኹምን ንነባሪ ለውጢ ጠባይ ብፍሉይ ጽቡቕ ዝሰርሑ ሜላታት ክትፈልጡ ይሕግዘኩም።',
+				none: 'በዛ መዓልቲ ኣጠቓቕማ ኣይነበረን።',
+				contextQuestion: 'ምስ መን ነበርኩም፣ ኣበይ ድማ ተጠቒምኩም?',
+				triggerQuestion: 'ስለምንታይ? ምኽንያት ወይ ቀስቃሲ ናይቲ ምጥቃም እንታይ ነበረ?',
+				phaseTitle: '{name}፦ ኣጠቓቕማ ወስኽ',
+				editPhase: 'እዋን ኣርትዕ',
+				deletePhase: 'እዋን ደምስስ',
+				deletePhaseQuestion: 'እዚ እዋን ይደምሰስ ዶ?',
+				deleteAllQuestion: 'ነዛ መዓልቲ ዝተመዝገቡ ኩሎም እዋናት ክድምሰሱ እዮም። ብዘየገድስ ክትቅጽሉ ትደልዩ ዶ?',
+				saveLabel: 'ምዝገባ ዓቅብ',
+				loggedLabel: 'ዝተመዝገበ ኣጠቓቕማ፦'
+			},
+			behaviour: {
+				label: '{name}',
+				weekQuestion: 'እቲ ጠባይ ኣርኢኹም ዶ ({name})?',
+				dayQuestion: 'ሎሚ ክትቕይርዎ እትደልዩ ጠባይ ኣርኢኹም ዶ?',
+				pastDayQuestion: 'በዛ መዓልቲ ክትቕይርዎ እትደልዩ ጠባይ ኣርኢኹም ዶ?',
+				yesIntro: 'ጠባይኩም ኣብዚ መዝግቡ። በጃኹም ንነፍሲ ወከፍ ኩነታት ወይ እዋን ጠባይ ሓድሽ ምዝገባ ግበሩ።',
+				yesMore:
+					'ንኣብነት ኣብ ፋዱስን ምሸትን እቲ ጠባይ እንተ ኣርኢኹም፣ ክልተ ምዝገባታት ግበሩ። ኣብ ውሽጢ ሓደ ቀጻሊ እዋን ዝተፈላለዩ ንጥፈታት ናይዚ ዓውዲ እንተ ገይርኩም፣ ኣብ ሓደ እዋን ጠባይ ክትምዝግብዎም ትኽእሉ። ዕላማ ናይዚ ማስታወሻ፣ ንስኹምን ኣማኻሪኹምን ጠባይኩም፣ ቀስቃስቱን ኩነታቱን ብዝተኻእለ መጠን ብንጹር ክትርድእዎ እዩ። እዚ ድማ ጠባይኩም ብመሰረት ውልቃዊ ዕላማታትኩም ክትቕይርዎ ክሕግዘኩም ይኽእል።',
+				noIntro: 'ሎሚ ክትቕይርዎ እትደልዩ ጠባይ ኣየርኣኹምን። ብኸመይ ከም ዝተሰምዓኩምን እንታይ ከም ዝሓገዘኩምን ንምጽሓፍ ቁሩብ ግዜ ውሰዱ።',
+				pastNoIntro: 'በዛ መዓልቲ ክትቕይርዎ እትደልዩ ጠባይ ኣየርኣኹምን። ብኸመይ ከም ዝተሰምዓኩምን እንታይ ከም ዝሓገዘኩምን ንምጽሓፍ ቁሩብ ግዜ ውሰዱ።',
+				noMore:
+					'ምናልባት ሓገዝቲ ሜላታት ክትጥቀሙ፣ ከቢድ ኩነታት ክትሰግሩ ወይ ካልኦት ንጥፈታት ኣብ መዓልታዊ ህይወትኩም ከተእትዉ ክኢልኩም ትኾኑ። ምናልባት ሎሚ ነቲ ጠባይ ዝድርኽ ውሑድ ምኽንያት ነይሩ ይኸውን። ኣብዚ ማስታወሻ ዝጸሓፍኩምዎ፣ ንስኹምን ኣማኻሪኹምን ንነባሪ ለውጢ ጠባይ ሓገዝቲ ኩነታትን ሜላታትን ክትፈልጡ ይሕግዘኩም።',
+				none: 'በዛ መዓልቲ እቲ ጠባይ ኣይተራእየን።',
+				contextQuestion: 'ኣበይን ምስ መንን ነቲ ጠባይ ኣርኢኹም?',
+				contextHint: 'ነቲ ኩነታት ግለጹ። በይንኹም ዲኹም ነይርኩም ወይስ ምስ ካልኦት ሰባት?',
+				triggerQuestion: 'ምኽንያት ወይ ቀስቃሲ ናይ ጠባይኩም እንታይ ነበረ?',
+				triggerHint:
+					'ቅድሚ እቲ ኩነታት እንታይ ኣጋጢሙ? ነቲ ጠባይ ክቐስቅሱ ወይ ከተባብዑ ዝኽእሉ ፍሉያት ፍጻመታት፣ ሓሳባት፣ ስምዒታት፣ ድሌታት ወይ ናይ ደገ ኩነታት ነይሮም ዶ?',
+				phaseTitle: '{name}፦ ጠባይ ወስኽ',
+				editPhase: 'እዋን ጠባይ ኣርትዕ',
+				deletePhase: 'እዋን ጠባይ ደምስስ',
+				deletePhaseQuestion: 'እዚ እዋን ጠባይ ይደምሰስ ዶ?',
+				deleteAllQuestion: 'ነዛ መዓልቲ ዝተመዝገቡ ኩሎም እዋናት ጠባይ ክድምሰሱ እዮም። ብዘየገድስ ክትቅጽሉ ትደልዩ ዶ?',
+				saveLabel: 'ምዝገባ ዓቅብ',
+				loggedLabel: 'ዝተመዝገቡ ንጥፈታት፦'
+			}
+		},
+		units: {
+			g: {
+				one: '{count} ግራም',
+				other: '{count} ግራም'
+			},
+			mg: {
+				one: '{count} ሚሊግራም',
+				other: '{count} ሚሊግራም'
+			},
+			tablet: {
+				one: '{count} ከኒና',
+				other: '{count} ከኒና'
+			},
+			ml: {
+				one: '{count} ሚሊሊትር',
+				other: '{count} ሚሊሊትር'
+			},
+			piece: {
+				one: '{count} ብዝሒ',
+				other: '{count} ብዝሒ'
+			},
+			paper: {
+				one: '{count} ወረቐት',
+				other: '{count} ወረቐት'
+			},
+			euro: {
+				one: '{count} ዩሮ',
+				other: '{count} ዩሮ'
+			},
+			cigarette: {
+				one: '{count} ሽጋራ',
+				other: '{count} ሽጋራ'
+			}
+		},
+		unitNames: {
+			g: 'ግራም',
+			mg: 'ሚሊግራም',
+			tablet: 'ከኒና',
+			ml: 'ሚሊሊትር',
+			piece: 'ብዝሒ',
+			paper: 'ወረቐት',
+			euro: 'ዩሮ',
+			cigarette: 'ሽጋራ'
 		},
 		drinks: {
 			beer: 'ቢራ',
@@ -700,7 +803,6 @@ export const ti: Catalogue = {
 			new: 'ሓድሽ',
 			noDayEntries: 'ምዝገባ የለን',
 			tileTopic: '{topic}፦',
-			noConsumption: 'ዝተመዝገበ ኣጠቓቕማ የለን',
 			entriesOf: 'ምዝገባታት ናይ {day}',
 			answerYes: '{topic}፦ እወ',
 			answerNo: '{topic}፦ ኣይፋል',
@@ -709,7 +811,11 @@ export const ti: Catalogue = {
 			trigger: 'ምኽንያት ወይ ቀስቃሲ',
 			rating: 'ገምጋም ናይታ መዓልቲ',
 			plan: 'መደብ ንጽባሕ',
-			summaryNew: 'ሓድሽ ገምጋም'
+			summaryNew: 'ሓድሽ ገምጋም',
+			notAnswered: 'ዝተመዝገበ የለን',
+			tabs: 'ርእይቶ',
+			week: 'ሰሙን',
+			history: 'ኣካይዳ'
 		},
 		pdf: {
 			noEntries: 'ኣብዚ እዋን ምዝገባ የለን።',
@@ -720,14 +826,61 @@ export const ti: Catalogue = {
 			context: 'ኣበይን ምስ መንን፦ {context}',
 			trigger: 'ምኽንያት ወይ ቀስቃሲ፦ {trigger}',
 			rating: 'ገምጋም ናይታ መዓልቲ',
-			plan: 'መደብ ንጽባሕ'
+			plan: 'መደብ ንጽባሕ',
+			summary: 'ገምጋም ናይታ መዓልቲ'
+		},
+		history: {
+			area: 'ዓውዲ',
+			period: 'እዋን',
+			week: 'ዝሓለፋ 7 መዓልታት',
+			month: 'ዝሓለፋ 30 መዓልታት',
+			custom: 'ባዕልኹም ምረጹ',
+			range: 'እዋን ምረጽ',
+			chartLabel: 'ሰንጠረዥ {area}፦ {unit} ብመዓልቲ፣ {period}',
+			perDay: '{unit} ብመዓልቲ',
+			scales: {
+				grams: 'ግራም ኣልኮል',
+				units: 'መለክዒታት ኣጠቓቕማ',
+				minutes: 'ደቓይቕ',
+				hours: 'ሰዓታት'
+			},
+			legendNone: 'ኣጠቓቕማ የለን (0)',
+			legendEmpty: 'ዝተመዝገበ የለን (ባዶ)',
+			legendUnknown: 'መጠን ዘይብሉ ኣጠቓቕማ',
+			frequency: 'ድግግም ኣጠቓቕማ',
+			daysWith: 'ካብ {total} መዓልታት {count} ምስ ኣጠቓቕማ',
+			daysNone: {
+				one: '{count} መዓልቲ ብዘይ ኣጠቓቕማ',
+				other: '{count} መዓልታት ብዘይ ኣጠቓቕማ'
+			},
+			daysEmpty: {
+				one: '{count} መዓልቲ ብዘይ ምዝገባ',
+				other: '{count} መዓልታት ብዘይ ምዝገባ'
+			},
+			stateEmpty: 'ዝተመዝገበ የለን',
+			stateNone: 'ኣጠቓቕማ የለን',
+			stateUnknown: 'መጠን ዘይብሉ ኣጠቓቕማ',
+			grams: '{grams} ግራም ኣልኮል',
+			units: {
+				one: '{count} መለክዒ ኣጠቓቕማ',
+				other: '{count} መለክዒታት ኣጠቓቕማ'
+			},
+			table: 'ዋጋታት ከም ሰንጠረዥ',
+			date: 'ዕለት',
+			value: 'ሓበሬታ',
+			export: 'ከም PDF ኣውጽእ',
+			exporting: 'PDF ይፍጠር ኣሎ …',
+			noAreas: 'ገና ምዝገባ ዘለዎ ዓውዲ የለን።',
+			pdfTitle: 'መዓልታዊ ማስታወሻ ኣጠቓቕማ፦ ኣካይዳ',
+			pdfPeriod: 'እዋን፦ {period}',
+			pdfUnit: 'መለክዒ፦ {unit}',
+			pdfDays: 'ዋጋታት ብመዓልቲ'
 		},
 		demo: {
 			alcoholRating: 'ድሕሪ እቲ ባእሲ ካብቲ ዝመደብክዎ ንላዕሊ ሰትየ።',
 			alcoholPlan: 'ድሕሪ ስራሕ ብቐጥታ ናብ ገዛ ምኻድ።',
 			alcoholContext: 'ኣብ ገዛ፣ በይነይ',
 			alcoholTrigger: 'ብተሌፎን ባእሲ',
-			gamblingRating: 'ገንዘብ ምሳይ ኣይወሰድኩን፣ እዚ ሓጊዙኒ።',
 			soberRating: 'ኣብ ክንዲ ቢራ ምስታይ ምሸት ስፖርት ገይረ።',
 			soberPlan: 'ደጊመ ናብ ስፖርት ምኻድ።',
 			gamblingContext: 'ኣብ ኣውቶቡስን ኣብ ገዛን',

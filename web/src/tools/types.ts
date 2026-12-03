@@ -26,6 +26,8 @@ export interface CounsellorViewProps {
 	locale: string;
 	/** Entries of the tools this tool reads, present only while the client shares them too. */
 	linked: Partial<Record<ToolId, Entry[]>>;
+	/** Makes one of the tool's PDFs that counsellors may export too and downloads it; never throws. */
+	download?: (format: string, params?: Record<string, string>) => Promise<void>;
 }
 
 /** The web side of a tool. Register it in `tools/index.ts`; the core never names a tool. */

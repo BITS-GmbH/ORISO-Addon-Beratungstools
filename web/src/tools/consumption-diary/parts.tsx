@@ -1,5 +1,5 @@
 import type { Entry } from '../../../../shared/api.ts';
-import { itemLabel, timeRange, type Phase } from '../../../../shared/tools/consumption-diary.ts';
+import { phaseLabel, timeRange, type Area, type Phase } from '../../../../shared/tools/consumption-diary.ts';
 import { useI18n } from '../../host.ts';
 
 /** "nein / ja" as two radio buttons, compact enough for the week grid. */
@@ -39,7 +39,7 @@ export function YesNo({
 }
 
 /** One phase in a few words: time and what was consumed. */
-export function PhaseSnippet({ phase }: { phase: Entry<Phase> }) {
+export function PhaseSnippet({ phase, area }: { phase: Entry<Phase>; area: Area }) {
 	const i18n = useI18n();
 	const texts = i18n.m.consumptionDiary.phase;
 	const { data } = phase;
@@ -47,7 +47,7 @@ export function PhaseSnippet({ phase }: { phase: Entry<Phase> }) {
 	return (
 		<span className="bt-item__text">
 			{when && <strong>{i18n.t(texts.when, { time: when })} </strong>}
-			{data.items.map((item) => itemLabel(data.topic, item, i18n)).join('; ') || texts.noItems}
+			{phaseLabel(data, area, i18n)}
 		</span>
 	);
 }

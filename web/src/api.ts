@@ -90,6 +90,13 @@ export const caseApi = (api: Call) => ({
 		request<{ seenAt: string }>(api, `/case/tools/${tool}/seen`, 'POST', { until }),
 	exportPdf: (tool: string, range: { from?: string; to?: string; lang?: string } = {}) =>
 		fetchPdf(api, `/case/tools/${tool}/export`, range as Record<string, string>, `${tool}.pdf`),
+	exportFormat: (tool: string, format: string, params: Record<string, string> = {}) =>
+		fetchPdf(
+			api,
+			`/case/tools/${tool}/export/${encodeURIComponent(format)}`,
+			params,
+			`${tool}-${format}.pdf`
+		),
 	prefs: () => request<NotificationPrefs>(api, '/counsellor/notification-prefs'),
 	savePrefs: (prefs: NotificationPrefs) =>
 		request<NotificationPrefs>(api, '/counsellor/notification-prefs', 'PUT', prefs)

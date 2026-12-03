@@ -466,38 +466,51 @@ export const fr: Catalogue = {
 		nav: {
 			label: 'Journal de consommation',
 			week: 'Ma semaine',
-			entry: 'Entrée du journal',
-			settings: 'Paramètres'
+			settings: 'Paramètres',
+			history: 'Évolution'
 		},
 		settings: {
 			title: 'Noter ces thèmes :',
 			addTopic: 'Ajouter un autre thème',
 			pickTopic: 'Veuillez choisir au moins un thème.',
 			save: 'Enregistrer',
-			start: 'Commencer le journal'
-		},
-		newEntry: {
-			title: 'Entrée du journal',
-			date: 'Date',
-			add: 'Ajouter une entrée : {topic}',
-			dayEntries: 'Entrées du {date}',
-			none: 'Il n’y a pas encore d’entrée pour ce jour.',
-			openDay: 'Voir la journée',
-			noConsumption: 'Aucune consommation enregistrée'
+			start: 'Commencer le journal',
+			customTitle: 'Domaines personnels',
+			customIntro: 'Ajoutez d’autres substances ou comportements que vous souhaitez noter.',
+			customAdd: 'Créer un domaine personnel',
+			customType: 'Type de domaine',
+			substance: 'Substance',
+			behaviour: 'Comportement',
+			customName: 'Nom',
+			customNameHint: 'p. ex. nicotine, cocaïne, achats en ligne',
+			customUnit: 'Unité',
+			customUnitHint:
+				'L’unité s’applique à toutes les entrées de ce domaine et ne peut plus être modifiée ensuite.',
+			create: 'Créer',
+			cancel: 'Annuler',
+			nameMissing: 'Veuillez saisir un nom.',
+			unitMissing: 'Veuillez choisir une unité.',
+			substanceSummary: 'Substance, unité : {unit}',
+			behaviourSummary: 'Comportement, avec durée',
+			rename: 'Renommer',
+			renameLabel: 'Renommer : {name}',
+			deleteArea: 'Supprimer',
+			deleteLabel: 'Supprimer : {name}',
+			deleteQuestion:
+				'Supprimer le domaine « {name} » ? Il ne sera plus affiché ; les entrées existantes sont conservées.'
 		},
 		week: {
 			title: 'Ma semaine',
-			cell: '{day} : {question}'
+			cell: '{day} : {question}',
+			openDay: 'Vue du jour {day}',
+			noneMark: 'pas de consommation'
 		},
 		yes: 'oui',
 		no: 'non',
 		day: {
-			back: 'Retour à la vue de la semaine',
-			overline: 'Journal | {topic}',
 			deleteAll: 'Supprimer les entrées',
 			cancel: 'Annuler',
 			more: 'Plus d’infos',
-			logged: 'Noté pour ce jour :',
 			noPhase: 'Pas encore d’entrée',
 			delete: 'Supprimer',
 			editTitle: 'Modifier',
@@ -506,10 +519,18 @@ export const fr: Catalogue = {
 			ratingHint:
 				'Qu’est-ce qui s’est bien passé pour vous aujourd’hui ? Qu’est-ce qui s’est moins bien passé ? Pensez à votre objectif personnel.',
 			planQuestion: 'Que prévoyez-vous pour demain ?',
-			save: 'Enregistrer'
+			save: 'Enregistrer',
+			add: 'Ajouter',
+			notAnswered: 'Rien n’a encore été noté pour ce jour.',
+			infoLabel: 'Plus d’infos : {area}',
+			ratingQuestion: 'Comment évaluez-vous la journée d’aujourd’hui ?',
+			pastRatingQuestion: 'Comment évaluez-vous cette journée ?',
+			planHint:
+				'Souhaitez-vous vous fixer une tâche concrète ou un petit objectif pour demain ? Vous pouvez par exemple décider de ne pas consommer, de limiter un comportement dans le temps, d’appliquer une stratégie utile, d’accomplir une tâche ou de faire quelque chose d’agréable.',
+			saved: 'Enregistré',
+			addLabel: 'Ajouter : {area}'
 		},
 		phase: {
-			back: 'Retour à la vue du jour',
 			date: 'Date',
 			start: 'Heure (début)',
 			end: 'Heure (fin)',
@@ -536,7 +557,11 @@ export const fr: Catalogue = {
 			timeRange: 'de {start} à {end}',
 			time: '{time}',
 			when: '{time} :',
-			noItems: 'Aucune indication sur la consommation'
+			noItems: 'Aucune indication sur la consommation',
+			timeHint: 'Facultatif : une heure, ou un début et une fin.',
+			amount: 'Quantité ({unit})',
+			amountMissing: 'Veuillez saisir une quantité supérieure à 0.',
+			activity: 'Activité'
 		},
 		topics: {
 			alcohol: {
@@ -544,11 +569,6 @@ export const fr: Catalogue = {
 				weekQuestion: 'Avez-vous bu de l’alcool ?',
 				dayQuestion: 'Avez-vous bu de l’alcool aujourd’hui ?',
 				pastDayQuestion: 'Avez-vous bu de l’alcool ce jour-là ?',
-				ratingQuestion:
-					'Comment évaluez-vous la journée d’aujourd’hui au regard de votre consommation d’alcool ?',
-				pastRatingQuestion: 'Comment évaluez-vous cette journée au regard de votre consommation d’alcool ?',
-				planHint:
-					'Vous fixez-vous une tâche ou un petit objectif pour le lendemain ? (Par exemple : ne pas boire, accomplir une tâche, faire une sortie agréable, etc.)',
 				yesIntro:
 					'Notez ici votre consommation d’alcool. Veuillez faire une nouvelle entrée pour chaque situation ou phase de consommation.',
 				yesMore:
@@ -562,26 +582,20 @@ export const fr: Catalogue = {
 				contextQuestion: 'Avec qui et où avez-vous bu ?',
 				triggerQuestion: 'Pourquoi ? Quelle a été la raison ou le déclencheur de la consommation ?',
 				phaseTitle: 'Alcool : saisir une phase de consommation',
-				newPhase: 'Saisir une nouvelle phase de consommation',
 				editPhase: 'Modifier la phase de consommation',
 				deletePhase: 'Supprimer la phase de consommation',
 				deletePhaseQuestion: 'Supprimer cette phase de consommation ?',
 				deleteAllQuestion:
 					'Toutes les phases de consommation saisies pour ce jour seront supprimées. Continuer quand même ?',
 				saveLabel: 'Enregistrer la phase de consommation',
-				loggedLabel: 'Boissons notées :'
+				loggedLabel: 'Boissons notées :',
+				none: 'Pas de consommation ce jour-là.'
 			},
 			cannabis: {
 				label: 'Cannabis',
 				weekQuestion: 'Avez-vous consommé du cannabis ?',
 				dayQuestion: 'Avez-vous consommé du cannabis aujourd’hui ?',
 				pastDayQuestion: 'Avez-vous consommé du cannabis ce jour-là ?',
-				ratingQuestion:
-					'Comment évaluez-vous la journée d’aujourd’hui au regard de votre consommation de cannabis ?',
-				pastRatingQuestion:
-					'Comment évaluez-vous cette journée au regard de votre consommation de cannabis ?',
-				planHint:
-					'Vous fixez-vous une tâche ou un petit objectif pour le lendemain ? (Par exemple : ne pas fumer de cannabis, accomplir une tâche, faire une sortie agréable, etc.)',
 				yesIntro:
 					'Notez ici votre consommation de cannabis. Veuillez faire une nouvelle entrée pour chaque situation ou phase de consommation.',
 				yesMore:
@@ -595,26 +609,20 @@ export const fr: Catalogue = {
 				contextQuestion: 'Avec qui et où avez-vous fumé ?',
 				triggerQuestion: 'Pourquoi ? Quelle a été la raison ou le déclencheur de la consommation ?',
 				phaseTitle: 'Cannabis : saisir une consommation',
-				newPhase: 'Saisir une nouvelle phase de consommation',
 				editPhase: 'Modifier la phase de consommation',
 				deletePhase: 'Supprimer la phase de consommation',
 				deletePhaseQuestion: 'Supprimer cette phase de consommation ?',
 				deleteAllQuestion:
 					'Toutes les phases de consommation saisies pour ce jour seront supprimées. Continuer quand même ?',
 				saveLabel: 'Enregistrer la phase de consommation',
-				loggedLabel: 'Consommation notée :'
+				loggedLabel: 'Consommation notée :',
+				none: 'Pas de consommation ce jour-là.'
 			},
 			gambling: {
 				label: 'Jeux d’argent',
 				weekQuestion: 'Avez-vous joué à des jeux d’argent ?',
 				dayQuestion: 'Avez-vous joué aujourd’hui ?',
 				pastDayQuestion: 'Avez-vous joué ce jour-là ?',
-				ratingQuestion:
-					'Comment évaluez-vous la journée d’aujourd’hui au regard de votre pratique des jeux d’argent ?',
-				pastRatingQuestion:
-					'Comment évaluez-vous cette journée au regard de votre pratique des jeux d’argent ?',
-				planHint:
-					'Vous fixez-vous une tâche ou un petit objectif pour le lendemain ? (Par exemple : ne pas jouer, accomplir une tâche, faire une sortie agréable, etc.)',
 				yesIntro:
 					'Notez ici votre pratique des jeux d’argent. Veuillez faire une nouvelle entrée pour chaque phase pendant laquelle vous avez joué.',
 				yesMore:
@@ -628,24 +636,20 @@ export const fr: Catalogue = {
 				contextQuestion: 'Où et avec qui avez-vous joué ?',
 				triggerQuestion: 'Pourquoi ? Quelle a été la raison ou le déclencheur du jeu ?',
 				phaseTitle: 'Saisir des jeux d’argent',
-				newPhase: 'Saisir une nouvelle phase de jeu',
 				editPhase: 'Modifier la phase de jeu',
 				deletePhase: 'Supprimer la phase de jeu',
 				deletePhaseQuestion: 'Supprimer cette phase de jeu ?',
 				deleteAllQuestion:
 					'Toutes les phases de jeu saisies pour ce jour seront supprimées. Continuer quand même ?',
 				saveLabel: 'Enregistrer l’entrée',
-				loggedLabel: 'Jeux d’argent notés :'
+				loggedLabel: 'Jeux d’argent notés :',
+				none: 'Pas de jeu ce jour-là.'
 			},
 			media: {
 				label: 'Médias',
 				weekQuestion: 'Avez-vous utilisé des médias ?',
 				dayQuestion: 'Avez-vous utilisé des médias aujourd’hui ?',
 				pastDayQuestion: 'Avez-vous utilisé des médias ce jour-là ?',
-				ratingQuestion: 'Comment évaluez-vous la journée d’aujourd’hui au regard de votre usage des médias ?',
-				pastRatingQuestion: 'Comment évaluez-vous cette journée au regard de votre usage des médias ?',
-				planHint:
-					'Vous fixez-vous une tâche ou un petit objectif pour le lendemain ? (Par exemple : ne pas jouer, accomplir une tâche, faire une sortie agréable, etc.)',
 				yesIntro:
 					'Notez ici votre usage des médias. Veuillez faire une nouvelle entrée pour chaque situation ou phase d’utilisation.',
 				yesMore:
@@ -659,15 +663,118 @@ export const fr: Catalogue = {
 				contextQuestion: 'Où et avec qui avez-vous utilisé des médias ?',
 				triggerQuestion: 'Pourquoi ? Quelle a été la raison ou le déclencheur de l’usage des médias ?',
 				phaseTitle: 'Saisir un usage des médias',
-				newPhase: 'Saisir une nouvelle phase d’usage des médias',
 				editPhase: 'Modifier la phase d’usage des médias',
 				deletePhase: 'Supprimer la phase d’usage des médias',
 				deletePhaseQuestion: 'Supprimer cette phase d’usage des médias ?',
 				deleteAllQuestion:
 					'Toutes les phases d’usage des médias saisies pour ce jour seront supprimées. Continuer quand même ?',
 				saveLabel: 'Enregistrer l’entrée',
-				loggedLabel: 'Usage des médias noté :'
+				loggedLabel: 'Usage des médias noté :',
+				none: 'Aucun média utilisé ce jour-là.'
 			}
+		},
+		custom: {
+			substance: {
+				label: '{name}',
+				weekQuestion: 'Avez-vous consommé : {name} ?',
+				dayQuestion: 'Avez-vous consommé aujourd’hui : {name} ?',
+				pastDayQuestion: 'Avez-vous consommé ce jour-là : {name} ?',
+				yesIntro:
+					'Notez ici votre consommation. Veuillez faire une nouvelle entrée pour chaque situation ou phase de consommation.',
+				yesMore:
+					'Si vous avez par exemple consommé à midi et le soir, faites deux entrées. Le but du journal est que vous compreniez, avec votre conseillère / votre conseiller, votre consommation aussi précisément que possible afin de la modifier avec succès.',
+				noIntro:
+					'Vous n’avez pas consommé aujourd’hui ? Formidable ! Notez absolument ce qui vous a aidé à rester sobre et comment vous l’avez vécu.',
+				pastNoIntro:
+					'Vous n’avez pas consommé ce jour-là ? Formidable ! Notez absolument ce qui vous a aidé à rester sobre et comment vous l’avez vécu.',
+				noMore:
+					'Peut-être avez-vous pu appliquer avec succès vos stratégies de contrôle ? Vos notes dans le journal vous aident, vous et votre conseillère / votre conseiller, à repérer les stratégies particulièrement efficaces pour un changement de comportement durable.',
+				none: 'Pas de consommation ce jour-là.',
+				contextQuestion: 'Avec qui et où avez-vous consommé ?',
+				triggerQuestion: 'Pourquoi ? Quelle était la raison ou le déclencheur de la consommation ?',
+				phaseTitle: '{name} : noter une consommation',
+				editPhase: 'Modifier la phase de consommation',
+				deletePhase: 'Supprimer la phase de consommation',
+				deletePhaseQuestion: 'Supprimer cette phase de consommation ?',
+				deleteAllQuestion:
+					'Toutes les phases de consommation notées pour ce jour seront supprimées. Continuer quand même ?',
+				saveLabel: 'Enregistrer l’entrée',
+				loggedLabel: 'Consommation notée :'
+			},
+			behaviour: {
+				label: '{name}',
+				weekQuestion: 'Avez-vous eu le comportement ({name}) ?',
+				dayQuestion: 'Avez-vous eu aujourd’hui le comportement que vous souhaitez changer ?',
+				pastDayQuestion: 'Avez-vous eu ce jour-là le comportement que vous souhaitez changer ?',
+				yesIntro:
+					'Notez ici votre comportement. Veuillez faire une nouvelle entrée pour chaque situation ou phase de comportement.',
+				yesMore:
+					'Si vous avez eu ce comportement par exemple à midi et le soir, faites deux entrées. Si, pendant une même période, vous avez eu différentes activités de ce domaine, vous pouvez les noter dans une seule phase. Le but du journal est que vous compreniez, avec votre conseillère / votre conseiller, votre comportement, ses déclencheurs et ses circonstances aussi précisément que possible. Cela peut vous aider à changer votre comportement selon vos objectifs personnels.',
+				noIntro:
+					'Vous n’avez pas eu aujourd’hui le comportement que vous souhaitez changer. Prenez un moment pour noter comment vous l’avez vécu et ce qui vous a éventuellement aidé.',
+				pastNoIntro:
+					'Vous n’avez pas eu ce jour-là le comportement que vous souhaitez changer. Prenez un moment pour noter comment vous l’avez vécu et ce qui vous a éventuellement aidé.',
+				noMore:
+					'Peut-être avez-vous pu appliquer des stratégies utiles, surmonter des situations difficiles ou intégrer d’autres activités dans votre quotidien. Peut-être y avait-il aussi peu d’occasions aujourd’hui. Vos notes dans le journal vous aident, vous et votre conseillère / votre conseiller, à repérer les conditions et stratégies utiles pour un changement de comportement durable.',
+				none: 'Le comportement n’a pas eu lieu ce jour-là.',
+				contextQuestion: 'Où et avec qui avez-vous eu ce comportement ?',
+				contextHint: 'Décrivez la situation. Étiez-vous seul(e) ou avec d’autres personnes ?',
+				triggerQuestion: 'Quelle a été l’occasion ou le déclencheur de votre comportement ?',
+				triggerHint:
+					'Que s’est-il passé avant la situation ? Y a-t-il eu des événements, pensées, sentiments, besoins ou circonstances extérieures qui ont pu déclencher ou favoriser le comportement ?',
+				phaseTitle: '{name} : noter un comportement',
+				editPhase: 'Modifier la phase de comportement',
+				deletePhase: 'Supprimer la phase de comportement',
+				deletePhaseQuestion: 'Supprimer cette phase de comportement ?',
+				deleteAllQuestion:
+					'Toutes les phases de comportement notées pour ce jour seront supprimées. Continuer quand même ?',
+				saveLabel: 'Enregistrer l’entrée',
+				loggedLabel: 'Activités notées :'
+			}
+		},
+		units: {
+			g: {
+				one: '{count} gramme',
+				other: '{count} grammes'
+			},
+			mg: {
+				one: '{count} milligramme',
+				other: '{count} milligrammes'
+			},
+			tablet: {
+				one: '{count} comprimé',
+				other: '{count} comprimés'
+			},
+			ml: {
+				one: '{count} millilitre',
+				other: '{count} millilitres'
+			},
+			piece: {
+				one: '{count} pièce',
+				other: '{count} pièces'
+			},
+			paper: {
+				one: '{count} feuille',
+				other: '{count} feuilles'
+			},
+			euro: {
+				one: '{count} euro',
+				other: '{count} euros'
+			},
+			cigarette: {
+				one: '{count} cigarette',
+				other: '{count} cigarettes'
+			}
+		},
+		unitNames: {
+			g: 'grammes',
+			mg: 'milligrammes',
+			tablet: 'comprimés',
+			ml: 'millilitres',
+			piece: 'pièces',
+			paper: 'feuilles',
+			euro: 'euros',
+			cigarette: 'cigarettes'
 		},
 		drinks: {
 			beer: 'Bière',
@@ -751,7 +858,6 @@ export const fr: Catalogue = {
 			new: 'Nouveau',
 			noDayEntries: 'Aucune entrée',
 			tileTopic: '{topic} :',
-			noConsumption: 'Aucune consommation saisie',
 			entriesOf: 'Entrées du {day}',
 			answerYes: '{topic} : oui',
 			answerNo: '{topic} : non',
@@ -760,7 +866,11 @@ export const fr: Catalogue = {
 			trigger: 'Raison ou déclencheur',
 			rating: 'Évaluation de la journée',
 			plan: 'Projet pour demain',
-			summaryNew: 'Nouveau bilan'
+			summaryNew: 'Nouveau bilan',
+			notAnswered: 'rien de noté',
+			tabs: 'Vue',
+			week: 'Semaine',
+			history: 'Évolution'
 		},
 		pdf: {
 			noEntries: 'Aucune entrée sur cette période.',
@@ -771,14 +881,61 @@ export const fr: Catalogue = {
 			context: 'Où et avec qui : {context}',
 			trigger: 'Raison ou déclencheur : {trigger}',
 			rating: 'Évaluation de la journée',
-			plan: 'Projet pour demain'
+			plan: 'Projet pour demain',
+			summary: 'Bilan de la journée'
+		},
+		history: {
+			area: 'Domaine',
+			period: 'Période',
+			week: '7 derniers jours',
+			month: '30 derniers jours',
+			custom: 'Personnalisée',
+			range: 'Choisir la période',
+			chartLabel: 'Graphique {area} : {unit} par jour, {period}',
+			perDay: '{unit} par jour',
+			scales: {
+				grams: 'grammes d’alcool',
+				units: 'unités de consommation',
+				minutes: 'minutes',
+				hours: 'heures'
+			},
+			legendNone: 'Pas de consommation (0)',
+			legendEmpty: 'Rien de noté (vide)',
+			legendUnknown: 'Consommation sans quantité',
+			frequency: 'Fréquence de consommation',
+			daysWith: '{count} jours sur {total} avec consommation',
+			daysNone: {
+				one: '{count} jour sans consommation',
+				other: '{count} jours sans consommation'
+			},
+			daysEmpty: {
+				one: '{count} jour sans entrée',
+				other: '{count} jours sans entrée'
+			},
+			stateEmpty: 'rien de noté',
+			stateNone: 'pas de consommation',
+			stateUnknown: 'consommation sans quantité',
+			grams: '{grams} g d’alcool',
+			units: {
+				one: '{count} unité de consommation',
+				other: '{count} unités de consommation'
+			},
+			table: 'Valeurs sous forme de tableau',
+			date: 'Date',
+			value: 'Indication',
+			export: 'Exporter en PDF',
+			exporting: 'Création du PDF …',
+			noAreas: 'Pas encore de domaine avec des entrées.',
+			pdfTitle: 'Journal de consommation : évolution',
+			pdfPeriod: 'Période : {period}',
+			pdfUnit: 'Unité : {unit}',
+			pdfDays: 'Valeurs par jour'
 		},
 		demo: {
 			alcoholRating: 'Après la dispute, j’ai bu plus que prévu.',
 			alcoholPlan: 'Rentrer directement à la maison après le travail.',
 			alcoholContext: 'À la maison, seul',
 			alcoholTrigger: 'Dispute au téléphone',
-			gamblingRating: 'Je n’avais pas pris d’argent sur moi, cela m’a aidé.',
 			soberRating: 'Fait du sport le soir au lieu de boire une bière.',
 			soberPlan: 'Retourner au sport.',
 			gamblingContext: 'Dans le bus et à la maison',

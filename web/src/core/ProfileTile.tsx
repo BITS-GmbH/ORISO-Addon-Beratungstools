@@ -6,6 +6,7 @@ import { caseApi } from '../api.ts';
 import { useHost, useI18n } from '../host.ts';
 import { webTool } from '../tools/index.ts';
 import { Pill, useLoad } from '../ui.tsx';
+import { useCaseDownload } from './EntriesView.tsx';
 
 const CASE_VIEW = '/sessions/consultant/sessionView/session';
 
@@ -93,6 +94,7 @@ function SharedEntries({ toolId }: { toolId: string }) {
 	const api = useMemo(() => caseApi(host.api), [host.api]);
 	const { data, error } = useLoad(() => api.entries(toolId), [api, toolId]);
 	const module = webTool(toolId);
+	const download = useCaseDownload(toolId);
 
 	useEffect(() => {
 		const last = data?.entries.reduce<string | undefined>(
@@ -121,6 +123,7 @@ function SharedEntries({ toolId }: { toolId: string }) {
 				locale={host.locale}
 				isNew={(entry) => isNewSince(entry.updatedAt, data.seenAt)}
 				linked={data.linked ?? {}}
+				download={download}
 			/>
 		</div>
 	);

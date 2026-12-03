@@ -244,12 +244,18 @@ app.post('/dev/sample', async () => {
 	await call('asker', 'PUT', '/me/tools/consumption-diary/keyed/topics/main', {
 		data: { topics: ['alcohol', 'gambling'] }
 	});
-	const summary = (offset: number, topic: string, consumed: boolean, rating?: string) => {
+	const summary = async (offset: number, topic: string, consumed: boolean, rating?: string) => {
 		const day = addDays(today, offset);
-		return call('asker', 'PUT', `/me/tools/consumption-diary/keyed/day-summary/${day}_${topic}`, {
+		await call('asker', 'PUT', `/me/tools/consumption-diary/keyed/day-summary/${day}_${topic}`, {
 			day,
-			data: { topic, consumed, ...(rating ? { rating } : {}) }
+			data: { topic, consumed }
 		});
+		if (rating) {
+			await call('asker', 'PUT', `/me/tools/consumption-diary/keyed/day-note/${day}`, {
+				day,
+				data: { rating }
+			});
+		}
 	};
 	await summary(-1, 'alcohol', true, 'Nach dem Streit mehr als geplant.');
 	await call('asker', 'POST', '/me/tools/consumption-diary/entries', {

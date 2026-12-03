@@ -58,6 +58,11 @@ export interface ClientExport {
 	title: (i18n: I18n) => string;
 	/** Without the common header, for formats with their own layout. */
 	bare?: boolean;
+	/**
+	 * Also for counsellors while the client shares the tool (`GET /api/case/tools/<tool>/export/<format>`),
+	 * with the common header naming the case.
+	 */
+	counsellors?: boolean;
 	write(pdf: PdfWriter, input: ExportInput & { params: Record<string, string> }): void;
 }
 

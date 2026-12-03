@@ -1,13 +1,16 @@
-import { Button, Card, DatePicker, Headline, NumberField, Select, Textarea, TextField } from '@oriso/web-kit';
+import { Button, DatePicker, NumberField, Select, TextField } from '@oriso/web-kit';
 import { useState } from 'react';
 import type { I18n } from '../../../../shared/i18n/index.ts';
 import {
 	activityLabel,
+	areaTexts,
 	consumedOn,
 	DRINKS,
 	drinkOf,
 	GAMES,
 	itemLabel,
+	MAX_ACTIVITY_LENGTH,
+	MAX_AMOUNT,
 	MAX_COUNT,
 	MAX_ITEMS,
 	MAX_TEXT_LENGTH,
@@ -15,86 +18,107 @@ import {
 	PHASE_KIND,
 	sizeLabel,
 	type AlcoholItem,
+	type Area,
+	type AreaKind,
 	type CannabisItem,
-	type DurationItem,
-	type Phase,
-	type TopicId
+	type DurationItem
 } from '../../../../shared/tools/consumption-diary.ts';
 import { useI18n } from '../../host.ts';
-import { BackButton, IconButton, TimeField } from '../../ui.tsx';
+import { IconButton, LabelledTextarea, LabelledTextField, TimeField } from '../../ui.tsx';
 import type { DiaryActions } from './ConsumptionClient.tsx';
 
 type Item = AlcoholItem | CannabisItem | DurationItem;
 
-/** "Konsumphase eintragen": date, times, what was consumed, where and with whom, and why. */
+/** One entry of an area, inline in the day view: date, time or period, what and how much, where and why. */
 export function PhaseForm({
+	area,
 	day,
-	topic,
 	id,
-	actions
+	actions,
+	onClose
 }: {
+	area: Area;
 	day: string;
-	topic: TopicId;
 	id?: string;
 	actions: DiaryActions;
+	onClose: () => void;
 }) {
 	const i18n = useI18n();
 	const texts = i18n.m.consumptionDiary;
+	const text = areaTexts(area, i18n);
 	const { diary, store, today } = actions;
 	const existing = id ? diary.phases.find((phase) => phase.id === id) : undefined;
 	const initial = existing?.data;
-	const text = texts.topics[topic];
+	const substance = area.kind === 'substance';
 	const [date, setDate] = useState(existing?.day ?? day);
 	const [start, setStart] = useState(initial?.start ?? '');
 	const [end, setEnd] = useState(initial?.end ?? '');
-	const [items, setItems] = useState<Item[]>(initial?.items ?? []);
+	const [items, setItems] = useState<Item[]>(initial && 'items' in initial ? initial.items : []);
+	const [amount, setAmount] = useState<number | null>(initial && 'amount' in initial ? initial.amount : null);
 	const [context, setContext] = useState(initial?.context ?? '');
 	const [trigger, setTrigger] = useState(initial?.trigger ?? '');
 	const [device, setDevice] = useState(initial?.topic === 'media' ? (initial.device ?? '') : '');
 	const [pending, setPending] = useState<Item[]>([]);
 	const [problem, setProblem] = useState(false);
-	const back = () => actions.go({ name: 'day', day, topic });
+	const fieldId = `phase-${area.id}-${id ?? 'new'}`;
 
 	const save = () => {
 		const all = [...items, ...pending].slice(0, MAX_ITEMS);
-		if (all.length === 0) {
+		const validAmount = amount !== null && amount > 0 && amount <= MAX_AMOUNT;
+		if (substance ? !validAmount : all.length === 0) {
 			setProblem(true);
 			return;
 		}
 		const data = {
-			topic,
-			items: all,
+			topic: area.id,
+			...(substance ? { amount } : { items: all }),
 			...(start ? { start } : {}),
 			...(end ? { end } : {}),
 			...(context.trim() ? { context: context.trim() } : {}),
 			...(trigger.trim() ? { trigger: trigger.trim() } : {}),
-			...(topic === 'media' && device.trim() ? { device: device.trim() } : {})
-		} as Phase;
+			...(area.kind === 'media' && device.trim() ? { device: device.trim() } : {})
+		};
 		void (existing ? store.update(existing.id, data, date) : store.create(PHASE_KIND, data, date));
-		if (consumedOn(diary, date, topic) !== true) {
-			actions.answer(date, topic, true);
+		if (consumedOn(diary, date, area.id) !== true) {
+			actions.answer(date, area.id, true);
 		}
-		actions.go({ name: 'day', day: date, topic });
+		onClose();
 	};
 
 	return (
-		<div className="bt-stack">
-			<BackButton onClick={back}>{texts.phase.back}</BackButton>
-			<Card>
-				<div className="bt-stack">
-					<Headline level={3}>{text.phaseTitle}</Headline>
-					<div className="bt-fields">
-						<DatePicker
-							label={texts.phase.date}
-							value={date}
-							max={today}
-							onChange={(value) => setDate(value || day)}
-						/>
-						<TimeField label={texts.phase.start} value={start} onChange={setStart} />
-						<TimeField label={texts.phase.end} value={end} onChange={setEnd} />
-					</div>
+		<div className="bt-phaseform bt-stack">
+			<h5 className="bt-title">{text.phaseTitle}</h5>
+			<div className="bt-stack bt-stack--tight">
+				<div className="bt-fields">
+					<DatePicker
+						label={texts.phase.date}
+						value={date}
+						max={today}
+						onChange={(value) => setDate(value || day)}
+					/>
+					<TimeField label={texts.phase.start} value={start} onChange={setStart} />
+					<TimeField label={texts.phase.end} value={end} onChange={setEnd} />
+				</div>
+				<p className="bt-muted bt-small">{texts.phase.timeHint}</p>
+			</div>
+			{substance ? (
+				<div className="bt-fields">
+					<NumberField
+						label={i18n.t(texts.phase.amount, { unit: texts.unitNames[area.unit ?? 'piece'] })}
+						value={amount}
+						min={0}
+						max={MAX_AMOUNT}
+						step={0.01}
+						onChange={(value) => {
+							setProblem(false);
+							setAmount(value);
+						}}
+					/>
+				</div>
+			) : (
+				<>
 					<ItemEditor
-						topic={topic}
+						kind={area.kind}
 						onPending={setPending}
 						onAdd={(item) => {
 							setProblem(false);
@@ -109,10 +133,10 @@ export function PhaseForm({
 							<ul className="bt-list">
 								{items.map((item, index) => (
 									<li key={index} className="bt-item">
-										<span className="bt-item__text">{itemLabel(topic, item, i18n)}</span>
+										<span className="bt-item__text">{itemLabel(area.kind, item, i18n)}</span>
 										<IconButton
 											icon="delete"
-											label={i18n.t(texts.phase.deleteItemLabel, { item: itemLabel(topic, item, i18n) })}
+											label={i18n.t(texts.phase.deleteItemLabel, { item: itemLabel(area.kind, item, i18n) })}
 											tooltip={texts.phase.deleteItem}
 											onClick={() => setItems(items.filter((_, i) => i !== index))}
 										/>
@@ -121,39 +145,44 @@ export function PhaseForm({
 							</ul>
 						)}
 					</div>
-					{topic === 'media' && (
-						<TextField
-							label={texts.phase.deviceQuestion}
-							value={device}
-							maxLength={MAX_TEXT_LENGTH}
-							onChange={setDevice}
-						/>
-					)}
-					<Textarea
-						label={text.contextQuestion}
-						value={context}
-						maxLength={MAX_TEXT_LENGTH}
-						onChange={setContext}
-					/>
-					<Textarea
-						label={text.triggerQuestion}
-						value={trigger}
-						maxLength={MAX_TEXT_LENGTH}
-						onChange={setTrigger}
-					/>
-					{problem && (
-						<p role="alert" style={{ color: 'var(--bt-error)' }}>
-							{texts.phase.missingItem}
-						</p>
-					)}
-					<div className="bt-row">
-						<Button onClick={save}>{text.saveLabel}</Button>
-						<Button variant="secondary" onClick={back}>
-							{texts.phase.cancel}
-						</Button>
-					</div>
-				</div>
-			</Card>
+				</>
+			)}
+			{area.kind === 'media' && (
+				<LabelledTextField
+					id={`${fieldId}-device`}
+					label={texts.phase.deviceQuestion}
+					value={device}
+					maxLength={MAX_TEXT_LENGTH}
+					onChange={setDevice}
+				/>
+			)}
+			<LabelledTextarea
+				id={`${fieldId}-context`}
+				label={text.contextQuestion}
+				hint={text.contextHint}
+				value={context}
+				maxLength={MAX_TEXT_LENGTH}
+				onChange={setContext}
+			/>
+			<LabelledTextarea
+				id={`${fieldId}-trigger`}
+				label={text.triggerQuestion}
+				hint={text.triggerHint}
+				value={trigger}
+				maxLength={MAX_TEXT_LENGTH}
+				onChange={setTrigger}
+			/>
+			{problem && (
+				<p role="alert" style={{ color: 'var(--bt-error)' }}>
+					{substance ? texts.phase.amountMissing : texts.phase.missingItem}
+				</p>
+			)}
+			<div className="bt-row">
+				<Button onClick={save}>{text.saveLabel}</Button>
+				<Button variant="secondary" onClick={onClose}>
+					{texts.phase.cancel}
+				</Button>
+			</div>
 		</div>
 	);
 }
@@ -175,108 +204,88 @@ const choiceOptions = (topic: 'gambling' | 'media', { m, t }: I18n) => {
 	];
 };
 
+interface Draft {
+	drink: string;
+	size: string;
+	count: number | null;
+	joints: number | null;
+	bongs: number | null;
+	other: string;
+	activity: string;
+	hours: number | null;
+	minutes: number | null;
+}
+
+const EMPTY: Draft = {
+	drink: '',
+	size: '',
+	count: 1,
+	joints: null,
+	bongs: null,
+	other: '',
+	activity: '',
+	hours: null,
+	minutes: null
+};
+
+const validCount = (value: number | null) =>
+	value && value > 0 ? Math.min(Math.round(value), MAX_COUNT) : 0;
+
+const itemsOf = (kind: AreaKind, values: Draft): Item[] => {
+	if (kind === 'alcohol') {
+		return values.drink && values.size && validCount(values.count)
+			? [{ drink: values.drink as AlcoholItem['drink'], size: values.size, count: validCount(values.count) }]
+			: [];
+	}
+	if (kind === 'cannabis') {
+		return [
+			...(validCount(values.joints) ? [{ unit: 'joint' as const, count: validCount(values.joints) }] : []),
+			...(validCount(values.bongs) ? [{ unit: 'bong' as const, count: validCount(values.bongs) }] : []),
+			...(values.other.trim() ? [{ unit: 'other' as const, count: 1, text: values.other.trim() }] : [])
+		];
+	}
+	const total = Math.max(0, Math.round((values.hours ?? 0) * 60 + (values.minutes ?? 0)));
+	const activity = values.activity.trim();
+	return activity && total > 0 ? [{ activity, minutes: Math.min(total, 24 * 60) }] : [];
+};
+
 /**
- * The topic's input for one item with "eintragen". Complete but not yet added input is reported
- * as pending, so that saving the phase does not lose it.
+ * The area's input for one item with "eintragen". Complete but not yet added input is reported
+ * as pending, so that saving the entry does not lose it.
  */
 function ItemEditor({
-	topic,
+	kind,
 	onAdd,
 	onPending
 }: {
-	topic: TopicId;
+	kind: AreaKind;
 	onAdd: (item: Item) => void;
 	onPending: (items: Item[]) => void;
 }) {
 	const i18n = useI18n();
 	const texts = i18n.m.consumptionDiary;
-	const [drink, setDrink] = useState('');
-	const [size, setSize] = useState('');
-	const [count, setCount] = useState<number | null>(1);
-	const [joints, setJoints] = useState<number | null>(null);
-	const [bongs, setBongs] = useState<number | null>(null);
-	const [other, setOther] = useState('');
-	const [activity, setActivity] = useState('');
-	const [hours, setHours] = useState<number | null>(null);
-	const [minutes, setMinutes] = useState<number | null>(null);
+	const [draft, setDraft] = useState<Draft>(EMPTY);
 
-	const validCount = (value: number | null) =>
-		value && value > 0 ? Math.min(Math.round(value), MAX_COUNT) : 0;
-
-	const itemsOf = (values: {
-		drink: string;
-		size: string;
-		count: number | null;
-		joints: number | null;
-		bongs: number | null;
-		other: string;
-		activity: string;
-		hours: number | null;
-		minutes: number | null;
-	}): Item[] => {
-		if (topic === 'alcohol') {
-			return values.drink && values.size && validCount(values.count)
-				? [
-						{
-							drink: values.drink as AlcoholItem['drink'],
-							size: values.size,
-							count: validCount(values.count)
-						}
-					]
-				: [];
-		}
-		if (topic === 'cannabis') {
-			return [
-				...(validCount(values.joints) ? [{ unit: 'joint' as const, count: validCount(values.joints) }] : []),
-				...(validCount(values.bongs) ? [{ unit: 'bong' as const, count: validCount(values.bongs) }] : []),
-				...(values.other.trim() ? [{ unit: 'other' as const, count: 1, text: values.other.trim() }] : [])
-			];
-		}
-		const total = Math.max(0, Math.round((values.hours ?? 0) * 60 + (values.minutes ?? 0)));
-		return values.activity && total > 0
-			? [{ activity: values.activity, minutes: Math.min(total, 24 * 60) }]
-			: [];
+	const update = (patch: Partial<Draft>) => {
+		const next = { ...draft, ...patch };
+		setDraft(next);
+		onPending(itemsOf(kind, next));
 	};
-
-	const current = { drink, size, count, joints, bongs, other, activity, hours, minutes };
-	const update = (patch: Partial<typeof current>) => {
-		const next = { ...current, ...patch };
-		setDrink(next.drink);
-		setSize(next.size);
-		setCount(next.count);
-		setJoints(next.joints);
-		setBongs(next.bongs);
-		setOther(next.other);
-		setActivity(next.activity);
-		setHours(next.hours);
-		setMinutes(next.minutes);
-		onPending(itemsOf(next));
-	};
-	const ready = itemsOf(current);
+	const ready = itemsOf(kind, draft);
 
 	const add = () => {
 		ready.forEach(onAdd);
-		update({
-			drink: '',
-			size: '',
-			count: 1,
-			joints: null,
-			bongs: null,
-			other: '',
-			activity: '',
-			hours: null,
-			minutes: null
-		});
+		update(EMPTY);
 	};
 
 	return (
 		<div className="bt-stack bt-stack--tight">
 			<div className="bt-fields">
-				{topic === 'alcohol' && (
+				{kind === 'alcohol' && (
 					<>
 						<Select
 							label={texts.phase.drink}
-							value={drink}
+							value={draft.drink}
 							options={[
 								{ value: '', label: texts.phase.choose },
 								...DRINKS.map((option) => ({ value: option.id, label: texts.drinks[option.id] }))
@@ -285,11 +294,11 @@ function ItemEditor({
 						/>
 						<Select
 							label={texts.phase.size}
-							value={size}
-							disabled={!drink}
+							value={draft.size}
+							disabled={!draft.drink}
 							options={[
 								{ value: '', label: texts.phase.choose },
-								...(drinkOf(drink)?.sizes ?? []).map(([value]) => ({
+								...(drinkOf(draft.drink)?.sizes ?? []).map(([value]) => ({
 									value,
 									label: sizeLabel(value, i18n)
 								}))
@@ -298,55 +307,64 @@ function ItemEditor({
 						/>
 						<NumberField
 							label={texts.phase.count}
-							value={count}
+							value={draft.count}
 							min={1}
 							max={MAX_COUNT}
 							onChange={(value) => update({ count: value })}
 						/>
 					</>
 				)}
-				{topic === 'cannabis' && (
+				{kind === 'cannabis' && (
 					<>
 						<NumberField
 							label={texts.phase.joints}
-							value={joints}
+							value={draft.joints}
 							min={0}
 							max={MAX_COUNT}
 							onChange={(value) => update({ joints: value })}
 						/>
 						<NumberField
 							label={texts.phase.bongs}
-							value={bongs}
+							value={draft.bongs}
 							min={0}
 							max={MAX_COUNT}
 							onChange={(value) => update({ bongs: value })}
 						/>
 						<TextField
 							label={texts.phase.otherKind}
-							value={other}
+							value={draft.other}
 							maxLength={200}
 							onChange={(value) => update({ other: value })}
 						/>
 					</>
 				)}
-				{(topic === 'gambling' || topic === 'media') && (
+				{(kind === 'gambling' || kind === 'media' || kind === 'behaviour') && (
 					<>
-						<Select
-							label={topic === 'gambling' ? texts.phase.gambling : texts.phase.media}
-							value={activity}
-							options={choiceOptions(topic, i18n)}
-							onChange={(value) => update({ activity: value })}
-						/>
+						{kind === 'behaviour' ? (
+							<TextField
+								label={texts.phase.activity}
+								value={draft.activity}
+								maxLength={MAX_ACTIVITY_LENGTH}
+								onChange={(value) => update({ activity: value })}
+							/>
+						) : (
+							<Select
+								label={kind === 'gambling' ? texts.phase.gambling : texts.phase.media}
+								value={draft.activity}
+								options={choiceOptions(kind, i18n)}
+								onChange={(value) => update({ activity: value })}
+							/>
+						)}
 						<NumberField
 							label={texts.phase.hours}
-							value={hours}
+							value={draft.hours}
 							min={0}
 							max={24}
 							onChange={(value) => update({ hours: value })}
 						/>
 						<NumberField
 							label={texts.phase.minutes}
-							value={minutes}
+							value={draft.minutes}
 							min={0}
 							max={59}
 							onChange={(value) => update({ minutes: clampWhole(value, 0, 59) })}

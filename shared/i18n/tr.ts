@@ -461,38 +461,49 @@ export const tr: Catalogue = {
 		nav: {
 			label: 'Kullanım günlüğü',
 			week: 'Haftam',
-			entry: 'Günlük kaydı',
-			settings: 'Ayarlar'
+			settings: 'Ayarlar',
+			history: 'Seyir'
 		},
 		settings: {
 			title: 'Şu konuları kaydet:',
 			addTopic: 'başka bir konu ekle',
 			pickTopic: 'Lütfen en az bir konu seçin.',
 			save: 'Kaydet',
-			start: 'Günlüğü başlat'
-		},
-		newEntry: {
-			title: 'Günlük kaydı',
-			date: 'Tarih',
-			add: 'Kayıt ekle: {topic}',
-			dayEntries: 'Kayıtlar: {date}',
-			none: 'Bu gün için henüz kayıt yok.',
-			openDay: 'Günün özetine git',
-			noConsumption: 'Kullanım kaydedilmedi'
+			start: 'Günlüğü başlat',
+			customTitle: 'Kendi alanlarım',
+			customIntro: 'Kaydetmek istediğiniz başka maddeler veya davranışlar ekleyin.',
+			customAdd: 'Kendi alanını oluştur',
+			customType: 'Alan türü',
+			substance: 'Madde',
+			behaviour: 'Davranış',
+			customName: 'Ad',
+			customNameHint: 'örn. nikotin, kokain, online alışveriş',
+			customUnit: 'Birim',
+			customUnitHint: 'Birim bu alanın tüm kayıtları için geçerlidir ve daha sonra değiştirilemez.',
+			create: 'Oluştur',
+			cancel: 'İptal',
+			nameMissing: 'Lütfen bir ad girin.',
+			unitMissing: 'Lütfen bir birim seçin.',
+			substanceSummary: 'Madde, birim: {unit}',
+			behaviourSummary: 'Davranış, süre ile',
+			rename: 'Yeniden adlandır',
+			renameLabel: 'Yeniden adlandır: {name}',
+			deleteArea: 'Sil',
+			deleteLabel: 'Sil: {name}',
+			deleteQuestion: '“{name}” alanı silinsin mi? Artık gösterilmez, önceki kayıtlar saklanır.'
 		},
 		week: {
 			title: 'Haftam',
-			cell: '{day}: {question}'
+			cell: '{day}: {question}',
+			openDay: '{day} günlük görünümü',
+			noneMark: 'kullanım yok'
 		},
 		yes: 'evet',
 		no: 'hayır',
 		day: {
-			back: 'Haftalık görünüme dön',
-			overline: 'Günlük | {topic}',
 			deleteAll: 'Kayıtları sil',
 			cancel: 'İptal',
 			more: 'Daha fazla bilgi',
-			logged: 'Bu gün için kaydedilenler:',
 			noPhase: 'henüz kayıt yok',
 			delete: 'Sil',
 			editTitle: 'düzenle',
@@ -501,10 +512,18 @@ export const tr: Catalogue = {
 			ratingHint:
 				'Bugün neyi iyi başardınız? Ne o kadar iyi gitmedi? Bunu yaparken kişisel hedefinizi düşünün.',
 			planQuestion: 'Yarın için ne planlıyorsunuz?',
-			save: 'Kaydet'
+			save: 'Kaydet',
+			add: 'Ekle',
+			notAnswered: 'Bu gün için henüz bir bilgi yok.',
+			infoLabel: 'Daha fazla bilgi: {area}',
+			ratingQuestion: 'Bugünü nasıl değerlendiriyorsunuz?',
+			pastRatingQuestion: 'Bu günü nasıl değerlendiriyorsunuz?',
+			planHint:
+				'Yarın için somut bir görev veya küçük bir hedef belirlemek ister misiniz? Örneğin kullanmamaya, bir davranışı zamanla sınırlamaya, yararlı bir strateji uygulamaya, bir işi bitirmeye veya güzel bir şey yapmaya karar verebilirsiniz.',
+			saved: 'Kaydedildi',
+			addLabel: 'Ekle: {area}'
 		},
 		phase: {
-			back: 'Günlük görünüme dön',
 			date: 'Tarih',
 			start: 'Saat (başlangıç)',
 			end: 'Saat (bitiş)',
@@ -531,7 +550,11 @@ export const tr: Catalogue = {
 			timeRange: 'saat {start} ile {end} arası',
 			time: 'saat {time}',
 			when: '{time}:',
-			noItems: 'Kullanımla ilgili bilgi yok'
+			noItems: 'Kullanımla ilgili bilgi yok',
+			timeHint: 'İsteğe bağlı: tek bir saat ya da başlangıç ve bitiş.',
+			amount: 'Miktar ({unit})',
+			amountMissing: 'Lütfen 0’dan büyük bir miktar girin.',
+			activity: 'Etkinlik'
 		},
 		topics: {
 			alcohol: {
@@ -539,10 +562,6 @@ export const tr: Catalogue = {
 				weekQuestion: 'Alkol içtiniz mi?',
 				dayQuestion: 'Bugün alkol içtiniz mi?',
 				pastDayQuestion: 'Bu gün alkol içtiniz mi?',
-				ratingQuestion: 'Alkol kullanımınız açısından bugünü nasıl değerlendiriyorsunuz?',
-				pastRatingQuestion: 'Alkol kullanımınız açısından bu günü nasıl değerlendiriyorsunuz?',
-				planHint:
-					'Ertesi gün için kendinize bir görev ya da küçük bir hedef koyuyor musunuz? (Örnek: içmemek, bir işi halletmek, güzel bir şey yapmak vb.)',
 				yesIntro:
 					'Alkol kullanımınızı buraya kaydedin. Lütfen her kullanım durumu / kullanım dönemi için yeni bir kayıt oluşturun.',
 				yesMore:
@@ -556,23 +575,19 @@ export const tr: Catalogue = {
 				contextQuestion: 'Kimlerle ve nerede içtiniz?',
 				triggerQuestion: 'Neden? Kullanımın nedeni / tetikleyicisi neydi?',
 				phaseTitle: 'Alkol: kullanım dönemi ekle',
-				newPhase: 'yeni kullanım dönemi ekle',
 				editPhase: 'Kullanım dönemini düzenle',
 				deletePhase: 'Kullanım dönemini sil',
 				deletePhaseQuestion: 'Bu kullanım dönemi silinsin mi?',
 				deleteAllQuestion: 'Bu gün için girilen tüm kullanım dönemleri silinecek. Yine de devam edilsin mi?',
 				saveLabel: 'Kullanım dönemini kaydet',
-				loggedLabel: 'Kaydedilen içecekler:'
+				loggedLabel: 'Kaydedilen içecekler:',
+				none: 'Bu gün kullanım olmadı.'
 			},
 			cannabis: {
 				label: 'Esrar',
 				weekQuestion: 'Esrar kullandınız mı?',
 				dayQuestion: 'Bugün esrar kullandınız mı?',
 				pastDayQuestion: 'Bu gün esrar kullandınız mı?',
-				ratingQuestion: 'Esrar kullanımınız açısından bugünü nasıl değerlendiriyorsunuz?',
-				pastRatingQuestion: 'Esrar kullanımınız açısından bu günü nasıl değerlendiriyorsunuz?',
-				planHint:
-					'Ertesi gün için kendinize bir görev ya da küçük bir hedef koyuyor musunuz? (Örnek: esrar içmemek, bir işi halletmek, güzel bir şey yapmak vb.)',
 				yesIntro:
 					'Esrar kullanımınızı buraya kaydedin. Lütfen her kullanım durumu / kullanım dönemi için yeni bir kayıt oluşturun.',
 				yesMore:
@@ -586,23 +601,19 @@ export const tr: Catalogue = {
 				contextQuestion: 'Kimlerle ve nerede esrar içtiniz?',
 				triggerQuestion: 'Neden? Kullanımın nedeni / tetikleyicisi neydi?',
 				phaseTitle: 'Esrar: kullanım ekle',
-				newPhase: 'yeni kullanım dönemi ekle',
 				editPhase: 'Kullanım dönemini düzenle',
 				deletePhase: 'Kullanım dönemini sil',
 				deletePhaseQuestion: 'Bu kullanım dönemi silinsin mi?',
 				deleteAllQuestion: 'Bu gün için girilen tüm kullanım dönemleri silinecek. Yine de devam edilsin mi?',
 				saveLabel: 'Kullanım dönemini kaydet',
-				loggedLabel: 'Kaydedilen kullanım:'
+				loggedLabel: 'Kaydedilen kullanım:',
+				none: 'Bu gün kullanım olmadı.'
 			},
 			gambling: {
 				label: 'Kumar',
 				weekQuestion: 'Kumar oynadınız mı?',
 				dayQuestion: 'Bugün kumar oynadınız mı?',
 				pastDayQuestion: 'Bu gün kumar oynadınız mı?',
-				ratingQuestion: 'Kumar oynama davranışınız açısından bugünü nasıl değerlendiriyorsunuz?',
-				pastRatingQuestion: 'Kumar oynama davranışınız açısından bu günü nasıl değerlendiriyorsunuz?',
-				planHint:
-					'Ertesi gün için kendinize bir görev ya da küçük bir hedef koyuyor musunuz? (Örnek: kumar oynamamak, bir işi halletmek, güzel bir şey yapmak vb.)',
 				yesIntro:
 					'Kumar oynama davranışınızı buraya kaydedin. Lütfen kumar oynadığınız her dönem için yeni bir kayıt oluşturun.',
 				yesMore:
@@ -616,23 +627,19 @@ export const tr: Catalogue = {
 				contextQuestion: 'Nerede ve kimlerle kumar oynadınız?',
 				triggerQuestion: 'Neden? Kumar oynamanın nedeni / tetikleyicisi neydi?',
 				phaseTitle: 'Kumar ekle',
-				newPhase: 'yeni oyun dönemi ekle',
 				editPhase: 'Oyun dönemini düzenle',
 				deletePhase: 'Oyun dönemini sil',
 				deletePhaseQuestion: 'Bu oyun dönemi silinsin mi?',
 				deleteAllQuestion: 'Bu gün için girilen tüm oyun dönemleri silinecek. Yine de devam edilsin mi?',
 				saveLabel: 'Kaydı kaydet',
-				loggedLabel: 'Kaydedilen kumar oyunları:'
+				loggedLabel: 'Kaydedilen kumar oyunları:',
+				none: 'Bu gün kumar oynanmadı.'
 			},
 			media: {
 				label: 'Medya',
 				weekQuestion: 'Medya kullandınız mı?',
 				dayQuestion: 'Bugün medya kullandınız mı?',
 				pastDayQuestion: 'Bu gün medya kullandınız mı?',
-				ratingQuestion: 'Medya kullanımınız açısından bugünü nasıl değerlendiriyorsunuz?',
-				pastRatingQuestion: 'Medya kullanımınız açısından bu günü nasıl değerlendiriyorsunuz?',
-				planHint:
-					'Ertesi gün için kendinize bir görev ya da küçük bir hedef koyuyor musunuz? (Örnek: oyun oynamamak, bir işi halletmek, güzel bir şey yapmak vb.)',
 				yesIntro:
 					'Medya kullanımınızı buraya kaydedin. Lütfen her kullanım durumu / kullanım dönemi için yeni bir kayıt oluşturun.',
 				yesMore:
@@ -646,14 +653,117 @@ export const tr: Catalogue = {
 				contextQuestion: 'Nerede ve kimlerle medya kullandınız?',
 				triggerQuestion: 'Neden? Medya kullanımının nedeni / tetikleyicisi neydi?',
 				phaseTitle: 'Medya kullanımı ekle',
-				newPhase: 'yeni medya dönemi ekle',
 				editPhase: 'Medya dönemini düzenle',
 				deletePhase: 'Medya dönemini sil',
 				deletePhaseQuestion: 'Bu medya dönemi silinsin mi?',
 				deleteAllQuestion: 'Bu gün için girilen tüm medya dönemleri silinecek. Yine de devam edilsin mi?',
 				saveLabel: 'Kaydı kaydet',
-				loggedLabel: 'Kaydedilen medya kullanımı:'
+				loggedLabel: 'Kaydedilen medya kullanımı:',
+				none: 'Bu gün medya kullanılmadı.'
 			}
+		},
+		custom: {
+			substance: {
+				label: '{name}',
+				weekQuestion: '{name} kullandınız mı?',
+				dayQuestion: 'Bugün {name} kullandınız mı?',
+				pastDayQuestion: 'Bu gün {name} kullandınız mı?',
+				yesIntro:
+					'Kullanımınızı buraya kaydedin. Lütfen her kullanım durumu veya kullanım evresi için yeni bir kayıt oluşturun.',
+				yesMore:
+					'Örneğin öğlen ve akşam kullandıysanız iki kayıt oluşturun. Günlüğün amacı, danışmanınızla birlikte kullanımınızı olabildiğince iyi anlamanız ve onu başarıyla değiştirebilmenizdir.',
+				noIntro:
+					'Bugün kullanmadınız mı? Harika! Ayık kalmanıza neyin yardımcı olduğunu ve bu süreçte nasıl hissettiğinizi mutlaka yazın.',
+				pastNoIntro:
+					'Bu gün kullanmadınız mı? Harika! Ayık kalmanıza neyin yardımcı olduğunu ve bu süreçte nasıl hissettiğinizi mutlaka yazın.',
+				noMore:
+					'Belki kontrol stratejilerinizi başarıyla uygulayabildiniz? Günlükteki notlarınız, size ve danışmanınıza kalıcı bir davranış değişikliği için özellikle başarılı stratejileri fark etmede yardımcı olur.',
+				none: 'Bu gün kullanım olmadı.',
+				contextQuestion: 'Kiminle ve nerede kullandınız?',
+				triggerQuestion: 'Neden? Kullanımın nedeni veya tetikleyicisi neydi?',
+				phaseTitle: '{name}: kullanım kaydet',
+				editPhase: 'Kullanım evresini düzenle',
+				deletePhase: 'Kullanım evresini sil',
+				deletePhaseQuestion: 'Bu kullanım evresi silinsin mi?',
+				deleteAllQuestion:
+					'Bu gün için kaydedilen tüm kullanım evreleri silinecek. Yine de devam edilsin mi?',
+				saveLabel: 'Kaydı kaydet',
+				loggedLabel: 'Kaydedilen kullanım:'
+			},
+			behaviour: {
+				label: '{name}',
+				weekQuestion: 'Davranışı gösterdiniz mi ({name})?',
+				dayQuestion: 'Bugün değiştirmek istediğiniz davranışı gösterdiniz mi?',
+				pastDayQuestion: 'Bu gün değiştirmek istediğiniz davranışı gösterdiniz mi?',
+				yesIntro:
+					'Davranışınızı buraya kaydedin. Lütfen her durum veya davranış evresi için yeni bir kayıt oluşturun.',
+				yesMore:
+					'Davranışı örneğin öğlen ve akşam gösterdiyseniz iki kayıt oluşturun. Kesintisiz bir zaman diliminde bu alana ait farklı etkinliklerle uğraştıysanız, bunları tek bir davranış evresinde kaydedebilirsiniz. Günlüğün amacı, danışmanınızla birlikte davranışınızı, tetikleyicilerini ve koşullarını olabildiğince iyi anlamanızdır. Bu, davranışınızı kişisel hedeflerinize göre değiştirmenize yardımcı olabilir.',
+				noIntro:
+					'Bugün değiştirmek istediğiniz davranışı göstermediniz. Bununla ilgili nasıl hissettiğinizi ve size neyin yardımcı olmuş olabileceğini not etmek için kendinize biraz zaman ayırın.',
+				pastNoIntro:
+					'Bu gün değiştirmek istediğiniz davranışı göstermediniz. Bununla ilgili nasıl hissettiğinizi ve size neyin yardımcı olmuş olabileceğini not etmek için kendinize biraz zaman ayırın.',
+				noMore:
+					'Belki yararlı stratejiler uygulayabildiniz, zor durumların üstesinden gelebildiniz veya gündelik hayatınıza başka etkinlikler katabildiniz. Belki bugün bu davranış için pek bir neden de yoktu. Günlükteki notlarınız, size ve danışmanınıza kalıcı bir davranış değişikliği için yararlı koşulları ve stratejileri fark etmede yardımcı olur.',
+				none: 'Bu gün davranış gösterilmedi.',
+				contextQuestion: 'Davranışı nerede ve kiminle gösterdiniz?',
+				contextHint: 'Durumu anlatın. Yalnız mıydınız, yoksa başka kişilerle mi?',
+				triggerQuestion: 'Davranışınızın nedeni veya tetikleyicisi neydi?',
+				triggerHint:
+					'Durumdan önce ne oldu? Davranışı tetiklemiş veya kolaylaştırmış olabilecek belirli olaylar, düşünceler, duygular, ihtiyaçlar veya dış koşullar var mıydı?',
+				phaseTitle: '{name}: davranış kaydet',
+				editPhase: 'Davranış evresini düzenle',
+				deletePhase: 'Davranış evresini sil',
+				deletePhaseQuestion: 'Bu davranış evresi silinsin mi?',
+				deleteAllQuestion:
+					'Bu gün için kaydedilen tüm davranış evreleri silinecek. Yine de devam edilsin mi?',
+				saveLabel: 'Kaydı kaydet',
+				loggedLabel: 'Kaydedilen etkinlikler:'
+			}
+		},
+		units: {
+			g: {
+				one: '{count} gram',
+				other: '{count} gram'
+			},
+			mg: {
+				one: '{count} miligram',
+				other: '{count} miligram'
+			},
+			tablet: {
+				one: '{count} tablet',
+				other: '{count} tablet'
+			},
+			ml: {
+				one: '{count} mililitre',
+				other: '{count} mililitre'
+			},
+			piece: {
+				one: '{count} adet',
+				other: '{count} adet'
+			},
+			paper: {
+				one: '{count} kâğıt',
+				other: '{count} kâğıt'
+			},
+			euro: {
+				one: '{count} avro',
+				other: '{count} avro'
+			},
+			cigarette: {
+				one: '{count} sigara',
+				other: '{count} sigara'
+			}
+		},
+		unitNames: {
+			g: 'gram',
+			mg: 'miligram',
+			tablet: 'tablet',
+			ml: 'mililitre',
+			piece: 'adet',
+			paper: 'kâğıt',
+			euro: 'avro',
+			cigarette: 'sigara'
 		},
 		drinks: {
 			beer: 'Bira',
@@ -737,7 +847,6 @@ export const tr: Catalogue = {
 			new: 'Yeni',
 			noDayEntries: 'Kayıt yok',
 			tileTopic: '{topic}:',
-			noConsumption: 'Kullanım kaydedilmedi',
 			entriesOf: 'Kayıtlar: {day}',
 			answerYes: '{topic}: evet',
 			answerNo: '{topic}: hayır',
@@ -746,7 +855,11 @@ export const tr: Catalogue = {
 			trigger: 'Neden / tetikleyici',
 			rating: 'Günün değerlendirmesi',
 			plan: 'Yarın için plan',
-			summaryNew: 'Özet yeni'
+			summaryNew: 'Özet yeni',
+			notAnswered: 'bilgi yok',
+			tabs: 'Görünüm',
+			week: 'Hafta',
+			history: 'Seyir'
 		},
 		pdf: {
 			noEntries: 'Bu dönemde kayıt yok.',
@@ -757,14 +870,61 @@ export const tr: Catalogue = {
 			context: 'Nerede ve kimlerle: {context}',
 			trigger: 'Neden / tetikleyici: {trigger}',
 			rating: 'Günün değerlendirmesi',
-			plan: 'Yarın için plan'
+			plan: 'Yarın için plan',
+			summary: 'Günün özeti'
+		},
+		history: {
+			area: 'Alan',
+			period: 'Dönem',
+			week: 'Son 7 gün',
+			month: 'Son 30 gün',
+			custom: 'Özel',
+			range: 'Dönem seç',
+			chartLabel: 'Grafik {area}: günlük {unit}, {period}',
+			perDay: 'günlük {unit}',
+			scales: {
+				grams: 'gram alkol',
+				units: 'kullanım birimi',
+				minutes: 'dakika',
+				hours: 'saat'
+			},
+			legendNone: 'Kullanım yok (0)',
+			legendEmpty: 'Bilgi yok (boşluk)',
+			legendUnknown: 'Miktarsız kullanım',
+			frequency: 'Kullanım sıklığı',
+			daysWith: '{total} günün {count} gününde kullanım',
+			daysNone: {
+				one: '{count} kullanımsız gün',
+				other: '{count} kullanımsız gün'
+			},
+			daysEmpty: {
+				one: '{count} kayıtsız gün',
+				other: '{count} kayıtsız gün'
+			},
+			stateEmpty: 'bilgi yok',
+			stateNone: 'kullanım yok',
+			stateUnknown: 'miktarsız kullanım',
+			grams: '{grams} g alkol',
+			units: {
+				one: '{count} kullanım birimi',
+				other: '{count} kullanım birimi'
+			},
+			table: 'Değerler tablo olarak',
+			date: 'Tarih',
+			value: 'Bilgi',
+			export: 'PDF olarak dışa aktar',
+			exporting: 'PDF oluşturuluyor …',
+			noAreas: 'Henüz kaydı olan alan yok.',
+			pdfTitle: 'Kullanım günlüğü: seyir',
+			pdfPeriod: 'Dönem: {period}',
+			pdfUnit: 'Birim: {unit}',
+			pdfDays: 'Günlük değerler'
 		},
 		demo: {
 			alcoholRating: 'Tartışmadan sonra planladığımdan fazla içtim.',
 			alcoholPlan: 'İşten sonra doğrudan eve gitmek.',
 			alcoholContext: 'Evde, yalnız',
 			alcoholTrigger: 'Telefonda tartışma',
-			gamblingRating: 'Yanıma para almadım, bu yardımcı oldu.',
 			soberRating: 'Akşam bira yerine spor yaptım.',
 			soberPlan: 'Yine spora gitmek.',
 			gamblingContext: 'Otobüste ve evde',

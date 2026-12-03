@@ -137,4 +137,44 @@ describe('diaries', () => {
 			).status
 		).toBe(400);
 	});
+	it('keep own areas, the day summary and export the history for counsellors only while shared', async () => {
+		const custom = [{ id: 'c-nikotin1', type: 'substance', name: 'Nikotin', unit: 'cigarette' }];
+		expect(
+			(
+				await t.call('PUT', '/api/me/tools/consumption-diary/keyed/topics/main', asker, {
+					data: { topics: ['alcohol', 'c-nikotin1'], custom }
+				})
+			).status
+		).toBe(200);
+		const day = '2026-11-20';
+		expect(
+			(
+				await t.call('POST', '/api/me/tools/consumption-diary/entries', asker, {
+					kind: 'phase',
+					day,
+					data: { topic: 'c-nikotin1', amount: 7.5, start: '08:00', end: '22:00' }
+				})
+			).status
+		).toBe(201);
+		expect(
+			(
+				await t.call('PUT', `/api/me/tools/consumption-diary/keyed/day-note/${day}`, asker, {
+					day,
+					data: { rating: 'Weniger geraucht als sonst.' }
+				})
+			).status
+		).toBe(200);
+		const path = `/api/case/tools/consumption-diary/export/history?area=c-nikotin1&from=2026-11-14&to=${day}`;
+		expect((await t.call('GET', path, counsellor)).status).toBe(403);
+		await t.call('PUT', '/api/me/tools/consumption-diary/share', asker, { shared: true });
+		const pdf = await t.call('GET', path, counsellor);
+		expect(pdf.status).toBe(200);
+		expect(pdf.headers['content-type']).toBe('application/pdf');
+		expect((await t.call('GET', '/api/case/tools/emergency-kit/export/card', counsellor)).status).not.toBe(
+			200
+		);
+		expect(
+			(await t.call('GET', '/api/me/tools/consumption-diary/export/history?area=alcohol', asker)).status
+		).toBe(200);
+	});
 });

@@ -460,38 +460,49 @@ export const en: Complete = {
 		nav: {
 			label: 'Consumption diary',
 			week: 'My week',
-			entry: 'Diary entry',
-			settings: 'Settings'
+			settings: 'Settings',
+			history: 'History'
 		},
 		settings: {
 			title: 'Record these topics:',
 			addTopic: 'Add another topic',
 			pickTopic: 'Please choose at least one topic.',
 			save: 'Save',
-			start: 'Start diary'
-		},
-		newEntry: {
-			title: 'Diary entry',
-			date: 'Date',
-			add: 'Add entry: {topic}',
-			dayEntries: 'Entries on {date}',
-			none: 'There are no entries for this day yet.',
-			openDay: 'Open the day overview',
-			noConsumption: 'No consumption recorded'
+			start: 'Start diary',
+			customTitle: 'Own areas',
+			customIntro: 'Add other substances or behaviours you would like to record.',
+			customAdd: 'Add your own area',
+			customType: 'Type of area',
+			substance: 'Substance',
+			behaviour: 'Behaviour',
+			customName: 'Name',
+			customNameHint: 'e.g. nicotine, cocaine, online shopping',
+			customUnit: 'Unit',
+			customUnitHint: 'The unit applies to all entries of this area and cannot be changed later.',
+			create: 'Add',
+			cancel: 'Cancel',
+			nameMissing: 'Please enter a name.',
+			unitMissing: 'Please choose a unit.',
+			substanceSummary: 'Substance, unit: {unit}',
+			behaviourSummary: 'Behaviour, with duration',
+			rename: 'Rename',
+			renameLabel: 'Rename: {name}',
+			deleteArea: 'Delete',
+			deleteLabel: 'Delete: {name}',
+			deleteQuestion: 'Delete the area “{name}”? It will no longer be shown; earlier entries are kept.'
 		},
 		week: {
 			title: 'My week',
-			cell: '{day}: {question}'
+			cell: '{day}: {question}',
+			openDay: 'Day view for {day}',
+			noneMark: 'no use'
 		},
 		yes: 'yes',
 		no: 'no',
 		day: {
-			back: 'Back to the week',
-			overline: 'Diary | {topic}',
 			deleteAll: 'Delete entries',
 			cancel: 'Cancel',
 			more: 'More info',
-			logged: 'Recorded for this day:',
 			noPhase: 'No entry yet',
 			delete: 'Delete',
 			editTitle: 'Edit',
@@ -499,10 +510,18 @@ export const en: Complete = {
 			summary: 'Review of the day',
 			ratingHint: 'What went well for you today? What did not go so well? Think about your personal goal.',
 			planQuestion: 'What do you plan for tomorrow?',
-			save: 'Save'
+			save: 'Save',
+			add: 'Add',
+			notAnswered: 'Nothing recorded for this day yet.',
+			infoLabel: 'More information: {area}',
+			ratingQuestion: 'How would you rate today?',
+			pastRatingQuestion: 'How would you rate this day?',
+			planHint:
+				'Would you like to set yourself a specific task or a small goal for tomorrow? For example, you could decide not to use, to limit a behaviour in time, to apply a helpful strategy, to get a task done or to do something nice.',
+			saved: 'Saved',
+			addLabel: 'Add: {area}'
 		},
 		phase: {
-			back: 'Back to the day',
 			date: 'Date',
 			start: 'Time (start)',
 			end: 'Time (end)',
@@ -529,7 +548,11 @@ export const en: Complete = {
 			timeRange: '{start} to {end}',
 			time: '{time}',
 			when: '{time}:',
-			noItems: 'No details about use'
+			noItems: 'No details about use',
+			timeHint: 'Optional: one time, or start and end.',
+			amount: 'Amount ({unit})',
+			amountMissing: 'Please enter an amount greater than 0.',
+			activity: 'Activity'
 		},
 		topics: {
 			alcohol: {
@@ -537,10 +560,6 @@ export const en: Complete = {
 				weekQuestion: 'Did you drink alcohol?',
 				dayQuestion: 'Did you drink alcohol today?',
 				pastDayQuestion: 'Did you drink alcohol on this day?',
-				ratingQuestion: 'How would you rate today with regard to your drinking?',
-				pastRatingQuestion: 'How would you rate this day with regard to your drinking?',
-				planHint:
-					'Will you set yourself a task or a small goal for the next day? (For example: not drinking, getting a task done, doing something nice, etc.)',
 				yesIntro:
 					'Record your drinking here. Please make a new entry for each situation or phase in which you drank.',
 				yesMore:
@@ -554,23 +573,19 @@ export const en: Complete = {
 				contextQuestion: 'Who were you with and where did you drink?',
 				triggerQuestion: 'Why? What was the reason or trigger for using?',
 				phaseTitle: 'Alcohol: add a phase of drinking',
-				newPhase: 'Add a new phase',
 				editPhase: 'Edit phase',
 				deletePhase: 'Delete phase',
 				deletePhaseQuestion: 'Delete this phase?',
 				deleteAllQuestion: 'All phases entered for this day will be deleted. Continue anyway?',
 				saveLabel: 'Save phase',
-				loggedLabel: 'Drinks recorded:'
+				loggedLabel: 'Drinks recorded:',
+				none: 'No alcohol was used on this day.'
 			},
 			cannabis: {
 				label: 'Cannabis',
 				weekQuestion: 'Did you use cannabis?',
 				dayQuestion: 'Did you use cannabis today?',
 				pastDayQuestion: 'Did you use cannabis on this day?',
-				ratingQuestion: 'How would you rate today with regard to your cannabis use?',
-				pastRatingQuestion: 'How would you rate this day with regard to your cannabis use?',
-				planHint:
-					'Will you set yourself a task or a small goal for the next day? (For example: not smoking weed, getting a task done, doing something nice, etc.)',
 				yesIntro:
 					'Record your cannabis use here. Please make a new entry for each situation or phase in which you used.',
 				yesMore:
@@ -584,23 +599,19 @@ export const en: Complete = {
 				contextQuestion: 'Who were you with and where did you smoke?',
 				triggerQuestion: 'Why? What was the reason or trigger for using?',
 				phaseTitle: 'Cannabis: add your use',
-				newPhase: 'Add a new phase',
 				editPhase: 'Edit phase',
 				deletePhase: 'Delete phase',
 				deletePhaseQuestion: 'Delete this phase?',
 				deleteAllQuestion: 'All phases entered for this day will be deleted. Continue anyway?',
 				saveLabel: 'Save phase',
-				loggedLabel: 'Use recorded:'
+				loggedLabel: 'Use recorded:',
+				none: 'No cannabis was used on this day.'
 			},
 			gambling: {
 				label: 'Gambling',
 				weekQuestion: 'Did you gamble?',
 				dayQuestion: 'Did you gamble today?',
 				pastDayQuestion: 'Did you gamble on this day?',
-				ratingQuestion: 'How would you rate today with regard to your gambling?',
-				pastRatingQuestion: 'How would you rate this day with regard to your gambling?',
-				planHint:
-					'Will you set yourself a task or a small goal for the next day? (For example: not gambling, getting a task done, doing something nice, etc.)',
 				yesIntro: 'Record your gambling here. Please make a new entry for each period in which you gambled.',
 				yesMore:
 					'For example, if you gambled at lunchtime and in the evening, make two entries. If you played several kinds of games within one period of time, you can enter them as one gambling session. The aim of the diary is for you and your counsellor to understand your behaviour as precisely as possible, so that you can change it successfully.',
@@ -613,23 +624,19 @@ export const en: Complete = {
 				contextQuestion: 'Where and with whom did you gamble?',
 				triggerQuestion: 'Why? What was the reason or trigger for gambling?',
 				phaseTitle: 'Add gambling',
-				newPhase: 'Add a new gambling session',
 				editPhase: 'Edit gambling session',
 				deletePhase: 'Delete gambling session',
 				deletePhaseQuestion: 'Delete this gambling session?',
 				deleteAllQuestion: 'All gambling sessions entered for this day will be deleted. Continue anyway?',
 				saveLabel: 'Save entry',
-				loggedLabel: 'Gambling recorded:'
+				loggedLabel: 'Gambling recorded:',
+				none: 'There was no gambling on this day.'
 			},
 			media: {
 				label: 'Media',
 				weekQuestion: 'Did you use media?',
 				dayQuestion: 'Did you use media today?',
 				pastDayQuestion: 'Did you use media on this day?',
-				ratingQuestion: 'How would you rate today with regard to your media use?',
-				pastRatingQuestion: 'How would you rate this day with regard to your media use?',
-				planHint:
-					'Will you set yourself a task or a small goal for the next day? (For example: not gaming, getting a task done, doing something nice, etc.)',
 				yesIntro: 'Record your media use here. Please make a new entry for each situation or phase of use.',
 				yesMore:
 					'For example, if you used media at lunchtime and in the evening, make two entries. If you used several media within one period of time, you can enter this as one phase. The aim of the diary is for you and your counsellor to understand your media use as precisely as possible, so that you can change it successfully.',
@@ -642,14 +649,114 @@ export const en: Complete = {
 				contextQuestion: 'Where and with whom did you use media?',
 				triggerQuestion: 'Why? What was the reason or trigger for using media?',
 				phaseTitle: 'Add media use',
-				newPhase: 'Add a new media session',
 				editPhase: 'Edit media session',
 				deletePhase: 'Delete media session',
 				deletePhaseQuestion: 'Delete this media session?',
 				deleteAllQuestion: 'All media sessions entered for this day will be deleted. Continue anyway?',
 				saveLabel: 'Save entry',
-				loggedLabel: 'Media use recorded:'
+				loggedLabel: 'Media use recorded:',
+				none: 'No media were used on this day.'
 			}
+		},
+		custom: {
+			substance: {
+				label: '{name}',
+				weekQuestion: 'Did you use {name}?',
+				dayQuestion: 'Did you use {name} today?',
+				pastDayQuestion: 'Did you use {name} on this day?',
+				yesIntro: 'Record your use here. Please make a new entry for each situation or phase of use.',
+				yesMore:
+					'If, for example, you used at lunchtime and in the evening, make two entries. The aim of the diary is for you and your counsellor to understand your use as precisely as possible, so that you can change it successfully.',
+				noIntro:
+					'You did not use today? Wonderful! Be sure to write down what helped you stay sober and how you felt about it.',
+				pastNoIntro:
+					'You did not use on this day? Wonderful! Be sure to write down what helped you stay sober and how you felt about it.',
+				noMore:
+					'Perhaps you were able to apply your control strategies successfully? Your notes in the diary help you and your counsellor recognise particularly successful strategies for a lasting change in behaviour.',
+				none: 'Nothing was used on this day.',
+				contextQuestion: 'Who were you with and where did you use?',
+				triggerQuestion: 'Why? What was the reason or trigger for using?',
+				phaseTitle: '{name}: record use',
+				editPhase: 'Edit phase of use',
+				deletePhase: 'Delete phase of use',
+				deletePhaseQuestion: 'Delete this phase of use?',
+				deleteAllQuestion: 'All phases of use recorded for this day will be deleted. Continue anyway?',
+				saveLabel: 'Save entry',
+				loggedLabel: 'Recorded use:'
+			},
+			behaviour: {
+				label: '{name}',
+				weekQuestion: 'Did you show the behaviour ({name})?',
+				dayQuestion: 'Did you show the behaviour you want to change today?',
+				pastDayQuestion: 'Did you show the behaviour you want to change on this day?',
+				yesIntro:
+					'Record your behaviour here. Please make a new entry for each situation or phase of behaviour.',
+				yesMore:
+					'If, for example, you showed the behaviour at lunchtime and in the evening, make two entries. If you pursued different activities of this area within one continuous period, you can record them in one phase. The aim of the diary is for you and your counsellor to understand your behaviour, its triggers and circumstances as precisely as possible. This can help you change your behaviour in line with your personal goals.',
+				noIntro:
+					'You did not show the behaviour you want to change today. Feel free to take a moment to note how you felt about it and what may have helped you.',
+				pastNoIntro:
+					'You did not show the behaviour you want to change on this day. Feel free to take a moment to note how you felt about it and what may have helped you.',
+				noMore:
+					'Perhaps you were able to apply helpful strategies, cope with difficult situations or build alternative activities into your everyday life. Perhaps there was also little reason to engage in the behaviour today. Your notes in the diary help you and your counsellor recognise helpful conditions and strategies for a lasting change in behaviour.',
+				none: 'The behaviour was not shown on this day.',
+				contextQuestion: 'Where and with whom did you engage in the behaviour?',
+				contextHint: 'Describe the situation. Were you alone or with other people?',
+				triggerQuestion: 'What was the occasion or trigger for your behaviour?',
+				triggerHint:
+					'What happened before the situation? Were there particular events, thoughts, feelings, needs or outside circumstances that may have triggered or encouraged the behaviour?',
+				phaseTitle: '{name}: record behaviour',
+				editPhase: 'Edit phase of behaviour',
+				deletePhase: 'Delete phase of behaviour',
+				deletePhaseQuestion: 'Delete this phase of behaviour?',
+				deleteAllQuestion: 'All phases of behaviour recorded for this day will be deleted. Continue anyway?',
+				saveLabel: 'Save entry',
+				loggedLabel: 'Recorded activities:'
+			}
+		},
+		units: {
+			g: {
+				one: '{count} gram',
+				other: '{count} grams'
+			},
+			mg: {
+				one: '{count} milligram',
+				other: '{count} milligrams'
+			},
+			tablet: {
+				one: '{count} tablet',
+				other: '{count} tablets'
+			},
+			ml: {
+				one: '{count} millilitre',
+				other: '{count} millilitres'
+			},
+			piece: {
+				one: '{count} piece',
+				other: '{count} pieces'
+			},
+			paper: {
+				one: '{count} paper',
+				other: '{count} papers'
+			},
+			euro: {
+				one: '{count} euro',
+				other: '{count} euros'
+			},
+			cigarette: {
+				one: '{count} cigarette',
+				other: '{count} cigarettes'
+			}
+		},
+		unitNames: {
+			g: 'grams',
+			mg: 'milligrams',
+			tablet: 'tablets',
+			ml: 'millilitres',
+			piece: 'pieces',
+			paper: 'papers',
+			euro: 'euros',
+			cigarette: 'cigarettes'
 		},
 		drinks: {
 			beer: 'Beer',
@@ -733,7 +840,6 @@ export const en: Complete = {
 			new: 'New',
 			noDayEntries: 'No entries',
 			tileTopic: '{topic}:',
-			noConsumption: 'No use recorded',
 			entriesOf: 'Entries from {day}',
 			answerYes: '{topic}: yes',
 			answerNo: '{topic}: no',
@@ -742,7 +848,11 @@ export const en: Complete = {
 			trigger: 'Reason or trigger',
 			rating: 'Rating of the day',
 			plan: 'Plan for tomorrow',
-			summaryNew: 'Review new'
+			summaryNew: 'Review new',
+			notAnswered: 'nothing recorded',
+			tabs: 'View',
+			week: 'Week',
+			history: 'History'
 		},
 		pdf: {
 			noEntries: 'No entries in this period.',
@@ -753,14 +863,61 @@ export const en: Complete = {
 			context: 'Where and with whom: {context}',
 			trigger: 'Reason or trigger: {trigger}',
 			rating: 'Rating of the day',
-			plan: 'Plan for tomorrow'
+			plan: 'Plan for tomorrow',
+			summary: 'Summary of the day'
+		},
+		history: {
+			area: 'Area',
+			period: 'Period',
+			week: 'Last 7 days',
+			month: 'Last 30 days',
+			custom: 'Custom',
+			range: 'Choose period',
+			chartLabel: 'Chart {area}: {unit} per day, {period}',
+			perDay: '{unit} per day',
+			scales: {
+				grams: 'grams of alcohol',
+				units: 'units of use',
+				minutes: 'minutes',
+				hours: 'hours'
+			},
+			legendNone: 'No use (0)',
+			legendEmpty: 'Nothing recorded (gap)',
+			legendUnknown: 'Use without amount',
+			frequency: 'Frequency of use',
+			daysWith: '{count} of {total} days with use',
+			daysNone: {
+				one: '{count} day without use',
+				other: '{count} days without use'
+			},
+			daysEmpty: {
+				one: '{count} day without entry',
+				other: '{count} days without entry'
+			},
+			stateEmpty: 'nothing recorded',
+			stateNone: 'no use',
+			stateUnknown: 'use without amount',
+			grams: '{grams} g of alcohol',
+			units: {
+				one: '{count} unit of use',
+				other: '{count} units of use'
+			},
+			table: 'Values as a table',
+			date: 'Date',
+			value: 'Recorded',
+			export: 'Export as PDF',
+			exporting: 'Creating PDF …',
+			noAreas: 'No areas with entries yet.',
+			pdfTitle: 'Consumption diary: history',
+			pdfPeriod: 'Period: {period}',
+			pdfUnit: 'Unit: {unit}',
+			pdfDays: 'Values per day'
 		},
 		demo: {
 			alcoholRating: 'After the argument I drank more than I had planned.',
 			alcoholPlan: 'Go straight home after work.',
 			alcoholContext: 'At home, alone',
 			alcoholTrigger: 'Argument on the phone',
-			gamblingRating: 'I didn’t take any money with me, that helped.',
 			soberRating: 'Did sport in the evening instead of having a beer.',
 			soberPlan: 'Go to sport again.',
 			gamblingContext: 'On the bus and at home',

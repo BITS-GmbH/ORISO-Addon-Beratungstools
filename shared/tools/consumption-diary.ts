@@ -1,36 +1,73 @@
 import type { Entry } from '../api.ts';
-import { formatMinutes } from '../days.ts';
+import { addDays, daysBetween, formatMinutes } from '../days.ts';
 import type { I18n, Messages } from '../i18n/index.ts';
 
 export const TOPIC_IDS = ['alcohol', 'cannabis', 'gambling', 'media'] as const;
 export type TopicId = (typeof TOPIC_IDS)[number];
 
-/** Kinds: the chosen topics (one keyed record), a yes/no answer with the day's summary per day and topic, and phases. */
+/** A consumption area the client created: `c-` and a few lowercase letters or digits. */
+export type CustomId = `c-${string}`;
+/** A built-in topic or a custom area. */
+export type AreaId = TopicId | CustomId;
+
+/**
+ * Kinds: the chosen areas with the custom ones (one keyed record), the yes/no answer per day and
+ * area, the entries (phases) and the day's summary ("Resümee des Tages") per day.
+ */
 export const TOPICS_KIND = 'topics';
 export const TOPICS_KEY = 'main';
 export const SUMMARY_KIND = 'day-summary';
 export const PHASE_KIND = 'phase';
+export const DAY_NOTE_KIND = 'day-note';
 
 export const MAX_TEXT_LENGTH = 2000;
 export const MAX_ITEMS = 30;
 export const MAX_PHASES = 3000;
 export const MAX_COUNT = 99;
 export const MAX_MINUTES = 24 * 60;
+export const MAX_AMOUNT = 100000;
+export const MAX_CUSTOM_AREAS = 20;
+export const MAX_AREA_NAME = 60;
+export const MAX_ACTIVITY_LENGTH = 200;
+/** Longest period of the "Verlauf". */
+export const MAX_HISTORY_DAYS = 366;
 
-export const summaryKey = (day: string, topic: TopicId): string => `${day}_${topic}`;
+export const CUSTOM_ID_PATTERN = /^c-[a-z0-9]{4,24}$/;
+
+export const SUBSTANCE_UNITS = ['g', 'mg', 'tablet', 'ml', 'piece', 'paper', 'euro', 'cigarette'] as const;
+export type SubstanceUnit = (typeof SUBSTANCE_UNITS)[number];
+
+export const summaryKey = (day: string, area: string): string => `${day}_${area}`;
 
 export const isTopic = (value: string): value is TopicId => (TOPIC_IDS as readonly string[]).includes(value);
+export const isCustomId = (value: string): value is CustomId => CUSTOM_ID_PATTERN.test(value);
+export const isArea = (value: string): value is AreaId => isTopic(value) || isCustomId(value);
+
+export const newCustomId = (): CustomId => `c-${Math.random().toString(36).slice(2, 10).padEnd(8, '0')}`;
+
+export interface CustomArea {
+	id: CustomId;
+	type: 'substance' | 'behaviour';
+	name: string;
+	/** Substances only; chosen when the area is created. */
+	unit?: SubstanceUnit;
+	/** Deleted by the client: hidden, its entries are kept but not shown. */
+	deleted?: boolean;
+}
 
 export interface Topics {
-	topics: TopicId[];
+	topics: AreaId[];
+	custom?: CustomArea[];
 }
 
 export interface DaySummary {
-	topic: TopicId;
+	topic: AreaId;
 	consumed: boolean;
-	/** "Wie bewerten Sie den heutigen Tag …?" */
+}
+
+/** "Resümee des Tages", one per day for all areas. */
+export interface DayNote {
 	rating?: string;
-	/** "Was nehmen Sie sich für morgen vor?" */
 	plan?: string;
 }
 
@@ -46,7 +83,7 @@ export interface CannabisItem {
 	text?: string;
 }
 
-/** Gambling and media: what and for how long. */
+/** Gambling, media and behaviour: what and for how long. */
 export interface DurationItem {
 	activity: string;
 	minutes: number;
@@ -59,11 +96,16 @@ interface PhaseBase {
 	trigger?: string;
 }
 
+export type SubstancePhase = PhaseBase & { topic: CustomId; amount: number };
+export type BehaviourPhase = PhaseBase & { topic: CustomId; items: DurationItem[] };
+
 export type Phase =
 	| (PhaseBase & { topic: 'alcohol'; items: AlcoholItem[] })
 	| (PhaseBase & { topic: 'cannabis'; items: CannabisItem[] })
 	| (PhaseBase & { topic: 'gambling'; items: DurationItem[] })
-	| (PhaseBase & { topic: 'media'; items: DurationItem[]; device?: string });
+	| (PhaseBase & { topic: 'media'; items: DurationItem[]; device?: string })
+	| SubstancePhase
+	| BehaviourPhase;
 
 // Table 1 of the tool description: drinks, sizes and grams of alcohol. Sizes are stored as written
 // here (German decimal comma); `sizeLabel` shows them for the language.
@@ -200,6 +242,57 @@ export const MEDIA = [
 export const GAME_IDS: string[] = GAMES.flatMap((group) => group.options);
 export const MEDIA_IDS: string[] = MEDIA.flatMap((group) => group.options);
 
+/** What an area records: the built-in topics have their own input, custom areas one of two. */
+export type AreaKind = TopicId | 'substance' | 'behaviour';
+
+export interface Area {
+	id: AreaId;
+	kind: AreaKind;
+	/** The name a client gave a custom area; built-in topics take theirs from the catalogue. */
+	name?: string;
+	unit?: SubstanceUnit;
+}
+
+export const areaOf = (id: AreaId, custom: CustomArea[]): Area | undefined => {
+	if (isTopic(id)) {
+		return { id, kind: id };
+	}
+	const found = custom.find((area) => area.id === id);
+	return found
+		? {
+				id,
+				kind: found.type,
+				name: found.name,
+				...(found.type === 'substance' ? { unit: found.unit ?? 'piece' } : {})
+			}
+		: undefined;
+};
+
+/** Durations in minutes, counted per day for the "Verlauf". */
+export const isDurationArea = (area: Area): boolean =>
+	area.kind === 'gambling' || area.kind === 'media' || area.kind === 'behaviour';
+
+export type AreaTexts = Messages['consumptionDiary']['topics']['alcohol'] & {
+	contextHint?: string;
+	triggerHint?: string;
+};
+
+/** The texts of an area: those of a built-in topic, or the templates for custom areas with its name. */
+export const areaTexts = (area: Area, { m, t }: I18n): AreaTexts => {
+	const texts = m.consumptionDiary;
+	if (area.kind !== 'substance' && area.kind !== 'behaviour') {
+		return texts.topics[area.kind];
+	}
+	const name = area.name ?? '';
+	return Object.fromEntries(
+		Object.entries(texts.custom[area.kind]).map(([key, value]) => [key, t(value, { name })])
+	) as AreaTexts;
+};
+
+/** "1 Zigarette", "2,5 Gramm" */
+export const amountLabel = (amount: number, unit: SubstanceUnit, { m, t }: I18n): string =>
+	t(m.consumptionDiary.units[unit], { count: amount });
+
 /** The label of a game or media activity; the id for an unknown one. */
 export const activityLabel = (topic: 'gambling' | 'media', id: string, m: Messages): string => {
 	const labels: Record<string, string> =
@@ -207,20 +300,18 @@ export const activityLabel = (topic: 'gambling' | 'media', id: string, m: Messag
 	return labels[id] ?? id;
 };
 
+type Item = AlcoholItem | CannabisItem | DurationItem;
+
 /** "5x 0,5 l Bier", "2x Joint", "Spielhalle, 1 Std. 30 Min." */
-export const itemLabel = (
-	topic: TopicId,
-	item: AlcoholItem | CannabisItem | DurationItem,
-	i18n: I18n
-): string => {
+export const itemLabel = (kind: AreaKind, item: Item, i18n: I18n): string => {
 	const { m, t, lang } = i18n;
 	const texts = m.consumptionDiary;
-	if (topic === 'alcohol') {
+	if (kind === 'alcohol') {
 		const { drink, size, count } = item as AlcoholItem;
 		const drinks: Record<string, string> = texts.drinks;
 		return t(texts.items.alcohol, { count, size: sizeLabel(size, i18n), drink: drinks[drink] ?? drink });
 	}
-	if (topic === 'cannabis') {
+	if (kind === 'cannabis') {
 		const { unit, count, text = '' } = item as CannabisItem;
 		if (unit === 'other') {
 			return (
@@ -231,9 +322,23 @@ export const itemLabel = (
 	}
 	const { activity, minutes } = item as DurationItem;
 	return t(texts.items.duration, {
-		activity: activityLabel(topic, activity, m),
+		activity: kind === 'gambling' || kind === 'media' ? activityLabel(kind, activity, m) : activity,
 		duration: formatMinutes(minutes, lang)
 	});
+};
+
+const itemsOf = (phase: Phase): Item[] => ('items' in phase ? phase.items : []);
+
+/** What one entry records, in a few words. */
+export const phaseLabel = (phase: Phase, area: Area, i18n: I18n): string => {
+	if ('amount' in phase) {
+		return amountLabel(phase.amount, area.unit ?? 'piece', i18n);
+	}
+	return (
+		itemsOf(phase)
+			.map((item) => itemLabel(area.kind, item, i18n))
+			.join('; ') || i18n.m.consumptionDiary.phase.noItems
+	);
 };
 
 export const phaseGrams = (phase: Phase): number =>
@@ -241,7 +346,7 @@ export const phaseGrams = (phase: Phase): number =>
 		? phase.items.reduce((sum, item) => sum + (gramsOf(item.drink, item.size) ?? 0) * item.count, 0)
 		: 0;
 
-/** "19:00 bis 22:30 Uhr" or nothing. */
+/** "19:00 bis 22:30 Uhr", "19:00 Uhr" or nothing. */
 export const timeRange = (phase: Phase, { m, t }: I18n): string => {
 	const texts = m.consumptionDiary.phase;
 	const { start, end } = phase;
@@ -252,29 +357,53 @@ export const timeRange = (phase: Phase, { m, t }: I18n): string => {
 	return time ? t(texts.time, { time }) : '';
 };
 
-/** The day's sum for one topic, as counsellors see it in the week grid. */
-export const daySum = (topic: TopicId, phases: Phase[], i18n: I18n): string => {
+/**
+ * The day's amount of an area as the "Verlauf" shows it: grams of alcohol, consumption units of
+ * cannabis, the amount in the unit of a custom substance, minutes of gambling, media and behaviour.
+ * Null when the entries carry no amount.
+ */
+export const dayAmount = (area: Area, phases: Phase[]): number | null => {
+	if (phases.length === 0) {
+		return null;
+	}
+	if (area.kind === 'alcohol') {
+		return phases.reduce((sum, phase) => sum + phaseGrams(phase), 0);
+	}
+	if (area.kind === 'substance') {
+		return phases.reduce((sum, phase) => sum + ('amount' in phase ? phase.amount : 0), 0);
+	}
+	const items = phases.flatMap(itemsOf);
+	if (items.length === 0) {
+		return null;
+	}
+	if (area.kind === 'cannabis') {
+		return (items as CannabisItem[]).reduce((sum, item) => sum + item.count, 0);
+	}
+	return (items as DurationItem[]).reduce((sum, item) => sum + item.minutes, 0);
+};
+
+/** The day's sum for one area, as counsellors see it in the week grid. */
+export const daySum = (area: Area, phases: Phase[], i18n: I18n): string => {
 	const { m, t, number, lang } = i18n;
 	const sums = m.consumptionDiary.sums;
-	const items = phases
-		.filter((phase) => phase.topic === topic)
-		.flatMap((phase): Array<AlcoholItem | CannabisItem | DurationItem> => phase.items);
-	if (items.length === 0) {
-		return t(sums.phases, { count: phases.filter((phase) => phase.topic === topic).length });
+	const amount = dayAmount(area, phases);
+	if (amount === null) {
+		return t(sums.phases, { count: phases.length });
 	}
-	if (topic === 'alcohol') {
-		const drinks = (items as AlcoholItem[]).reduce((sum, item) => sum + item.count, 0);
-		const grams = phases.reduce((sum, phase) => sum + (phase.topic === topic ? phaseGrams(phase) : 0), 0);
+	if (area.kind === 'alcohol') {
+		const drinks = phases.flatMap(itemsOf).reduce((sum, item) => sum + (item as AlcoholItem).count, 0);
 		return t(sums.alcohol, {
 			drinks: t(sums.drinks, { count: drinks }),
-			grams: number(grams, { useGrouping: false })
+			grams: number(amount, { useGrouping: false })
 		});
 	}
-	if (topic === 'cannabis') {
+	if (area.kind === 'substance') {
+		return amountLabel(amount, area.unit ?? 'piece', i18n);
+	}
+	if (area.kind === 'cannabis') {
+		const items = phases.flatMap(itemsOf) as CannabisItem[];
 		const count = (unit: CannabisItem['unit']) =>
-			(items as CannabisItem[])
-				.filter((item) => item.unit === unit)
-				.reduce((sum, item) => sum + item.count, 0);
+			items.filter((item) => item.unit === unit).reduce((sum, item) => sum + item.count, 0);
 		return [
 			count('joint') && t(sums.joints, { count: count('joint') }),
 			count('bong') && t(sums.bongs, { count: count('bong') }),
@@ -283,51 +412,218 @@ export const daySum = (topic: TopicId, phases: Phase[], i18n: I18n): string => {
 			.filter(Boolean)
 			.join(', ');
 	}
-	const minutes = (items as DurationItem[]).reduce((sum, item) => sum + item.minutes, 0);
-	return formatMinutes(minutes, lang);
+	return formatMinutes(amount, lang);
 };
 
-/** The client's diary, grouped for the views and the export. */
+/** The client's diary, grouped for the views and the exports. */
 export interface DiaryData {
-	/** The topics the client chose (empty before the first start). */
-	chosen: TopicId[];
-	/** Chosen topics and those with entries, for counsellors and the export. */
-	topics: TopicId[];
+	/** The areas the client keeps (empty before the first start), built-in ones first. */
+	chosen: AreaId[];
+	/** Chosen areas and built-in topics with entries, for counsellors, the "Verlauf" and the export. */
+	topics: AreaId[];
+	/** All custom areas, deleted ones included (their entries stay hidden). */
+	custom: CustomArea[];
 	summaries: Map<string, Entry<DaySummary>>;
 	phases: Array<Entry<Phase>>;
+	notes: Map<string, Entry<DayNote>>;
 }
 
+const shown = (id: string, custom: CustomArea[]): id is AreaId =>
+	isTopic(id) || custom.some((area) => area.id === id && !area.deleted);
+
 export const diaryOf = (entries: Entry[]): DiaryData => {
-	const chosen = (entries.find((e) => e.kind === TOPICS_KIND)?.data as Topics | undefined)?.topics ?? [];
+	const record = entries.find((e) => e.kind === TOPICS_KIND)?.data as Topics | undefined;
+	const custom = Array.isArray(record?.custom) ? record.custom : [];
+	const chosenIds: string[] = Array.isArray(record?.topics) ? record.topics : [];
 	const summaries = new Map(
 		entries
-			.filter((e): e is Entry<DaySummary> => e.kind === SUMMARY_KIND && Boolean(e.day))
+			.filter(
+				(e): e is Entry<DaySummary> =>
+					e.kind === SUMMARY_KIND && Boolean(e.day) && shown(String((e.data as DaySummary)?.topic), custom)
+			)
 			.map((e) => [summaryKey(e.day as string, e.data.topic), e])
 	);
 	const phases = entries
-		.filter((e): e is Entry<Phase> => e.kind === PHASE_KIND && Boolean(e.day))
+		.filter(
+			(e): e is Entry<Phase> =>
+				e.kind === PHASE_KIND && Boolean(e.day) && shown(String((e.data as Phase)?.topic), custom)
+		)
 		.sort((a, b) =>
-			`${a.day}${a.data.start ?? ''}${a.createdAt}`.localeCompare(
-				`${b.day}${b.data.start ?? ''}${b.createdAt}`
+			`${a.day}${a.data.start ?? a.data.end ?? ''}${a.createdAt}`.localeCompare(
+				`${b.day}${b.data.start ?? b.data.end ?? ''}${b.createdAt}`
 			)
 		);
-	const used = new Set<TopicId>([
-		...chosen,
+	const notes = new Map(
+		entries
+			.filter((e): e is Entry<DayNote> => e.kind === DAY_NOTE_KIND && Boolean(e.day))
+			.map((e) => [e.day as string, e])
+	);
+	const order: AreaId[] = [...TOPIC_IDS, ...custom.filter((area) => !area.deleted).map((area) => area.id)];
+	const used = new Set<string>([
+		...chosenIds,
 		...[...summaries.values()].map((e) => e.data.topic),
 		...phases.map((e) => e.data.topic)
 	]);
 	return {
-		chosen: TOPIC_IDS.filter((id) => chosen.includes(id)),
-		topics: TOPIC_IDS.filter((id) => used.has(id)),
+		chosen: order.filter((id) => chosenIds.includes(id)),
+		topics: order.filter((id) => used.has(id)),
+		custom,
 		summaries,
-		phases
+		phases,
+		notes
 	};
 };
 
-export const phasesOn = (diary: DiaryData, day: string, topic: TopicId): Array<Entry<Phase>> =>
-	diary.phases.filter((e) => e.day === day && e.data.topic === topic);
+export const areaIn = (diary: DiaryData, id: AreaId): Area =>
+	areaOf(id, diary.custom) ?? { id, kind: 'behaviour' };
 
-/** Yes, no, or not answered: the answer, or yes when phases exist without one. */
-export const consumedOn = (diary: DiaryData, day: string, topic: TopicId): boolean | null =>
-	diary.summaries.get(summaryKey(day, topic))?.data.consumed ??
-	(phasesOn(diary, day, topic).length > 0 ? true : null);
+export const phasesOn = (diary: DiaryData, day: string, area: AreaId): Array<Entry<Phase>> =>
+	diary.phases.filter((e) => e.day === day && e.data.topic === area);
+
+/** Yes, no, or not answered: the answer, or yes when entries exist without one. */
+export const consumedOn = (diary: DiaryData, day: string, area: AreaId): boolean | null =>
+	diary.summaries.get(summaryKey(day, area))?.data.consumed ??
+	(phasesOn(diary, day, area).length > 0 ? true : null);
+
+/** Days with an answer, an entry or a summary, sorted. */
+export const daysOf = (diary: DiaryData): string[] =>
+	[
+		...new Set([
+			...[...diary.summaries.values()].map((e) => e.day),
+			...diary.phases.map((e) => e.day),
+			...[...diary.notes.values()].filter((e) => e.data.rating || e.data.plan).map((e) => e.day)
+		])
+	]
+		.filter((day): day is string => Boolean(day))
+		.sort();
+
+export type DayState = 'consumed' | 'none' | 'empty';
+
+export interface HistoryDay {
+	day: string;
+	state: DayState;
+	/** The amount on a day with consumption; null without amount, 0 on a day without consumption. */
+	value: number | null;
+}
+
+/** One value per day of the period for the "Verlauf"; days without an answer stay empty, not zero. */
+export const historyOf = (diary: DiaryData, id: AreaId, from: string, to: string): HistoryDay[] => {
+	const area = areaIn(diary, id);
+	const length = Math.min(Math.max(daysBetween(from, to) + 1, 0), MAX_HISTORY_DAYS);
+	return Array.from({ length }, (_, index) => {
+		const day = addDays(from, index);
+		const consumed = consumedOn(diary, day, id);
+		if (consumed === null) {
+			return { day, state: 'empty', value: null };
+		}
+		if (!consumed) {
+			return { day, state: 'none', value: 0 };
+		}
+		return {
+			day,
+			state: 'consumed',
+			value: dayAmount(
+				area,
+				phasesOn(diary, day, id).map((e) => e.data)
+			)
+		};
+	});
+};
+
+export interface HistoryCounts {
+	consumed: number;
+	none: number;
+	empty: number;
+	total: number;
+}
+
+export const countsOf = (days: HistoryDay[]): HistoryCounts => ({
+	consumed: days.filter((d) => d.state === 'consumed').length,
+	none: days.filter((d) => d.state === 'none').length,
+	empty: days.filter((d) => d.state === 'empty').length,
+	total: days.length
+});
+
+export type HistoryScale = 'grams' | 'units' | 'minutes' | 'hours' | SubstanceUnit;
+
+/** The unit of the y axis; durations switch to hours once a day reaches two hours. */
+export const scaleOf = (area: Area, days: HistoryDay[]): HistoryScale => {
+	if (area.kind === 'alcohol') {
+		return 'grams';
+	}
+	if (area.kind === 'cannabis') {
+		return 'units';
+	}
+	if (area.kind === 'substance') {
+		return area.unit ?? 'piece';
+	}
+	return Math.max(0, ...days.map((d) => d.value ?? 0)) >= 120 ? 'hours' : 'minutes';
+};
+
+/** A day's value in the scale of the axis. */
+export const scaled = (value: number, scale: HistoryScale): number =>
+	scale === 'hours' ? Math.round((value / 60) * 10) / 10 : value;
+
+/** The name of the y axis' unit, e.g. "Gramm Alkohol" or "Zigaretten". */
+export const scaleLabel = (scale: HistoryScale, { m }: I18n): string => {
+	const texts = m.consumptionDiary.history.scales;
+	return scale in texts
+		? texts[scale as keyof typeof texts]
+		: m.consumptionDiary.units[scale as SubstanceUnit].other.replace('{count}', '').trim();
+};
+
+/** A day's value with its unit, for tooltips and tables. */
+export const valueLabel = (day: HistoryDay, area: Area, i18n: I18n): string => {
+	const texts = i18n.m.consumptionDiary.history;
+	if (day.state === 'empty') {
+		return texts.stateEmpty;
+	}
+	if (day.state === 'none') {
+		return texts.stateNone;
+	}
+	if (day.value === null) {
+		return texts.stateUnknown;
+	}
+	if (area.kind === 'alcohol') {
+		return i18n.t(texts.grams, { grams: day.value });
+	}
+	if (area.kind === 'cannabis') {
+		return i18n.t(texts.units, { count: day.value });
+	}
+	if (area.kind === 'substance') {
+		return amountLabel(day.value, area.unit ?? 'piece', i18n);
+	}
+	return formatMinutes(day.value, i18n.lang);
+};
+
+/** Round steps for the y axis: 0 and up to four steps above the largest value. */
+export const axisTicks = (max: number): number[] => {
+	if (max <= 0) {
+		return [0, 1];
+	}
+	const rough = max / 4;
+	const power = 10 ** Math.floor(Math.log10(rough));
+	const step = [1, 2, 2.5, 5, 10].map((f) => f * power).find((s) => s >= rough) ?? 10 * power;
+	const ticks = [0];
+	while ((ticks[ticks.length - 1] ?? 0) < max) {
+		ticks.push(Math.round((ticks.length * step + Number.EPSILON) * 1000) / 1000);
+	}
+	return ticks;
+};
+
+export type HistoryPeriod = 'week' | 'month' | 'custom';
+
+/** The days of a period up to today: the last 7 or 30 days, or the chosen range (at most a year). */
+export const periodRange = (
+	period: HistoryPeriod,
+	today: string,
+	range: { from: string; to: string } = { from: '', to: '' }
+): { from: string; to: string } => {
+	if (period === 'custom' && range.from && range.to) {
+		const to = range.to > today ? today : range.to;
+		const from =
+			daysBetween(range.from, to) >= MAX_HISTORY_DAYS ? addDays(to, 1 - MAX_HISTORY_DAYS) : range.from;
+		return from <= to ? { from, to } : { from: to, to };
+	}
+	return { from: addDays(today, period === 'month' ? -29 : -6), to: today };
+};

@@ -22,6 +22,7 @@ const exportQuery = z.object({
 	to: DAY.optional(),
 	lang: z.string().max(20).optional()
 });
+const formatQuery = z.record(z.string(), z.string().max(100));
 
 /** Access to a case for the counsellor in the token; shared by the case routes and the internal reads. */
 export const caseReader = (core: Core) => {
@@ -284,6 +285,56 @@ export const registerCaseRoutes = (app: FastifyInstance, core: Core): void => {
 			subject: 'asker'
 		});
 		const fileName = `${tool.id}${sessionId ? `-${m.pdf.fileCase}-${sessionId}` : ''}-${createdAt.toISOString().slice(0, 10)}.pdf`;
+		return reply
+			.header('Content-Type', 'application/pdf')
+			.header('Content-Disposition', `attachment; filename="${fileName}"`)
+			.send(pdf);
+	});
+
+	app.get('/api/case/tools/:tool/export/:format', async (request, reply) => {
+		const { tenantId, askerId, tool, settings } = await readable(request);
+		const name = (request.params as { format: string }).format;
+		const format = Object.hasOwn(tool.clientExports ?? {}, name) ? tool.clientExports?.[name] : undefined;
+		if (!format?.counsellors) {
+			throw new HttpError(404, 'unknown export');
+		}
+		const { lang, ...params } = formatQuery.parse(request.query ?? {});
+		const language = i18n(langOf(lang));
+		const [entries, linked, context] = await Promise.all([
+			store.entries(tenantId, askerId, tool.id),
+			linkedOf(tenantId, askerId, tool, settings),
+			tool.counsellorNames ? host.context(request.claims, 'asker') : null
+		]);
+		const { m, t } = language;
+		const sessionId = request.claims.sessionId;
+		const createdAt = core.now();
+		const pdf = await renderPdf(
+			{
+				toolTitle: format.title(language),
+				caseLabel: sessionId ? t(m.pdf.caseLabel, { id: String(sessionId) }) : m.pdf.caseWithoutId,
+				createdAt
+			},
+			core.timeZone,
+			language,
+			(writer) =>
+				format.write(writer, {
+					entries,
+					options: optionsOf(settings, tool),
+					linked,
+					counsellors: counsellorNames(context, request.claims.agencyId),
+					params,
+					i18n: language
+				})
+		);
+		await host.audit(request.claims, {
+			action: 'tool.exported',
+			appId: APP_ID,
+			summary: localized(({ m: texts, t: format }) =>
+				format(texts.audit.exported, { tool: toolTexts(texts, tool.id).title })
+			),
+			subject: 'asker'
+		});
+		const fileName = `${tool.id}-${name}${sessionId ? `-${m.pdf.fileCase}-${sessionId}` : ''}-${createdAt.toISOString().slice(0, 10)}.pdf`;
 		return reply
 			.header('Content-Type', 'application/pdf')
 			.header('Content-Disposition', `attachment; filename="${fileName}"`)

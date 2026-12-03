@@ -723,8 +723,8 @@ export const de = {
 		nav: {
 			label: 'Konsumtagebuch',
 			week: 'Meine Woche',
-			entry: 'Tagebucheintrag',
-			settings: 'Einstellungen'
+			settings: 'Einstellungen',
+			history: 'Verlauf'
 		},
 		settings: {
 			title: 'Diese Themen dokumentieren:',
@@ -734,30 +734,52 @@ export const de = {
 				informal: 'Bitte wähle mindestens ein Thema.'
 			},
 			save: 'Speichern',
-			start: 'Tagebuch starten'
-		},
-		newEntry: {
-			title: 'Tagebucheintrag',
-			date: 'Datum',
-			add: '{topic} Eintrag hinzufügen',
-			dayEntries: 'Einträge am {date}',
-			none: 'Für diesen Tag gibt es noch keine Einträge.',
-			openDay: 'Zur Tagesübersicht',
-			noConsumption: 'Kein Konsum eingetragen'
+			start: 'Tagebuch starten',
+			customTitle: 'Eigene Bereiche',
+			customIntro: {
+				formal: 'Legen Sie weitere Substanzen oder Verhaltensweisen an, die Sie dokumentieren möchten.',
+				informal: 'Lege weitere Substanzen oder Verhaltensweisen an, die du dokumentieren möchtest.'
+			},
+			customAdd: 'Eigenen Bereich anlegen',
+			customType: 'Art des Bereichs',
+			substance: 'Substanz',
+			behaviour: 'Verhalten',
+			customName: 'Bezeichnung',
+			customNameHint: 'z. B. Nikotin, Kokain, Online-Shopping',
+			customUnit: 'Einheit',
+			customUnitHint:
+				'Die Einheit gilt für alle Einträge dieses Bereichs und kann später nicht geändert werden.',
+			create: 'Anlegen',
+			cancel: 'Abbrechen',
+			nameMissing: {
+				formal: 'Bitte geben Sie eine Bezeichnung ein.',
+				informal: 'Bitte gib eine Bezeichnung ein.'
+			},
+			unitMissing: {
+				formal: 'Bitte wählen Sie eine Einheit.',
+				informal: 'Bitte wähle eine Einheit.'
+			},
+			substanceSummary: 'Substanz, Einheit: {unit}',
+			behaviourSummary: 'Verhalten, mit Dauer',
+			rename: 'Umbenennen',
+			renameLabel: 'Umbenennen: {name}',
+			deleteArea: 'Löschen',
+			deleteLabel: 'Löschen: {name}',
+			deleteQuestion:
+				'Bereich „{name}“ löschen? Er wird nicht mehr angezeigt, bisherige Einträge bleiben gespeichert.'
 		},
 		week: {
 			title: 'Meine Woche',
-			cell: '{day}: {question}'
+			cell: '{day}: {question}',
+			openDay: 'Tagesansicht für {day}',
+			noneMark: 'kein Konsum'
 		},
 		yes: 'ja',
 		no: 'nein',
 		day: {
-			back: 'Zur Wochenübersicht',
-			overline: 'Tagebuch | {topic}',
 			deleteAll: 'Einträge löschen',
 			cancel: 'Abbrechen',
 			more: 'Mehr Infos',
-			logged: 'Für diesen Tag protokolliert:',
 			noPhase: 'bisher kein Eintrag',
 			delete: 'Löschen',
 			editTitle: 'bearbeiten',
@@ -773,10 +795,28 @@ export const de = {
 				formal: 'Was nehmen Sie sich für morgen vor?',
 				informal: 'Was nimmst du dir für morgen vor?'
 			},
-			save: 'Speichern'
+			save: 'Speichern',
+			add: 'Hinzufügen',
+			notAnswered: 'Noch keine Angabe für diesen Tag.',
+			infoLabel: 'Mehr Infos: {area}',
+			ratingQuestion: {
+				formal: 'Wie bewerten Sie den heutigen Tag?',
+				informal: 'Wie bewertest du den heutigen Tag?'
+			},
+			pastRatingQuestion: {
+				formal: 'Wie bewerten Sie diesen Tag?',
+				informal: 'Wie bewertest du diesen Tag?'
+			},
+			planHint: {
+				formal:
+					'Möchten Sie sich für morgen eine konkrete Aufgabe oder ein kleines Ziel setzen? Sie können sich beispielsweise vornehmen, nicht zu konsumieren, ein Verhalten zeitlich zu begrenzen, eine hilfreiche Strategie anzuwenden, eine Aufgabe zu erledigen oder etwas Schönes zu unternehmen.',
+				informal:
+					'Möchtest du dir für morgen eine konkrete Aufgabe oder ein kleines Ziel setzen? Du kannst dir beispielsweise vornehmen, nicht zu konsumieren, ein Verhalten zeitlich zu begrenzen, eine hilfreiche Strategie anzuwenden, eine Aufgabe zu erledigen oder etwas Schönes zu unternehmen.'
+			},
+			saved: 'Gespeichert',
+			addLabel: 'Hinzufügen: {area}'
 		},
 		phase: {
-			back: 'Zurück zur Tagesübersicht',
 			date: 'Datum',
 			start: 'Uhrzeit (Beginn)',
 			end: 'Uhrzeit (Ende)',
@@ -810,7 +850,14 @@ export const de = {
 			timeRange: '{start} bis {end} Uhr',
 			time: '{time} Uhr',
 			when: '{time}:',
-			noItems: 'Keine Angaben zum Konsum'
+			noItems: 'Keine Angaben zum Konsum',
+			timeHint: 'Optional: eine Uhrzeit, oder Beginn und Ende.',
+			amount: 'Menge ({unit})',
+			amountMissing: {
+				formal: 'Bitte geben Sie eine Menge größer als 0 ein.',
+				informal: 'Bitte gib eine Menge größer als 0 ein.'
+			},
+			activity: 'Aktivität'
 		},
 		topics: {
 			alcohol: {
@@ -826,20 +873,6 @@ export const de = {
 				pastDayQuestion: {
 					formal: 'Haben Sie an diesem Tag Alkohol getrunken?',
 					informal: 'Hast du an diesem Tag Alkohol getrunken?'
-				},
-				ratingQuestion: {
-					formal: 'Wie bewerten Sie den heutigen Tag im Hinblick auf Ihren Alkoholkonsum?',
-					informal: 'Wie bewertest du den heutigen Tag im Hinblick auf deinen Alkoholkonsum?'
-				},
-				pastRatingQuestion: {
-					formal: 'Wie bewerten Sie diesen Tag im Hinblick auf Ihren Alkoholkonsum?',
-					informal: 'Wie bewertest du diesen Tag im Hinblick auf deinen Alkoholkonsum?'
-				},
-				planHint: {
-					formal:
-						'Setzen Sie sich für den nächsten Tag eine Aufgabe bzw. ein Kleinziel? (Beispiel: nicht trinken, eine Aufgabe erledigen, eine schöne Unternehmung etc.)',
-					informal:
-						'Setzt du dir für den nächsten Tag eine Aufgabe bzw. ein Kleinziel? (Beispiel: nicht trinken, eine Aufgabe erledigen, eine schöne Unternehmung etc.)'
 				},
 				yesIntro: {
 					formal:
@@ -877,14 +910,14 @@ export const de = {
 				},
 				triggerQuestion: 'Warum? Was war der Grund/Auslöser des Konsums?',
 				phaseTitle: 'Alkohol: Konsumphase eintragen',
-				newPhase: 'neue Konsumphase eintragen',
 				editPhase: 'Konsumphase bearbeiten',
 				deletePhase: 'Konsumphase löschen',
 				deletePhaseQuestion: 'Diese Konsumphase löschen?',
 				deleteAllQuestion:
 					'Alle für diesen Tag eingetragenen Konsumphasen werden gelöscht. Trotzdem fortfahren?',
 				saveLabel: 'Konsumphase speichern',
-				loggedLabel: 'Protokollierte Getränke:'
+				loggedLabel: 'Protokollierte Getränke:',
+				none: 'An diesem Tag wurde nicht konsumiert.'
 			},
 			cannabis: {
 				label: 'Cannabis',
@@ -899,20 +932,6 @@ export const de = {
 				pastDayQuestion: {
 					formal: 'Haben Sie an diesem Tag Cannabis konsumiert?',
 					informal: 'Hast du an diesem Tag Cannabis konsumiert?'
-				},
-				ratingQuestion: {
-					formal: 'Wie bewerten Sie den heutigen Tag im Hinblick auf Ihren Cannabiskonsum?',
-					informal: 'Wie bewertest du den heutigen Tag im Hinblick auf deinen Cannabiskonsum?'
-				},
-				pastRatingQuestion: {
-					formal: 'Wie bewerten Sie diesen Tag im Hinblick auf Ihren Cannabiskonsum?',
-					informal: 'Wie bewertest du diesen Tag im Hinblick auf deinen Cannabiskonsum?'
-				},
-				planHint: {
-					formal:
-						'Setzen Sie sich für den nächsten Tag eine Aufgabe bzw. ein Kleinziel? (Beispiel: nicht kiffen, eine Aufgabe erledigen, eine schöne Unternehmung etc.)',
-					informal:
-						'Setzt du dir für den nächsten Tag eine Aufgabe bzw. ein Kleinziel? (Beispiel: nicht kiffen, eine Aufgabe erledigen, eine schöne Unternehmung etc.)'
 				},
 				yesIntro: {
 					formal:
@@ -950,14 +969,14 @@ export const de = {
 				},
 				triggerQuestion: 'Warum? Was war der Grund/Auslöser des Konsums?',
 				phaseTitle: 'Cannabis: Konsum eintragen',
-				newPhase: 'neue Konsumphase eintragen',
 				editPhase: 'Konsumphase bearbeiten',
 				deletePhase: 'Konsumphase löschen',
 				deletePhaseQuestion: 'Diese Konsumphase löschen?',
 				deleteAllQuestion:
 					'Alle für diesen Tag eingetragenen Konsumphasen werden gelöscht. Trotzdem fortfahren?',
 				saveLabel: 'Konsumphase speichern',
-				loggedLabel: 'Protokollierter Konsum:'
+				loggedLabel: 'Protokollierter Konsum:',
+				none: 'An diesem Tag wurde nicht konsumiert.'
 			},
 			gambling: {
 				label: 'Glücksspiel',
@@ -972,20 +991,6 @@ export const de = {
 				pastDayQuestion: {
 					formal: 'Haben Sie an diesem Tag gespielt?',
 					informal: 'Hast du an diesem Tag gespielt?'
-				},
-				ratingQuestion: {
-					formal: 'Wie bewerten Sie den heutigen Tag im Hinblick auf Ihr Glücksspielverhalten?',
-					informal: 'Wie bewertest du den heutigen Tag im Hinblick auf dein Glücksspielverhalten?'
-				},
-				pastRatingQuestion: {
-					formal: 'Wie bewerten Sie diesen Tag im Hinblick auf Ihr Glücksspielverhalten?',
-					informal: 'Wie bewertest du diesen Tag im Hinblick auf dein Glücksspielverhalten?'
-				},
-				planHint: {
-					formal:
-						'Setzen Sie sich für den nächsten Tag eine Aufgabe bzw. ein Kleinziel? (Beispiel: nicht spielen, eine Aufgabe erledigen, eine schöne Unternehmung etc.)',
-					informal:
-						'Setzt du dir für den nächsten Tag eine Aufgabe bzw. ein Kleinziel? (Beispiel: nicht spielen, eine Aufgabe erledigen, eine schöne Unternehmung etc.)'
 				},
 				yesIntro: {
 					formal:
@@ -1023,14 +1028,14 @@ export const de = {
 				},
 				triggerQuestion: 'Warum? Was war der Grund/Auslöser für das Glücksspielen?',
 				phaseTitle: 'Glücksspiele eintragen',
-				newPhase: 'neue Spielphase eintragen',
 				editPhase: 'Spielphase bearbeiten',
 				deletePhase: 'Spielphase löschen',
 				deletePhaseQuestion: 'Diese Spielphase löschen?',
 				deleteAllQuestion:
 					'Alle für diesen Tag eingetragenen Spielphasen werden gelöscht. Trotzdem fortfahren?',
 				saveLabel: 'Eintrag speichern',
-				loggedLabel: 'Protokollierte Glücksspiele:'
+				loggedLabel: 'Protokollierte Glücksspiele:',
+				none: 'An diesem Tag wurde nicht gespielt.'
 			},
 			media: {
 				label: 'Medien',
@@ -1045,20 +1050,6 @@ export const de = {
 				pastDayQuestion: {
 					formal: 'Haben Sie an diesem Tag Medien genutzt?',
 					informal: 'Hast du an diesem Tag Medien genutzt?'
-				},
-				ratingQuestion: {
-					formal: 'Wie bewerten Sie den heutigen Tag im Hinblick auf Ihren Medienkonsum?',
-					informal: 'Wie bewertest du den heutigen Tag im Hinblick auf deinen Medienkonsum?'
-				},
-				pastRatingQuestion: {
-					formal: 'Wie bewerten Sie diesen Tag im Hinblick auf Ihren Medienkonsum?',
-					informal: 'Wie bewertest du diesen Tag im Hinblick auf deinen Medienkonsum?'
-				},
-				planHint: {
-					formal:
-						'Setzen Sie sich für den nächsten Tag eine Aufgabe bzw. ein Kleinziel? (Beispiel: nicht spielen, eine Aufgabe erledigen, eine schöne Unternehmung etc.)',
-					informal:
-						'Setzt du dir für den nächsten Tag eine Aufgabe bzw. ein Kleinziel? (Beispiel: nicht spielen, eine Aufgabe erledigen, eine schöne Unternehmung etc.)'
 				},
 				yesIntro: {
 					formal:
@@ -1096,15 +1087,164 @@ export const de = {
 				},
 				triggerQuestion: 'Warum? Was war der Grund/Auslöser für die Mediennutzung?',
 				phaseTitle: 'Medienkonsum eintragen',
-				newPhase: 'neue Medienphase eintragen',
 				editPhase: 'Medienphase bearbeiten',
 				deletePhase: 'Medienphase löschen',
 				deletePhaseQuestion: 'Diese Medienphase löschen?',
 				deleteAllQuestion:
 					'Alle für diesen Tag eingetragenen Medienphasen werden gelöscht. Trotzdem fortfahren?',
 				saveLabel: 'Eintrag speichern',
-				loggedLabel: 'Protokollierter Konsum von Medien:'
+				loggedLabel: 'Protokollierter Konsum von Medien:',
+				none: 'An diesem Tag wurden keine Medien genutzt.'
 			}
+		},
+		custom: {
+			substance: {
+				label: '{name}',
+				weekQuestion: {
+					formal: 'Haben Sie {name} konsumiert?',
+					informal: 'Hast du {name} konsumiert?'
+				},
+				dayQuestion: {
+					formal: 'Haben Sie heute {name} konsumiert?',
+					informal: 'Hast du heute {name} konsumiert?'
+				},
+				pastDayQuestion: {
+					formal: 'Haben Sie an diesem Tag {name} konsumiert?',
+					informal: 'Hast du an diesem Tag {name} konsumiert?'
+				},
+				yesIntro: {
+					formal:
+						'Protokollieren Sie hier Ihren Konsum. Bitte nutzen Sie für jede Konsumsituation/Konsumphase einen neuen Eintrag.',
+					informal:
+						'Protokolliere hier deinen Konsum. Bitte nutze für jede Konsumsituation/Konsumphase einen neuen Eintrag.'
+				},
+				yesMore: {
+					formal:
+						'Wenn Sie zum Beispiel mittags und abends konsumiert haben, machen Sie zwei Einträge. Das Ziel des Tagebuchs ist es, dass Sie, gemeinsam mit Ihrer Beraterin / Ihrem Berater, Ihr Konsumverhalten möglichst genau verstehen lernen, um es erfolgreich zu verändern.',
+					informal:
+						'Wenn du zum Beispiel mittags und abends konsumiert hast, mach zwei Einträge. Das Ziel des Tagebuchs ist es, dass du, gemeinsam mit deiner Beraterin / deinem Berater, dein Konsumverhalten möglichst genau verstehen lernst, um es erfolgreich zu verändern.'
+				},
+				noIntro: {
+					formal:
+						'Sie haben heute nicht konsumiert? Wunderbar! Schreiben Sie unbedingt auf, was Ihnen geholfen hat, nüchtern zu bleiben und wie es Ihnen dabei ergangen ist.',
+					informal:
+						'Du hast heute nicht konsumiert? Wunderbar! Schreib unbedingt auf, was dir geholfen hat, nüchtern zu bleiben und wie es dir dabei ergangen ist.'
+				},
+				pastNoIntro: {
+					formal:
+						'Sie haben an diesem Tag nicht konsumiert? Wunderbar! Schreiben Sie unbedingt auf, was Ihnen geholfen hat, nüchtern zu bleiben und wie es Ihnen dabei ergangen ist.',
+					informal:
+						'Du hast an diesem Tag nicht konsumiert? Wunderbar! Schreib unbedingt auf, was dir geholfen hat, nüchtern zu bleiben und wie es dir dabei ergangen ist.'
+				},
+				noMore: {
+					formal:
+						'Vielleicht konnten Sie erfolgreich Ihre Kontrollstrategien anwenden? Ihre Notizen im Tagebuch helfen Ihnen und Ihrer Beraterin / Ihrem Berater, besonders erfolgreiche Strategien für eine nachhaltige Verhaltensänderung zu erkennen.',
+					informal:
+						'Vielleicht konntest du erfolgreich deine Kontrollstrategien anwenden? Deine Notizen im Tagebuch helfen dir und deiner Beraterin / deinem Berater, besonders erfolgreiche Strategien für eine nachhaltige Verhaltensänderung zu erkennen.'
+				},
+				none: 'An diesem Tag wurde nicht konsumiert.',
+				contextQuestion: {
+					formal: 'Mit wem und wo haben Sie konsumiert?',
+					informal: 'Mit wem und wo hast du konsumiert?'
+				},
+				triggerQuestion: 'Warum? Was war der Grund/Auslöser des Konsums?',
+				phaseTitle: '{name}: Konsum eintragen',
+				editPhase: 'Konsumphase bearbeiten',
+				deletePhase: 'Konsumphase löschen',
+				deletePhaseQuestion: 'Diese Konsumphase löschen?',
+				deleteAllQuestion:
+					'Alle für diesen Tag eingetragenen Konsumphasen werden gelöscht. Trotzdem fortfahren?',
+				saveLabel: 'Eintrag speichern',
+				loggedLabel: 'Protokollierter Konsum:'
+			},
+			behaviour: {
+				label: '{name}',
+				weekQuestion: {
+					formal: 'Haben Sie das Verhalten gezeigt ({name})?',
+					informal: 'Hast du das Verhalten gezeigt ({name})?'
+				},
+				dayQuestion: {
+					formal: 'Haben Sie heute das Verhalten gezeigt, das Sie verändern möchten?',
+					informal: 'Hast du heute das Verhalten gezeigt, das du verändern möchtest?'
+				},
+				pastDayQuestion: {
+					formal: 'Haben Sie an diesem Tag das Verhalten gezeigt, das Sie verändern möchten?',
+					informal: 'Hast du an diesem Tag das Verhalten gezeigt, das du verändern möchtest?'
+				},
+				yesIntro: {
+					formal:
+						'Protokollieren Sie hier Ihr Verhalten. Bitte nutzen Sie für jede Situation bzw. Verhaltensphase einen neuen Eintrag.',
+					informal:
+						'Protokolliere hier dein Verhalten. Bitte nutze für jede Situation bzw. Verhaltensphase einen neuen Eintrag.'
+				},
+				yesMore: {
+					formal:
+						'Wenn Sie das Verhalten beispielsweise mittags und abends gezeigt haben, machen Sie zwei Einträge. Wenn Sie innerhalb eines zusammenhängenden Zeitraums verschiedenen Aktivitäten des ausgewählten Verhaltensbereichs nachgegangen sind, können Sie diese in einer gemeinsamen Verhaltensphase erfassen. Das Ziel des Tagebuchs ist es, dass Sie, gemeinsam mit Ihrer Beraterin / Ihrem Berater, Ihr Verhalten, dessen Auslöser und Begleitumstände möglichst genau verstehen lernen. Dies kann Ihnen dabei helfen, Ihr Verhalten entsprechend Ihren persönlichen Zielen zu verändern.',
+					informal:
+						'Wenn du das Verhalten beispielsweise mittags und abends gezeigt hast, mach zwei Einträge. Wenn du innerhalb eines zusammenhängenden Zeitraums verschiedenen Aktivitäten des ausgewählten Verhaltensbereichs nachgegangen bist, kannst du diese in einer gemeinsamen Verhaltensphase erfassen. Das Ziel des Tagebuchs ist es, dass du, gemeinsam mit deiner Beraterin / deinem Berater, dein Verhalten, dessen Auslöser und Begleitumstände möglichst genau verstehen lernst. Dies kann dir dabei helfen, dein Verhalten entsprechend deinen persönlichen Zielen zu verändern.'
+				},
+				noIntro: {
+					formal:
+						'Sie haben heute das Verhalten nicht gezeigt, das Sie verändern möchten. Nehmen Sie sich gerne einen Moment Zeit, um festzuhalten, wie es Ihnen damit ergangen ist und was Ihnen gegebenenfalls dabei geholfen hat.',
+					informal:
+						'Du hast heute das Verhalten nicht gezeigt, das du verändern möchtest. Nimm dir gerne einen Moment Zeit, um festzuhalten, wie es dir damit ergangen ist und was dir gegebenenfalls dabei geholfen hat.'
+				},
+				pastNoIntro: {
+					formal:
+						'Sie haben an diesem Tag das Verhalten nicht gezeigt, das Sie verändern möchten. Nehmen Sie sich gerne einen Moment Zeit, um festzuhalten, wie es Ihnen damit ergangen ist und was Ihnen gegebenenfalls dabei geholfen hat.',
+					informal:
+						'Du hast an diesem Tag das Verhalten nicht gezeigt, das du verändern möchtest. Nimm dir gerne einen Moment Zeit, um festzuhalten, wie es dir damit ergangen ist und was dir gegebenenfalls dabei geholfen hat.'
+				},
+				noMore: {
+					formal:
+						'Vielleicht konnten Sie hilfreiche Strategien anwenden, schwierige Situationen bewältigen oder alternative Aktivitäten in Ihren Alltag integrieren. Möglicherweise gab es heute auch wenig Anlass, dem Verhalten nachzugehen. Ihre Notizen im Tagebuch helfen Ihnen und Ihrer Beraterin / Ihrem Berater dabei, hilfreiche Bedingungen und Strategien für eine nachhaltige Verhaltensänderung zu erkennen.',
+					informal:
+						'Vielleicht konntest du hilfreiche Strategien anwenden, schwierige Situationen bewältigen oder alternative Aktivitäten in deinen Alltag integrieren. Möglicherweise gab es heute auch wenig Anlass, dem Verhalten nachzugehen. Deine Notizen im Tagebuch helfen dir und deiner Beraterin / deinem Berater dabei, hilfreiche Bedingungen und Strategien für eine nachhaltige Verhaltensänderung zu erkennen.'
+				},
+				none: 'An diesem Tag wurde das Verhalten nicht gezeigt.',
+				contextQuestion: {
+					formal: 'Wo und mit wem haben Sie das Verhalten ausgeübt?',
+					informal: 'Wo und mit wem hast du das Verhalten ausgeübt?'
+				},
+				contextHint: {
+					formal: 'Beschreiben Sie die Situation. Waren Sie allein oder mit anderen Personen zusammen?',
+					informal: 'Beschreib die Situation. Warst du allein oder mit anderen Personen zusammen?'
+				},
+				triggerQuestion: {
+					formal: 'Was war der Anlass oder Auslöser für Ihr Verhalten?',
+					informal: 'Was war der Anlass oder Auslöser für dein Verhalten?'
+				},
+				triggerHint:
+					'Was ging der Situation voraus? Gab es bestimmte Ereignisse, Gedanken, Gefühle, Bedürfnisse oder äußere Umstände, die das Verhalten ausgelöst oder begünstigt haben könnten?',
+				phaseTitle: '{name}: Verhalten eintragen',
+				editPhase: 'Verhaltensphase bearbeiten',
+				deletePhase: 'Verhaltensphase löschen',
+				deletePhaseQuestion: 'Diese Verhaltensphase löschen?',
+				deleteAllQuestion:
+					'Alle für diesen Tag eingetragenen Verhaltensphasen werden gelöscht. Trotzdem fortfahren?',
+				saveLabel: 'Eintrag speichern',
+				loggedLabel: 'Protokollierte Aktivitäten:'
+			}
+		},
+		units: {
+			g: { one: '{count} Gramm', other: '{count} Gramm' },
+			mg: { one: '{count} Milligramm', other: '{count} Milligramm' },
+			tablet: { one: '{count} Tablette', other: '{count} Tabletten' },
+			ml: { one: '{count} Milliliter', other: '{count} Milliliter' },
+			piece: { one: '{count} Stück', other: '{count} Stück' },
+			paper: { one: '{count} Paper', other: '{count} Paper' },
+			euro: { one: '{count} Euro', other: '{count} Euro' },
+			cigarette: { one: '{count} Zigarette', other: '{count} Zigaretten' }
+		},
+		unitNames: {
+			g: 'Gramm',
+			mg: 'Milligramm',
+			tablet: 'Tabletten',
+			ml: 'Milliliter',
+			piece: 'Stück',
+			paper: 'Paper',
+			euro: 'Euro',
+			cigarette: 'Zigaretten'
 		},
 		drinks: {
 			beer: 'Bier',
@@ -1200,7 +1340,6 @@ export const de = {
 			new: 'Neu',
 			noDayEntries: 'Keine Einträge',
 			tileTopic: '{topic}:',
-			noConsumption: 'Kein Konsum eingetragen',
 			entriesOf: 'Einträge vom {day}',
 			answerYes: '{topic}: ja',
 			answerNo: '{topic}: nein',
@@ -1209,7 +1348,11 @@ export const de = {
 			trigger: 'Grund/Auslöser',
 			rating: 'Bewertung des Tages',
 			plan: 'Vorhaben für morgen',
-			summaryNew: 'Resümee neu'
+			summaryNew: 'Resümee neu',
+			notAnswered: 'keine Angabe',
+			tabs: 'Ansicht',
+			week: 'Woche',
+			history: 'Verlauf'
 		},
 		pdf: {
 			noEntries: 'Keine Einträge in diesem Zeitraum.',
@@ -1220,14 +1363,52 @@ export const de = {
 			context: 'Wo und mit wem: {context}',
 			trigger: 'Grund/Auslöser: {trigger}',
 			rating: 'Bewertung des Tages',
-			plan: 'Vorhaben für morgen'
+			plan: 'Vorhaben für morgen',
+			summary: 'Resümee des Tages'
+		},
+		history: {
+			area: 'Bereich',
+			period: 'Zeitraum',
+			week: 'Letzte 7 Tage',
+			month: 'Letzte 30 Tage',
+			custom: 'Individuell',
+			range: 'Zeitraum wählen',
+			chartLabel: 'Diagramm {area}: {unit} pro Tag, {period}',
+			perDay: '{unit} pro Tag',
+			scales: {
+				grams: 'Gramm Alkohol',
+				units: 'Konsumeinheiten',
+				minutes: 'Minuten',
+				hours: 'Stunden'
+			},
+			legendNone: 'Kein Konsum (0)',
+			legendEmpty: 'Keine Angabe (Lücke)',
+			legendUnknown: 'Konsum ohne Mengenangabe',
+			frequency: 'Konsumhäufigkeit',
+			daysWith: '{count} von {total} Tagen mit Konsum',
+			daysNone: { one: '{count} konsumfreier Tag', other: '{count} konsumfreie Tage' },
+			daysEmpty: { one: '{count} Tag ohne Angabe', other: '{count} Tage ohne Angabe' },
+			stateEmpty: 'keine Angabe',
+			stateNone: 'kein Konsum',
+			stateUnknown: 'Konsum ohne Mengenangabe',
+			grams: '{grams} g Alkohol',
+			units: { one: '{count} Konsumeinheit', other: '{count} Konsumeinheiten' },
+			table: 'Werte als Tabelle',
+			date: 'Datum',
+			value: 'Angabe',
+			export: 'Als PDF exportieren',
+			exporting: 'PDF wird erstellt …',
+			noAreas: 'Noch keine Bereiche mit Einträgen.',
+			pdfTitle: 'Konsumtagebuch: Verlauf',
+			pdfPeriod: 'Zeitraum: {period}',
+			pdfUnit: 'Einheit: {unit}',
+			pdfDays: 'Tageswerte'
 		},
 		demo: {
 			alcoholRating: 'Nach dem Streit habe ich mehr getrunken als geplant.',
 			alcoholPlan: 'Nach der Arbeit direkt nach Hause gehen.',
 			alcoholContext: 'Zu Hause, allein',
 			alcoholTrigger: 'Streit am Telefon',
-			gamblingRating: 'Kein Geld eingesteckt, das hat geholfen.',
 			soberRating: 'Abends Sport gemacht statt Bier.',
 			soberPlan: 'Wieder zum Sport gehen.',
 			gamblingContext: 'Im Bus und zu Hause',

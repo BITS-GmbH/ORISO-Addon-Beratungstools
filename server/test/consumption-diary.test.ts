@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { i18n } from '../../shared/i18n/index.ts';
 import {
+	areaIn,
+	areaTexts,
+	axisTicks,
 	consumedOn,
+	countsOf,
 	daySum,
 	diaryOf,
+	historyOf,
+	periodRange,
 	gramsOf,
 	itemLabel,
 	sizeLabel,
@@ -11,10 +17,12 @@ import {
 } from '../../shared/tools/consumption-diary.ts';
 import {
 	consumptionDiary,
+	dayNoteSchema,
 	isSummaryKey,
 	phaseSchema,
 	summarySchema,
-	topicsSchema
+	topicsSchema,
+	writeHistory
 } from '../src/tools/consumption-diary/index.ts';
 import { createWriter } from './pdfWriter.ts';
 
@@ -74,15 +82,89 @@ describe('consumption-diary', () => {
 		expect(isSummaryKey('2026-11-20_alcohol')).toBe(true);
 		expect(isSummaryKey('2026-11-20_tobacco')).toBe(false);
 		expect(isSummaryKey('2026-11-20')).toBe(false);
-		expect(summarySchema.parse({ topic: 'media', consumed: false, rating: ' ', plan: 'Sport' })).toEqual({
+		expect(isSummaryKey('2026-11-20_c-ab12cd34')).toBe(true);
+		expect(summarySchema.parse({ topic: 'media', consumed: false, rating: 'alt', plan: 'Sport' })).toEqual({
 			topic: 'media',
-			consumed: false,
-			plan: 'Sport'
+			consumed: false
 		});
 		expect(topicsSchema.parse({ topics: ['media', 'alcohol', 'media'] })).toEqual({
-			topics: ['alcohol', 'media']
+			topics: ['alcohol', 'media'],
+			custom: []
 		});
 		expect(topicsSchema.safeParse({ topics: [] }).success).toBe(false);
+		expect(dayNoteSchema.parse({ rating: ' Gut ', plan: '' })).toEqual({ rating: 'Gut' });
+	});
+
+	it('keeps custom areas, hides deleted ones and checks their entries', () => {
+		const custom = [
+			{ id: 'c-nikotin1', type: 'substance', name: 'Nikotin', unit: 'cigarette' },
+			{ id: 'c-shopping', type: 'behaviour', name: 'Shopping', deleted: true }
+		];
+		expect(topicsSchema.parse({ topics: ['c-shopping', 'c-nikotin1', 'alcohol'], custom }).topics).toEqual([
+			'alcohol',
+			'c-nikotin1'
+		]);
+		expect(
+			topicsSchema.safeParse({
+				topics: ['alcohol'],
+				custom: [{ id: 'c-x1y2z3', type: 'substance', name: 'X' }]
+			}).success
+		).toBe(false);
+		expect(phaseSchema.parse({ topic: 'c-nikotin1', amount: 2.5, end: '08:00' })).toEqual({
+			topic: 'c-nikotin1',
+			amount: 2.5,
+			start: '08:00'
+		});
+		expect(phaseSchema.safeParse({ topic: 'c-nikotin1', amount: 0 }).success).toBe(false);
+		expect(
+			phaseSchema.parse({ topic: 'c-shopping', items: [{ activity: ' Onlineshop ', minutes: 30 }] })
+		).toEqual({ topic: 'c-shopping', items: [{ activity: 'Onlineshop', minutes: 30 }] });
+		expect(phaseSchema.safeParse({ topic: 'c-shopping', items: [] }).success).toBe(false);
+
+		const diary = diaryOf([
+			entry('topics', { topics: ['alcohol', 'c-nikotin1'], custom }, null, 'main'),
+			entry('phase', { topic: 'c-nikotin1', amount: 3 }, '2026-11-19'),
+			entry('phase', { topic: 'c-shopping', items: [{ activity: 'Shop', minutes: 20 }] }, '2026-11-19'),
+			entry('day-summary', { topic: 'c-shopping', consumed: true }, '2026-11-19', '2026-11-19_c-shopping')
+		]);
+		expect(diary.chosen).toEqual(['alcohol', 'c-nikotin1']);
+		expect(diary.topics).toEqual(['alcohol', 'c-nikotin1']);
+		expect(diary.phases).toHaveLength(1);
+		expect(consumedOn(diary, '2026-11-19', 'c-shopping')).toBeNull();
+		expect(daySum(areaIn(diary, 'c-nikotin1'), [diary.phases[0]!.data], i18n('de'))).toBe('3 Zigaretten');
+		expect(areaTexts(areaIn(diary, 'c-nikotin1'), i18n('de')).dayQuestion).toBe(
+			'Haben Sie heute Nikotin konsumiert?'
+		);
+	});
+
+	it('builds the history with gaps for days without entries and zero for days without use', () => {
+		const diary = diaryOf([
+			entry('topics', { topics: ['alcohol'] }, null, 'main'),
+			entry('phase', { topic: 'alcohol', items: [{ drink: 'beer', size: '0,5 l', count: 2 }] }, '2026-11-18'),
+			entry('day-summary', { topic: 'alcohol', consumed: false }, '2026-11-19', '2026-11-19_alcohol'),
+			entry('day-summary', { topic: 'alcohol', consumed: true }, '2026-11-21', '2026-11-21_alcohol')
+		]);
+		const days = historyOf(diary, 'alcohol', '2026-11-18', '2026-11-21');
+		expect(days.map((day) => [day.state, day.value])).toEqual([
+			['consumed', 38],
+			['none', 0],
+			['empty', null],
+			['consumed', null]
+		]);
+		expect(countsOf(days)).toEqual({ consumed: 2, none: 1, empty: 1, total: 4 });
+		expect(axisTicks(38)).toEqual([0, 10, 20, 30, 40]);
+		expect(periodRange('week', '2026-11-21')).toEqual({ from: '2026-11-15', to: '2026-11-21' });
+		expect(periodRange('custom', '2026-11-21', { from: '2026-11-01', to: '2026-12-31' })).toEqual({
+			from: '2026-11-01',
+			to: '2026-11-21'
+		});
+		const { writer, text } = createWriter();
+		writeHistory(writer, diary, 'alcohol', { from: '2026-11-18', to: '2026-11-21' }, i18n('de'));
+		const out = text();
+		expect(out).toContain('Einheit: Gramm Alkohol');
+		expect(out).toContain('2 von 4 Tagen mit Konsum, 1 konsumfreier Tag, 1 Tag ohne Angabe');
+		expect(out).toContain('20.11.2026 | keine Angabe');
+		expect(out).toContain('19.11.2026 | kein Konsum');
 	});
 
 	it('sums a day per topic for the counsellor week grid', () => {
@@ -105,14 +187,16 @@ describe('consumption-diary', () => {
 			}
 		];
 		const de = i18n('de');
-		expect(daySum('alcohol', phases, de)).toBe('4 Getränke, ca. 75 g Alkohol');
-		expect(daySum('cannabis', phases, de)).toBe('2 Joints, 1 Bong');
-		expect(daySum('gambling', phases, de)).toBe('1 Std. 15 Min.');
+		const area = (id: 'alcohol' | 'cannabis' | 'gambling') => ({ id, kind: id });
+		const of = (id: string) => phases.filter((phase) => phase.topic === id);
+		expect(daySum(area('alcohol'), of('alcohol'), de)).toBe('4 Getränke, ca. 75 g Alkohol');
+		expect(daySum(area('cannabis'), of('cannabis'), de)).toBe('2 Joints, 1 Bong');
+		expect(daySum(area('gambling'), of('gambling'), de)).toBe('1 Std. 15 Min.');
 		expect(itemLabel('alcohol', { drink: 'beer', size: '0,5 l', count: 5 }, de)).toBe('5x 0,5 l Bier');
 		expect(itemLabel('cannabis', { unit: 'other', count: 1, text: 'Kekse' }, de)).toBe('Anderes: Kekse');
 		const en = i18n('en');
-		expect(daySum('alcohol', phases, en)).toBe('4 drinks, about 75 g of alcohol');
-		expect(daySum('cannabis', phases, en)).toBe('2 joints, 1 bong');
+		expect(daySum(area('alcohol'), of('alcohol'), en)).toBe('4 drinks, about 75 g of alcohol');
+		expect(daySum(area('cannabis'), of('cannabis'), en)).toBe('2 joints, 1 bong');
 		expect(itemLabel('alcohol', { drink: 'spirits', size: '0,02 l / 2 cl', count: 1 }, en)).toBe(
 			'1x 0.02 l / 2 cl Spirits'
 		);
@@ -140,13 +224,12 @@ describe('consumption-diary', () => {
 	});
 
 	it('addresses the client formally or informally', () => {
-		expect(i18n('de').m.consumptionDiary.topics.alcohol.ratingQuestion).toBe(
-			'Wie bewerten Sie den heutigen Tag im Hinblick auf Ihren Alkoholkonsum?'
+		expect(i18n('de').m.consumptionDiary.day.ratingQuestion).toBe('Wie bewerten Sie den heutigen Tag?');
+		expect(i18n('de', true).m.consumptionDiary.custom.behaviour.dayQuestion).toBe(
+			'Hast du heute das Verhalten gezeigt, das du verändern möchtest?'
 		);
-		expect(i18n('de', true).m.consumptionDiary.topics.cannabis.ratingQuestion).toBe(
-			'Wie bewertest du den heutigen Tag im Hinblick auf deinen Cannabiskonsum?'
-		);
-		for (const topic of Object.values(i18n('de', true).m.consumptionDiary.topics)) {
+		const informal = i18n('de', true).m.consumptionDiary;
+		for (const topic of [...Object.values(informal.topics), ...Object.values(informal.custom)]) {
 			for (const text of [topic.yesIntro, topic.yesMore, topic.noIntro, topic.pastNoIntro, topic.noMore]) {
 				expect(text).not.toMatch(/\b(Sie|Ihre?[nm]?|Ihnen)\b/);
 			}
@@ -174,6 +257,8 @@ describe('consumption-diary', () => {
 		expect(out).toContain('## Alkohol: ja (4 Getränke, ca. 63 g Alkohol)');
 		expect(out).toContain('- 3x 0,5 l Bier; 1x 0,02 l / 2 cl Schnaps (19:00 bis 22:30 Uhr)');
 		expect(out).toContain('## Glücksspiel: nein');
+		expect(out).toContain('An diesem Tag wurde nicht gespielt.');
+		expect(out).toContain('Resümee des Tages: Abends Sport gemacht statt Bier.');
 		expect(out).toContain('Vorhaben für morgen: Wieder zum Sport gehen.');
 		expect(out.indexOf('## Glücksspiel: ja')).toBeLessThan(out.indexOf('## Alkohol: ja'));
 	});

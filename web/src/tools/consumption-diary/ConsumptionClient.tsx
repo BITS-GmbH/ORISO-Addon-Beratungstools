@@ -1,8 +1,7 @@
-import { Button, Card, DatePicker, Headline } from '@oriso/web-kit';
-import { useState } from 'react';
+import { Card, Headline } from '@oriso/web-kit';
+import { Fragment, useState } from 'react';
 import {
 	addDays,
-	formatDayLong,
 	formatDayShort,
 	formatWeek,
 	localToday,
@@ -10,140 +9,117 @@ import {
 	weekStart
 } from '../../../../shared/days.ts';
 import {
+	areaIn,
+	areaTexts,
 	consumedOn,
+	DAY_NOTE_KIND,
 	diaryOf,
 	phasesOn,
 	SUMMARY_KIND,
 	summaryKey,
-	TOPIC_IDS,
 	TOPICS_KEY,
 	TOPICS_KIND,
-	type DaySummary,
+	type AreaId,
+	type DayNote,
 	type DiaryData,
-	type TopicId
+	type Topics
 } from '../../../../shared/tools/consumption-diary.ts';
 import { PlannedActivities } from '../../core/PlannedActivities.tsx';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
-import { IconButton, Switch, WeekNav } from '../../ui.tsx';
+import { Icon, WeekNav } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
-import { DayView } from './DayView.tsx';
-import { PhaseSnippet, YesNo } from './parts.tsx';
-import { PhaseForm } from './PhaseForm.tsx';
+import { AreaSettings } from './AreaSettings.tsx';
+import { DayPanel } from './DayPanel.tsx';
+import { History } from './History.tsx';
+import { YesNo } from './parts.tsx';
 
-export type Screen =
-	| { name: 'week' | 'entry' | 'settings' }
-	| { name: 'day'; day: string; topic: TopicId; confirmNo?: boolean }
-	| { name: 'phase'; day: string; topic: TopicId; id?: string };
+type Tab = 'week' | 'history' | 'settings';
 
 export interface DiaryActions {
 	diary: DiaryData;
 	store: ClientViewProps['store'];
 	today: string;
-	/** Stores the yes/no answer and keeps the day's summary texts. */
-	answer(day: string, topic: TopicId, consumed: boolean, texts?: Pick<DaySummary, 'rating' | 'plan'>): void;
-	/** "Nein" on a day with phases: deletes them, then answers no. */
-	deletePhases(day: string, topic: TopicId): Promise<void>;
-	go(screen: Screen): void;
+	answer(day: string, area: AreaId, consumed: boolean): void;
+	/** "Nein" on a day with entries: deletes them, then answers no. */
+	deletePhases(day: string, area: AreaId): Promise<void>;
+	saveNote(day: string, note: DayNote): void;
 }
 
-/** The consumption diary (section 2.2): topics, "Meine Woche", day overviews with phases and the day's summary. */
-export function ConsumptionClient({ tool, entries, store, openTool }: ClientViewProps) {
+/**
+ * The consumption diary (section 2.2): "Meine Woche" with the day view below a date, the
+ * "Verlauf" as chart and the settings with own areas.
+ */
+export function ConsumptionClient({ tool, entries, store, openTool, download }: ClientViewProps) {
 	const { m } = useI18n();
 	const texts = m.consumptionDiary;
 	const diary = diaryOf(entries);
 	const today = localToday();
-	const [screen, setScreen] = useState<Screen>(() => ({ name: diary.chosen.length ? 'week' : 'settings' }));
+	const [tab, setTab] = useState<Tab>(() => (diary.chosen.length ? 'week' : 'settings'));
 	const [monday, setMonday] = useState(() => weekStart(today));
-	const [entryDay, setEntryDay] = useState(today);
+	const [openDay, setOpenDay] = useState<string | null>(null);
 
 	const actions: DiaryActions = {
 		diary,
 		store,
 		today,
-		answer(day, topic, consumed, texts) {
-			const current = diary.summaries.get(summaryKey(day, topic))?.data;
-			const rating = texts ? texts.rating : current?.rating;
-			const plan = texts ? texts.plan : current?.plan;
-			void store.putKeyed(
-				SUMMARY_KIND,
-				summaryKey(day, topic),
-				{ topic, consumed, ...(rating ? { rating } : {}), ...(plan ? { plan } : {}) },
-				day
-			);
+		answer(day, area, consumed) {
+			void store.putKeyed(SUMMARY_KIND, summaryKey(day, area), { topic: area, consumed }, day);
 		},
-		async deletePhases(day, topic) {
-			for (const phase of phasesOn(diary, day, topic)) {
+		async deletePhases(day, area) {
+			for (const phase of phasesOn(diary, day, area)) {
 				await store.remove(phase.id);
 			}
-			actions.answer(day, topic, false);
+			actions.answer(day, area, false);
 		},
-		go: setScreen
+		saveNote(day, note) {
+			void store.putKeyed(DAY_NOTE_KIND, day, note, day);
+		}
 	};
 
-	const choose = (day: string, topic: TopicId, consumed: boolean) => {
-		const current = consumedOn(diary, day, topic);
-		if (!consumed && phasesOn(diary, day, topic).length > 0) {
-			setScreen({ name: 'day', day, topic, confirmNo: true });
-			return;
-		}
-		if (current !== consumed) {
-			actions.answer(day, topic, consumed);
-		}
-		setScreen({ name: 'day', day, topic });
-	};
-
-	if (screen.name === 'day') {
-		return <DayView key={`${screen.day}-${screen.topic}`} {...screen} actions={actions} onChoose={choose} />;
-	}
-	if (screen.name === 'phase') {
-		return <PhaseForm key={screen.id ?? 'new'} {...screen} actions={actions} />;
-	}
-
+	const saveTopics = (topics: Topics) => void store.putKeyed(TOPICS_KIND, TOPICS_KEY, topics);
 	const firstUse = diary.chosen.length === 0;
 	return (
 		<div className="bt-stack">
 			<ToolIntro />
 			{!firstUse && (
 				<nav className="bt-navtabs" aria-label={texts.nav.label}>
-					{(['week', 'entry', 'settings'] as const).map((name) => (
+					{(['week', 'history', 'settings'] as const).map((name) => (
 						<button
 							key={name}
 							type="button"
 							className="bt-navtab"
-							aria-current={screen.name === name ? 'page' : undefined}
-							onClick={() => setScreen({ name })}
+							aria-current={tab === name ? 'page' : undefined}
+							onClick={() => setTab(name)}
 						>
 							{texts.nav[name]}
 						</button>
 					))}
 				</nav>
 			)}
-			{screen.name === 'settings' || firstUse ? (
-				<TopicSettings
-					chosen={diary.chosen}
-					onChange={(topics) => void store.putKeyed(TOPICS_KIND, TOPICS_KEY, { topics })}
+			{tab === 'settings' || firstUse ? (
+				<AreaSettings
+					diary={diary}
+					onChange={saveTopics}
 					onStart={(topics) => {
-						void store.putKeyed(TOPICS_KIND, TOPICS_KEY, { topics });
-						setScreen({ name: 'week' });
+						saveTopics(topics);
+						setTab('week');
 					}}
 				/>
-			) : screen.name === 'entry' ? (
-				<NewEntry
-					diary={diary}
-					today={today}
-					day={entryDay}
-					onDay={setEntryDay}
-					onOpen={(day, topic) => setScreen({ name: 'day', day, topic })}
-					onEdit={(day, topic, id) => setScreen({ name: 'phase', day, topic, id })}
-				/>
+			) : tab === 'history' ? (
+				<Card>
+					<History diary={diary} today={today} download={download} />
+				</Card>
 			) : (
 				<Week
-					diary={diary}
-					today={today}
+					actions={actions}
 					monday={monday}
-					onWeek={setMonday}
-					onChoose={choose}
+					onWeek={(next) => {
+						setMonday(next);
+						setOpenDay(null);
+					}}
+					openDay={openDay}
+					onOpenDay={setOpenDay}
 					linked={tool.linked ?? {}}
 					onPlan={openTool && (() => openTool('active'))}
 				/>
@@ -152,181 +128,41 @@ export function ConsumptionClient({ tool, entries, store, openTool }: ClientView
 	);
 }
 
-function TopicSettings({
-	chosen,
-	onChange,
-	onStart
-}: {
-	chosen: TopicId[];
-	/** Saves right away; the diary is already in use. */
-	onChange: (topics: TopicId[]) => void;
-	/** First use: starts the diary with the chosen topics. */
-	onStart: (topics: TopicId[]) => void;
-}) {
-	const { m } = useI18n();
-	const texts = m.consumptionDiary;
-	const [selected, setSelected] = useState<TopicId[]>(chosen);
-	const firstUse = chosen.length === 0;
-	const [showAll, setShowAll] = useState(firstUse);
-	const [problem, setProblem] = useState(false);
-	const visible = TOPIC_IDS.filter((id) => showAll || chosen.includes(id) || selected.includes(id));
-	const moreTopics = visible.length < TOPIC_IDS.length;
-	return (
-		<>
-			<Card>
-				<div className="bt-stack">
-					<h3 className="bt-title">{texts.settings.title}</h3>
-					<div className="bt-stack bt-stack--tight">
-						{visible.map((id) => (
-							<div key={id} className="bt-entry">
-								<Switch
-									label={texts.topics[id].label}
-									checked={selected.includes(id)}
-									onChange={(on) => {
-										const next = on ? [...selected, id] : selected.filter((topic) => topic !== id);
-										setSelected(next);
-										setProblem(next.length === 0);
-										if (!firstUse && next.length > 0) {
-											onChange(TOPIC_IDS.filter((topic) => next.includes(topic)));
-										}
-									}}
-								/>
-							</div>
-						))}
-					</div>
-					{moreTopics && (
-						<div>
-							<button type="button" className="bt-linkbtn" onClick={() => setShowAll(true)}>
-								{texts.settings.addTopic}
-							</button>
-						</div>
-					)}
-					{problem && (
-						<p role="alert" style={{ color: 'var(--bt-error)' }}>
-							{texts.settings.pickTopic}
-						</p>
-					)}
-					{firstUse && (
-						<div>
-							<Button onClick={() => (selected.length ? onStart(selected) : setProblem(true))}>
-								{texts.settings.start}
-							</Button>
-						</div>
-					)}
-				</div>
-			</Card>
-		</>
-	);
-}
-
-function NewEntry({
-	diary,
-	today,
-	day,
-	onDay,
-	onOpen,
-	onEdit
-}: {
-	diary: DiaryData;
-	today: string;
-	day: string;
-	onDay: (day: string) => void;
-	onOpen: (day: string, topic: TopicId) => void;
-	onEdit: (day: string, topic: TopicId, id: string) => void;
-}) {
-	const i18n = useI18n();
-	const { m, t } = i18n;
-	const texts = m.consumptionDiary;
-	const shown = day > today ? today : day;
-	const logged = diary.chosen.filter((topic) => consumedOn(diary, shown, topic) !== null);
-	return (
-		<>
-			<Card>
-				<div className="bt-stack">
-					<Headline level={3}>{texts.newEntry.title}</Headline>
-					<DatePicker
-						label={texts.newEntry.date}
-						value={day}
-						max={today}
-						onChange={(value) => onDay(value || today)}
-					/>
-					<div className="bt-row">
-						{diary.chosen.map((topic) => (
-							<Button key={topic} variant="secondary" onClick={() => onOpen(shown, topic)}>
-								{t(texts.newEntry.add, { topic: texts.topics[topic].label })}
-							</Button>
-						))}
-					</div>
-				</div>
-			</Card>
-			<Card>
-				<div className="bt-stack bt-stack--tight">
-					<h3 className="bt-title">
-						{t(texts.newEntry.dayEntries, { date: formatDayLong(shown, i18n.lang) })}
-					</h3>
-					{logged.length === 0 ? (
-						<p className="bt-muted">{texts.newEntry.none}</p>
-					) : (
-						logged.map((topic) => {
-							const phases = phasesOn(diary, shown, topic);
-							return (
-								<div key={topic} className="bt-stack bt-stack--tight">
-									<div className="bt-row bt-row--between">
-										<strong>{texts.topics[topic].label}</strong>
-										<button
-											type="button"
-											className="bt-linkbtn bt-small"
-											onClick={() => onOpen(shown, topic)}
-										>
-											{texts.newEntry.openDay}
-										</button>
-									</div>
-									{phases.length === 0 ? (
-										<p className="bt-muted bt-small">{texts.newEntry.noConsumption}</p>
-									) : (
-										<ul className="bt-list">
-											{phases.map((phase) => (
-												<li key={phase.id} className="bt-item">
-													<PhaseSnippet phase={phase} />
-													<IconButton
-														icon="edit"
-														label={texts.day.editTitle}
-														onClick={() => onEdit(shown, topic, phase.id)}
-													/>
-												</li>
-											))}
-										</ul>
-									)}
-								</div>
-							);
-						})
-					)}
-				</div>
-			</Card>
-		</>
-	);
-}
-
 function Week({
-	diary,
-	today,
+	actions,
 	monday,
 	onWeek,
-	onChoose,
+	openDay,
+	onOpenDay,
 	linked,
 	onPlan
 }: {
-	diary: DiaryData;
-	today: string;
+	actions: DiaryActions;
 	monday: string;
 	onWeek: (monday: string) => void;
-	onChoose: (day: string, topic: TopicId, consumed: boolean) => void;
+	openDay: string | null;
+	onOpenDay: (day: string | null) => void;
 	linked: NonNullable<ClientViewProps['tool']['linked']>;
 	onPlan?: () => void;
 }) {
-	const { m, t, lang } = useI18n();
+	const i18n = useI18n();
+	const { m, t, lang } = i18n;
 	const texts = m.consumptionDiary;
-	const topics = diary.chosen;
+	const { diary, today } = actions;
+	const areas = diary.chosen.map((id) => areaIn(diary, id));
+	const [askNo, setAskNo] = useState<{ day: string; area: AreaId } | null>(null);
+
+	const choose = (day: string, area: AreaId, consumed: boolean) => {
+		if (!consumed && phasesOn(diary, day, area).length > 0) {
+			setAskNo({ day, area });
+			onOpenDay(day);
+			return;
+		}
+		if (consumedOn(diary, day, area) !== consumed) {
+			actions.answer(day, area, consumed);
+		}
+	};
+
 	return (
 		<Card>
 			<div className="bt-stack">
@@ -337,34 +173,67 @@ function Week({
 					onNext={() => onWeek(addDays(monday, 7))}
 					nextDisabled={addDays(monday, 7) > today}
 				/>
-				<div className="bt-week" style={{ ['--bt-cols' as string]: topics.length }}>
+				<div className="bt-week" style={{ ['--bt-cols' as string]: areas.length }}>
 					<div className="bt-week__row bt-week__row--head" aria-hidden>
 						<span />
-						{topics.map((topic) => (
-							<span key={topic}>{texts.topics[topic].weekQuestion}</span>
+						{areas.map((area) => (
+							<span key={area.id}>{areaTexts(area, i18n).weekQuestion}</span>
 						))}
 					</div>
-					{weekDays(monday).map((day) => (
-						<div key={day} className="bt-week__row">
-							<span className={`bt-week__day${day === today ? ' is-today' : ''}`}>
-								{formatDayShort(day, lang)}
-							</span>
-							{topics.map((topic) => (
-								<div key={topic} className="bt-week__cell">
-									<span className="bt-week__topic">{texts.topics[topic].weekQuestion}</span>
-									<YesNo
-										label={t(texts.week.cell, {
-											day: formatDayShort(day, lang),
-											question: texts.topics[topic].weekQuestion
-										})}
-										value={consumedOn(diary, day, topic)}
-										disabled={day > today}
-										onChange={(consumed) => onChoose(day, topic, consumed)}
-									/>
+					{weekDays(monday).map((day) => {
+						const open = openDay === day;
+						const future = day > today;
+						return (
+							<Fragment key={day}>
+								<div className={`bt-week__row${open ? ' is-open' : ''}`}>
+									<button
+										type="button"
+										className={`bt-week__day bt-week__daybtn${day === today ? ' is-today' : ''}`}
+										aria-expanded={open}
+										aria-controls={`bt-day-${day}`}
+										aria-label={t(texts.week.openDay, { day: formatDayShort(day, lang) })}
+										disabled={future}
+										onClick={() => onOpenDay(open ? null : day)}
+									>
+										{formatDayShort(day, lang)}
+										{!future && <Icon name="expand" />}
+									</button>
+									{areas.map((area) => {
+										const text = areaTexts(area, i18n);
+										const consumed = consumedOn(diary, day, area.id);
+										return (
+											<div
+												key={area.id}
+												className={`bt-week__cell${consumed === null && !future ? ' is-empty' : ''}`}
+											>
+												<span className="bt-week__topic">{text.weekQuestion}</span>
+												<YesNo
+													label={t(texts.week.cell, {
+														day: formatDayShort(day, lang),
+														question: text.weekQuestion
+													})}
+													value={consumed}
+													disabled={future}
+													onChange={(value) => choose(day, area.id, value)}
+												/>
+											</div>
+										);
+									})}
 								</div>
-							))}
-						</div>
-					))}
+								{open && (
+									<DayPanel
+										key={day}
+										id={`bt-day-${day}`}
+										day={day}
+										actions={actions}
+										askNo={askNo?.day === day ? askNo.area : null}
+										onAskNo={(area) => setAskNo(area ? { day, area } : null)}
+										onChoose={(area, value) => choose(day, area, value)}
+									/>
+								)}
+							</Fragment>
+						);
+					})}
 				</div>
 				<PlannedActivities linked={linked} monday={monday} onPlan={onPlan} />
 			</div>
