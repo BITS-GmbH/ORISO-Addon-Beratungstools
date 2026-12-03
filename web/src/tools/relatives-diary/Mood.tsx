@@ -9,29 +9,25 @@ const MOUTHS: Record<number, string> = {
 	5: 'M8 14c1.2 2.6 6.8 2.6 8 0'
 };
 
-const COLORS: Record<number, string> = {
-	1: '#b3261e',
-	2: '#c25e22',
-	3: '#8a7a00',
-	4: '#4f7f2a',
-	5: '#1e6b2b'
+const COLORS: Record<number, { face: string; line: string }> = {
+	1: { face: '#f6a39c', line: '#9c1f17' },
+	2: { face: '#fbc58e', line: '#a2480c' },
+	3: { face: '#fbe27a', line: '#7a6100' },
+	4: { face: '#c3e79a', line: '#3f6f17' },
+	5: { face: '#7fd69a', line: '#15602a' }
 };
 
-export const MoodFace = ({ mood }: { mood: number }) => (
-	<svg
-		viewBox="0 0 24 24"
-		aria-hidden
-		fill="none"
-		stroke={COLORS[mood]}
-		strokeWidth={1.8}
-		strokeLinecap="round"
-	>
-		<circle cx="12" cy="12" r="9.5" />
-		<circle cx="9" cy="10" r="0.9" fill={COLORS[mood]} />
-		<circle cx="15" cy="10" r="0.9" fill={COLORS[mood]} />
-		<path d={MOUTHS[mood]} />
-	</svg>
-);
+export const MoodFace = ({ mood }: { mood: number }) => {
+	const { face, line } = COLORS[mood] ?? COLORS[3]!;
+	return (
+		<svg viewBox="0 0 24 24" aria-hidden fill="none" stroke={line} strokeWidth={1.6} strokeLinecap="round">
+			<circle cx="12" cy="12" r="10" fill={face} />
+			<circle cx="9" cy="10" r="1.1" fill={line} stroke="none" />
+			<circle cx="15" cy="10" r="1.1" fill={line} stroke="none" />
+			<path d={MOUTHS[mood]} strokeWidth={1.8} />
+		</svg>
+	);
+};
 
 /** The mood of a day as a face with its label, or nothing. */
 export function MoodIndicator({ mood, withLabel = true }: { mood: number | undefined; withLabel?: boolean }) {
