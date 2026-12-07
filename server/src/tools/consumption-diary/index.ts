@@ -25,6 +25,7 @@ import {
 	gramsOf,
 	historyOf,
 	isArea,
+	isDurationArea,
 	MAX_ACTIVITY_LENGTH,
 	MAX_AMOUNT,
 	MAX_AREA_NAME,
@@ -45,6 +46,7 @@ import {
 	SUBSTANCE_UNITS,
 	SUMMARY_KIND,
 	summaryKey,
+	summaryOf,
 	timeRange,
 	TOPIC_IDS,
 	TOPICS_KEY,
@@ -53,7 +55,8 @@ import {
 	type AreaId,
 	type DiaryData,
 	type HistoryDay,
-	type HistoryScale
+	type HistoryScale,
+	type HistorySummary
 } from '../../../../shared/tools/consumption-diary.ts';
 import type { Entry } from '../../../../shared/api.ts';
 import type { PdfWriter } from '../../core/pdf.ts';
@@ -308,6 +311,34 @@ const drawStrip = (pdf: PdfWriter, days: HistoryDay[]) => {
 	});
 };
 
+const writeOverview = (pdf: PdfWriter, summary: HistorySummary, duration: boolean, i18n: I18n) => {
+	const { m, t, number } = i18n;
+	const texts = m.consumptionDiary.history;
+	const change = summary.amountChange;
+	const free = summary.noneChange;
+	pdf.subheading(texts.overview);
+	pdf.paragraph(
+		[
+			`${duration ? texts.duration : texts.amount}: ${
+				change === null
+					? texts.noComparison
+					: `${change > 0 ? '+' : change < 0 ? '−' : '±'}${number(Math.abs(change))} % (${texts.change})`
+			}`,
+			`${texts.freeDays}: ${t(texts.freeOf, { count: summary.noneDays, total: summary.total })} (${
+				free === null
+					? texts.noComparison
+					: free > 0
+						? t(texts.freeMore, { count: free })
+						: free < 0
+							? t(texts.freeFewer, { count: -free })
+							: texts.freeSame
+			})`,
+			`${texts.current}: ${t(texts.streak, { count: summary.currentStreak })}`,
+			`${texts.longest}: ${t(texts.streak, { count: summary.longestStreak })}`
+		].join('\n')
+	);
+};
+
 /** The "Verlauf" of one area as PDF: period, unit, chart with legend, frequency and the values per day. */
 export const writeHistory = (
 	pdf: PdfWriter,
@@ -331,6 +362,7 @@ export const writeHistory = (
 		].join('\n'),
 		{ muted: true }
 	);
+	writeOverview(pdf, summaryOf(diary, area, period.from, period.to), isDurationArea(resolved), i18n);
 	drawChart(pdf, days, scale, i18n);
 	drawLegend(pdf, unit, i18n);
 	pdf.subheading(texts.frequency);

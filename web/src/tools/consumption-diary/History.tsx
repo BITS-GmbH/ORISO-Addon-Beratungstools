@@ -7,16 +7,19 @@ import {
 	axisTicks,
 	countsOf,
 	historyOf,
+	isDurationArea,
 	periodRange,
 	scaled,
 	scaleLabel,
 	scaleOf,
+	summaryOf,
 	valueLabel,
 	type Area,
 	type AreaId,
 	type DiaryData,
 	type HistoryDay,
-	type HistoryPeriod
+	type HistoryPeriod,
+	type HistorySummary
 } from '../../../../shared/tools/consumption-diary.ts';
 import { DateRangePicker, type DayRange } from '../../core/DateRangePicker.tsx';
 import { useI18n } from '../../host.ts';
@@ -24,8 +27,9 @@ import { useI18n } from '../../host.ts';
 const PERIODS: HistoryPeriod[] = ['week', 'month', 'custom'];
 
 /**
- * "Verlauf": one area at a time over the last 7 or 30 days or a chosen period, as bars per day
- * with gaps for days without entries, the frequency of use and the PDF of the same view.
+ * "Verlauf": one area at a time over the last 7 or 30 days or a chosen period: the overview figures,
+ * bars per day with a row that marks each day as with use, without use or without entry, and the
+ * PDF of the same view.
  */
 export function History({
 	diary,
@@ -101,6 +105,7 @@ export function History({
 					<DateRangePicker label={texts.range} value={range} onChange={setRange} today={today} />
 				)}
 			</div>
+			<Overview summary={summaryOf(diary, area.id, from, to)} duration={isDurationArea(area)} />
 			<div>
 				<h3 className="bt-title">{label}</h3>
 				<p className="bt-muted bt-small">
@@ -116,17 +121,6 @@ export function History({
 			<Legend unit={unit} />
 			<div className="bt-stack bt-stack--tight">
 				<h4 className="bt-title bt-title--small">{texts.frequency}</h4>
-				<div className="bt-strip" role="list">
-					{days.map((day) => (
-						<span
-							key={day.day}
-							role="listitem"
-							className={`bt-strip__day is-${day.state}`}
-							title={`${formatDayShort(day.day, lang)}: ${valueLabel(day, area, i18n)}`}
-							aria-label={`${formatDayShort(day.day, lang)}: ${valueLabel(day, area, i18n)}`}
-						/>
-					))}
-				</div>
 				<p>
 					<strong>{t(texts.daysWith, { count: counts.consumed, total: counts.total })}</strong>
 					{', '}
@@ -182,9 +176,10 @@ const useWidth = <T extends HTMLElement>() => {
 	return { ref, width };
 };
 
-const HEIGHT = 220;
+const HEIGHT = 250;
 const AXIS = 34;
-const BOTTOM = 24;
+const BOTTOM = 54;
+const ROW = 18;
 
 function Chart({
 	days,
@@ -234,9 +229,14 @@ function Chart({
 							{day.state === 'consumed' && value === null && (
 								<circle className="bt-chart__unknown" cx={x + bar / 2} cy={y0 - 6} r={4} />
 							)}
-							{day.state === 'none' && (
-								<circle className="bt-chart__none" cx={x + bar / 2} cy={y0 - 5} r={4.5} />
-							)}
+							<rect
+								className={`bt-chart__day is-${day.state}`}
+								x={x}
+								y={y0 + 8}
+								width={bar}
+								height={ROW}
+								rx={Math.min(3, bar / 2)}
+							/>
 							{index % every === 0 && (
 								<text className="bt-chart__tick" x={x + bar / 2} y={HEIGHT - 6} textAnchor="middle">
 									{formatDayMonth(day.day, i18n.lang)}
@@ -268,7 +268,11 @@ function Legend({ unit }: { unit: string }) {
 				{t(texts.perDay, { unit })}
 			</li>
 			<li>
-				<span className="bt-legend__none" aria-hidden="true" />
+				<span className="bt-legend__day is-consumed" aria-hidden="true" />
+				{texts.legendConsumed}
+			</li>
+			<li>
+				<span className="bt-legend__day is-none" aria-hidden="true" />
 				{texts.legendNone}
 			</li>
 			<li>
@@ -276,9 +280,55 @@ function Legend({ unit }: { unit: string }) {
 				{texts.legendUnknown}
 			</li>
 			<li>
-				<span className="bt-legend__empty" aria-hidden="true" />
+				<span className="bt-legend__day is-empty" aria-hidden="true" />
 				{texts.legendEmpty}
 			</li>
 		</ul>
+	);
+}
+
+function Overview({ summary, duration }: { summary: HistorySummary; duration: boolean }) {
+	const { m, t, number } = useI18n();
+	const texts = m.consumptionDiary.history;
+	const change = summary.amountChange;
+	const freeChange = summary.noneChange;
+	return (
+		<section className="bt-overview" aria-label={texts.overview}>
+			<h3 className="bt-title bt-title--small">{texts.overview}</h3>
+			<dl className="bt-overview__grid">
+				<div>
+					<dt>{duration ? texts.duration : texts.amount}</dt>
+					<dd className={`bt-overview__value${change !== null && change < 0 ? ' is-better' : ''}`}>
+						{change === null
+							? '–'
+							: `${change > 0 ? '+' : change < 0 ? '−' : '±'}${number(Math.abs(change))} %`}
+					</dd>
+					<dd className="bt-overview__note">{change === null ? texts.noComparison : texts.change}</dd>
+				</div>
+				<div>
+					<dt>{texts.freeDays}</dt>
+					<dd className="bt-overview__value">
+						{t(texts.freeOf, { count: summary.noneDays, total: summary.total })}
+					</dd>
+					<dd className="bt-overview__note">
+						{freeChange === null
+							? texts.noComparison
+							: freeChange > 0
+								? t(texts.freeMore, { count: freeChange })
+								: freeChange < 0
+									? t(texts.freeFewer, { count: -freeChange })
+									: texts.freeSame}
+					</dd>
+				</div>
+				<div>
+					<dt>{texts.current}</dt>
+					<dd className="bt-overview__value">{t(texts.streak, { count: summary.currentStreak })}</dd>
+				</div>
+				<div>
+					<dt>{texts.longest}</dt>
+					<dd className="bt-overview__value">{t(texts.streak, { count: summary.longestStreak })}</dd>
+				</div>
+			</dl>
+		</section>
 	);
 }

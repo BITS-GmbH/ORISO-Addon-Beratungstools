@@ -544,6 +544,61 @@ export const countsOf = (days: HistoryDay[]): HistoryCounts => ({
 	total: days.length
 });
 
+export interface HistorySummary {
+	/** Change of the total amount against the period of the same length before, in percent; null without a base. */
+	amountChange: number | null;
+	noneDays: number;
+	total: number;
+	/** Consumption-free days compared with the period before; null when nothing was recorded then. */
+	noneChange: number | null;
+	/** Days without consumption in a row up to the end of the period; its last day may still be open. */
+	currentStreak: number;
+	longestStreak: number;
+}
+
+const totalOf = (days: HistoryDay[]): number =>
+	days.reduce((sum, day) => sum + (day.state === 'consumed' ? (day.value ?? 0) : 0), 0);
+
+const longestRun = (days: HistoryDay[]): number => {
+	let longest = 0;
+	let run = 0;
+	for (const day of days) {
+		run = day.state === 'none' ? run + 1 : 0;
+		longest = Math.max(longest, run);
+	}
+	return longest;
+};
+
+/** The figures above the chart of the "Verlauf". */
+export const summaryOf = (diary: DiaryData, id: AreaId, from: string, to: string): HistorySummary => {
+	const days = historyOf(diary, id, from, to);
+	const length = days.length;
+	const before = historyOf(diary, id, addDays(from, -length), addDays(from, -1));
+	const answeredBefore = before.some((day) => day.state !== 'empty');
+	const previousTotal = totalOf(before);
+	const counts = countsOf(days);
+	const lookBack = historyOf(diary, id, addDays(to, 1 - MAX_HISTORY_DAYS), to);
+	let currentStreak = 0;
+	let index = lookBack.length - 1;
+	if (lookBack[index]?.state === 'empty') {
+		index--;
+	}
+	for (; index >= 0 && lookBack[index]?.state === 'none'; index--) {
+		currentStreak++;
+	}
+	return {
+		amountChange:
+			answeredBefore && previousTotal > 0
+				? Math.round(((totalOf(days) - previousTotal) / previousTotal) * 100)
+				: null,
+		noneDays: counts.none,
+		total: counts.total,
+		noneChange: answeredBefore ? counts.none - countsOf(before).none : null,
+		currentStreak,
+		longestStreak: longestRun(days)
+	};
+};
+
 export type HistoryScale = 'grams' | 'units' | 'minutes' | 'hours' | SubstanceUnit;
 
 /** The unit of the y axis; durations switch to hours once a day reaches two hours. */

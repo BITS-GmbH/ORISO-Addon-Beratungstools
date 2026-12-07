@@ -36,9 +36,13 @@ export function DayPanel({
 	onAskNo: (area: AreaId | null) => void;
 	onChoose: (area: AreaId, consumed: boolean) => void;
 }) {
-	const { m, t, lang } = useI18n();
+	const i18n = useI18n();
+	const { m, t, lang } = i18n;
 	const texts = m.consumptionDiary;
 	const { diary, today } = actions;
+	const areas = diary.chosen.map((areaId) => areaIn(diary, areaId));
+	const subjects = [...new Set(areas.map((area) => areaTexts(area, i18n).ratingSubject))];
+	const onlyBehaviour = areas.length > 0 && areas.every((area) => area.kind === 'behaviour');
 	const ref = useReveal<HTMLElement>(day);
 	const note = diary.notes.get(day)?.data;
 	const [rating, setRating] = useState(note?.rating ?? '');
@@ -70,8 +74,16 @@ export function DayPanel({
 				<p className="bt-overline">{texts.day.summary}</p>
 				<LabelledTextarea
 					id={`consumption-rating-${day}`}
-					label={isToday ? texts.day.ratingQuestion : texts.day.pastRatingQuestion}
-					hint={texts.day.ratingHint}
+					label={
+						subjects.length === 0
+							? isToday
+								? texts.day.ratingQuestion
+								: texts.day.pastRatingQuestion
+							: t(isToday ? texts.day.ratingAbout : texts.day.pastRatingAbout, {
+									subject: new Intl.ListFormat(lang, { type: 'conjunction' }).format(subjects)
+								})
+					}
+					hint={onlyBehaviour ? texts.day.behaviourRatingHint : texts.day.ratingHint}
 					value={rating}
 					maxLength={MAX_TEXT_LENGTH}
 					onChange={(value) => {
@@ -82,7 +94,7 @@ export function DayPanel({
 				<LabelledTextarea
 					id={`consumption-plan-${day}`}
 					label={texts.day.planQuestion}
-					hint={texts.day.planHint}
+					hint={onlyBehaviour ? texts.day.behaviourPlanHint : texts.day.planHint}
 					value={plan}
 					maxLength={MAX_TEXT_LENGTH}
 					onChange={(value) => {
@@ -165,12 +177,12 @@ function AreaDay({
 					}}
 				/>
 			</div>
-			{info && (
-				<div className="bt-muted bt-small bt-stack bt-stack--tight">
-					<p>{consumed === false ? (day === today ? text.noIntro : text.pastNoIntro) : text.yesIntro}</p>
-					<p>{consumed === false ? text.noMore : text.yesMore}</p>
-				</div>
+			{consumed !== null && (
+				<p className="bt-dayarea__intro">
+					{consumed ? text.yesIntro : day === today ? text.noIntro : text.pastNoIntro}
+				</p>
 			)}
+			{info && <p className="bt-muted bt-small">{consumed === false ? text.noMore : text.yesMore}</p>}
 			{askNo && phases.length > 0 && (
 				<div className="bt-confirm" role="alertdialog" aria-label={texts.day.deleteAll}>
 					<span style={{ flex: 1 }}>{text.deleteAllQuestion}</span>

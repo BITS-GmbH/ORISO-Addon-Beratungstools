@@ -795,6 +795,26 @@ export const de = {
 				formal: 'Was nehmen Sie sich für morgen vor?',
 				informal: 'Was nimmst du dir für morgen vor?'
 			},
+			ratingAbout: {
+				formal: 'Wie bewerten Sie den heutigen Tag im Hinblick auf {subject}?',
+				informal: 'Wie bewertest du den heutigen Tag im Hinblick auf {subject}?'
+			},
+			pastRatingAbout: {
+				formal: 'Wie bewerten Sie diesen Tag im Hinblick auf {subject}?',
+				informal: 'Wie bewertest du diesen Tag im Hinblick auf {subject}?'
+			},
+			behaviourRatingHint: {
+				formal:
+					'Was ist Ihnen heute gut gelungen? Was war schwierig oder lief anders als geplant? Denken Sie dabei an Ihr persönliches Veränderungsziel.',
+				informal:
+					'Was ist dir heute gut gelungen? Was war schwierig oder lief anders als geplant? Denk dabei an dein persönliches Veränderungsziel.'
+			},
+			behaviourPlanHint: {
+				formal:
+					'Möchten Sie sich für morgen eine konkrete Aufgabe oder ein kleines Ziel setzen? Sie können sich beispielsweise vornehmen, auf das Verhalten zu verzichten, es zeitlich zu begrenzen, eine hilfreiche Strategie anzuwenden, eine Aufgabe zu erledigen oder etwas Schönes zu unternehmen.',
+				informal:
+					'Möchtest du dir für morgen eine konkrete Aufgabe oder ein kleines Ziel setzen? Du kannst dir beispielsweise vornehmen, auf das Verhalten zu verzichten, es zeitlich zu begrenzen, eine hilfreiche Strategie anzuwenden, eine Aufgabe zu erledigen oder etwas Schönes zu unternehmen.'
+			},
 			save: 'Speichern',
 			add: 'Hinzufügen',
 			notAnswered: 'Noch keine Angabe für diesen Tag.',
@@ -862,6 +882,10 @@ export const de = {
 		topics: {
 			alcohol: {
 				label: 'Alkohol',
+				ratingSubject: {
+					formal: 'Ihren Alkoholkonsum',
+					informal: 'deinen Alkoholkonsum'
+				},
 				weekQuestion: {
 					formal: 'Haben Sie Alkohol getrunken?',
 					informal: 'Hast du Alkohol getrunken?'
@@ -921,6 +945,10 @@ export const de = {
 			},
 			cannabis: {
 				label: 'Cannabis',
+				ratingSubject: {
+					formal: 'Ihren Cannabiskonsum',
+					informal: 'deinen Cannabiskonsum'
+				},
 				weekQuestion: {
 					formal: 'Haben Sie Cannabis konsumiert?',
 					informal: 'Hast du Cannabis konsumiert?'
@@ -980,6 +1008,10 @@ export const de = {
 			},
 			gambling: {
 				label: 'Glücksspiel',
+				ratingSubject: {
+					formal: 'Ihr Glücksspielverhalten',
+					informal: 'dein Glücksspielverhalten'
+				},
 				weekQuestion: {
 					formal: 'Haben Sie Glücksspiele gespielt?',
 					informal: 'Hast du Glücksspiele gespielt?'
@@ -1039,6 +1071,10 @@ export const de = {
 			},
 			media: {
 				label: 'Medien',
+				ratingSubject: {
+					formal: 'Ihren Medienkonsum',
+					informal: 'deinen Medienkonsum'
+				},
 				weekQuestion: {
 					formal: 'Haben Sie Medien genutzt?',
 					informal: 'Hast du Medien genutzt?'
@@ -1100,6 +1136,10 @@ export const de = {
 		custom: {
 			substance: {
 				label: '{name}',
+				ratingSubject: {
+					formal: 'Ihren Konsum von {name}',
+					informal: 'deinen Konsum von {name}'
+				},
 				weekQuestion: {
 					formal: 'Haben Sie {name} konsumiert?',
 					informal: 'Hast du {name} konsumiert?'
@@ -1159,6 +1199,10 @@ export const de = {
 			},
 			behaviour: {
 				label: '{name}',
+				ratingSubject: {
+					formal: 'das Verhalten, das Sie verändern möchten',
+					informal: 'das Verhalten, das du verändern möchtest'
+				},
 				weekQuestion: {
 					formal: 'Haben Sie das Verhalten gezeigt ({name})?',
 					informal: 'Hast du das Verhalten gezeigt ({name})?'
@@ -1381,10 +1425,33 @@ export const de = {
 				minutes: 'Minuten',
 				hours: 'Stunden'
 			},
-			legendNone: 'Kein Konsum (0)',
+			legendNone: 'Kein Konsum',
+			legendConsumed: 'Tag mit Konsum',
 			legendEmpty: 'Keine Angabe (Lücke)',
 			legendUnknown: 'Konsum ohne Mengenangabe',
 			frequency: 'Konsumhäufigkeit',
+			overview: 'Mein Konsumverlauf',
+			amount: 'Konsummenge',
+			duration: 'Dauer',
+			change: 'Zum vorherigen Zeitraum',
+			noComparison: 'Noch kein Vergleich möglich',
+			freeDays: 'Konsumfreie Tage',
+			freeOf: '{count} von {total}',
+			freeMore: {
+				one: '{count} Tag mehr als zuvor',
+				other: '{count} Tage mehr als zuvor'
+			},
+			freeFewer: {
+				one: '{count} Tag weniger als zuvor',
+				other: '{count} Tage weniger als zuvor'
+			},
+			freeSame: 'Genauso viele wie zuvor',
+			current: 'Aktuell konsumfrei',
+			longest: 'Längste konsumfreie Phase',
+			streak: {
+				one: '{count} Tag',
+				other: '{count} Tage'
+			},
 			daysWith: '{count} von {total} Tagen mit Konsum',
 			daysNone: { one: '{count} konsumfreier Tag', other: '{count} konsumfreie Tage' },
 			daysEmpty: { one: '{count} Tag ohne Angabe', other: '{count} Tage ohne Angabe' },

@@ -519,6 +519,12 @@ export const fr: Catalogue = {
 			ratingHint:
 				'Qu’est-ce qui s’est bien passé pour vous aujourd’hui ? Qu’est-ce qui s’est moins bien passé ? Pensez à votre objectif personnel.',
 			planQuestion: 'Que prévoyez-vous pour demain ?',
+			ratingAbout: 'Comment évaluez-vous la journée d’aujourd’hui par rapport à {subject} ?',
+			pastRatingAbout: 'Comment évaluez-vous cette journée par rapport à {subject} ?',
+			behaviourRatingHint:
+				'Qu’est-ce qui vous a bien réussi aujourd’hui ? Qu’est-ce qui a été difficile ou s’est passé autrement que prévu ? Pensez à votre objectif personnel de changement.',
+			behaviourPlanHint:
+				'Souhaitez-vous vous fixer une tâche concrète ou un petit objectif pour demain ? Vous pouvez par exemple décider de renoncer au comportement, de le limiter dans le temps, d’appliquer une stratégie utile, d’accomplir une tâche ou de faire quelque chose d’agréable.',
 			save: 'Enregistrer',
 			add: 'Ajouter',
 			notAnswered: 'Rien n’a encore été noté pour ce jour.',
@@ -566,6 +572,7 @@ export const fr: Catalogue = {
 		topics: {
 			alcohol: {
 				label: 'Alcool',
+				ratingSubject: 'votre consommation d’alcool',
 				weekQuestion: 'Avez-vous bu de l’alcool ?',
 				dayQuestion: 'Avez-vous bu de l’alcool aujourd’hui ?',
 				pastDayQuestion: 'Avez-vous bu de l’alcool ce jour-là ?',
@@ -593,6 +600,7 @@ export const fr: Catalogue = {
 			},
 			cannabis: {
 				label: 'Cannabis',
+				ratingSubject: 'votre consommation de cannabis',
 				weekQuestion: 'Avez-vous consommé du cannabis ?',
 				dayQuestion: 'Avez-vous consommé du cannabis aujourd’hui ?',
 				pastDayQuestion: 'Avez-vous consommé du cannabis ce jour-là ?',
@@ -620,6 +628,7 @@ export const fr: Catalogue = {
 			},
 			gambling: {
 				label: 'Jeux d’argent',
+				ratingSubject: 'votre pratique des jeux d’argent',
 				weekQuestion: 'Avez-vous joué à des jeux d’argent ?',
 				dayQuestion: 'Avez-vous joué aujourd’hui ?',
 				pastDayQuestion: 'Avez-vous joué ce jour-là ?',
@@ -647,6 +656,7 @@ export const fr: Catalogue = {
 			},
 			media: {
 				label: 'Médias',
+				ratingSubject: 'votre consommation de médias',
 				weekQuestion: 'Avez-vous utilisé des médias ?',
 				dayQuestion: 'Avez-vous utilisé des médias aujourd’hui ?',
 				pastDayQuestion: 'Avez-vous utilisé des médias ce jour-là ?',
@@ -676,6 +686,7 @@ export const fr: Catalogue = {
 		custom: {
 			substance: {
 				label: '{name}',
+				ratingSubject: 'votre consommation de {name}',
 				weekQuestion: 'Avez-vous consommé : {name} ?',
 				dayQuestion: 'Avez-vous consommé aujourd’hui : {name} ?',
 				pastDayQuestion: 'Avez-vous consommé ce jour-là : {name} ?',
@@ -703,6 +714,7 @@ export const fr: Catalogue = {
 			},
 			behaviour: {
 				label: '{name}',
+				ratingSubject: 'le comportement que vous souhaitez changer',
 				weekQuestion: 'Avez-vous eu le comportement ({name}) ?',
 				dayQuestion: 'Avez-vous eu aujourd’hui le comportement que vous souhaitez changer ?',
 				pastDayQuestion: 'Avez-vous eu ce jour-là le comportement que vous souhaitez changer ?',
@@ -899,10 +911,33 @@ export const fr: Catalogue = {
 				minutes: 'minutes',
 				hours: 'heures'
 			},
-			legendNone: 'Pas de consommation (0)',
+			legendNone: 'Pas de consommation',
+			legendConsumed: 'Jour avec consommation',
 			legendEmpty: 'Rien de noté (vide)',
 			legendUnknown: 'Consommation sans quantité',
 			frequency: 'Fréquence de consommation',
+			overview: 'Mon évolution',
+			amount: 'Quantité consommée',
+			duration: 'Durée',
+			change: 'Par rapport à la période précédente',
+			noComparison: 'Pas encore de comparaison possible',
+			freeDays: 'Jours sans consommation',
+			freeOf: '{count} sur {total}',
+			freeMore: {
+				one: '{count} jour de plus qu’avant',
+				other: '{count} jours de plus qu’avant'
+			},
+			freeFewer: {
+				one: '{count} jour de moins qu’avant',
+				other: '{count} jours de moins qu’avant'
+			},
+			freeSame: 'Autant qu’avant',
+			current: 'Actuellement sans consommation',
+			longest: 'Plus longue période sans consommation',
+			streak: {
+				one: '{count} jour',
+				other: '{count} jours'
+			},
 			daysWith: '{count} jours sur {total} avec consommation',
 			daysNone: {
 				one: '{count} jour sans consommation',

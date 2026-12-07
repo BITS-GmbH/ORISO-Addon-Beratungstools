@@ -512,6 +512,12 @@ export const tr: Catalogue = {
 			ratingHint:
 				'Bugün neyi iyi başardınız? Ne o kadar iyi gitmedi? Bunu yaparken kişisel hedefinizi düşünün.',
 			planQuestion: 'Yarın için ne planlıyorsunuz?',
+			ratingAbout: 'Bugünü {subject} açısından nasıl değerlendiriyorsunuz?',
+			pastRatingAbout: 'Bu günü {subject} açısından nasıl değerlendiriyorsunuz?',
+			behaviourRatingHint:
+				'Bugün neyi iyi başardınız? Ne zordu ya da planlandığından farklı gitti? Kişisel değişim hedefinizi düşünün.',
+			behaviourPlanHint:
+				'Yarın için somut bir görev ya da küçük bir hedef belirlemek ister misiniz? Örneğin bu davranıştan vazgeçmeye, onu zamanla sınırlamaya, yardımcı bir strateji uygulamaya, bir işi halletmeye ya da güzel bir şey yapmaya karar verebilirsiniz.',
 			save: 'Kaydet',
 			add: 'Ekle',
 			notAnswered: 'Bu gün için henüz bir bilgi yok.',
@@ -559,6 +565,7 @@ export const tr: Catalogue = {
 		topics: {
 			alcohol: {
 				label: 'Alkol',
+				ratingSubject: 'alkol kullanımınız',
 				weekQuestion: 'Alkol içtiniz mi?',
 				dayQuestion: 'Bugün alkol içtiniz mi?',
 				pastDayQuestion: 'Bu gün alkol içtiniz mi?',
@@ -585,6 +592,7 @@ export const tr: Catalogue = {
 			},
 			cannabis: {
 				label: 'Esrar',
+				ratingSubject: 'esrar kullanımınız',
 				weekQuestion: 'Esrar kullandınız mı?',
 				dayQuestion: 'Bugün esrar kullandınız mı?',
 				pastDayQuestion: 'Bu gün esrar kullandınız mı?',
@@ -611,6 +619,7 @@ export const tr: Catalogue = {
 			},
 			gambling: {
 				label: 'Kumar',
+				ratingSubject: 'kumar oynamanız',
 				weekQuestion: 'Kumar oynadınız mı?',
 				dayQuestion: 'Bugün kumar oynadınız mı?',
 				pastDayQuestion: 'Bu gün kumar oynadınız mı?',
@@ -637,6 +646,7 @@ export const tr: Catalogue = {
 			},
 			media: {
 				label: 'Medya',
+				ratingSubject: 'medya kullanımınız',
 				weekQuestion: 'Medya kullandınız mı?',
 				dayQuestion: 'Bugün medya kullandınız mı?',
 				pastDayQuestion: 'Bu gün medya kullandınız mı?',
@@ -665,6 +675,7 @@ export const tr: Catalogue = {
 		custom: {
 			substance: {
 				label: '{name}',
+				ratingSubject: '{name} kullanımınız',
 				weekQuestion: '{name} kullandınız mı?',
 				dayQuestion: 'Bugün {name} kullandınız mı?',
 				pastDayQuestion: 'Bu gün {name} kullandınız mı?',
@@ -692,6 +703,7 @@ export const tr: Catalogue = {
 			},
 			behaviour: {
 				label: '{name}',
+				ratingSubject: 'değiştirmek istediğiniz davranış',
 				weekQuestion: 'Davranışı gösterdiniz mi ({name})?',
 				dayQuestion: 'Bugün değiştirmek istediğiniz davranışı gösterdiniz mi?',
 				pastDayQuestion: 'Bu gün değiştirmek istediğiniz davranışı gösterdiniz mi?',
@@ -888,10 +900,33 @@ export const tr: Catalogue = {
 				minutes: 'dakika',
 				hours: 'saat'
 			},
-			legendNone: 'Kullanım yok (0)',
+			legendNone: 'Kullanım yok',
+			legendConsumed: 'Kullanım olan gün',
 			legendEmpty: 'Bilgi yok (boşluk)',
 			legendUnknown: 'Miktarsız kullanım',
 			frequency: 'Kullanım sıklığı',
+			overview: 'Kullanım seyrim',
+			amount: 'Kullanım miktarı',
+			duration: 'Süre',
+			change: 'Önceki döneme göre',
+			noComparison: 'Henüz karşılaştırma yapılamıyor',
+			freeDays: 'Kullanımsız günler',
+			freeOf: '{total} günün {count} günü',
+			freeMore: {
+				one: 'öncekinden {count} gün fazla',
+				other: 'öncekinden {count} gün fazla'
+			},
+			freeFewer: {
+				one: 'öncekinden {count} gün az',
+				other: 'öncekinden {count} gün az'
+			},
+			freeSame: 'Öncekiyle aynı',
+			current: 'Şu anda kullanımsız',
+			longest: 'En uzun kullanımsız dönem',
+			streak: {
+				one: '{count} gün',
+				other: '{count} gün'
+			},
 			daysWith: '{total} günün {count} gününde kullanım',
 			daysNone: {
 				one: '{count} kullanımsız gün',

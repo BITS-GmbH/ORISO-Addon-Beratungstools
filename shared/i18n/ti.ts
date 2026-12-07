@@ -487,6 +487,11 @@ export const ti: Catalogue = {
 			summary: 'ገምጋም ናይታ መዓልቲ',
 			ratingHint: 'ሎሚ እንታይ ጽቡቕ ከይዱልኩም? እንታይ ድማ ጽቡቕ ኣይከደን? ውልቃዊ ዕላማኹም ሕሰቡ።',
 			planQuestion: 'ንጽባሕ እንታይ መዲብኩም ኣለኹም?',
+			ratingAbout: 'ሎሚ መዓልቲ ብዛዕባ {subject} ከመይ ትገምግምዋ?',
+			pastRatingAbout: 'እዛ መዓልቲ ብዛዕባ {subject} ከመይ ትገምግምዋ?',
+			behaviourRatingHint: 'ሎሚ እንታይ ጽቡቕ ተዓዊቱልኩም? እንታይ ኸቢዱ ወይ ካብቲ ዝተመደበ ብኻልእ መንገዲ ከይዱ? ብዛዕባ ናይ ለውጢ ዕላማኹም ሕሰቡ።',
+			behaviourPlanHint:
+				'ንጽባሕ ፍሉይ ዕማም ወይ ንእሽቶ ዕላማ ክትሰርዑ ትደልዩ ዶ? ንኣብነት ነቲ ባህሪ ክትሓድግዎ፣ ብግዜ ክትድርትዎ፣ ሓጋዚ ሜላ ክትጥቀሙ፣ ዕማም ክትፍጽሙ ወይ ጽቡቕ ነገር ክትገብሩ ክትውስኑ ትኽእሉ ኢኹም።',
 			save: 'ዓቅብ',
 			add: 'ወስኽ',
 			notAnswered: 'ንዛ መዓልቲ ገና ዝተመዝገበ የለን።',
@@ -533,6 +538,7 @@ export const ti: Catalogue = {
 		topics: {
 			alcohol: {
 				label: 'ኣልኮል',
+				ratingSubject: 'ኣጠቓቕማ ኣልኮልኩም',
 				weekQuestion: 'ኣልኮል ሰቲኹም ዶ?',
 				dayQuestion: 'ሎሚ ኣልኮል ሰቲኹም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ ኣልኮል ሰቲኹም ዶ?',
@@ -557,6 +563,7 @@ export const ti: Catalogue = {
 			},
 			cannabis: {
 				label: 'ካናቢስ',
+				ratingSubject: 'ኣጠቓቕማ ካናቢስኩም',
 				weekQuestion: 'ካናቢስ ተጠቒምኩም ዶ?',
 				dayQuestion: 'ሎሚ ካናቢስ ተጠቒምኩም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ ካናቢስ ተጠቒምኩም ዶ?',
@@ -580,6 +587,7 @@ export const ti: Catalogue = {
 			},
 			gambling: {
 				label: 'ቁማር',
+				ratingSubject: 'ጸወታ ቁማርኩም',
 				weekQuestion: 'ቁማር ተጻዊትኩም ዶ?',
 				dayQuestion: 'ሎሚ ቁማር ተጻዊትኩም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ ቁማር ተጻዊትኩም ዶ?',
@@ -604,6 +612,7 @@ export const ti: Catalogue = {
 			},
 			media: {
 				label: 'ሚድያ',
+				ratingSubject: 'ኣጠቓቕማ ሚድያኹም',
 				weekQuestion: 'ሚድያ ተጠቒምኩም ዶ?',
 				dayQuestion: 'ሎሚ ሚድያ ተጠቒምኩም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ ሚድያ ተጠቒምኩም ዶ?',
@@ -629,6 +638,7 @@ export const ti: Catalogue = {
 		custom: {
 			substance: {
 				label: '{name}',
+				ratingSubject: 'ኣጠቓቕማ {name}ኹም',
 				weekQuestion: '{name} ተጠቒምኩም ዶ?',
 				dayQuestion: 'ሎሚ {name} ተጠቒምኩም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ {name} ተጠቒምኩም ዶ?',
@@ -652,6 +662,7 @@ export const ti: Catalogue = {
 			},
 			behaviour: {
 				label: '{name}',
+				ratingSubject: 'ክትቅይርዎ እትደልዩ ባህሪ',
 				weekQuestion: 'እቲ ጠባይ ኣርኢኹም ዶ ({name})?',
 				dayQuestion: 'ሎሚ ክትቕይርዎ እትደልዩ ጠባይ ኣርኢኹም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ ክትቕይርዎ እትደልዩ ጠባይ ኣርኢኹም ዶ?',
@@ -844,10 +855,33 @@ export const ti: Catalogue = {
 				minutes: 'ደቓይቕ',
 				hours: 'ሰዓታት'
 			},
-			legendNone: 'ኣጠቓቕማ የለን (0)',
+			legendNone: 'ኣጠቓቕማ የለን',
+			legendConsumed: 'ኣጠቓቕማ ዝነበሮ መዓልቲ',
 			legendEmpty: 'ዝተመዝገበ የለን (ባዶ)',
 			legendUnknown: 'መጠን ዘይብሉ ኣጠቓቕማ',
 			frequency: 'ድግግም ኣጠቓቕማ',
+			overview: 'ናይ ኣጠቓቕማይ ምዕባለ',
+			amount: 'መጠን ኣጠቓቕማ',
+			duration: 'ግዜ',
+			change: 'ምስ ዝሓለፈ እዋን ብምንጽጻር',
+			noComparison: 'ገና ምንጽጻር ኣይከኣልን',
+			freeDays: 'ብዘይ ኣጠቓቕማ ዝሓለፋ መዓልታት',
+			freeOf: 'ካብ {total} {count}',
+			freeMore: {
+				one: 'ካብ ቅድሚ {count} መዓልቲ ዝበዝሐ',
+				other: 'ካብ ቅድሚ {count} መዓልታት ዝበዝሐ'
+			},
+			freeFewer: {
+				one: 'ካብ ቅድሚ {count} መዓልቲ ዝወሓደ',
+				other: 'ካብ ቅድሚ {count} መዓልታት ዝወሓደ'
+			},
+			freeSame: 'ከም ቅድሚ',
+			current: 'ሕጂ ብዘይ ኣጠቓቕማ',
+			longest: 'እቲ ዝነውሐ እዋን ብዘይ ኣጠቓቕማ',
+			streak: {
+				one: '{count} መዓልቲ',
+				other: '{count} መዓልታት'
+			},
 			daysWith: 'ካብ {total} መዓልታት {count} ምስ ኣጠቓቕማ',
 			daysNone: {
 				one: '{count} መዓልቲ ብዘይ ኣጠቓቕማ',

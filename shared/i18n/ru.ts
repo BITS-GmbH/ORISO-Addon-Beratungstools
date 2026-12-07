@@ -523,6 +523,12 @@ export const ru: Catalogue = {
 			ratingHint:
 				'Что Вам сегодня удалось? Что получилось не так хорошо? Вспомните при этом о своей личной цели.',
 			planQuestion: 'Что Вы планируете на завтра?',
+			ratingAbout: 'Как вы оцениваете сегодняшний день с точки зрения {subject}?',
+			pastRatingAbout: 'Как вы оцениваете этот день с точки зрения {subject}?',
+			behaviourRatingHint:
+				'Что вам сегодня удалось? Что было трудно или пошло не так, как планировалось? Подумайте о своей личной цели изменений.',
+			behaviourPlanHint:
+				'Хотите поставить себе на завтра конкретную задачу или небольшую цель? Например, вы можете решить отказаться от этого поведения, ограничить его по времени, применить полезную стратегию, выполнить задачу или сделать что-то приятное.',
 			save: 'Сохранить',
 			add: 'Добавить',
 			notAnswered: 'За этот день пока ничего не указано.',
@@ -570,6 +576,7 @@ export const ru: Catalogue = {
 		topics: {
 			alcohol: {
 				label: 'Алкоголь',
+				ratingSubject: 'вашего употребления алкоголя',
 				weekQuestion: 'Вы пили алкоголь?',
 				dayQuestion: 'Вы сегодня пили алкоголь?',
 				pastDayQuestion: 'Вы пили алкоголь в этот день?',
@@ -597,6 +604,7 @@ export const ru: Catalogue = {
 			},
 			cannabis: {
 				label: 'Каннабис',
+				ratingSubject: 'вашего употребления каннабиса',
 				weekQuestion: 'Вы употребляли каннабис?',
 				dayQuestion: 'Вы сегодня употребляли каннабис?',
 				pastDayQuestion: 'Вы употребляли каннабис в этот день?',
@@ -624,6 +632,7 @@ export const ru: Catalogue = {
 			},
 			gambling: {
 				label: 'Азартные игры',
+				ratingSubject: 'вашей игры в азартные игры',
 				weekQuestion: 'Вы играли в азартные игры?',
 				dayQuestion: 'Вы сегодня играли?',
 				pastDayQuestion: 'Вы играли в этот день?',
@@ -651,6 +660,7 @@ export const ru: Catalogue = {
 			},
 			media: {
 				label: 'Медиа',
+				ratingSubject: 'вашего использования медиа',
 				weekQuestion: 'Вы пользовались медиа?',
 				dayQuestion: 'Вы сегодня пользовались медиа?',
 				pastDayQuestion: 'Вы пользовались медиа в этот день?',
@@ -680,6 +690,7 @@ export const ru: Catalogue = {
 		custom: {
 			substance: {
 				label: '{name}',
+				ratingSubject: 'вашего употребления {name}',
 				weekQuestion: 'Вы употребляли {name}?',
 				dayQuestion: 'Вы сегодня употребляли {name}?',
 				pastDayQuestion: 'Вы употребляли {name} в этот день?',
@@ -707,6 +718,7 @@ export const ru: Catalogue = {
 			},
 			behaviour: {
 				label: '{name}',
+				ratingSubject: 'поведения, которое вы хотите изменить',
 				weekQuestion: 'Проявлялось ли поведение ({name})?',
 				dayQuestion: 'Проявлялось ли сегодня поведение, которое вы хотите изменить?',
 				pastDayQuestion: 'Проявлялось ли в этот день поведение, которое вы хотите изменить?',
@@ -934,10 +946,39 @@ export const ru: Catalogue = {
 				minutes: 'минуты',
 				hours: 'часы'
 			},
-			legendNone: 'Без употребления (0)',
+			legendNone: 'Без употребления',
+			legendConsumed: 'День с употреблением',
 			legendEmpty: 'Нет данных (пропуск)',
 			legendUnknown: 'Употребление без количества',
 			frequency: 'Частота употребления',
+			overview: 'Моя динамика',
+			amount: 'Количество',
+			duration: 'Продолжительность',
+			change: 'По сравнению с предыдущим периодом',
+			noComparison: 'Сравнение пока невозможно',
+			freeDays: 'Дни без употребления',
+			freeOf: '{count} из {total}',
+			freeMore: {
+				one: 'на {count} день больше, чем раньше',
+				few: 'на {count} дня больше, чем раньше',
+				many: 'на {count} дней больше, чем раньше',
+				other: 'на {count} дня больше, чем раньше'
+			},
+			freeFewer: {
+				one: 'на {count} день меньше, чем раньше',
+				few: 'на {count} дня меньше, чем раньше',
+				many: 'на {count} дней меньше, чем раньше',
+				other: 'на {count} дня меньше, чем раньше'
+			},
+			freeSame: 'Столько же, сколько раньше',
+			current: 'Сейчас без употребления',
+			longest: 'Самый долгий период без употребления',
+			streak: {
+				one: '{count} день',
+				few: '{count} дня',
+				many: '{count} дней',
+				other: '{count} дня'
+			},
 			daysWith: 'Дней с употреблением: {count} из {total}',
 			daysNone: {
 				one: '{count} день без употребления',

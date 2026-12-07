@@ -510,6 +510,12 @@ export const en: Complete = {
 			summary: 'Review of the day',
 			ratingHint: 'What went well for you today? What did not go so well? Think about your personal goal.',
 			planQuestion: 'What do you plan for tomorrow?',
+			ratingAbout: 'How would you rate today with regard to {subject}?',
+			pastRatingAbout: 'How would you rate this day with regard to {subject}?',
+			behaviourRatingHint:
+				'What went well for you today? What was difficult or did not go as planned? Think about your personal goal for change.',
+			behaviourPlanHint:
+				'Would you like to set yourself a specific task or a small goal for tomorrow? For example, you could decide to do without the behaviour, to limit it in time, to apply a helpful strategy, to get a task done or to do something nice.',
 			save: 'Save',
 			add: 'Add',
 			notAnswered: 'Nothing recorded for this day yet.',
@@ -557,6 +563,7 @@ export const en: Complete = {
 		topics: {
 			alcohol: {
 				label: 'Alcohol',
+				ratingSubject: 'your alcohol use',
 				weekQuestion: 'Did you drink alcohol?',
 				dayQuestion: 'Did you drink alcohol today?',
 				pastDayQuestion: 'Did you drink alcohol on this day?',
@@ -583,6 +590,7 @@ export const en: Complete = {
 			},
 			cannabis: {
 				label: 'Cannabis',
+				ratingSubject: 'your cannabis use',
 				weekQuestion: 'Did you use cannabis?',
 				dayQuestion: 'Did you use cannabis today?',
 				pastDayQuestion: 'Did you use cannabis on this day?',
@@ -609,6 +617,7 @@ export const en: Complete = {
 			},
 			gambling: {
 				label: 'Gambling',
+				ratingSubject: 'your gambling',
 				weekQuestion: 'Did you gamble?',
 				dayQuestion: 'Did you gamble today?',
 				pastDayQuestion: 'Did you gamble on this day?',
@@ -634,6 +643,7 @@ export const en: Complete = {
 			},
 			media: {
 				label: 'Media',
+				ratingSubject: 'your media use',
 				weekQuestion: 'Did you use media?',
 				dayQuestion: 'Did you use media today?',
 				pastDayQuestion: 'Did you use media on this day?',
@@ -661,6 +671,7 @@ export const en: Complete = {
 		custom: {
 			substance: {
 				label: '{name}',
+				ratingSubject: 'your use of {name}',
 				weekQuestion: 'Did you use {name}?',
 				dayQuestion: 'Did you use {name} today?',
 				pastDayQuestion: 'Did you use {name} on this day?',
@@ -686,6 +697,7 @@ export const en: Complete = {
 			},
 			behaviour: {
 				label: '{name}',
+				ratingSubject: 'the behaviour you want to change',
 				weekQuestion: 'Did you show the behaviour ({name})?',
 				dayQuestion: 'Did you show the behaviour you want to change today?',
 				pastDayQuestion: 'Did you show the behaviour you want to change on this day?',
@@ -881,10 +893,33 @@ export const en: Complete = {
 				minutes: 'minutes',
 				hours: 'hours'
 			},
-			legendNone: 'No use (0)',
+			legendNone: 'No use',
+			legendConsumed: 'Day with use',
 			legendEmpty: 'Nothing recorded (gap)',
 			legendUnknown: 'Use without amount',
 			frequency: 'Frequency of use',
+			overview: 'My course of use',
+			amount: 'Amount used',
+			duration: 'Duration',
+			change: 'Compared with the previous period',
+			noComparison: 'No comparison possible yet',
+			freeDays: 'Days without use',
+			freeOf: '{count} of {total}',
+			freeMore: {
+				one: '{count} day more than before',
+				other: '{count} days more than before'
+			},
+			freeFewer: {
+				one: '{count} day fewer than before',
+				other: '{count} days fewer than before'
+			},
+			freeSame: 'As many as before',
+			current: 'Currently without use',
+			longest: 'Longest phase without use',
+			streak: {
+				one: '{count} day',
+				other: '{count} days'
+			},
 			daysWith: '{count} of {total} days with use',
 			daysNone: {
 				one: '{count} day without use',

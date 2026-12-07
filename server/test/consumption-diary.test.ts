@@ -10,6 +10,7 @@ import {
 	diaryOf,
 	historyOf,
 	periodRange,
+	summaryOf,
 	gramsOf,
 	itemLabel,
 	sizeLabel,
@@ -165,6 +166,44 @@ describe('consumption-diary', () => {
 		expect(out).toContain('2 von 4 Tagen mit Konsum, 1 konsumfreier Tag, 1 Tag ohne Angabe');
 		expect(out).toContain('20.11.2026 | keine Angabe');
 		expect(out).toContain('19.11.2026 | kein Konsum');
+	});
+
+	it('sums up the period against the one before it, with the days without use in a row', () => {
+		const answer = (day: string, consumed: boolean) =>
+			entry('day-summary', { topic: 'alcohol', consumed }, day, `${day}_alcohol`);
+		const beer = (day: string, count: number) =>
+			entry('phase', { topic: 'alcohol', items: [{ drink: 'beer', size: '0,5 l', count }] }, day);
+		const diary = diaryOf([
+			entry('topics', { topics: ['alcohol'] }, null, 'main'),
+			answer('2026-11-11', true),
+			beer('2026-11-11', 4),
+			answer('2026-11-12', false),
+			answer('2026-11-15', true),
+			beer('2026-11-15', 1),
+			answer('2026-11-16', false),
+			answer('2026-11-17', false),
+			answer('2026-11-18', true),
+			beer('2026-11-18', 2),
+			answer('2026-11-19', false),
+			answer('2026-11-20', false)
+		]);
+		expect(summaryOf(diary, 'alcohol', '2026-11-15', '2026-11-21')).toEqual({
+			amountChange: -25,
+			noneDays: 4,
+			total: 7,
+			noneChange: 3,
+			currentStreak: 2,
+			longestStreak: 2
+		});
+		expect(summaryOf(diary, 'alcohol', '2026-11-11', '2026-11-12')).toMatchObject({
+			amountChange: null,
+			noneChange: null
+		});
+		const { writer, text } = createWriter();
+		writeHistory(writer, diary, 'alcohol', { from: '2026-11-15', to: '2026-11-21' }, i18n('de'));
+		expect(text()).toContain('Konsummenge: −25 % (Zum vorherigen Zeitraum)');
+		expect(text()).toContain('Konsumfreie Tage: 4 von 7 (3 Tage mehr als zuvor)');
+		expect(text()).toContain('Aktuell konsumfrei: 2 Tage');
 	});
 
 	it('sums a day per topic for the counsellor week grid', () => {

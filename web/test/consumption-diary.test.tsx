@@ -320,6 +320,11 @@ describe('Konsumtagebuch', () => {
 		);
 		expect(screen.getByRole('img', { name: /^Diagramm Alkohol: Gramm Alkohol pro Tag, / })).toBeTruthy();
 		expect(screen.getByText('1 von 7 Tagen mit Konsum')).toBeTruthy();
+		const overview = screen.getByRole('region', { name: 'Mein Konsumverlauf' });
+		expect(within(overview).getByText('1 von 7')).toBeTruthy();
+		expect(within(overview).getAllByText('Noch kein Vergleich möglich')).toHaveLength(2);
+		expect(within(overview).getByText('Aktuell konsumfrei').nextSibling?.textContent).toBe('0 Tage');
+		expect(within(overview).getByText('Längste konsumfreie Phase').nextSibling?.textContent).toBe('1 Tag');
 		expect(screen.getByText(/1 konsumfreier Tag, 5 Tage ohne Angabe/)).toBeTruthy();
 		expect(screen.getAllByText('38 g Alkohol').length).toBeGreaterThan(0);
 		fireEvent.click(screen.getByRole('radio', { name: 'Letzte 30 Tage' }));
@@ -430,11 +435,41 @@ describe('Konsumtagebuch', () => {
 		expect(await screen.findByText('Did you drink alcohol today?')).toBeTruthy();
 		expect(screen.getByText('19:00:')).toBeTruthy();
 		expect(screen.getByText('2x 0.5 l Beer')).toBeTruthy();
-		expect(screen.getByText('How would you rate today?')).toBeTruthy();
+		expect(screen.getByText('How would you rate today with regard to your alcohol use?')).toBeTruthy();
 		fireEvent.click(screen.getByRole('button', { name: 'Add: Alcohol' }));
 		expect(screen.getByText('Alcohol: add a phase of drinking')).toBeTruthy();
 		fireEvent.change(screen.getByLabelText('Drink'), { target: { value: 'wine' } });
 		expect(screen.getByRole('option', { name: '0.375 l' })).toBeTruthy();
+	});
+
+	it('words the day of an own behaviour as the behaviour it is about', async () => {
+		const { host } = fakeHost({
+			'GET /me/tools/consumption-diary': () =>
+				tool([
+					record(
+						'topics',
+						{
+							topics: ['c-shopping'],
+							custom: [{ id: 'c-shopping', type: 'behaviour', name: 'Online-Shopping' }]
+						},
+						null,
+						'main'
+					),
+					record('day-summary', { topic: 'c-shopping', consumed: false }, today, `${today}_c-shopping`)
+				])
+		});
+		open(host);
+		fireEvent.click(await screen.findByLabelText(`Tagesansicht für ${formatDayShort(today)}`));
+		expect(
+			await screen.findByText(/^Sie haben heute das Verhalten nicht gezeigt, das Sie verändern möchten\./)
+		).toBeTruthy();
+		expect(
+			screen.getByText(
+				'Wie bewerten Sie den heutigen Tag im Hinblick auf das Verhalten, das Sie verändern möchten?'
+			)
+		).toBeTruthy();
+		expect(screen.getByText(/Denken Sie dabei an Ihr persönliches Veränderungsziel\./)).toBeTruthy();
+		expect(screen.getByText(/auf das Verhalten zu verzichten, es zeitlich zu begrenzen/)).toBeTruthy();
 	});
 
 	it('addresses the client informally in German', async () => {
