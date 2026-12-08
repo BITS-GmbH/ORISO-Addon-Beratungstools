@@ -24,12 +24,13 @@ import {
 	type DurationItem
 } from '../../../../shared/tools/consumption-diary.ts';
 import { useI18n } from '../../host.ts';
-import { IconButton, LabelledTextarea, LabelledTextField, TimeField } from '../../ui.tsx';
+import { Disclosure, IconButton, LabelledTextarea, LabelledTextField, TimeField } from '../../ui.tsx';
 import type { DiaryActions } from './ConsumptionClient.tsx';
+import { closeOnEscape, useFocusFirst } from './parts.tsx';
 
 type Item = AlcoholItem | CannabisItem | DurationItem;
 
-/** One entry of an area, inline in the day view: date, time or period, what and how much, where and why. */
+/** One entry of an area, inline in the week: what and how much, the time, and under "Mehr Angaben" date, where and why. */
 export function PhaseForm({
 	area,
 	day,
@@ -60,6 +61,11 @@ export function PhaseForm({
 	const [device, setDevice] = useState(initial?.topic === 'media' ? (initial.device ?? '') : '');
 	const [pending, setPending] = useState<Item[]>([]);
 	const [problem, setProblem] = useState(false);
+	const [info, setInfo] = useState(false);
+	const [more, setMore] = useState(
+		Boolean(initial?.context || initial?.trigger || (initial?.topic === 'media' && initial.device))
+	);
+	const ref = useFocusFirst<HTMLDivElement>();
 	const fieldId = `phase-${area.id}-${id ?? 'new'}`;
 
 	const save = () => {
@@ -85,22 +91,32 @@ export function PhaseForm({
 		onClose();
 	};
 
+	const title = existing
+		? i18n.t(texts.week.formTitle, { area: text.label, action: text.editPhase })
+		: text.phaseTitle;
 	return (
-		<div className="bt-phaseform bt-stack">
-			<h5 className="bt-title">{text.phaseTitle}</h5>
-			<div className="bt-stack bt-stack--tight">
-				<div className="bt-fields">
-					<DatePicker
-						label={texts.phase.date}
-						value={date}
-						max={today}
-						onChange={(value) => setDate(value || day)}
-					/>
-					<TimeField label={texts.phase.start} value={start} onChange={setStart} />
-					<TimeField label={texts.phase.end} value={end} onChange={setEnd} />
-				</div>
-				<p className="bt-muted bt-small">{texts.phase.timeHint}</p>
+		<div
+			ref={ref}
+			className="bt-phaseform bt-stack bt-stack--tight"
+			role="group"
+			aria-label={title}
+			onKeyDown={closeOnEscape(onClose)}
+		>
+			<div className="bt-phaseform__head">
+				<h5 className="bt-title">{title}</h5>
+				<IconButton
+					icon="info"
+					label={i18n.t(texts.day.infoLabel, { area: text.label })}
+					tooltip={texts.day.more}
+					aria-expanded={info}
+					onClick={() => setInfo(!info)}
+				/>
 			</div>
+			{info && (
+				<p className="bt-muted bt-small">
+					{text.yesIntro} {text.yesMore}
+				</p>
+			)}
 			{substance ? (
 				<div className="bt-fields">
 					<NumberField
@@ -125,17 +141,18 @@ export function PhaseForm({
 							setItems((list) => (list.length < MAX_ITEMS ? [...list, item] : list));
 						}}
 					/>
-					<div className="bt-stack bt-stack--tight">
-						<strong>{text.loggedLabel}</strong>
-						{items.length === 0 ? (
-							<p className="bt-muted bt-small">{texts.phase.nothingYet}</p>
-						) : (
-							<ul className="bt-list">
+					{items.length > 0 && (
+						<div className="bt-stack bt-stack--tight">
+							<span className="bt-small">
+								<strong>{text.loggedLabel}</strong>
+							</span>
+							<ul className="bt-cdentries">
 								{items.map((item, index) => (
-									<li key={index} className="bt-item">
-										<span className="bt-item__text">{itemLabel(area.kind, item, i18n)}</span>
+									<li key={index} className="bt-cdentry">
+										<span className="bt-cdentry__text">{itemLabel(area.kind, item, i18n)}</span>
 										<IconButton
 											icon="delete"
+											className="bt-iconbtn--small"
 											label={i18n.t(texts.phase.deleteItemLabel, { item: itemLabel(area.kind, item, i18n) })}
 											tooltip={texts.phase.deleteItem}
 											onClick={() => setItems(items.filter((_, i) => i !== index))}
@@ -143,35 +160,55 @@ export function PhaseForm({
 									</li>
 								))}
 							</ul>
-						)}
-					</div>
+						</div>
+					)}
 				</>
 			)}
-			{area.kind === 'media' && (
-				<LabelledTextField
-					id={`${fieldId}-device`}
-					label={texts.phase.deviceQuestion}
-					value={device}
-					maxLength={MAX_TEXT_LENGTH}
-					onChange={setDevice}
-				/>
-			)}
-			<LabelledTextarea
-				id={`${fieldId}-context`}
-				label={text.contextQuestion}
-				hint={text.contextHint}
-				value={context}
-				maxLength={MAX_TEXT_LENGTH}
-				onChange={setContext}
-			/>
-			<LabelledTextarea
-				id={`${fieldId}-trigger`}
-				label={text.triggerQuestion}
-				hint={text.triggerHint}
-				value={trigger}
-				maxLength={MAX_TEXT_LENGTH}
-				onChange={setTrigger}
-			/>
+			<div className="bt-fields">
+				<TimeField label={texts.phase.start} value={start} onChange={setStart} />
+				<TimeField label={texts.phase.end} value={end} onChange={setEnd} />
+			</div>
+			<Disclosure
+				open={more}
+				onToggle={() => setMore(!more)}
+				summary={<span className="bt-small">{texts.week.more}</span>}
+			>
+				<div className="bt-stack bt-stack--tight">
+					<div className="bt-fields">
+						<DatePicker
+							label={texts.phase.date}
+							value={date}
+							max={today}
+							onChange={(value) => setDate(value || day)}
+						/>
+					</div>
+					{area.kind === 'media' && (
+						<LabelledTextField
+							id={`${fieldId}-device`}
+							label={texts.phase.deviceQuestion}
+							value={device}
+							maxLength={MAX_TEXT_LENGTH}
+							onChange={setDevice}
+						/>
+					)}
+					<LabelledTextarea
+						id={`${fieldId}-context`}
+						label={text.contextQuestion}
+						hint={text.contextHint}
+						value={context}
+						maxLength={MAX_TEXT_LENGTH}
+						onChange={setContext}
+					/>
+					<LabelledTextarea
+						id={`${fieldId}-trigger`}
+						label={text.triggerQuestion}
+						hint={text.triggerHint}
+						value={trigger}
+						maxLength={MAX_TEXT_LENGTH}
+						onChange={setTrigger}
+					/>
+				</div>
+			</Disclosure>
 			{problem && (
 				<p role="alert" style={{ color: 'var(--bt-error)' }}>
 					{substance ? texts.phase.amountMissing : texts.phase.missingItem}

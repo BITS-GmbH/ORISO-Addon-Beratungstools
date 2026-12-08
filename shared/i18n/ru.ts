@@ -537,9 +537,15 @@ export const ru: Catalogue = {
 		},
 		week: {
 			title: 'Моя неделя',
-			cell: '{day}: {question}',
+			cell: '{area}, {day}',
 			openDay: 'Обзор дня {day}',
-			noneMark: 'без употребления'
+			noneMark: 'без употребления',
+			day: 'День',
+			noTime: 'без времени',
+			newEntry: 'Новая запись',
+			entryLabel: '{entry}, {action}',
+			formTitle: '{area}: {action}',
+			more: 'Подробнее'
 		},
 		yes: 'да',
 		no: 'нет',

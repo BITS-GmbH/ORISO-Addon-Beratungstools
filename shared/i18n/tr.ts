@@ -526,9 +526,15 @@ export const tr: Catalogue = {
 		},
 		week: {
 			title: 'Haftam',
-			cell: '{day}: {question}',
+			cell: '{area}, {day}',
 			openDay: '{day} günlük görünümü',
-			noneMark: 'kullanım yok'
+			noneMark: 'kullanım yok',
+			day: 'Gün',
+			noTime: 'saatsiz',
+			newEntry: 'Yeni kayıt',
+			entryLabel: '{entry}, {action}',
+			formTitle: '{area}: {action}',
+			more: 'Daha fazla bilgi'
 		},
 		yes: 'evet',
 		no: 'hayır',

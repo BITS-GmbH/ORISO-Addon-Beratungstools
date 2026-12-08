@@ -525,9 +525,15 @@ export const en: Complete = {
 		},
 		week: {
 			title: 'My week',
-			cell: '{day}: {question}',
+			cell: '{area} on {day}',
 			openDay: 'Day view for {day}',
-			noneMark: 'no use'
+			noneMark: 'no use',
+			day: 'Day',
+			noTime: 'no time',
+			newEntry: 'New entry',
+			entryLabel: '{entry}, {action}',
+			formTitle: '{area}: {action}',
+			more: 'More details'
 		},
 		yes: 'yes',
 		no: 'no',

@@ -502,9 +502,15 @@ export const ti: Catalogue = {
 		},
 		week: {
 			title: 'ሰሙነይ',
-			cell: '{day}፦ {question}',
+			cell: '{area}፣ {day}',
 			openDay: 'ትሕዝቶ መዓልቲ {day}',
-			noneMark: 'ኣጠቓቕማ የለን'
+			noneMark: 'ኣጠቓቕማ የለን',
+			day: 'መዓልቲ',
+			noTime: 'ብዘይ ሰዓት',
+			newEntry: 'ሓድሽ ምዝገባ',
+			entryLabel: '{entry}፣ {action}',
+			formTitle: '{area}፦ {action}',
+			more: 'ተወሳኺ ሓበሬታ'
 		},
 		yes: 'እወ',
 		no: 'ኣይፋል',

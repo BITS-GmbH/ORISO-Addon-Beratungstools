@@ -535,9 +535,15 @@ export const fr: Catalogue = {
 		},
 		week: {
 			title: 'Ma semaine',
-			cell: '{day} : {question}',
+			cell: '{area} le {day}',
 			openDay: 'Vue du jour {day}',
-			noneMark: 'pas de consommation'
+			noneMark: 'pas de consommation',
+			day: 'Jour',
+			noTime: 'sans heure',
+			newEntry: 'Nouvelle entrée',
+			entryLabel: '{entry}, {action}',
+			formTitle: '{area} : {action}',
+			more: 'Plus de détails'
 		},
 		yes: 'oui',
 		no: 'non',

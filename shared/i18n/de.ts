@@ -802,9 +802,15 @@ export const de = {
 		},
 		week: {
 			title: 'Meine Woche',
-			cell: '{day}: {question}',
+			cell: '{area} am {day}',
 			openDay: 'Tagesansicht für {day}',
-			noneMark: 'kein Konsum'
+			noneMark: 'kein Konsum',
+			day: 'Tag',
+			noTime: 'ohne Uhrzeit',
+			newEntry: 'Neuer Eintrag',
+			entryLabel: '{entry}, {action}',
+			formTitle: '{area}: {action}',
+			more: 'Mehr Angaben'
 		},
 		yes: 'ja',
 		no: 'nein',

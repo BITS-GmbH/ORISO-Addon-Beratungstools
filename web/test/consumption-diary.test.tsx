@@ -166,60 +166,80 @@ describe('Konsumtagebuch', () => {
 			}
 		});
 		open(host);
-		const group = await screen.findByRole('radiogroup', {
-			name: `${formatDayShort(today)}: Haben Sie Alkohol getrunken?`
-		});
+		const table = await screen.findByRole('table');
+		expect(
+			within(table)
+				.getAllByRole('columnheader')
+				.map((cell) => cell.textContent)
+		).toEqual(['Tag', 'Haben Sie Alkohol getrunken?', 'Haben Sie Glücksspiele gespielt?']);
+		const group = screen.getByRole('radiogroup', { name: `Alkohol am ${formatDayShort(today)}` });
+		expect(group.className).toContain('is-empty');
 		fireEvent.click(within(group).getByText('nein'));
 		await waitFor(() =>
 			expect(calls[0]).toEqual({ data: { topic: 'alcohol', consumed: false }, day: today })
 		);
+		await waitFor(() => expect(group.className).not.toContain('is-empty'));
+		expect(
+			screen.getByRole('radiogroup', { name: `Glücksspiel am ${formatDayShort(today)}` }).className
+		).toContain('is-empty');
+		expect(screen.queryByRole('group')).toBeNull();
+		expect(screen.queryByRole('rowgroup', { name: /^Einträge vom / })).toBeNull();
+
 		fireEvent.click(screen.getByLabelText(`Tagesansicht für ${formatDayShort(today)}`));
-		const panel = await screen.findByRole('region', { name: /^Einträge vom / });
-		expect(within(panel).getByText('An diesem Tag wurde nicht konsumiert.')).toBeTruthy();
-		expect(within(panel).getByText('Noch keine Angabe für diesen Tag.')).toBeTruthy();
-		fireEvent.click(within(panel).getByLabelText('Mehr Infos: Alkohol'));
-		expect(within(panel).getByText(/Sie haben heute keinen Alkohol getrunken\? Wunderbar!/)).toBeTruthy();
-		fireEvent.change(within(panel).getByLabelText('Was nehmen Sie sich für morgen vor?'), {
+		const day = await screen.findByRole('rowgroup', { name: /^Einträge vom / });
+		fireEvent.click(within(day).getByRole('button', { name: 'Hinzufügen: Resümee des Tages' }));
+		expect(document.activeElement).toBe(
+			within(day).getByLabelText(/^Wie bewerten Sie den heutigen Tag im Hinblick auf Ihren Alkoholkonsum/)
+		);
+		expect(within(day).getByText(/^Sie haben heute keinen Alkohol getrunken\? Wunderbar!/)).toBeTruthy();
+		fireEvent.keyDown(document.activeElement as HTMLElement, { key: 'Escape' });
+		expect(within(day).queryByLabelText('Was nehmen Sie sich für morgen vor?')).toBeNull();
+		fireEvent.click(within(day).getByRole('button', { name: 'Hinzufügen: Resümee des Tages' }));
+		fireEvent.change(within(day).getByLabelText('Was nehmen Sie sich für morgen vor?'), {
 			target: { value: 'Laufen gehen' }
 		});
-		fireEvent.click(within(panel).getByText('Speichern'));
+		fireEvent.click(within(day).getByText('Speichern'));
 		await waitFor(() => expect(calls.at(-1)).toEqual({ data: { plan: 'Laufen gehen' }, day: today }));
-		expect(within(panel).getByText('Gespeichert')).toBeTruthy();
+		expect(within(day).getByText('Gespeichert')).toBeTruthy();
+		expect(await within(day).findByText('Laufen gehen')).toBeTruthy();
 	});
 
-	it('adds an entry in the day view and asks before "nein" deletes the entries', async () => {
+	it('opens the input right after "ja", shows the entry in its column and asks before "nein" deletes it', async () => {
 		const created: any[] = [];
+		const answers: any[] = [];
 		const { host } = fakeHost({
-			'GET /me/tools/consumption-diary': () =>
-				tool([
-					topics(['alcohol']),
-					record('day-summary', { topic: 'alcohol', consumed: true }, today, `${today}_alcohol`)
-				]),
+			'GET /me/tools/consumption-diary': () => tool([topics(['alcohol', 'cannabis'])]),
 			'POST /me/tools/consumption-diary/entries': (body) => {
 				created.push(body);
 				return record(body.kind, body.data, body.day);
 			},
-			[`PUT /me/tools/consumption-diary/keyed/day-summary/${today}_alcohol`]: (body) =>
-				record('day-summary', body.data, today, `${today}_alcohol`)
+			[`PUT /me/tools/consumption-diary/keyed/day-summary/${today}_alcohol`]: (body) => {
+				answers.push(body);
+				return record('day-summary', body.data, today, `${today}_alcohol`);
+			}
 		});
 		open(host);
-		fireEvent.click(await screen.findByLabelText(`Tagesansicht für ${formatDayShort(today)}`));
-		const panel = await screen.findByRole('region', { name: /^Einträge vom / });
-		expect(within(panel).getByText('bisher kein Eintrag')).toBeTruthy();
-		fireEvent.click(within(panel).getByRole('button', { name: 'Hinzufügen: Alkohol' }));
-		expect(within(panel).getByText('Alkohol: Konsumphase eintragen')).toBeTruthy();
-		fireEvent.click(within(panel).getByText('Konsumphase speichern'));
-		expect(within(panel).getByRole('alert')).toBeTruthy();
-		fireEvent.change(within(panel).getByLabelText('Getränk'), { target: { value: 'beer' } });
-		fireEvent.change(within(panel).getByLabelText('Größe'), { target: { value: '0,5 l' } });
-		fireEvent.change(within(panel).getByLabelText('Anzahl'), { target: { value: '2' } });
-		fireEvent.click(within(panel).getByText('eintragen'));
-		expect(within(panel).getByText('2x 0,5 l Bier')).toBeTruthy();
-		fireEvent.change(within(panel).getByLabelText('Uhrzeit (Beginn)'), { target: { value: '19:00' } });
-		fireEvent.change(within(panel).getByLabelText('Mit wem und wo haben Sie getrunken?'), {
+		const group = await screen.findByRole('radiogroup', { name: `Alkohol am ${formatDayShort(today)}` });
+		const yes = within(group).getByText('ja');
+		yes.focus();
+		fireEvent.click(yes);
+		await waitFor(() =>
+			expect(answers[0]).toEqual({ data: { topic: 'alcohol', consumed: true }, day: today })
+		);
+		const form = screen.getByRole('group', { name: 'Alkohol: Konsumphase eintragen' });
+		expect(document.activeElement).toBe(within(form).getByLabelText('Getränk'));
+		expect(within(form).queryByLabelText('Mit wem und wo haben Sie getrunken?')).toBeNull();
+		fireEvent.click(within(form).getByText('Konsumphase speichern'));
+		expect(within(form).getByRole('alert')).toBeTruthy();
+		fireEvent.change(within(form).getByLabelText('Getränk'), { target: { value: 'beer' } });
+		fireEvent.change(within(form).getByLabelText('Größe'), { target: { value: '0,5 l' } });
+		fireEvent.change(within(form).getByLabelText('Anzahl'), { target: { value: '2' } });
+		fireEvent.change(within(form).getByLabelText('Uhrzeit (Beginn)'), { target: { value: '19:00' } });
+		fireEvent.click(within(form).getByText('Mehr Angaben'));
+		fireEvent.change(within(form).getByLabelText('Mit wem und wo haben Sie getrunken?'), {
 			target: { value: 'Kneipe' }
 		});
-		fireEvent.click(within(panel).getByText('Konsumphase speichern'));
+		fireEvent.click(within(form).getByText('Konsumphase speichern'));
 		await waitFor(() =>
 			expect(created[0]).toEqual({
 				kind: 'phase',
@@ -232,19 +252,69 @@ describe('Konsumtagebuch', () => {
 				}
 			})
 		);
-		expect(await within(panel).findByText('19:00 Uhr:')).toBeTruthy();
-		fireEvent.click(
-			within(within(panel).getByRole('radiogroup', { name: 'Haben Sie heute Alkohol getrunken?' })).getByText(
-				'nein'
-			)
-		);
+		expect(document.activeElement).toBe(yes);
+		const day = screen.getByRole('rowgroup', { name: /^Einträge vom / });
+		const slot = (await within(day).findByRole('rowheader', { name: '19:00 Uhr' })).closest(
+			'tr'
+		) as HTMLElement;
+		const [alcohol, cannabis] = within(slot).getAllByRole('cell');
+		expect(within(alcohol as HTMLElement).getByText('2x 0,5 l Bier')).toBeTruthy();
+		expect(cannabis?.textContent).toBe('');
+
+		fireEvent.click(within(day).getByRole('button', { name: '2x 0,5 l Bier, Konsumphase bearbeiten' }));
+		const edit = within(day).getByRole('group', { name: 'Alkohol: Konsumphase bearbeiten' });
 		expect(
-			within(panel).getByText(
-				'Alle für diesen Tag eingetragenen Konsumphasen werden gelöscht. Trotzdem fortfahren?'
-			)
+			(within(edit).getByLabelText('Mit wem und wo haben Sie getrunken?') as HTMLTextAreaElement).value
+		).toBe('Kneipe');
+		fireEvent.keyDown(edit, { key: 'Escape' });
+		expect(within(day).queryByRole('group')).toBeNull();
+
+		fireEvent.click(within(group).getByText('nein'));
+		expect(
+			screen.getByRole('alertdialog', {
+				name: 'Alle für diesen Tag eingetragenen Konsumphasen werden gelöscht. Trotzdem fortfahren?'
+			})
 		).toBeTruthy();
-		fireEvent.click(within(panel).getByText('Abbrechen'));
-		expect(within(panel).getByText('19:00 Uhr:')).toBeTruthy();
+		fireEvent.click(screen.getByText('Abbrechen'));
+		expect(screen.queryByRole('alertdialog')).toBeNull();
+		expect(within(day).getByText('2x 0,5 l Bier')).toBeTruthy();
+		expect(answers).toHaveLength(1);
+	});
+
+	it('stacks the days in a narrow container and groups the entries per area', async () => {
+		const measure = vi
+			.spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+			.mockReturnValue({ width: 390 } as DOMRect);
+		try {
+			const { host } = fakeHost({
+				'GET /me/tools/consumption-diary': () =>
+					tool([
+						topics(['alcohol', 'cannabis']),
+						record('day-summary', { topic: 'alcohol', consumed: true }, today, `${today}_alcohol`),
+						record(
+							'phase',
+							{ topic: 'alcohol', start: '19:00', items: [{ drink: 'beer', size: '0,5 l', count: 2 }] },
+							today
+						)
+					])
+			});
+			open(host);
+			expect(
+				await screen.findByRole('radiogroup', { name: `Cannabis am ${formatDayShort(today)}` })
+			).toBeTruthy();
+			expect(screen.queryByRole('table')).toBeNull();
+			fireEvent.click(screen.getByLabelText(`Tagesansicht für ${formatDayShort(today)}`));
+			const day = await screen.findByRole('region', { name: /^Einträge vom / });
+			expect(within(day).getByText('19:00 Uhr:')).toBeTruthy();
+			expect(within(day).getByText('2x 0,5 l Bier')).toBeTruthy();
+			fireEvent.click(within(day).getByRole('button', { name: 'Hinzufügen: Cannabis' }));
+			const form = within(day).getByRole('group', { name: 'Cannabis: Konsum eintragen' });
+			expect(document.activeElement).toBe(within(form).getByLabelText('Joints'));
+			fireEvent.keyDown(form, { key: 'Escape' });
+			expect(within(day).queryByRole('group')).toBeNull();
+		} finally {
+			measure.mockRestore();
+		}
 	});
 
 	it('records own substances with decimals and own behaviour with free activities', async () => {
@@ -267,15 +337,11 @@ describe('Konsumtagebuch', () => {
 		});
 		open(host);
 		expect(
-			await screen.findByRole('radiogroup', {
-				name: `${formatDayShort(today)}: Haben Sie Nikotin konsumiert?`
-			})
+			await screen.findByRole('radiogroup', { name: `Nikotin am ${formatDayShort(today)}` })
 		).toBeTruthy();
+		expect(screen.getByRole('columnheader', { name: 'Haben Sie Nikotin konsumiert?' })).toBeTruthy();
 		fireEvent.click(screen.getByLabelText(`Tagesansicht für ${formatDayShort(today)}`));
-		const panel = await screen.findByRole('region', { name: /^Einträge vom / });
-		expect(
-			within(panel).getByText('Haben Sie heute das Verhalten gezeigt, das Sie verändern möchten?')
-		).toBeTruthy();
+		const panel = await screen.findByRole('rowgroup', { name: /^Einträge vom / });
 		fireEvent.click(within(panel).getByRole('button', { name: 'Hinzufügen: Nikotin' }));
 		fireEvent.click(within(panel).getByText('Eintrag speichern'));
 		expect(within(panel).getByRole('alert').textContent).toBe('Bitte geben Sie eine Menge größer als 0 ein.');
@@ -287,6 +353,7 @@ describe('Konsumtagebuch', () => {
 		expect(await within(panel).findByText('2,5 Zigaretten')).toBeTruthy();
 
 		fireEvent.click(within(panel).getByRole('button', { name: 'Hinzufügen: Online-Shopping' }));
+		fireEvent.click(within(panel).getByText('Mehr Angaben'));
 		expect(within(panel).getByText('Wo und mit wem haben Sie das Verhalten ausgeübt?')).toBeTruthy();
 		expect(within(panel).getByText(/Waren Sie allein oder mit anderen Personen zusammen\?/)).toBeTruthy();
 		fireEvent.change(within(panel).getByLabelText('Aktivität'), { target: { value: 'Schuhe ansehen' } });
@@ -427,14 +494,14 @@ describe('Konsumtagebuch', () => {
 		open(host);
 		expect(
 			await screen.findByRole('radiogroup', {
-				name: `${formatDayShort(today, 'en')}: Did you drink alcohol?`
+				name: `Alcohol on ${formatDayShort(today, 'en')}`
 			})
 		).toBeTruthy();
 		expect(screen.getByText('My week', { selector: 'h3' })).toBeTruthy();
 		fireEvent.click(screen.getByLabelText(`Day view for ${formatDayShort(today, 'en')}`));
-		expect(await screen.findByText('Did you drink alcohol today?')).toBeTruthy();
-		expect(screen.getByText('19:00:')).toBeTruthy();
-		expect(screen.getByText('2x 0.5 l Beer')).toBeTruthy();
+		expect(await screen.findByRole('rowheader', { name: '19:00' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: '2x 0.5 l Beer, Edit phase' })).toBeTruthy();
+		fireEvent.click(screen.getByRole('button', { name: 'Add: Review of the day' }));
 		expect(screen.getByText('How would you rate today with regard to your alcohol use?')).toBeTruthy();
 		fireEvent.click(screen.getByRole('button', { name: 'Add: Alcohol' }));
 		expect(screen.getByText('Alcohol: add a phase of drinking')).toBeTruthy();
@@ -460,6 +527,7 @@ describe('Konsumtagebuch', () => {
 		});
 		open(host);
 		fireEvent.click(await screen.findByLabelText(`Tagesansicht für ${formatDayShort(today)}`));
+		fireEvent.click(await screen.findByRole('button', { name: 'Hinzufügen: Resümee des Tages' }));
 		expect(
 			await screen.findByText(/^Sie haben heute das Verhalten nicht gezeigt, das Sie verändern möchten\./)
 		).toBeTruthy();
@@ -483,12 +551,13 @@ describe('Konsumtagebuch', () => {
 		);
 		open(host);
 		const group = await screen.findByRole('radiogroup', {
-			name: `${formatDayShort(today)}: Hast du Glücksspiele gespielt?`
+			name: `Glücksspiel am ${formatDayShort(today)}`
 		});
+		expect(screen.getByRole('columnheader', { name: 'Hast du Glücksspiele gespielt?' })).toBeTruthy();
 		fireEvent.click(within(group).getByText('nein'));
+		await waitFor(() => expect(group.className).not.toContain('is-empty'));
 		fireEvent.click(screen.getByLabelText(`Tagesansicht für ${formatDayShort(today)}`));
-		expect(await screen.findByText('An diesem Tag wurde nicht gespielt.')).toBeTruthy();
-		fireEvent.click(screen.getByLabelText('Mehr Infos: Glücksspiel'));
+		fireEvent.click(await screen.findByRole('button', { name: 'Hinzufügen: Resümee des Tages' }));
 		expect(screen.getByText(/^Du hast heute keine Glücksspiele gespielt\? Wunderbar!/)).toBeTruthy();
 		expect(screen.getByLabelText('Was nimmst du dir für morgen vor?')).toBeTruthy();
 	});
