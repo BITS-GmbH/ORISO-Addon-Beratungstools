@@ -236,7 +236,7 @@ export const fr: Catalogue = {
 		}
 	},
 	counsellor: {
-		loadError: 'Les outils de ce dossier n’ont pas pu être chargés.',
+		loadError: 'Les outils de cette conversation n’ont pas pu être chargés.',
 		tools: 'Outils',
 		released: 'Activé',
 		releasedTools: 'Outils activés',
@@ -280,25 +280,25 @@ export const fr: Catalogue = {
 		loadError: 'Vos personnes accompagnées n’ont pas pu être chargées.',
 		empty: 'Aucune personne accompagnée avec des outils activés pour l’instant',
 		emptyHint:
-			'Vous activez des outils dans le dossier d’une personne accompagnée. Elle apparaît ensuite ici.',
+			'Vous activez des outils dans la conversation avec une personne accompagnée. Elle apparaît ensuite ici.',
 		search: 'Rechercher par nom',
 		toolFilter: 'Outil',
 		allTools: 'Tous les outils',
 		onlyNew: 'Seulement avec de nouvelles entrées',
 		noMatch: 'Aucune personne accompagnée ne correspond à votre sélection.',
-		unnamed: 'Dossier {id}',
-		unnamedHint: 'Le nom apparaît dès que vous avez ouvert le dossier une fois.',
+		unnamed: 'Conversation {id}',
+		unnamedHint: 'Le nom apparaît dès que vous avez ouvert la conversation une fois.',
 		lastActivity: 'Dernière activité le {date}',
 		sharedTools: 'Outils partagés',
 		noneShared: 'Aucun outil partagé pour l’instant.',
-		openCase: 'Ouvrir le dossier',
-		exportInCase: 'Les exports PDF se font dans le dossier.'
+		openCase: 'Ouvrir la conversation',
+		exportInCase: 'Les exports PDF se font dans la conversation.'
 	},
 	preview: {
 		title: 'Aperçu des outils',
 		intro:
 			'Voici comment les personnes accompagnées voient les outils. Vous travaillez ici avec des données de test enregistrées uniquement pour vous ; aucune donnée de personnes accompagnées n’est affichée ni enregistrée.',
-		releaseHint: 'Vous pouvez activer des outils dans le dossier d’une personne accompagnée.',
+		releaseHint: 'Vous pouvez activer des outils dans la conversation avec une personne accompagnée.',
 		loadError: 'Les outils n’ont pas pu être chargés.'
 	},
 	entries: {
@@ -319,9 +319,9 @@ export const fr: Catalogue = {
 	},
 	demo: {
 		resetFailed: 'La démo n’a pas pu être réinitialisée.',
-		banner: 'Aperçu utilisateur / démo : rien n’est enregistré dans un dossier réel',
+		banner: 'Aperçu utilisateur / démo : rien n’est enregistré dans une vraie conversation',
 		bannerText:
-			'Voici comment les personnes accompagnées voient l’outil. Ce que vous saisissez ici sont des données de test, séparées de tous les dossiers, qui sont conservées pour vous jusqu’à ce que vous réinitialisiez la démo.',
+			'Voici comment les personnes accompagnées voient l’outil. Ce que vous saisissez ici sont des données de test, séparées de toutes les conversations, qui sont conservées pour vous jusqu’à ce que vous réinitialisiez la démo.',
 		reset: 'Réinitialiser la démo',
 		end: 'Quitter l’aperçu'
 	},
@@ -331,7 +331,7 @@ export const fr: Catalogue = {
 		saveFailed: 'Les paramètres n’ont pas pu être enregistrés.',
 		title: 'Paramètres de notification',
 		intro:
-			'Pour quels événements souhaitez-vous recevoir une notification lorsque des personnes accompagnées partagent leurs outils avec vous ? Cela s’applique à tous vos dossiers. Plusieurs modifications rapprochées sont regroupées.',
+			'Pour quels événements souhaitez-vous recevoir une notification lorsque des personnes accompagnées partagent leurs outils avec vous ? Cela s’applique à toutes vos conversations. Plusieurs modifications rapprochées sont regroupées.',
 		firstShare: 'Premier partage de contenus d’un outil',
 		newEntry: 'Nouvelles entrées dans les outils partagés',
 		changedEntry: 'Modifications d’entrées existantes',
@@ -343,7 +343,7 @@ export const fr: Catalogue = {
 		newCount: '{count} nouveau(x)',
 		shared: 'Accès autorisé',
 		notShared: 'Accès non autorisé',
-		open: 'Ouvrir les outils dans le dossier'
+		open: 'Ouvrir les outils dans la conversation'
 	},
 	rangePicker: {
 		label: 'Période',
@@ -367,17 +367,17 @@ export const fr: Catalogue = {
 	},
 	pdf: {
 		brand: 'Outils de conseil',
-		case: 'Dossier',
+		case: 'Conversation',
 		createdAt: 'Export créé le',
 		period: 'Période des entrées',
 		confidential:
 			'Confidentiel. Contenus que la personne accompagnée a choisi de rendre accessibles, à utiliser uniquement dans le cadre de l’accompagnement.',
 		personal: 'Document personnel issu des outils de conseil.',
 		page: 'Page {page} sur {pages}',
-		caseLabel: 'Dossier {id}',
-		caseWithoutId: 'Dossier sans identifiant',
+		caseLabel: 'Conversation {id}',
+		caseWithoutId: 'Conversation sans identifiant',
 		noEntries: 'Aucune entrée',
-		fileCase: 'dossier'
+		fileCase: 'conversation'
 	},
 	documentation: {
 		question: 'Question',
@@ -418,7 +418,7 @@ export const fr: Catalogue = {
 		title: 'Outils',
 		description:
 			'Outils numériques de conseil : les conseillères et conseillers activent des exercices, les personnes accompagnées les remplissent et les partagent si elles le souhaitent.',
-		screenshotOverview: 'Vue d’ensemble des outils dans le dossier',
+		screenshotOverview: 'Vue d’ensemble des outils dans la conversation',
 		screenshotEntries: 'Entrées partagées, en lecture seule',
 		screenshotBalance: 'Balance décisionnelle de la personne accompagnée',
 		statReleased: '{tool} : activé',

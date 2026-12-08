@@ -244,7 +244,7 @@ describe('entries and share', () => {
 		const exported = await t.call('GET', '/api/case/tools/goals/export', counsellor);
 		expect(exported.status).toBe(200);
 		expect(exported.headers['content-type']).toBe('application/pdf');
-		expect(String(exported.headers['content-disposition'])).toContain('goals-fall-4711-2026-11-20.pdf');
+		expect(String(exported.headers['content-disposition'])).toContain('goals-gespraech-4711-2026-11-20.pdf');
 		expect(exported.raw.subarray(0, 5).toString()).toBe('%PDF-');
 		expect(t.host.take().audits.map((a) => a.body.action)).toEqual(['tool.exported']);
 	});

@@ -235,7 +235,7 @@ export const tr: Catalogue = {
 		}
 	},
 	counsellor: {
-		loadError: 'Bu vakanın araçları yüklenemedi.',
+		loadError: 'Bu görüşmenin araçları yüklenemedi.',
 		tools: 'Araçlar',
 		released: 'Kullanıma açık',
 		releasedTools: 'Kullanıma açılmış araçlar',
@@ -276,25 +276,25 @@ export const tr: Catalogue = {
 		intro: 'Araçları kullanıma açılmış danışanlar ve sizinle paylaştıkları.',
 		loadError: 'Danışanlarınız yüklenemedi.',
 		empty: 'Henüz kullanıma açılmış aracı olan danışan yok',
-		emptyHint: 'Araçları bir danışanın vakasında kullanıma açarsınız. Danışan ardından burada görünür.',
+		emptyHint: 'Araçları bir danışanla görüşmede kullanıma açarsınız. Danışan ardından burada görünür.',
 		search: 'İsme göre ara',
 		toolFilter: 'Araç',
 		allTools: 'Tüm araçlar',
 		onlyNew: 'Yalnızca yeni kayıtlı olanlar',
 		noMatch: 'Seçiminize uyan danışan yok.',
-		unnamed: 'Vaka {id}',
-		unnamedHint: 'İsim, vakayı bir kez açtığınızda görünür.',
+		unnamed: 'Görüşme {id}',
+		unnamedHint: 'İsim, görüşmeyi bir kez açtığınızda görünür.',
 		lastActivity: 'Son etkinlik: {date}',
 		sharedTools: 'Paylaşılan araçlar',
 		noneShared: 'Henüz paylaşılan araç yok.',
-		openCase: 'Vakayı aç',
-		exportInCase: 'PDF dışa aktarımları vakada yapılır.'
+		openCase: 'Görüşmeyi aç',
+		exportInCase: 'PDF dışa aktarımları görüşmede yapılır.'
 	},
 	preview: {
 		title: 'Araç önizlemesi',
 		intro:
 			'Danışanlar araçları böyle görür. Burada yalnızca sizin için saklanan test verileriyle çalışırsınız; danışanlara ait veriler gösterilmez ve saklanmaz.',
-		releaseHint: 'Araçları bir danışanın vakasında kullanıma açabilirsiniz.',
+		releaseHint: 'Araçları bir danışanla görüşmede kullanıma açabilirsiniz.',
 		loadError: 'Araçlar yüklenemedi.'
 	},
 	entries: {
@@ -315,9 +315,9 @@ export const tr: Catalogue = {
 	},
 	demo: {
 		resetFailed: 'Demo sıfırlanamadı.',
-		banner: 'Kullanıcı önizlemesi / demo: gerçek vakaya hiçbir şey kaydedilmez',
+		banner: 'Kullanıcı önizlemesi / demo: gerçek bir görüşmeye hiçbir şey kaydedilmez',
 		bannerText:
-			'Danışanlar aracı bu şekilde görür. Burada girdiğiniz bilgiler test verileridir, tüm vakalardan ayrı tutulur ve siz demoyu sıfırlayana kadar sizin için saklanır.',
+			'Danışanlar aracı bu şekilde görür. Burada girdiğiniz bilgiler test verileridir, tüm görüşmelerden ayrı tutulur ve siz demoyu sıfırlayana kadar sizin için saklanır.',
 		reset: 'Demoyu sıfırla',
 		end: 'Önizlemeyi bitir'
 	},
@@ -327,7 +327,7 @@ export const tr: Catalogue = {
 		saveFailed: 'Ayarlar kaydedilemedi.',
 		title: 'Bildirim ayarları',
 		intro:
-			'Danışanlar araçlarını sizinle paylaştığında hangi konularda bilgilendirilmek istersiniz? Bu, tüm vakalarınız için geçerlidir. Kısa süre içinde yapılan birden fazla değişiklik tek bildirimde toplanır.',
+			'Danışanlar araçlarını sizinle paylaştığında hangi konularda bilgilendirilmek istersiniz? Bu, tüm görüşmeleriniz için geçerlidir. Kısa süre içinde yapılan birden fazla değişiklik tek bildirimde toplanır.',
 		firstShare: 'Araç içeriklerinin ilk kez paylaşılması',
 		newEntry: 'Paylaşılan araçlardaki yeni kayıtlar',
 		changedEntry: 'Mevcut kayıtlardaki değişiklikler',
@@ -339,7 +339,7 @@ export const tr: Catalogue = {
 		newCount: '{count} yeni',
 		shared: 'Görüntüleme izni verildi',
 		notShared: 'Görüntüleme izni yok',
-		open: 'Araçları vakada aç'
+		open: 'Araçları görüşmede aç'
 	},
 	rangePicker: {
 		label: 'Dönem',
@@ -363,17 +363,17 @@ export const tr: Catalogue = {
 	},
 	pdf: {
 		brand: 'Danışmanlık araçları',
-		case: 'Vaka',
+		case: 'Görüşme',
 		createdAt: 'Dışa aktarma tarihi',
 		period: 'Kayıtların dönemi',
 		confidential:
 			'Gizli. Danışanın görüntülenmesine izin verdiği içerikler; yalnızca danışmanlık kapsamında kullanılmak içindir.',
 		personal: 'Danışmanlık araçlarından kişisel belge.',
 		page: 'Sayfa {page} / {pages}',
-		caseLabel: 'Vaka {id}',
-		caseWithoutId: 'Kimliği olmayan vaka',
+		caseLabel: 'Görüşme {id}',
+		caseWithoutId: 'Kimliği olmayan görüşme',
 		noEntries: 'Kayıt yok',
-		fileCase: 'vaka'
+		fileCase: 'gorusme'
 	},
 	documentation: {
 		question: 'Soru',
@@ -414,7 +414,7 @@ export const tr: Catalogue = {
 		title: 'Araçlar',
 		description:
 			'Dijital danışmanlık araçları: Danışmanlar alıştırmaları kullanıma açar, danışanlar bunlar üzerinde çalışır ve isterlerse danışmanlarıyla paylaşır.',
-		screenshotOverview: 'Vakadaki araçlara genel bakış',
+		screenshotOverview: 'Görüşmedeki araçlara genel bakış',
 		screenshotEntries: 'Paylaşılan kayıtlar, salt okunur',
 		screenshotBalance: 'Danışanın motivasyon terazisi',
 		statReleased: '{tool}: kullanıma açıldı',

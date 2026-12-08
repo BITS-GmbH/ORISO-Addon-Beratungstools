@@ -2,7 +2,7 @@
 
 Digitale Übungen für die Suchtberatung in einem Add-on. Die Beraterin oder der Berater schaltet einer ratsuchenden Person einzelne Tools frei; die Person bearbeitet sie in ihrem eigenen Tempo und entscheidet selbst, ob die Beratung ihre Einträge sehen darf. So entstehen Ansatzpunkte für das nächste Gespräch, ohne dass etwas ungefragt geteilt wird.
 
-![Tool-Übersicht im Fall](img/uebersicht.png)
+![Tool-Übersicht im Gespräch](img/uebersicht.png)
 
 ## Tools
 
@@ -26,12 +26,12 @@ Noch nicht enthalten: Rückmeldungen der Beratung in den Tagebüchern (der Weg d
 
 ## Ablauf
 
-1. **Freischalten:** Im Fall öffnet die Beratung „Tools“. Die Kacheln stehen in zwei Gruppen, „Freigeschaltete Tools“ und „Noch nicht freigeschaltete Tools“, jeweils mit einer kurzen Beschreibung. „Freischalten“ gibt ein Tool frei, die ratsuchende Person wird benachrichtigt und findet es in der Navigation unter „Tools“ (die Seite heißt „Meine Tools“) und im Menü des Chats. Eine Freischaltung lässt sich aufheben; die Einträge bleiben dann gespeichert und sind nach einer neuen Freischaltung wieder da.
+1. **Freischalten:** Im Gespräch öffnet die Beratung „Tools“. Die Kacheln stehen in zwei Gruppen, „Freigeschaltete Tools“ und „Noch nicht freigeschaltete Tools“, jeweils mit einer kurzen Beschreibung. „Freischalten“ gibt ein Tool frei, die ratsuchende Person wird benachrichtigt und findet es in der Navigation unter „Tools“ (die Seite heißt „Meine Tools“) und im Menü des Chats. Eine Freischaltung lässt sich aufheben; die Einträge bleiben dann gespeichert und sind nach einer neuen Freischaltung wieder da.
 2. **Bearbeiten:** Die ratsuchende Person arbeitet im Tool, in der für sie eingestellten Anrede (Sie oder du). Eine Anzeige bestätigt, dass gespeichert wurde.
 3. **Teilen:** Jedes Tool hat den Schalter „Mit meiner Beraterin / meinem Berater teilen“, anfangs aus. Erst wenn er an ist, sieht die Beratung die Inhalte; die Person kann ihn jederzeit wieder ausschalten.
-4. **Einsehen:** „Einträge ansehen“ öffnet die geteilten Inhalte schreibgeschützt. Was die Beraterin oder der Berater noch nicht gesehen hat, ist als „Neu“ markiert, und die Kachel zeigt, wie viele neue Einträge es gibt. Die Inhalte lassen sich als PDF exportieren (Tool, Fall, Exportdatum, Zeitraum der Einträge und Inhalt).
-5. **User-Vorschau:** Beratende können jedes Tool mit eigenen Testdaten ausprobieren, auch ohne Freischaltung. Die Vorschau ist deutlich gekennzeichnet, berührt keinen Fall und lässt sich mit „Demo zurücksetzen“ in den Ausgangszustand bringen. Außerhalb eines Falls ist sie auf der Seite „Tools“ in der Navigation der Beratenden unter „Vorschau“ erreichbar.
-6. **Meine Ratsuchenden:** Die Seite „Tools“ in der Navigation der Beratenden zeigt alle eigenen Ratsuchenden, für die Tools freigeschaltet sind: welche Tools freigeschaltet und welche zur Einsicht freigegeben sind, neue Einträge und die letzte Aktivität. Ratsuchende mit neuen Einträgen stehen oben; die Liste lässt sich nach Namen durchsuchen und nach Tool oder „nur mit neuen Einträgen“ filtern. Geteilte Einträge lassen sich hier schreibgeschützt lesen, mit denselben Regeln und „Neu“-Markierungen wie im Fall; PDF-Exporte und Freischaltungen bleiben im Fall, den „Fall öffnen“ aufruft. Der Name erscheint, wie ORISO ihn der Beratung zeigt, sobald jemand den Fall einmal mit dieser Version geöffnet hat; bis dahin steht dort der Benutzername oder die Fallnummer.
+4. **Einsehen:** „Einträge ansehen“ öffnet die geteilten Inhalte schreibgeschützt. Was die Beraterin oder der Berater noch nicht gesehen hat, ist als „Neu“ markiert, und die Kachel zeigt, wie viele neue Einträge es gibt. Die Inhalte lassen sich als PDF exportieren (Tool, Gespräch, Exportdatum, Zeitraum der Einträge und Inhalt).
+5. **User-Vorschau:** Beratende können jedes Tool mit eigenen Testdaten ausprobieren, auch ohne Freischaltung. Die Vorschau ist deutlich gekennzeichnet, berührt kein Gespräch und lässt sich mit „Demo zurücksetzen“ in den Ausgangszustand bringen. Außerhalb eines Gesprächs ist sie auf der Seite „Tools“ in der Navigation der Beratenden unter „Vorschau“ erreichbar.
+6. **Meine Ratsuchenden:** Die Seite „Tools“ in der Navigation der Beratenden zeigt alle eigenen Ratsuchenden, für die Tools freigeschaltet sind: welche Tools freigeschaltet und welche zur Einsicht freigegeben sind, neue Einträge und die letzte Aktivität. Ratsuchende mit neuen Einträgen stehen oben; die Liste lässt sich nach Namen durchsuchen und nach Tool oder „nur mit neuen Einträgen“ filtern. Geteilte Einträge lassen sich hier schreibgeschützt lesen, mit denselben Regeln und „Neu“-Markierungen wie im Gespräch; PDF-Exporte und Freischaltungen bleiben im Gespräch, das „Gespräch öffnen“ aufruft. Der Name erscheint, wie ORISO ihn der Beratung zeigt, sobald jemand das Gespräch einmal mit dieser Version geöffnet hat; bis dahin steht dort der Benutzername oder die Nummer des Gesprächs.
 
 ![Geteilte Einträge, schreibgeschützt](img/einsicht.png)
 

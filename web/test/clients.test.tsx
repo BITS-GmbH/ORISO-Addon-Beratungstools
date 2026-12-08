@@ -55,7 +55,7 @@ describe('Tools outside a case', () => {
 			'true'
 		);
 		expect(await screen.findByText('Mona')).toBeTruthy();
-		expect(screen.getByText('Fall 4712')).toBeTruthy();
+		expect(screen.getByText('Gespräch 4712')).toBeTruthy();
 		expect(screen.getByText('2 neue Einträge')).toBeTruthy();
 
 		fireEvent.click(screen.getByRole('tab', { name: 'Vorschau' }));
@@ -68,16 +68,16 @@ describe('Tools outside a case', () => {
 		await screen.findByText('Mona');
 
 		fireEvent.change(screen.getByLabelText('Nach Namen suchen'), { target: { value: 'mo' } });
-		expect(screen.queryByText('Fall 4712')).toBeNull();
+		expect(screen.queryByText('Gespräch 4712')).toBeNull();
 		fireEvent.change(screen.getByLabelText('Nach Namen suchen'), { target: { value: '' } });
 
 		fireEvent.change(screen.getByLabelText('Tool'), { target: { value: 'goals' } });
-		expect(screen.queryByText('Fall 4712')).toBeNull();
+		expect(screen.queryByText('Gespräch 4712')).toBeNull();
 		fireEvent.change(screen.getByLabelText('Tool'), { target: { value: '' } });
 
 		fireEvent.click(screen.getByLabelText('Nur mit neuen Einträgen'));
 		expect(screen.getByText('Mona')).toBeTruthy();
-		expect(screen.queryByText('Fall 4712')).toBeNull();
+		expect(screen.queryByText('Gespräch 4712')).toBeNull();
 	});
 
 	it('shows the shared entries of a client, marks them as seen and links to the case', async () => {
@@ -111,7 +111,7 @@ describe('Tools outside a case', () => {
 			})
 		);
 		expect(screen.queryByText('Als PDF exportieren')).toBeNull();
-		fireEvent.click(screen.getByText('Fall öffnen'));
+		fireEvent.click(screen.getByText('Gespräch öffnen'));
 		expect(host.navigate).toHaveBeenCalledWith(
 			'/sessions/consultant/sessionView/session/4711?addon=beratungstools%2Ftools%2Fconsultant.session'
 		);

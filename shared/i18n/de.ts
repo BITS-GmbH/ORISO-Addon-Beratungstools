@@ -450,7 +450,7 @@ export const de = {
 		}
 	},
 	counsellor: {
-		loadError: 'Die Tools des Falls konnten nicht geladen werden.',
+		loadError: 'Die Tools des Gesprächs konnten nicht geladen werden.',
 		tools: 'Tools',
 		released: 'Freigeschaltet',
 		releasedTools: 'Freigeschaltete Tools',
@@ -495,25 +495,26 @@ export const de = {
 		intro: 'Ratsuchende, für die Tools freigeschaltet sind, und was sie mit Ihnen teilen.',
 		loadError: 'Ihre Ratsuchenden konnten nicht geladen werden.',
 		empty: 'Noch keine Ratsuchenden mit freigeschalteten Tools',
-		emptyHint: 'Tools schalten Sie im Fall einer ratsuchenden Person frei. Danach erscheint sie hier.',
+		emptyHint:
+			'Tools schalten Sie im Gespräch mit einer ratsuchenden Person frei. Danach erscheint sie hier.',
 		search: 'Nach Namen suchen',
 		toolFilter: 'Tool',
 		allTools: 'Alle Tools',
 		onlyNew: 'Nur mit neuen Einträgen',
 		noMatch: 'Keine ratsuchende Person passt zu Ihrer Auswahl.',
-		unnamed: 'Fall {id}',
-		unnamedHint: 'Der Name erscheint, sobald Sie den Fall einmal geöffnet haben.',
+		unnamed: 'Gespräch {id}',
+		unnamedHint: 'Der Name erscheint, sobald Sie das Gespräch einmal geöffnet haben.',
 		lastActivity: 'Letzte Aktivität am {date}',
 		sharedTools: 'Tools mit Einsicht',
 		noneShared: 'Noch keine Einsicht in ein Tool freigegeben.',
-		openCase: 'Fall öffnen',
-		exportInCase: 'PDF-Exporte erstellen Sie im Fall.'
+		openCase: 'Gespräch öffnen',
+		exportInCase: 'PDF-Exporte erstellen Sie im Gespräch.'
 	},
 	preview: {
 		title: 'Tool-Vorschau',
 		intro:
 			'So sehen Ratsuchende die Tools. Sie arbeiten hier mit Testdaten, die nur für Sie gespeichert werden; Daten von Ratsuchenden werden weder gezeigt noch gespeichert.',
-		releaseHint: 'Freischalten können Sie Tools im Fall einer ratsuchenden Person.',
+		releaseHint: 'Freischalten können Sie Tools im Gespräch mit einer ratsuchenden Person.',
 		loadError: 'Die Tools konnten nicht geladen werden.'
 	},
 	entries: {
@@ -535,9 +536,9 @@ export const de = {
 	},
 	demo: {
 		resetFailed: 'Die Demo konnte nicht zurückgesetzt werden.',
-		banner: 'User-Vorschau / Demo: keine Speicherung im realen Fall',
+		banner: 'User-Vorschau / Demo: keine Speicherung in einem echten Gespräch',
 		bannerText:
-			'So sehen Ratsuchende das Tool. Ihre Eingaben hier sind Testdaten, getrennt von allen Fällen, und bleiben für Sie erhalten, bis Sie die Demo zurücksetzen.',
+			'So sehen Ratsuchende das Tool. Ihre Eingaben hier sind Testdaten, getrennt von allen Gesprächen, und bleiben für Sie erhalten, bis Sie die Demo zurücksetzen.',
 		reset: 'Demo zurücksetzen',
 		end: 'Vorschau beenden'
 	},
@@ -547,7 +548,7 @@ export const de = {
 		saveFailed: 'Die Einstellungen konnten nicht gespeichert werden.',
 		title: 'Benachrichtigungseinstellungen',
 		intro:
-			'Worüber möchten Sie informiert werden, wenn Ratsuchende ihre Tools mit Ihnen teilen? Gilt für alle Ihre Fälle. Mehrere Änderungen kurz hintereinander werden zusammengefasst.',
+			'Worüber möchten Sie informiert werden, wenn Ratsuchende ihre Tools mit Ihnen teilen? Gilt für alle Ihre Gespräche. Mehrere Änderungen kurz hintereinander werden zusammengefasst.',
 		firstShare: 'Erstmalige Freigabe von Tool-Inhalten',
 		newEntry: 'Neue Einträge in freigegebenen Tools',
 		changedEntry: 'Änderungen an bestehenden Einträgen',
@@ -559,7 +560,7 @@ export const de = {
 		newCount: '{count} neu',
 		shared: 'Einsicht freigegeben',
 		notShared: 'Keine Einsicht',
-		open: 'Tools im Fall öffnen'
+		open: 'Tools im Gespräch öffnen'
 	},
 	rangePicker: {
 		label: 'Zeitraum',
@@ -583,17 +584,17 @@ export const de = {
 	},
 	pdf: {
 		brand: 'Beratungstools',
-		case: 'Fall',
+		case: 'Gespräch',
 		createdAt: 'Export erstellt am',
 		period: 'Zeitraum der Einträge',
 		confidential:
 			'Vertraulich. Von der ratsuchenden Person zur Einsicht freigegebene Inhalte, nur zur Verwendung im Beratungskontext.',
 		personal: 'Persönliche Unterlage aus den Beratungstools.',
 		page: 'Seite {page} von {pages}',
-		caseLabel: 'Fall {id}',
-		caseWithoutId: 'Fall ohne Kennung',
+		caseLabel: 'Gespräch {id}',
+		caseWithoutId: 'Gespräch ohne Kennung',
 		noEntries: 'Keine Einträge',
-		fileCase: 'fall'
+		fileCase: 'gespraech'
 	},
 	documentation: {
 		question: 'Frage',
@@ -634,7 +635,7 @@ export const de = {
 		title: 'Tools',
 		description:
 			'Digitale Beratungstools: Beratende schalten Übungen frei, Ratsuchende bearbeiten sie und teilen sie auf Wunsch mit der Beratung.',
-		screenshotOverview: 'Tool-Übersicht im Fall',
+		screenshotOverview: 'Tool-Übersicht im Gespräch',
 		screenshotEntries: 'Geteilte Einträge, schreibgeschützt',
 		screenshotBalance: 'Motivationswaage der ratsuchenden Person',
 		statReleased: '{tool}: freigeschaltet',

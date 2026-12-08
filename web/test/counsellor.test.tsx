@@ -43,7 +43,7 @@ describe('tool overview', () => {
 		expect(screen.queryByText('Noch nicht freigeschaltet')).toBeNull();
 		expect(screen.getByText('2 neue Einträge')).toBeTruthy();
 		expect(screen.queryByText('User-Vorschau')).toBeNull();
-		expect(screen.queryByText(/Fall:/)).toBeNull();
+		expect(screen.queryByText(/Gespräch:/)).toBeNull();
 
 		fireEvent.click(screen.getByText('Ausgangssituation und Ziele'));
 		expect(await screen.findByText('Einträge vorhanden, keine Einsicht')).toBeTruthy();
@@ -79,7 +79,9 @@ describe('tool overview', () => {
 		renderWith(host, <CounsellorApp />);
 		expect(await screen.findByText('Tool-Vorschau')).toBeTruthy();
 		fireEvent.click(screen.getByText('Ausgangssituation und Ziele'));
-		expect(await screen.findByText('User-Vorschau / Demo: keine Speicherung im realen Fall')).toBeTruthy();
+		expect(
+			await screen.findByText('User-Vorschau / Demo: keine Speicherung in einem echten Gespräch')
+		).toBeTruthy();
 		expect(await screen.findByText('Los geht’s')).toBeTruthy();
 		fireEvent.click(screen.getByText('Vorschau beenden'));
 		expect(await screen.findByText('Tool-Vorschau')).toBeTruthy();
@@ -239,7 +241,9 @@ describe('tool overview', () => {
 		renderWith(host, <CounsellorApp />);
 		fireEvent.click(await screen.findByText('Ausgangssituation und Ziele'));
 		fireEvent.click(await screen.findByText('User-Vorschau'));
-		expect(await screen.findByText('User-Vorschau / Demo: keine Speicherung im realen Fall')).toBeTruthy();
+		expect(
+			await screen.findByText('User-Vorschau / Demo: keine Speicherung in einem echten Gespräch')
+		).toBeTruthy();
 		fireEvent.click(screen.getByText('Demo zurücksetzen'));
 		await waitFor(() =>
 			expect(calls.filter((c) => c.path === '/demo/tools/goals' && c.method === 'GET')).toHaveLength(2)
@@ -273,7 +277,7 @@ describe('tool overview', () => {
 		fireEvent.click(screen.getByRole('radio', { name: '3 von 5' }));
 		fireEvent.click(screen.getByText('Aktivität hinzufügen'));
 		await waitFor(() => expect(calls.some((c) => c.path === '/demo/tools/active/entries')).toBe(true));
-		expect(screen.getByText('User-Vorschau / Demo: keine Speicherung im realen Fall')).toBeTruthy();
+		expect(screen.getByText('User-Vorschau / Demo: keine Speicherung in einem echten Gespräch')).toBeTruthy();
 	});
 
 	it('stores the counsellor’s notification preferences', async () => {
@@ -336,7 +340,7 @@ describe('profile tile', () => {
 		await waitFor(() => expect(calls.some((c) => c.path === '/case/tools/goals/entries')).toBe(true));
 		fireEvent.click(screen.getByText('Aktiv sein'));
 		expect(await screen.findByText('Einträge vorhanden, keine Einsicht')).toBeTruthy();
-		fireEvent.click(screen.getByText('Tools im Fall öffnen'));
+		fireEvent.click(screen.getByText('Tools im Gespräch öffnen'));
 		expect(host.navigate).toHaveBeenCalledWith(
 			'/sessions/consultant/sessionView/session/4711?addon=beratungstools%2Ftools%2Fconsultant.session'
 		);

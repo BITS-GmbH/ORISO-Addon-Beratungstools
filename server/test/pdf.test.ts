@@ -17,7 +17,7 @@ const entry = (kind: string, data: unknown, key: string | null = null): Entry =>
 
 const header = {
 	toolTitle: 'Test',
-	caseLabel: 'Fall 1',
+	caseLabel: 'Gespräch 1',
 	createdAt: new Date('2026-11-20T10:00:00Z'),
 	period: '20.11.2026'
 };

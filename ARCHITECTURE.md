@@ -127,7 +127,7 @@ released tool: per client the released tools (shared or not, as the tiles of the
 new entries, the last activity (latest release, share or change of a shared tool), sorted with new
 entries first, then by last activity. Expanding a client shows the shared tools; opening one shows
 its entries read only with the tool's counsellor view, marks them as seen like the case does, and
-leads to the case ("Fall öffnen", the same link as the profile tile). PDF exports stay in the case:
+leads to the case ("Gespräch öffnen", the same link as the profile tile). PDF exports stay in the case:
 their audit entry names the client (`subject: asker`), which the host accepts only with a token in
 the case.
 

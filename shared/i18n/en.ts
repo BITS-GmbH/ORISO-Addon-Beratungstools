@@ -234,7 +234,7 @@ export const en: Complete = {
 		}
 	},
 	counsellor: {
-		loadError: 'The tools of this case could not be loaded.',
+		loadError: 'The tools of this conversation could not be loaded.',
 		tools: 'Tools',
 		released: 'Unlocked',
 		releasedTools: 'Unlocked tools',
@@ -275,25 +275,25 @@ export const en: Complete = {
 		intro: 'Clients with unlocked tools, and what they share with you.',
 		loadError: 'Your clients could not be loaded.',
 		empty: 'No clients with unlocked tools yet',
-		emptyHint: 'You unlock tools in a client’s case. The client then appears here.',
+		emptyHint: 'You unlock tools in the conversation with a client. The client then appears here.',
 		search: 'Search by name',
 		toolFilter: 'Tool',
 		allTools: 'All tools',
 		onlyNew: 'Only with new entries',
 		noMatch: 'No client matches your selection.',
-		unnamed: 'Case {id}',
-		unnamedHint: 'The name appears once you have opened the case.',
+		unnamed: 'Conversation {id}',
+		unnamedHint: 'The name appears once you have opened the conversation.',
 		lastActivity: 'Last activity on {date}',
 		sharedTools: 'Shared tools',
 		noneShared: 'No tool shared yet.',
-		openCase: 'Open case',
-		exportInCase: 'PDF exports are made in the case.'
+		openCase: 'Open conversation',
+		exportInCase: 'PDF exports are made in the conversation.'
 	},
 	preview: {
 		title: 'Tool preview',
 		intro:
 			'This is how clients see the tools. You work with test data that is stored only for you; no client data is shown or stored here.',
-		releaseHint: 'You can unlock tools in a client’s case.',
+		releaseHint: 'You can unlock tools in the conversation with a client.',
 		loadError: 'The tools could not be loaded.'
 	},
 	entries: {
@@ -314,9 +314,9 @@ export const en: Complete = {
 	},
 	demo: {
 		resetFailed: 'The demo could not be reset.',
-		banner: 'User preview / demo: nothing is saved in a real case',
+		banner: 'User preview / demo: nothing is saved in a real conversation',
 		bannerText:
-			'This is how clients see the tool. What you enter here is test data, separate from all cases, and stays for you until you reset the demo.',
+			'This is how clients see the tool. What you enter here is test data, separate from all conversations, and stays for you until you reset the demo.',
 		reset: 'Reset demo',
 		end: 'End preview'
 	},
@@ -326,7 +326,7 @@ export const en: Complete = {
 		saveFailed: 'The settings could not be saved.',
 		title: 'Notification settings',
 		intro:
-			'What would you like to be told about when clients share their tools with you? This applies to all your cases. Several changes made shortly after one another are combined.',
+			'What would you like to be told about when clients share their tools with you? This applies to all your conversations. Several changes made shortly after one another are combined.',
 		firstShare: 'Tool content shared for the first time',
 		newEntry: 'New entries in shared tools',
 		changedEntry: 'Changes to existing entries',
@@ -338,7 +338,7 @@ export const en: Complete = {
 		newCount: '{count} new',
 		shared: 'Shared with you',
 		notShared: 'Not shared',
-		open: 'Open tools in the case'
+		open: 'Open tools in the conversation'
 	},
 	rangePicker: {
 		label: 'Period',
@@ -362,17 +362,17 @@ export const en: Complete = {
 	},
 	pdf: {
 		brand: 'Counselling tools',
-		case: 'Case',
+		case: 'Conversation',
 		createdAt: 'Export created on',
 		period: 'Period of the entries',
 		confidential:
 			'Confidential. Content the client has chosen to share, for use in the counselling context only.',
 		personal: 'Personal document from the counselling tools.',
 		page: 'Page {page} of {pages}',
-		caseLabel: 'Case {id}',
-		caseWithoutId: 'Case without ID',
+		caseLabel: 'Conversation {id}',
+		caseWithoutId: 'Conversation without ID',
 		noEntries: 'No entries',
-		fileCase: 'case'
+		fileCase: 'conversation'
 	},
 	documentation: {
 		question: 'Question',
@@ -413,7 +413,7 @@ export const en: Complete = {
 		title: 'Tools',
 		description:
 			'Digital counselling tools: counsellors release exercises, clients work on them and may share them with their counsellor.',
-		screenshotOverview: 'Tools of a case',
+		screenshotOverview: 'Tools in a conversation',
 		screenshotEntries: 'Shared entries, read only',
 		screenshotBalance: 'The client’s decisional balance',
 		statReleased: '{tool}: released',

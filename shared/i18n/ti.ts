@@ -216,7 +216,7 @@ export const ti: Catalogue = {
 		}
 	},
 	counsellor: {
-		loadError: 'መሳርሒታት ናይዚ ጉዳይ ክጽዓኑ ኣይከኣሉን።',
+		loadError: 'መሳርሒታት ናይዚ ዝርርብ ክጽዓኑ ኣይከኣሉን።',
 		tools: 'መሳርሒታት',
 		released: 'ተፈቒዱ',
 		releasedTools: 'ዝተፈቐዱ መሳርሒታት',
@@ -257,24 +257,24 @@ export const ti: Catalogue = {
 		intro: 'መሳርሒታት ዝተፈቐደሎም ሓገዝ ደለይቲ፡ ከምኡውን ምሳኹም ዝካፈልዎ።',
 		loadError: 'ሓገዝ ደለይትኹም ክጽዓኑ ኣይከኣሉን።',
 		empty: 'ገና ዝተፈቐደ መሳርሒ ዘለዎ ሓገዝ ደላዪ የለን',
-		emptyHint: 'መሳርሒታት ኣብ ጉዳይ ሓገዝ ደላዪ ትፈቕዱ። ድሕሪኡ ኣብዚ ይርአ።',
+		emptyHint: 'መሳርሒታት ኣብ ዝርርብ ሓገዝ ደላዪ ትፈቕዱ። ድሕሪኡ ኣብዚ ይርአ።',
 		search: 'ብስም ድለ',
 		toolFilter: 'መሳርሒ',
 		allTools: 'ኩሎም መሳርሒታት',
 		onlyNew: 'ሓደስቲ ምዝገባታት ዘለዎም ጥራይ',
 		noMatch: 'ምስ ምርጫኹም ዝሰማማዕ ሓገዝ ደላዪ የለን።',
-		unnamed: 'ጉዳይ {id}',
-		unnamedHint: 'እቲ ስም ነቲ ጉዳይ ሓንሳብ ምስ ከፈትኩምዎ ይርአ።',
+		unnamed: 'ዝርርብ {id}',
+		unnamedHint: 'እቲ ስም ነቲ ዝርርብ ሓንሳብ ምስ ከፈትኩምዎ ይርአ።',
 		lastActivity: 'መወዳእታ ንጥፈት፦ {date}',
 		sharedTools: 'ዝተኻፈሉ መሳርሒታት',
 		noneShared: 'ገና ዝተኻፈለ መሳርሒ የለን።',
-		openCase: 'ጉዳይ ክፈት',
-		exportInCase: 'PDF ኣብቲ ጉዳይ ይፍጠር።'
+		openCase: 'ዝርርብ ክፈት',
+		exportInCase: 'PDF ኣብቲ ዝርርብ ይፍጠር።'
 	},
 	preview: {
 		title: 'ቅድመ-ርእይቶ መሳርሒታት',
 		intro: 'ደለይቲ ምኽሪ ነቶም መሳርሒታት ከምዚ ይርእይዎም። ኣብዚ ንዓኹም ጥራይ ዝዕቀብ ናይ ፈተነ ዳታ ትጥቀሙ፤ ዳታ ደለይቲ ምኽሪ ኣይርአን ኣይዕቀብን።',
-		releaseHint: 'መሳርሒታት ኣብ ጉዳይ ሓደ ደላዪ ምኽሪ ክትፈቕዱ ትኽእሉ።',
+		releaseHint: 'መሳርሒታት ኣብ ዝርርብ ሓደ ደላዪ ምኽሪ ክትፈቕዱ ትኽእሉ።',
 		loadError: 'እቶም መሳርሒታት ክጽዓኑ ኣይከኣሉን።'
 	},
 	entries: {
@@ -295,9 +295,9 @@ export const ti: Catalogue = {
 	},
 	demo: {
 		resetFailed: 'እቲ ደሞ ዳግማይ ክጅመር ኣይከኣለን።',
-		banner: 'ቅድመ-ምርኣይ ተጠቃሚ / ደሞ፦ ኣብ ሓቀኛ ጉዳይ ዝዕቀብ ነገር የለን',
+		banner: 'ቅድመ-ምርኣይ ተጠቃሚ / ደሞ፦ ኣብ ሓቀኛ ዝርርብ ዝዕቀብ ነገር የለን',
 		bannerText:
-			'ደለይቲ ምኽሪ ነዚ መሳርሒ ከምዚ እዮም ዝርእይዎ። ኣብዚ ዘእተኹምዎ ናይ ፈተነ ዳታ እዩ፣ ካብ ኩሎም ጉዳያት ዝተፈልየ እዩ፣ ነቲ ደሞ ዳግማይ ክሳብ እትጅምርዎ ድማ ንዓኹም ይጸንሕ።',
+			'ደለይቲ ምኽሪ ነዚ መሳርሒ ከምዚ እዮም ዝርእይዎ። ኣብዚ ዘእተኹምዎ ናይ ፈተነ ዳታ እዩ፣ ካብ ኩሎም ዝርርባት ዝተፈልየ እዩ፣ ነቲ ደሞ ዳግማይ ክሳብ እትጅምርዎ ድማ ንዓኹም ይጸንሕ።',
 		reset: 'ደሞ ዳግማይ ጀምር',
 		end: 'ቅድመ-ምርኣይ ዛዝም'
 	},
@@ -307,7 +307,7 @@ export const ti: Catalogue = {
 		saveFailed: 'እቲ ቅጥዕታት ክዕቀብ ኣይከኣለን።',
 		title: 'ቅጥዕታት መፍለጢ',
 		intro:
-			'ደለይቲ ምኽሪ መሳርሒታቶም ምሳኹም ምስ ኣካፈሉ፣ ብዛዕባ እንታይ ክሕበረኩም ትደልዩ? እዚ ኣብ ኩሎም ጉዳያትኩም ይሰርሕ። ብቐረባ ተኸታቲሎም ዝተገብሩ ብዙሓት ለውጥታት ብሓባር ይጥርነፉ።',
+			'ደለይቲ ምኽሪ መሳርሒታቶም ምሳኹም ምስ ኣካፈሉ፣ ብዛዕባ እንታይ ክሕበረኩም ትደልዩ? እዚ ኣብ ኩሎም ዝርርባትኩም ይሰርሕ። ብቐረባ ተኸታቲሎም ዝተገብሩ ብዙሓት ለውጥታት ብሓባር ይጥርነፉ።',
 		firstShare: 'ትሕዝቶ መሳርሒ ንመጀመርታ ግዜ ተኻፊሉ',
 		newEntry: 'ሓደስቲ ምዝገባታት ኣብ ዝተኻፈሉ መሳርሒታት',
 		changedEntry: 'ለውጥታት ኣብ ዘለዉ ምዝገባታት',
@@ -319,7 +319,7 @@ export const ti: Catalogue = {
 		newCount: '{count} ሓድሽ',
 		shared: 'ምሳኹም ተኻፊሉ',
 		notShared: 'ኣይተኻፈለን',
-		open: 'ኣብቲ ጉዳይ መሳርሒታት ክፈት'
+		open: 'ኣብቲ ዝርርብ መሳርሒታት ክፈት'
 	},
 	rangePicker: {
 		label: 'እዋን',
@@ -343,16 +343,16 @@ export const ti: Catalogue = {
 	},
 	pdf: {
 		brand: 'መሳርሒታት ምኽሪ',
-		case: 'ጉዳይ',
+		case: 'ዝርርብ',
 		createdAt: 'ፋይል ዝተዳለወሉ ዕለት',
 		period: 'እዋን ናይቶም ምዝገባታት',
 		confidential: 'ምስጢራዊ። ደላዪ ምኽሪ ከካፍሎ ዝመረጾ ትሕዝቶ፣ ንዕላማ ምኽሪ ጥራይ ዝውዕል።',
 		personal: 'ካብ መሳርሒታት ምኽሪ ዝተዳለወ ውልቃዊ ሰነድ።',
 		page: 'ገጽ {page} ካብ {pages}',
-		caseLabel: 'ጉዳይ {id}',
-		caseWithoutId: 'መለለዪ ቁጽሪ ዘይብሉ ጉዳይ',
+		caseLabel: 'ዝርርብ {id}',
+		caseWithoutId: 'መለለዪ ቁጽሪ ዘይብሉ ዝርርብ',
 		noEntries: 'ምዝገባ የለን',
-		fileCase: 'guday'
+		fileCase: 'zirrib'
 	},
 	documentation: {
 		question: 'ሕቶ',
@@ -392,7 +392,7 @@ export const ti: Catalogue = {
 	manifest: {
 		title: 'መሳርሒታት',
 		description: 'ዲጂታላዊ መሳርሒታት ምኽሪ፦ ኣማኻርቲ ልምምዳት ይፈቕዱ፣ ደለይቲ ምኽሪ ይሰርሕዎም፣ ምስ ኣማኻሪኦም ድማ ከካፍልዎም ይኽእሉ።',
-		screenshotOverview: 'መሳርሒታት ናይ ሓደ ጉዳይ',
+		screenshotOverview: 'መሳርሒታት ናይ ሓደ ዝርርብ',
 		screenshotEntries: 'ዝተኻፈሉ ምዝገባታት፣ ንምንባብ ጥራይ',
 		screenshotBalance: 'ሚዛን ውሳነ ናይ ደላዪ ምኽሪ',
 		statReleased: '{tool}፦ ተፈቒዱ',
