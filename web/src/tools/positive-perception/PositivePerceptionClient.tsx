@@ -145,7 +145,13 @@ function Explanation() {
 					const example = texts.remarks[remark];
 					return (
 						<figure key={tone} className={`bt-figure bt-figure--${tone}`}>
-							<img src={assetUrl(image)} alt={texts.illustrations[tone].alt} width={160} height={160} />
+							<img
+								className="bt-illustration"
+								src={assetUrl(image)}
+								alt={texts.illustrations[tone].alt}
+								width={160}
+								height={160}
+							/>
 							<figcaption className="bt-stack bt-stack--tight">
 								<span className={`bt-remark--${tone}`}>
 									<span className="bt-remark__tone">{texts.illustrations[tone].title}</span>
@@ -205,6 +211,7 @@ function Plan({
 					))}
 				</div>
 				<img
+					className="bt-illustration"
 					src={assetUrl('illustrations/elternteil-macht-sich-gedanken.png')}
 					alt={texts.planIllustrationAlt}
 					width={120}
