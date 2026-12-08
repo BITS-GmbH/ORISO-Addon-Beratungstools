@@ -131,6 +131,14 @@ export function PhaseForm({
 						}}
 					/>
 				</div>
+			) : area.kind === 'cannabis' ? (
+				<CannabisFields
+					items={items}
+					onChange={(next) => {
+						setProblem(false);
+						setItems(next);
+					}}
+				/>
 			) : (
 				<>
 					<ItemEditor
@@ -285,6 +293,56 @@ const itemsOf = (kind: AreaKind, values: Draft): Item[] => {
 	const activity = values.activity.trim();
 	return activity && total > 0 ? [{ activity, minutes: Math.min(total, 24 * 60) }] : [];
 };
+
+const sumOf = (items: Item[], unit: 'joint' | 'bong') =>
+	items.reduce((sum, item) => sum + ('unit' in item && item.unit === unit ? item.count : 0), 0);
+
+const otherOf = (items: Item[]) =>
+	items
+		.map((item) => ('unit' in item && item.unit === 'other' ? (item.text ?? '') : ''))
+		.filter(Boolean)
+		.join(', ');
+
+function CannabisFields({ items, onChange }: { items: Item[]; onChange: (items: Item[]) => void }) {
+	const texts = useI18n().m.consumptionDiary;
+	const joints = sumOf(items, 'joint');
+	const bongs = sumOf(items, 'bong');
+	const other = otherOf(items);
+	const set = (next: { joints?: number | null; bongs?: number | null; other?: string }) => {
+		const j = validCount(next.joints === undefined ? joints : next.joints);
+		const b = validCount(next.bongs === undefined ? bongs : next.bongs);
+		const o = (next.other === undefined ? other : next.other).slice(0, 200);
+		onChange([
+			...(j ? [{ unit: 'joint' as const, count: j }] : []),
+			...(b ? [{ unit: 'bong' as const, count: b }] : []),
+			...(o.trim() ? [{ unit: 'other' as const, count: 1, text: o }] : [])
+		]);
+	};
+	return (
+		<div className="bt-fields">
+			<NumberField
+				label={texts.phase.joints}
+				value={joints || null}
+				min={0}
+				max={MAX_COUNT}
+				onChange={(value) => set({ joints: value })}
+			/>
+			<NumberField
+				label={texts.phase.bongs}
+				value={bongs || null}
+				min={0}
+				max={MAX_COUNT}
+				onChange={(value) => set({ bongs: value })}
+			/>
+			<TextField
+				label={texts.phase.otherKind}
+				value={other}
+				maxLength={200}
+				onChange={(value) => set({ other: value })}
+			/>
+		</div>
+	);
+}
 
 /**
  * The area's input for one item with "eintragen". Complete but not yet added input is reported

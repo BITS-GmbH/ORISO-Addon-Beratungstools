@@ -370,6 +370,41 @@ describe('Konsumtagebuch', () => {
 		);
 	});
 
+	it('records joints and bongs directly with the entry, without an extra add step', async () => {
+		const created: any[] = [];
+		const { host } = fakeHost({
+			'GET /me/tools/consumption-diary': () => tool([topics(['cannabis'])]),
+			'POST /me/tools/consumption-diary/entries': (body) => {
+				created.push(body);
+				return record(body.kind, body.data, body.day);
+			},
+			[`PUT /me/tools/consumption-diary/keyed/day-summary/${today}_cannabis`]: (body) =>
+				record('day-summary', body.data, today, `${today}_cannabis`)
+		});
+		open(host);
+		await screen.findByRole('radiogroup', { name: `Cannabis am ${formatDayShort(today)}` });
+		fireEvent.click(screen.getByLabelText(`Tagesansicht für ${formatDayShort(today)}`));
+		const panel = await screen.findByRole('rowgroup', { name: /^Einträge vom / });
+		fireEvent.click(within(panel).getByRole('button', { name: 'Hinzufügen: Cannabis' }));
+		expect(within(panel).queryByText('Protokollierter Konsum:')).toBeNull();
+		fireEvent.change(within(panel).getByLabelText('Joints'), { target: { value: '2' } });
+		fireEvent.change(within(panel).getByLabelText('Bongs'), { target: { value: '1' } });
+		fireEvent.click(within(panel).getByText('Konsumphase speichern'));
+		await waitFor(() =>
+			expect(created[0]).toEqual({
+				kind: 'phase',
+				day: today,
+				data: {
+					topic: 'cannabis',
+					items: [
+						{ unit: 'joint', count: 2 },
+						{ unit: 'bong', count: 1 }
+					]
+				}
+			})
+		);
+	});
+
 	it('shows the history of one area with gaps, days without use and the PDF', async () => {
 		const download = vi.fn(async () => undefined);
 		const yesterday = addDays(today, -1);
