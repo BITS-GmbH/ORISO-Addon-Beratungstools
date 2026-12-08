@@ -83,8 +83,8 @@ export const CSS = `
 .bt-pill--new { background: var(--bt-new-soft); color: var(--bt-new); }
 
 .bt-danger { display: contents; }
-.bt .bt-danger button { background: var(--bt-error); border-color: var(--bt-error); color: #fff; }
-.bt .bt-danger button:hover { background: color-mix(in srgb, var(--bt-error) 88%, #000); }
+.bt .bt-danger button { background: var(--bt-error); border-color: var(--bt-error); color: var(--m3-on-error, #fff); }
+.bt .bt-danger button:hover { background: color-mix(in srgb, var(--bt-error) 88%, var(--m3-on-error, #000)); }
 .bt-confirm { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; background: var(--bt-surface-low); border: 1px solid var(--bt-outline-soft); font-size: 14px; }
 
 .bt-switch { display: flex; gap: 16px; align-items: center; justify-content: space-between; cursor: pointer; }
