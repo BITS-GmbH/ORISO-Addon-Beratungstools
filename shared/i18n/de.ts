@@ -1612,11 +1612,6 @@ export const de = {
 			none: 'gar nicht wichtig'
 		},
 		notImportant: 'nicht wichtig',
-		ratingOption: '{label} ({stars})',
-		ratingQuestion: {
-			formal: 'Wie wichtig ist dieser Aspekt für Sie?',
-			informal: 'Wie wichtig ist dieser Aspekt für dich?'
-		},
 		areas: {
 			change: 'Wenn ich mein Verhalten ändere …',
 			keep: 'Wenn ich mein Verhalten nicht ändere …'
@@ -1641,9 +1636,9 @@ export const de = {
 			D: 'Wenn ich mein Verhalten nicht ändere, dagegen spricht'
 		},
 		addArgument: 'Argument hinzufügen',
+		addArgumentIn: 'Argument hinzufügen: {area}',
 		newArgument: 'Neues Argument: {area}',
-		newRating: 'Gewichtung des neuen Arguments: {area}',
-		ratingPlaceholder: 'Wie wichtig?',
+		weight: 'Wie wichtig?',
 		add: 'Hinzufügen',
 		save: 'Speichern',
 		showArguments: 'Argumente anzeigen',
@@ -1656,19 +1651,19 @@ export const de = {
 		categories: {
 			A: {
 				title: 'Vorteile',
-				long: 'Vorteile der Verhaltensänderung'
+				long: 'Vorteile einer Veränderung'
 			},
 			B: {
 				title: 'Nachteile',
-				long: 'Nachteile der Verhaltensänderung'
+				long: 'Nachteile einer Veränderung'
 			},
 			C: {
 				title: 'Vorteile',
-				long: 'Vorteile, wenn sich nichts ändert'
+				long: 'Vorteile der Beibehaltung'
 			},
 			D: {
 				title: 'Nachteile',
-				long: 'Nachteile, wenn sich nichts ändert'
+				long: 'Nachteile der Beibehaltung'
 			}
 		},
 		argumentKinds: {
@@ -1677,14 +1672,16 @@ export const de = {
 					formal: 'Bitte tragen Sie einen Vorteil ein.',
 					informal: 'Bitte trage einen Vorteil ein.'
 				},
-				edit: 'Vorteil bearbeiten'
+				edit: 'Vorteil bearbeiten',
+				placeholder: 'Was spricht dafür?'
 			},
 			disadvantage: {
 				missing: {
 					formal: 'Bitte tragen Sie einen Nachteil ein.',
 					informal: 'Bitte trage einen Nachteil ein.'
 				},
-				edit: 'Nachteil bearbeiten'
+				edit: 'Nachteil bearbeiten',
+				placeholder: 'Was spricht dagegen?'
 			}
 		},
 		examples: {
@@ -1749,10 +1746,6 @@ export const de = {
 		showExamples: 'Beispiele anzeigen',
 		hideExamples: 'Beispiele ausblenden',
 		allExamplesUsed: 'Alle Beispiele sind schon eingetragen.',
-		ratingMissing: {
-			formal: 'Bitte bewerten Sie, wie wichtig dieser Aspekt für Sie ist.',
-			informal: 'Bitte bewerte, wie wichtig dieser Aspekt für dich ist.'
-		},
 		confirmDelete: 'Diesen Eintrag löschen?',
 		delete: 'Löschen',
 		editItem: 'Bearbeiten: {text}',

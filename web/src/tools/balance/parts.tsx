@@ -54,6 +54,24 @@ export function SideBadge({ category }: { category: CategoryId }) {
 	return <span className={`bt-side bt-side--${side}`}>{m.balance.sides[side]}</span>;
 }
 
+const LISTS_OPEN_KEY = 'beratungstools.balance.argumentsOpen';
+
+const readListsOpen = () => {
+	try {
+		return sessionStorage.getItem(LISTS_OPEN_KEY) === 'true';
+	} catch {
+		return false;
+	}
+};
+
+const writeListsOpen = (open: boolean) => {
+	try {
+		sessionStorage.setItem(LISTS_OPEN_KEY, String(open));
+	} catch {
+		/* storage blocked: the lists simply start closed next time */
+	}
+};
+
 export const SIDES_LEFT_TO_RIGHT = ['contra', 'pro'] as const;
 
 /**
@@ -74,7 +92,11 @@ export function ResultCard({
 	collapsible?: boolean;
 	renderItems: (items: Item[]) => ReactNode;
 }) {
-	const [listsOpen, setListsOpen] = useState(!collapsible);
+	const [listsOpen, setListsOpen] = useState(() => !collapsible || readListsOpen());
+	const toggleLists = () => {
+		setListsOpen(!listsOpen);
+		writeListsOpen(!listsOpen);
+	};
 	const sidesId = useId();
 	const i18n = useI18n();
 	const { m, t } = i18n;
@@ -132,10 +154,10 @@ export function ResultCard({
 				{items.length > 0 && collapsible && (
 					<button
 						type="button"
-						className="bt-linkbtn bt-balance-toggle"
+						className="bt-balance-toggle"
 						aria-expanded={listsOpen}
 						aria-controls={sidesId}
-						onClick={() => setListsOpen(!listsOpen)}
+						onClick={toggleLists}
 					>
 						{listsOpen ? texts.hideArguments : texts.showArguments}
 						<Icon name="expand" />

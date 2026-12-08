@@ -1,20 +1,18 @@
-import { Button, Card, Select, TextField } from '@oriso/web-kit';
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { Button, Card } from '@oriso/web-kit';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
 	ARGUMENT_KIND,
-	CATEGORIES,
 	CONCLUSION_KEY,
 	CONCLUSION_KIND,
 	MAX_CONCLUSION_LENGTH,
-	MAX_TEXT_LENGTH,
-	RATINGS,
 	HALVES,
 	type CategoryId,
 	type Half
 } from '../../../../shared/tools/balance.ts';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
-import { DangerButton, IconButton, LabelledTextarea, SaveStatus, type SaveState } from '../../ui.tsx';
+import { DangerButton, Icon, IconButton, LabelledTextarea, SaveStatus, type SaveState } from '../../ui.tsx';
+import { ArgumentEditor } from './ArgumentEditor.tsx';
 import type { ClientViewProps } from '../types.ts';
 import { AreaCaption, argumentsOf, conclusionOf, ResultCard, SideBadge, Stars, type Item } from './parts.tsx';
 
@@ -99,9 +97,21 @@ function Area({
 	const { m, t } = useI18n();
 	const texts = m.balance;
 	const [showHint, setShowHint] = useState(false);
+	const [adding, setAdding] = useState(false);
+	const addButton = useRef<HTMLButtonElement>(null);
+	const returnFocus = useRef(false);
 	const titleId = useId();
 	const title = texts.areaTitles[category];
 	const area = `${texts.areas[half]} ${title}`;
+	const used = new Set(usedTexts);
+
+	useEffect(() => {
+		if (!adding && returnFocus.current) {
+			returnFocus.current = false;
+			addButton.current?.focus();
+		}
+	}, [adding]);
+
 	return (
 		<section className="bt-column bt-balance-area" aria-labelledby={titleId}>
 			<div className="bt-row bt-row--between" style={{ flexWrap: 'nowrap' }}>
@@ -128,138 +138,30 @@ function Area({
 					))}
 				</ul>
 			)}
-			<AddRow category={category} usedTexts={usedTexts} store={store} />
-		</section>
-	);
-}
-
-const ratingOptions = (m: ReturnType<typeof useI18n>['m'], t: ReturnType<typeof useI18n>['t']) =>
-	RATINGS.map((option) => ({
-		value: String(option.value),
-		label: t(m.balance.ratingOption, {
-			label: m.balance.ratings[option.id],
-			stars: '★'.repeat(option.value) || '–'
-		})
-	}));
-
-/** Text and rating of an argument, checked before saving; null and a message when incomplete. */
-const useArgumentForm = (category: CategoryId, initial: { text: string; rating: string }) => {
-	const { m } = useI18n();
-	const texts = m.balance;
-	const [text, setText] = useState(initial.text);
-	const [rating, setRating] = useState(initial.rating);
-	const [problem, setProblem] = useState<string | null>(null);
-	const check = () => {
-		if (!text.trim()) {
-			setProblem(texts.argumentKinds[CATEGORIES[category].kind].missing);
-			return null;
-		}
-		if (rating === '') {
-			setProblem(texts.ratingMissing);
-			return null;
-		}
-		setProblem(null);
-		return { category, text: text.trim(), rating: Number(rating) };
-	};
-	return { text, setText, rating, setRating, problem, setProblem, check };
-};
-
-function AddRow({ category, usedTexts, store }: { category: CategoryId; usedTexts: string[]; store: Store }) {
-	const { m, t } = useI18n();
-	const texts = m.balance;
-	const form = useArgumentForm(category, { text: '', rating: '' });
-	const [showExamples, setShowExamples] = useState(false);
-	const id = `balance-new-${category}`;
-	const area = texts.areaNames[category];
-
-	const submit = (event: FormEvent) => {
-		event.preventDefault();
-		const data = form.check();
-		if (data) {
-			void store.create(ARGUMENT_KIND, data);
-			form.setText('');
-			form.setRating('');
-		}
-		document.getElementById(id)?.focus();
-	};
-
-	const used = new Set(usedTexts);
-	const examples = texts.examples[category].filter((example) => !used.has(example));
-
-	return (
-		<form className="bt-balance-add" onSubmit={submit} noValidate>
-			<span className="bt-small bt-balance-add__label" aria-hidden="true">
-				{texts.addArgument}
-			</span>
-			<div className="bt-balance-fields">
-				<div className="bt-balance-fields__text">
-					<label className="bt-visually-hidden" htmlFor={id}>
-						{t(texts.newArgument, { area })}
-					</label>
-					<TextField
-						id={id}
-						label=""
-						value={form.text}
-						maxLength={MAX_TEXT_LENGTH}
-						error={Boolean(form.problem) && !form.text.trim()}
-						onChange={form.setText}
-					/>
-				</div>
-				<div className="bt-balance-fields__rating">
-					<label className="bt-visually-hidden" htmlFor={`${id}-rating`}>
-						{t(texts.newRating, { area })}
-					</label>
-					<Select
-						id={`${id}-rating`}
-						label=""
-						value={form.rating}
-						error={Boolean(form.problem) && Boolean(form.text.trim()) && form.rating === ''}
-						options={[{ value: '', label: texts.ratingPlaceholder }, ...ratingOptions(m, t)]}
-						onChange={form.setRating}
-					/>
-				</div>
-				<div className="bt-balance-fields__actions">
-					<Button type="submit" variant="secondary">
-						{texts.add}
-					</Button>
-				</div>
-			</div>
-			{form.problem && (
-				<p role="alert" className="bt-small bt-alert">
-					{form.problem}
-				</p>
-			)}
-			<div>
+			{adding ? (
+				<ArgumentEditor
+					mode="add"
+					category={category}
+					examples={texts.examples[category].filter((example) => !used.has(example))}
+					onSave={(data) => void store.create(ARGUMENT_KIND, data)}
+					onClose={(reason) => {
+						returnFocus.current = reason === 'cancel';
+						setAdding(false);
+					}}
+				/>
+			) : (
 				<button
+					ref={addButton}
 					type="button"
-					className="bt-linkbtn bt-small"
-					aria-expanded={showExamples}
-					onClick={() => setShowExamples(!showExamples)}
+					className="bt-argadd"
+					aria-label={t(texts.addArgumentIn, { area: texts.areaNames[category] })}
+					onClick={() => setAdding(true)}
 				>
-					{showExamples ? texts.hideExamples : texts.showExamples}
+					<Icon name="add" />
+					{texts.addArgument}
 				</button>
-			</div>
-			{showExamples &&
-				(examples.length ? (
-					<div className="bt-chips">
-						{examples.map((example) => (
-							<button
-								key={example}
-								type="button"
-								className="bt-chip"
-								onClick={() => {
-									form.setText(example);
-									document.getElementById(id)?.focus();
-								}}
-							>
-								{example}
-							</button>
-						))}
-					</div>
-				) : (
-					<p className="bt-muted bt-small">{texts.allExamplesUsed}</p>
-				))}
-		</form>
+			)}
+		</section>
 	);
 }
 
@@ -284,8 +186,18 @@ function ArgumentRow({ item, store }: { item: Item; store: Store }) {
 
 	if (mode === 'edit') {
 		return (
-			<li className="bt-item bt-item--editing">
-				<EditForm item={item} store={store} onClose={close} />
+			<li>
+				<ArgumentEditor
+					mode="edit"
+					category={item.category}
+					initial={{ text: item.text, rating: item.rating }}
+					onSave={(data) => {
+						if (data.text !== item.text || data.rating !== item.rating) {
+							void store.update(item.id, data);
+						}
+					}}
+					onClose={close}
+				/>
 			</li>
 		);
 	}
@@ -320,79 +232,6 @@ function ArgumentRow({ item, store }: { item: Item; store: Store }) {
 				/>
 			</span>
 		</li>
-	);
-}
-
-function EditForm({ item, store, onClose }: { item: Item; store: Store; onClose: () => void }) {
-	const { m, t } = useI18n();
-	const texts = m.balance;
-	const form = useArgumentForm(item.category, { text: item.text, rating: String(item.rating) });
-	const id = `balance-text-${item.id}`;
-
-	useEffect(() => {
-		document.getElementById(id)?.focus();
-	}, [id]);
-
-	const submit = (event: FormEvent) => {
-		event.preventDefault();
-		const data = form.check();
-		if (!data) {
-			return;
-		}
-		if (data.text !== item.text || data.rating !== item.rating) {
-			void store.update(item.id, data);
-		}
-		onClose();
-	};
-
-	const onKeyDown = (event: KeyboardEvent) => {
-		if (event.key === 'Escape') {
-			event.preventDefault();
-			onClose();
-		}
-	};
-
-	return (
-		<form className="bt-balance-edit" onSubmit={submit} onKeyDown={onKeyDown} noValidate>
-			<div className="bt-balance-fields">
-				<div className="bt-balance-fields__text">
-					<label className="bt-visually-hidden" htmlFor={id}>
-						{texts.argumentKinds[CATEGORIES[item.category].kind].edit}
-					</label>
-					<TextField
-						id={id}
-						label=""
-						value={form.text}
-						maxLength={MAX_TEXT_LENGTH}
-						error={Boolean(form.problem) && !form.text.trim()}
-						onChange={form.setText}
-					/>
-				</div>
-				<div className="bt-balance-fields__rating">
-					<label className="bt-visually-hidden" htmlFor={`${id}-rating`}>
-						{texts.ratingQuestion}
-					</label>
-					<Select
-						id={`${id}-rating`}
-						label=""
-						value={form.rating}
-						options={ratingOptions(m, t)}
-						onChange={form.setRating}
-					/>
-				</div>
-				<div className="bt-balance-fields__actions">
-					<Button type="submit">{texts.save}</Button>
-					<Button variant="secondary" onClick={onClose}>
-						{m.common.cancel}
-					</Button>
-				</div>
-			</div>
-			{form.problem && (
-				<p role="alert" className="bt-small bt-alert">
-					{form.problem}
-				</p>
-			)}
-		</form>
 	);
 }
 

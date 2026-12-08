@@ -1078,8 +1078,6 @@ export const tr: Catalogue = {
 			none: 'hiç önemli değil'
 		},
 		notImportant: 'önemli değil',
-		ratingOption: '{label} ({stars})',
-		ratingQuestion: 'Bu konu sizin için ne kadar önemli?',
 		areas: {
 			change: 'Davranışımı değiştirirsem …',
 			keep: 'Davranışımı değiştirmezsem …'
@@ -1104,9 +1102,9 @@ export const tr: Catalogue = {
 			D: 'Davranışımı değiştirmezsem, aleyhine olanlar'
 		},
 		addArgument: 'Argüman ekle',
+		addArgumentIn: 'Argüman ekle: {area}',
 		newArgument: 'Yeni argüman: {area}',
-		newRating: 'Yeni argümanın önemi: {area}',
-		ratingPlaceholder: 'Ne kadar önemli?',
+		weight: 'Ne kadar önemli?',
 		add: 'Ekle',
 		save: 'Kaydet',
 		showArguments: 'Argümanları göster',
@@ -1119,29 +1117,31 @@ export const tr: Catalogue = {
 		categories: {
 			A: {
 				title: 'avantajları olur',
-				long: 'Davranış değişikliğinin avantajları'
+				long: 'Değişimin avantajları'
 			},
 			B: {
 				title: 'dezavantajları olur',
-				long: 'Davranış değişikliğinin dezavantajları'
+				long: 'Değişimin dezavantajları'
 			},
 			C: {
 				title: 'avantajları olur',
-				long: 'Hiçbir şey değişmezse avantajlar'
+				long: 'Olduğu gibi kalmanın avantajları'
 			},
 			D: {
 				title: 'dezavantajları olur',
-				long: 'Hiçbir şey değişmezse dezavantajlar'
+				long: 'Olduğu gibi kalmanın dezavantajları'
 			}
 		},
 		argumentKinds: {
 			advantage: {
 				missing: 'Lütfen bir avantaj girin.',
-				edit: 'Avantajı düzenle'
+				edit: 'Avantajı düzenle',
+				placeholder: 'Lehine ne var?'
 			},
 			disadvantage: {
 				missing: 'Lütfen bir dezavantaj girin.',
-				edit: 'Dezavantajı düzenle'
+				edit: 'Dezavantajı düzenle',
+				placeholder: 'Aleyhine ne var?'
 			}
 		},
 		examples: {
@@ -1201,7 +1201,6 @@ export const tr: Catalogue = {
 		showExamples: 'Örnekleri göster',
 		hideExamples: 'Örnekleri gizle',
 		allExamplesUsed: 'Tüm örnekler zaten eklendi.',
-		ratingMissing: 'Lütfen bu konunun sizin için ne kadar önemli olduğunu değerlendirin.',
 		confirmDelete: 'Bu kayıt silinsin mi?',
 		delete: 'Sil',
 		editItem: 'Düzenle: {text}',

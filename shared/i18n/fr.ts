@@ -1091,8 +1091,6 @@ export const fr: Catalogue = {
 			none: 'pas important du tout'
 		},
 		notImportant: 'pas important',
-		ratingOption: '{label} ({stars})',
-		ratingQuestion: 'Quelle importance cet aspect a-t-il pour vous ?',
 		areas: {
 			change: 'Si je change mon comportement …',
 			keep: 'Si je ne change pas mon comportement …'
@@ -1117,9 +1115,9 @@ export const fr: Catalogue = {
 			D: 'Si je ne change pas mon comportement, ce qui plaide contre'
 		},
 		addArgument: 'Ajouter un argument',
+		addArgumentIn: 'Ajouter un argument : {area}',
 		newArgument: 'Nouvel argument : {area}',
-		newRating: 'Importance du nouvel argument : {area}',
-		ratingPlaceholder: 'Quelle importance ?',
+		weight: 'Quelle importance ?',
 		add: 'Ajouter',
 		save: 'Enregistrer',
 		showArguments: 'Afficher les arguments',
@@ -1132,29 +1130,31 @@ export const fr: Catalogue = {
 		categories: {
 			A: {
 				title: 'avantages suivants',
-				long: 'Avantages du changement de comportement'
+				long: 'Avantages d’un changement'
 			},
 			B: {
 				title: 'inconvénients suivants',
-				long: 'Inconvénients du changement de comportement'
+				long: 'Inconvénients d’un changement'
 			},
 			C: {
 				title: 'avantages suivants',
-				long: 'Avantages si rien ne change'
+				long: 'Avantages du statu quo'
 			},
 			D: {
 				title: 'inconvénients suivants',
-				long: 'Inconvénients si rien ne change'
+				long: 'Inconvénients du statu quo'
 			}
 		},
 		argumentKinds: {
 			advantage: {
 				missing: 'Veuillez saisir un avantage.',
-				edit: 'Modifier l’avantage'
+				edit: 'Modifier l’avantage',
+				placeholder: 'Qu’est-ce qui plaide pour ?'
 			},
 			disadvantage: {
 				missing: 'Veuillez saisir un inconvénient.',
-				edit: 'Modifier l’inconvénient'
+				edit: 'Modifier l’inconvénient',
+				placeholder: 'Qu’est-ce qui plaide contre ?'
 			}
 		},
 		examples: {
@@ -1215,7 +1215,6 @@ export const fr: Catalogue = {
 		showExamples: 'Afficher des exemples',
 		hideExamples: 'Masquer les exemples',
 		allExamplesUsed: 'Tous les exemples ont déjà été ajoutés.',
-		ratingMissing: 'Veuillez évaluer l’importance de cet aspect pour vous.',
 		confirmDelete: 'Supprimer cette entrée ?',
 		delete: 'Supprimer',
 		editItem: 'Modifier : {text}',

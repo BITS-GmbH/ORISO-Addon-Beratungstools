@@ -1071,8 +1071,6 @@ export const en: Complete = {
 			none: 'not important at all'
 		},
 		notImportant: 'not important',
-		ratingOption: '{label} ({stars})',
-		ratingQuestion: 'How important is this to you?',
 		areas: {
 			change: 'If I change my behaviour …',
 			keep: 'If I do not change my behaviour …'
@@ -1092,9 +1090,9 @@ export const en: Complete = {
 			D: 'If I do not change my behaviour, against it'
 		},
 		addArgument: 'Add argument',
+		addArgumentIn: 'Add argument: {area}',
 		newArgument: 'New argument: {area}',
-		newRating: 'Weight of the new argument: {area}',
-		ratingPlaceholder: 'How important?',
+		weight: 'How important?',
 		add: 'Add',
 		save: 'Save',
 		showArguments: 'Show arguments',
@@ -1107,29 +1105,31 @@ export const en: Complete = {
 		categories: {
 			A: {
 				title: 'advantages',
-				long: 'Advantages of changing my behaviour'
+				long: 'Advantages of a change'
 			},
 			B: {
 				title: 'disadvantages',
-				long: 'Disadvantages of changing my behaviour'
+				long: 'Disadvantages of a change'
 			},
 			C: {
 				title: 'advantages',
-				long: 'Advantages if nothing changes'
+				long: 'Advantages of keeping things as they are'
 			},
 			D: {
 				title: 'disadvantages',
-				long: 'Disadvantages if nothing changes'
+				long: 'Disadvantages of keeping things as they are'
 			}
 		},
 		argumentKinds: {
 			advantage: {
 				missing: 'Please enter an advantage.',
-				edit: 'Edit advantage'
+				edit: 'Edit advantage',
+				placeholder: 'What speaks in favour?'
 			},
 			disadvantage: {
 				missing: 'Please enter a disadvantage.',
-				edit: 'Edit disadvantage'
+				edit: 'Edit disadvantage',
+				placeholder: 'What speaks against?'
 			}
 		},
 		examples: {
@@ -1189,7 +1189,6 @@ export const en: Complete = {
 		showExamples: 'Show examples',
 		hideExamples: 'Hide examples',
 		allExamplesUsed: 'All examples have already been entered.',
-		ratingMissing: 'Please rate how important this is to you.',
 		confirmDelete: 'Delete this entry?',
 		delete: 'Delete',
 		editItem: 'Edit: {text}',

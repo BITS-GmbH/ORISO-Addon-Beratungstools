@@ -135,7 +135,7 @@ describe('in English', () => {
 		expect(english.text()).toContain(
 			'Motivation score +5.0 (PRO tendency), PRO 3 points, CON 1 point, on a scale from −10 to +10.'
 		);
-		expect(english.text()).toContain('## Advantages if nothing changes (CON)');
+		expect(english.text()).toContain('## Advantages of keeping things as they are (CON)');
 		expect(english.text()).toContain('- More money (very important (3))');
 		expect(english.text()).toContain('No conclusion entered.');
 
@@ -144,7 +144,7 @@ describe('in English', () => {
 		expect(german.text()).toContain(
 			'Motivationswert +5,0 (PRO-Tendenz), PRO 3 Punkte, CONTRA 1 Punkt, Skala von −10 bis +10.'
 		);
-		expect(german.text()).toContain('## Vorteile, wenn sich nichts ändert (CONTRA)');
+		expect(german.text()).toContain('## Vorteile der Beibehaltung (CONTRA)');
 		expect(german.text()).toContain('- More money (sehr wichtig (3))');
 	});
 });

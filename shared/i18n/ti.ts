@@ -1029,8 +1029,6 @@ export const ti: Catalogue = {
 			none: 'ፈጺሙ ኣገዳሲ ኣይኮነን'
 		},
 		notImportant: 'ኣገዳሲ ኣይኮነን',
-		ratingOption: '{label} ({stars})',
-		ratingQuestion: 'እዚ ንዓኹም ክንደይ ኣገዳሲ እዩ?',
 		areas: {
 			change: 'ባህሪየ እንተ ቐየርኩ …',
 			keep: 'ባህሪየ እንተ ዘይቀየርኩ …'
@@ -1050,9 +1048,9 @@ export const ti: Catalogue = {
 			D: 'ባህሪየ እንተ ዘይቀየርኩ፣ ዝቃወሞ'
 		},
 		addArgument: 'ምኽንያት ወስኽ',
+		addArgumentIn: 'ምኽንያት ወስኽ፦ {area}',
 		newArgument: 'ሓድሽ ምኽንያት፦ {area}',
-		newRating: 'ኣገዳስነት ናይቲ ሓድሽ ምኽንያት፦ {area}',
-		ratingPlaceholder: 'ክንደይ ኣገዳሲ?',
+		weight: 'ክንደይ ኣገዳሲ?',
 		add: 'ወስኽ',
 		save: 'ዓቅብ',
 		showArguments: 'ምኽንያታት ኣርኢ',
@@ -1065,29 +1063,31 @@ export const ti: Catalogue = {
 		categories: {
 			A: {
 				title: 'ረብሓታት',
-				long: 'ረብሓታት ምቕያር ጠባየይ'
+				long: 'ረብሓታት ለውጢ'
 			},
 			B: {
 				title: 'ጉድኣታት',
-				long: 'ጉድኣታት ምቕያር ጠባየይ'
+				long: 'ጉድኣታት ለውጢ'
 			},
 			C: {
 				title: 'ረብሓታት',
-				long: 'ረብሓታት ዋላ ሓንቲ እንተ ዘይተቐየረ'
+				long: 'ረብሓታት ምቕጻል ከምቲ ዘሎ'
 			},
 			D: {
 				title: 'ጉድኣታት',
-				long: 'ጉድኣታት ዋላ ሓንቲ እንተ ዘይተቐየረ'
+				long: 'ጉድኣታት ምቕጻል ከምቲ ዘሎ'
 			}
 		},
 		argumentKinds: {
 			advantage: {
 				missing: 'በጃኹም ሓደ ረብሓ ኣእትዉ።',
-				edit: 'ረብሓ ኣርትዕ'
+				edit: 'ረብሓ ኣርትዕ',
+				placeholder: 'እንታይ ይድግፎ?'
 			},
 			disadvantage: {
 				missing: 'በጃኹም ሓደ ጉድኣት ኣእትዉ።',
-				edit: 'ጉድኣት ኣርትዕ'
+				edit: 'ጉድኣት ኣርትዕ',
+				placeholder: 'እንታይ ይቃወሞ?'
 			}
 		},
 		examples: {
@@ -1146,7 +1146,6 @@ export const ti: Catalogue = {
 		showExamples: 'ኣብነታት ኣርኢ',
 		hideExamples: 'ኣብነታት ሕባእ',
 		allExamplesUsed: 'ኩሎም ኣብነታት ድሮ ኣትዮም ኣለዉ።',
-		ratingMissing: 'በጃኹም እዚ ንዓኹም ክንደይ ኣገዳሲ ምዃኑ ገምግሙ።',
 		confirmDelete: 'እዚ ምዝገባ ይደምሰስ ዶ?',
 		delete: 'ደምስስ',
 		editItem: 'ኣርትዕ፦ {text}',

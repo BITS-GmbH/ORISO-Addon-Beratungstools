@@ -166,16 +166,36 @@ export const CSS = `
 .bt-balance-area .bt-item__text { flex: 1 1 12em; padding: 4px 0; }
 .bt-balance-area .bt-item .bt-stars { margin-left: auto; }
 .bt-item__actions { display: inline-flex; flex: none; }
-.bt-item--editing { border-color: var(--bt-primary); padding: 8px 10px; }
-.bt-item--editing > form, .bt-item .bt-confirm { flex: 1; min-width: 0; }
-.bt-balance-add, .bt-balance-edit { display: flex; flex-direction: column; gap: 6px; }
-.bt-balance-add { border-top: 1px solid var(--bt-outline-soft); padding-top: 10px; margin-top: 2px; }
-.bt-balance-add__label { font-weight: 600; color: var(--bt-muted); }
-.bt-balance-fields { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.bt-balance-fields__text { flex: 1 1 100%; min-width: 0; }
-.bt-balance-fields__rating { flex: 1 1 11em; min-width: 0; }
-.bt-balance-fields__actions { flex: none; margin-left: auto; display: flex; gap: 8px; }
-.bt-balance-toggle { align-self: center; }
+.bt-item .bt-confirm { flex: 1; min-width: 0; }
+.bt-argadd { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 42px; padding: 4px 10px; border: 1px dashed var(--bt-outline-soft); border-radius: 10px; background: transparent; color: var(--bt-muted); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.bt-argadd:hover { background: var(--bt-primary-soft); border-color: color-mix(in srgb, var(--bt-primary) 45%, var(--bt-outline-soft)); color: var(--bt-text); }
+.bt-argadd .bt-icon { width: 18px; height: 18px; }
+.bt-argedit { display: flex; flex-direction: column; gap: 4px; }
+.bt-balance-area .bt-argedit__row { border-color: var(--bt-outline); min-height: 42px; }
+.bt-balance-area .bt-argedit__row:focus-within { border-color: var(--bt-primary); box-shadow: 0 0 0 1px var(--bt-primary); }
+.bt-balance-area .bt-argedit__row[data-invalid] { border-color: var(--bt-error); box-shadow: 0 0 0 1px var(--bt-error); }
+.bt .bt-argedit__input { flex: 1 1 12em; min-width: 0; min-height: 32px; padding: 4px 0; border: 0; outline: none; background: transparent; color: var(--bt-text); font: inherit; }
+.bt .bt-argedit__input:focus-visible { outline: none; }
+.bt-argedit__input::placeholder { color: var(--bt-muted); opacity: 1; }
+.bt-argedit__controls { display: flex; align-items: center; gap: 4px; flex: none; margin-left: auto; }
+.bt-weight { position: relative; display: inline-flex; align-items: center; margin-right: 4px; }
+.bt-weight label { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 32px; border-radius: 6px; cursor: pointer; color: color-mix(in srgb, var(--bt-outline) 70%, var(--bt-surface)); }
+.bt-weight label svg { width: 19px; height: 19px; fill: currentColor; }
+.bt-weight .bt-weight__none { width: 24px; }
+.bt-weight .bt-weight__none svg { width: 16px; height: 16px; }
+.bt-weight .bt-weight__star.is-on { color: #c48a00; }
+.bt-weight .bt-weight__none.is-on { color: var(--bt-text); }
+.bt-weight input:focus-visible + label { outline: 2px solid var(--bt-primary); outline-offset: -2px; }
+.bt-iconbtn--primary { background: var(--bt-primary); color: var(--bt-on-primary); }
+.bt-iconbtn--primary:hover { background: color-mix(in srgb, var(--bt-primary) 82%, var(--bt-text)); color: var(--bt-on-primary); }
+.bt-argedit__cancel { font: inherit; font-size: 13px; font-weight: 600; color: var(--bt-muted); background: none; border: 0; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+.bt-argedit__cancel:hover { background: var(--bt-surface-high); color: var(--bt-text); }
+.bt-argedit__meta { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2px 12px; min-height: 20px; }
+.bt-argedit__meta .bt-alert { flex: 1 1 auto; }
+.bt .bt-argedit__examples { margin-left: auto; padding: 0; font-size: 13px; color: var(--bt-muted); }
+.bt .bt-argedit__examples:hover { color: var(--bt-text); }
+.bt-balance-toggle { align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 14px 6px 18px; border: 1px solid color-mix(in srgb, var(--bt-primary) 50%, var(--bt-outline-soft)); border-radius: 999px; background: var(--bt-primary-soft); color: var(--bt-primary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.bt-balance-toggle:hover { background: color-mix(in srgb, var(--bt-primary) 20%, var(--bt-surface)); }
 .bt-balance-toggle .bt-icon { transition: transform .2s; }
 .bt-balance-toggle[aria-expanded='true'] .bt-icon { transform: rotate(180deg); }
 .bt-sides { display: grid; gap: 12px; grid-template-columns: 1fr; }

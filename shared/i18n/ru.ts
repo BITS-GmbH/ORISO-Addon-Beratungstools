@@ -1136,8 +1136,6 @@ export const ru: Catalogue = {
 			none: 'совсем не важно'
 		},
 		notImportant: 'не важно',
-		ratingOption: '{label} ({stars})',
-		ratingQuestion: 'Насколько это для Вас важно?',
 		areas: {
 			change: 'Если я изменю своё поведение …',
 			keep: 'Если я не изменю своё поведение …'
@@ -1162,9 +1160,9 @@ export const ru: Catalogue = {
 			D: 'Если я не изменю своё поведение, против этого говорит'
 		},
 		addArgument: 'Добавить аргумент',
+		addArgumentIn: 'Добавить аргумент: {area}',
 		newArgument: 'Новый аргумент: {area}',
-		newRating: 'Важность нового аргумента: {area}',
-		ratingPlaceholder: 'Насколько важно?',
+		weight: 'Насколько важно?',
 		add: 'Добавить',
 		save: 'Сохранить',
 		showArguments: 'Показать аргументы',
@@ -1177,29 +1175,31 @@ export const ru: Catalogue = {
 		categories: {
 			A: {
 				title: 'плюсы',
-				long: 'Плюсы изменения моего поведения'
+				long: 'Плюсы изменения'
 			},
 			B: {
 				title: 'минусы',
-				long: 'Минусы изменения моего поведения'
+				long: 'Минусы изменения'
 			},
 			C: {
 				title: 'плюсы',
-				long: 'Плюсы, если ничего не изменится'
+				long: 'Плюсы сохранения'
 			},
 			D: {
 				title: 'минусы',
-				long: 'Минусы, если ничего не изменится'
+				long: 'Минусы сохранения'
 			}
 		},
 		argumentKinds: {
 			advantage: {
 				missing: 'Пожалуйста, введите плюс.',
-				edit: 'Изменить плюс'
+				edit: 'Изменить плюс',
+				placeholder: 'Что говорит за?'
 			},
 			disadvantage: {
 				missing: 'Пожалуйста, введите минус.',
-				edit: 'Изменить минус'
+				edit: 'Изменить минус',
+				placeholder: 'Что говорит против?'
 			}
 		},
 		examples: {
@@ -1264,7 +1264,6 @@ export const ru: Catalogue = {
 		showExamples: 'Показать примеры',
 		hideExamples: 'Скрыть примеры',
 		allExamplesUsed: 'Все примеры уже внесены.',
-		ratingMissing: 'Пожалуйста, оцените, насколько это для Вас важно.',
 		confirmDelete: 'Удалить эту запись?',
 		delete: 'Удалить',
 		editItem: 'Изменить: {text}',
