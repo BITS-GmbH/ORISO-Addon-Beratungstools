@@ -18,7 +18,8 @@ export interface Box {
 /** What a tool writes into its export, below the common header. Texts are always plain text. */
 export interface PdfWriter {
 	heading(text: string): void;
-	subheading(text: string): void;
+	/** `keepWith`: the height of what follows, kept on the same page as the subheading. */
+	subheading(text: string, keepWith?: number): void;
 	paragraph(text: string, options?: { muted?: boolean }): void;
 	/** A label in bold with its text below. */
 	field(label: string, text: string): void;
@@ -65,8 +66,8 @@ const createWriter = (doc: PDFKit.PDFDocument): PdfWriter => {
 			doc.moveDown(0.6);
 			text(value, 'bold', 13, COLORS.accent, 0.3);
 		},
-		subheading: (value) => {
-			ensureSpace(40);
+		subheading: (value, keepWith = 0) => {
+			ensureSpace(40 + keepWith);
 			text(value, 'bold', 11, COLORS.text, 0.2);
 		},
 		paragraph: (value, options = {}) =>

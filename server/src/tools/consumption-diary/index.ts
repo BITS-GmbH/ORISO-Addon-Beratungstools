@@ -10,9 +10,13 @@ import {
 } from '../../../../shared/days.ts';
 import type { I18n } from '../../../../shared/i18n/index.ts';
 import {
+	ALL_AREAS,
+	AREA_COLORS,
+	areaColor,
 	areaIn,
 	areaTexts,
 	axisTicks,
+	compactTicks,
 	consumedOn,
 	countsOf,
 	CUSTOM_ID_PATTERN,
@@ -52,6 +56,7 @@ import {
 	TOPICS_KEY,
 	TOPICS_KIND,
 	valueLabel,
+	type Area,
 	type AreaId,
 	type DiaryData,
 	type HistoryDay,
@@ -166,30 +171,65 @@ const COLORS = {
 	text: '#1a1c1e',
 	muted: '#545f63',
 	grid: '#d6dcde',
-	bar: '#225e65',
-	none: '#7cb342',
-	empty: '#ffffff'
+	none: '#7cb342'
 };
 
 const historyParams = z.object({
-	area: z.string().refine(isArea),
+	area: z
+		.string()
+		.refine((value) => value === ALL_AREAS || isArea(value))
+		.optional(),
 	from: z.string().refine(isDay).optional(),
 	to: z.string().refine(isDay).optional()
 });
 
-/** The bars of the "Verlauf" with axis, markers for days without use, and gaps for days without entries. */
-const drawChart = (pdf: PdfWriter, days: HistoryDay[], scale: HistoryScale, i18n: I18n) => {
+interface Series {
+	area: Area;
+	label: string;
+	days: HistoryDay[];
+	scale: HistoryScale;
+	unit: string;
+	color: string;
+}
+
+const seriesOf = (diary: DiaryData, id: AreaId, period: { from: string; to: string }, i18n: I18n): Series => {
+	const area = areaIn(diary, id);
+	const days = historyOf(diary, id, period.from, period.to);
+	const scale = scaleOf(area, days);
+	return {
+		area,
+		label: areaTexts(area, i18n).label,
+		days,
+		scale,
+		unit: scaleLabel(scale, i18n),
+		color: AREA_COLORS[areaColor(diary, id)] ?? AREA_COLORS[0]
+	};
+};
+
+const AXIS = 36;
+
+/**
+ * The bars of the "Verlauf" with axis, markers for days without use, and gaps for days without
+ * entries; with `strip`, the row of use, no use and no entry below the bars at the same places.
+ * Every chart of a PDF has the same left edge and width, so a day is at the same place in each.
+ */
+const drawChart = (
+	pdf: PdfWriter,
+	{ days, scale, color }: Series,
+	i18n: I18n,
+	{ height, strip }: { height: number; strip: boolean }
+) => {
 	const values = days.map((day) => (day.value === null ? null : scaled(day.value, scale)));
 	const ticks = axisTicks(Math.max(0, ...values.map((value) => value ?? 0)));
+	const shownTicks = height < 120 ? compactTicks(ticks) : ticks;
 	const top = ticks[ticks.length - 1] ?? 1;
-	pdf.drawing(230, (doc, box) => {
-		const left = box.x + 36;
-		const width = box.width - 36;
-		const height = 190;
+	pdf.drawing(height + (strip ? 48 : 40), (doc, box) => {
+		const left = box.x + AXIS;
+		const width = box.width - AXIS;
 		const y0 = box.y + 10 + height;
 		const yOf = (value: number) => y0 - (value / top) * height;
 		doc.font('regular').fontSize(8);
-		for (const tick of ticks) {
+		for (const tick of shownTicks) {
 			doc
 				.moveTo(left, yOf(tick))
 				.lineTo(left + width, yOf(tick))
@@ -198,11 +238,12 @@ const drawChart = (pdf: PdfWriter, days: HistoryDay[], scale: HistoryScale, i18n
 				.stroke();
 			doc
 				.fillColor(COLORS.muted)
-				.text(i18n.number(tick), box.x, yOf(tick) - 4, { width: 30, align: 'right', lineBreak: false });
+				.text(i18n.number(tick), box.x, yOf(tick) - 4, { width: AXIS - 6, align: 'right', lineBreak: false });
 		}
 		const slot = width / Math.max(days.length, 1);
 		const bar = Math.max(Math.min(slot - 2, 28), 1.5);
 		const every = Math.ceil(days.length / 12);
+		const labels = y0 + (strip ? 18 : 5);
 		days.forEach((day, index) => {
 			const x = left + index * slot + (slot - bar) / 2;
 			const value = values[index] ?? null;
@@ -210,43 +251,74 @@ const drawChart = (pdf: PdfWriter, days: HistoryDay[], scale: HistoryScale, i18n
 				const h = Math.max((value / top) * height, 1);
 				doc
 					.roundedRect(x, y0 - h, bar, h, Math.min(2, bar / 2))
-					.fillColor(COLORS.bar)
+					.fillColor(color)
 					.fill();
 			} else if (day.state === 'consumed') {
 				doc
 					.circle(x + bar / 2, y0 - 5, 3.2)
 					.lineWidth(1.2)
-					.strokeColor(COLORS.bar)
+					.strokeColor(color)
 					.stroke();
-			} else if (day.state === 'none') {
+			} else if (day.state === 'none' && !strip) {
 				doc
 					.circle(x + bar / 2, y0 - 4, 3.2)
 					.fillColor(COLORS.none)
 					.fill();
 			}
+			if (strip) {
+				stripCell(doc, day, x, y0 + 4, bar, 10, color);
+			}
 			if (index % every === 0) {
-				doc.fillColor(COLORS.muted).text(formatDayMonth(day.day, i18n.lang), x + bar / 2 - 20, y0 + 5, {
+				doc.fillColor(COLORS.muted).text(formatDayMonth(day.day, i18n.lang), x + bar / 2 - 20, labels, {
 					width: 40,
 					align: 'center',
 					lineBreak: false
 				});
 			}
 		});
+		doc
+			.moveTo(left, y0)
+			.lineTo(left + width, y0)
+			.lineWidth(0.6)
+			.strokeColor(COLORS.muted)
+			.stroke();
 	});
 };
 
-/** One row of the legend: what bars, filled and hollow circles and gaps mean. */
-const drawLegend = (pdf: PdfWriter, unit: string, i18n: I18n) => {
+const stripCell = (
+	doc: PDFKit.PDFDocument,
+	day: HistoryDay,
+	x: number,
+	y: number,
+	width: number,
+	height: number,
+	color: string
+) => {
+	if (day.state === 'empty') {
+		doc
+			.rect(x, y, width, height)
+			.lineWidth(0.6)
+			.strokeColor(COLORS.muted)
+			.dash(2, { space: 1.5 })
+			.stroke()
+			.undash();
+	} else {
+		doc
+			.rect(x, y, width, height)
+			.fillColor(day.state === 'consumed' ? color : COLORS.none)
+			.fill();
+	}
+};
+
+/** One row of the legend: what bars, strip cells, circles and gaps mean. */
+const drawLegend = (pdf: PdfWriter, bars: string, color: string, i18n: I18n, strip = false) => {
 	const texts = i18n.m.consumptionDiary.history;
 	const entries: Array<[string, (doc: PDFKit.PDFDocument, x: number, y: number) => void]> = [
-		[i18n.t(texts.perDay, { unit }), (doc, x, y) => doc.rect(x, y, 10, 10).fillColor(COLORS.bar).fill()],
+		[bars, (doc, x, y) => doc.rect(x, y, 10, 10).fillColor(color).fill()],
 		[
 			texts.legendNone,
 			(doc, x, y) =>
-				doc
-					.circle(x + 5, y + 5, 3.5)
-					.fillColor(COLORS.none)
-					.fill()
+				(strip ? doc.rect(x, y, 10, 10) : doc.circle(x + 5, y + 5, 3.5)).fillColor(COLORS.none).fill()
 		],
 		[
 			texts.legendUnknown,
@@ -254,7 +326,7 @@ const drawLegend = (pdf: PdfWriter, unit: string, i18n: I18n) => {
 				doc
 					.circle(x + 5, y + 5, 3.5)
 					.lineWidth(1.2)
-					.strokeColor(COLORS.bar)
+					.strokeColor(color)
 					.stroke()
 		],
 		[
@@ -287,57 +359,61 @@ const drawLegend = (pdf: PdfWriter, unit: string, i18n: I18n) => {
 };
 
 /** Consumption days, days without consumption and days without entry as a strip of cells. */
-const drawStrip = (pdf: PdfWriter, days: HistoryDay[]) => {
+const drawStrip = (pdf: PdfWriter, days: HistoryDay[], color: string) => {
 	pdf.drawing(22, (doc, box) => {
 		const cell = Math.min(box.width / Math.max(days.length, 1), 18);
 		days.forEach((day, index) => {
-			const x = box.x + index * cell;
-			const size = Math.max(cell - 2, 1);
-			if (day.state === 'empty') {
-				doc
-					.rect(x, box.y, size, 14)
-					.lineWidth(0.6)
-					.strokeColor(COLORS.muted)
-					.dash(2, { space: 1.5 })
-					.stroke()
-					.undash();
-			} else {
-				doc
-					.rect(x, box.y, size, 14)
-					.fillColor(day.state === 'consumed' ? COLORS.bar : COLORS.none)
-					.fill();
-			}
+			stripCell(doc, day, box.x + index * cell, box.y, Math.max(cell - 2, 1), 14, color);
 		});
 	});
+};
+
+const changeOf = (change: number, number: I18n['number']) =>
+	`${change > 0 ? '+' : change < 0 ? '−' : '±'}${number(Math.abs(change))} %`;
+
+const freeChangeOf = (change: number | null, { m, t }: I18n) => {
+	const texts = m.consumptionDiary.history;
+	return change === null
+		? texts.noComparison
+		: change > 0
+			? t(texts.freeMore, { count: change })
+			: change < 0
+				? t(texts.freeFewer, { count: -change })
+				: texts.freeSame;
 };
 
 const writeOverview = (pdf: PdfWriter, summary: HistorySummary, duration: boolean, i18n: I18n) => {
 	const { m, t, number } = i18n;
 	const texts = m.consumptionDiary.history;
 	const change = summary.amountChange;
-	const free = summary.noneChange;
 	pdf.subheading(texts.overview);
 	pdf.paragraph(
 		[
 			`${duration ? texts.duration : texts.amount}: ${
-				change === null
-					? texts.noComparison
-					: `${change > 0 ? '+' : change < 0 ? '−' : '±'}${number(Math.abs(change))} % (${texts.change})`
+				change === null ? texts.noComparison : `${changeOf(change, number)} (${texts.change})`
 			}`,
-			`${texts.freeDays}: ${t(texts.freeOf, { count: summary.noneDays, total: summary.total })} (${
-				free === null
-					? texts.noComparison
-					: free > 0
-						? t(texts.freeMore, { count: free })
-						: free < 0
-							? t(texts.freeFewer, { count: -free })
-							: texts.freeSame
-			})`,
+			`${texts.freeDays}: ${t(texts.freeOf, { count: summary.noneDays, total: summary.total })} (${freeChangeOf(
+				summary.noneChange,
+				i18n
+			)})`,
 			`${texts.current}: ${t(texts.streak, { count: summary.currentStreak })}`,
 			`${texts.longest}: ${t(texts.streak, { count: summary.longestStreak })}`
 		].join('\n')
 	);
 };
+
+const frequencyOf = (days: HistoryDay[], { m, t }: I18n) => {
+	const texts = m.consumptionDiary.history;
+	const counts = countsOf(days);
+	return [
+		t(texts.daysWith, { count: counts.consumed, total: counts.total }),
+		t(texts.daysNone, { count: counts.none }),
+		t(texts.daysEmpty, { count: counts.empty })
+	].join(', ');
+};
+
+const periodLine = (period: { from: string; to: string }, { m, t, lang }: I18n) =>
+	t(m.consumptionDiary.history.pdfPeriod, { period: formatPeriod(period.from, period.to, lang) });
 
 /** The "Verlauf" of one area as PDF: period, unit, chart with legend, frequency and the values per day. */
 export const writeHistory = (
@@ -349,38 +425,90 @@ export const writeHistory = (
 ) => {
 	const { m, t, lang } = i18n;
 	const texts = m.consumptionDiary.history;
-	const resolved = areaIn(diary, area);
-	const days = historyOf(diary, area, period.from, period.to);
-	const scale = scaleOf(resolved, days);
-	const unit = scaleLabel(scale, i18n);
-	const counts = countsOf(days);
-	pdf.heading(areaTexts(resolved, i18n).label);
-	pdf.paragraph(
-		[
-			t(texts.pdfPeriod, { period: formatPeriod(period.from, period.to, lang) }),
-			t(texts.pdfUnit, { unit })
-		].join('\n'),
-		{ muted: true }
-	);
-	writeOverview(pdf, summaryOf(diary, area, period.from, period.to), isDurationArea(resolved), i18n);
-	drawChart(pdf, days, scale, i18n);
-	drawLegend(pdf, unit, i18n);
+	const series = seriesOf(diary, area, period, i18n);
+	pdf.heading(series.label);
+	pdf.paragraph([periodLine(period, i18n), t(texts.pdfUnit, { unit: series.unit })].join('\n'), {
+		muted: true
+	});
+	writeOverview(pdf, summaryOf(diary, area, period.from, period.to), isDurationArea(series.area), i18n);
+	drawChart(pdf, series, i18n, { height: 190, strip: false });
+	drawLegend(pdf, t(texts.perDay, { unit: series.unit }), series.color, i18n);
 	pdf.subheading(texts.frequency);
-	drawStrip(pdf, days);
-	pdf.paragraph(
-		[
-			t(texts.daysWith, { count: counts.consumed, total: counts.total }),
-			t(texts.daysNone, { count: counts.none }),
-			t(texts.daysEmpty, { count: counts.empty })
-		].join(', ')
-	);
+	drawStrip(pdf, series.days, series.color);
+	pdf.paragraph(frequencyOf(series.days, i18n));
 	pdf.subheading(texts.pdfDays);
 	pdf.table(
 		[
 			{ label: texts.date, width: 1 },
 			{ label: texts.value, width: 2 }
 		],
-		days.map((day) => [formatDay(day.day, lang), valueLabel(day, resolved, i18n)])
+		series.days.map((day) => [formatDay(day.day, lang), valueLabel(day, series.area, i18n)])
+	);
+};
+
+const COMPACT_HEIGHT = 80;
+
+/**
+ * The "Verlauf" of all areas as PDF: period, the overview as a table, one legend, then a smaller
+ * chart per area with its unit and frequency, all over the same days, and the values per day.
+ */
+export const writeHistoryAll = (
+	pdf: PdfWriter,
+	diary: DiaryData,
+	period: { from: string; to: string },
+	i18n: I18n
+) => {
+	const { m, t, lang, number } = i18n;
+	const texts = m.consumptionDiary.history;
+	const series = diary.topics.map((id) => seriesOf(diary, id, period, i18n));
+	pdf.heading(texts.allAreas);
+	pdf.paragraph(periodLine(period, i18n), { muted: true });
+	if (series.length === 0) {
+		pdf.paragraph(texts.noAreas, { muted: true });
+		return;
+	}
+	pdf.subheading(texts.overview);
+	pdf.table(
+		[
+			{ label: texts.area, width: 1.3 },
+			{ label: texts.changeColumn, width: 1.4 },
+			{ label: texts.freeDays, width: 1.6 },
+			{ label: texts.current, width: 1 },
+			{ label: texts.longest, width: 1 }
+		],
+		series.map((item) => {
+			const summary = summaryOf(diary, item.area.id, period.from, period.to);
+			const change = summary.amountChange;
+			return [
+				item.label,
+				change === null
+					? texts.noComparison
+					: `${changeOf(change, number)} ${isDurationArea(item.area) ? texts.duration : texts.amount}`,
+				[
+					t(texts.freeOf, { count: summary.noneDays, total: summary.total }),
+					summary.noneChange === null ? '' : ` (${freeChangeOf(summary.noneChange, i18n)})`
+				].join(''),
+				t(texts.streak, { count: summary.currentStreak }),
+				t(texts.streak, { count: summary.longestStreak })
+			];
+		})
+	);
+	pdf.spacer();
+	drawLegend(pdf, texts.legendBars, COLORS.muted, i18n, true);
+	for (const item of series) {
+		pdf.subheading(item.label, 30 + COMPACT_HEIGHT + 48);
+		pdf.paragraph(`${t(texts.pdfUnit, { unit: item.unit })}. ${frequencyOf(item.days, i18n)}`, {
+			muted: true
+		});
+		drawChart(pdf, item, i18n, { height: COMPACT_HEIGHT, strip: true });
+	}
+	pdf.subheading(texts.pdfDays);
+	pdf.table(
+		[{ label: texts.date, width: 1 }, ...series.map((item) => ({ label: item.label, width: 1 }))],
+		(series[0]?.days ?? []).map((day, index) => [
+			formatDay(day.day, lang),
+			...series.map((item) => valueLabel(item.days[index] ?? day, item.area, i18n))
+		])
 	);
 };
 
@@ -561,7 +689,11 @@ export const consumptionDiary: ServerTool = {
 				const { area, from, to } = historyParams.parse(params);
 				const today = new Date().toISOString().slice(0, 10);
 				const period = periodRange('custom', today, { from: from ?? addDays(today, -6), to: to ?? today });
-				writeHistory(pdf, diaryOf(entries), area, period, i18n);
+				if (area && area !== ALL_AREAS) {
+					writeHistory(pdf, diaryOf(entries), area as AreaId, period, i18n);
+				} else {
+					writeHistoryAll(pdf, diaryOf(entries), period, i18n);
+				}
 			}
 		}
 	},

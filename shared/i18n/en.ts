@@ -925,6 +925,10 @@ export const en: Complete = {
 		},
 		history: {
 			area: 'Area',
+			allAreas: 'All areas',
+			changeColumn: 'Amount or duration compared with the previous period',
+			legendBars: 'Amount or duration per day, in the colour of the area',
+			chartsHint: 'Course per area. Use the arrow keys to move from day to day.',
 			period: 'Period',
 			week: 'Last 7 days',
 			month: 'Last 30 days',

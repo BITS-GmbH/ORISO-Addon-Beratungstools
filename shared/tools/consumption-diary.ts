@@ -691,6 +691,28 @@ export const axisTicks = (max: number): number[] => {
 	return ticks;
 };
 
+/** The colours of the areas in the "Verlauf", for light surfaces; built-in topics keep theirs. */
+export const AREA_COLORS = ['#2a78d6', '#eb6834', '#6250d6', '#c98500', '#d55181', '#e34948'] as const;
+
+/** The colour of an area: fixed for built-in topics, by creation order for custom areas. */
+export const areaColor = (diary: DiaryData, id: AreaId): number => {
+	const topic = (TOPIC_IDS as readonly string[]).indexOf(id);
+	if (topic >= 0) {
+		return topic;
+	}
+	const custom = diary.custom.findIndex((area) => area.id === id);
+	return (TOPIC_IDS.length + Math.max(custom, 0)) % AREA_COLORS.length;
+};
+
+/** "Alle Bereiche" in the "Verlauf" and its PDF instead of one area. */
+export const ALL_AREAS = 'all';
+
+/** At most three of the ticks for a small chart: zero, the top, and the middle when it is one of them. */
+export const compactTicks = (ticks: number[]): number[] => {
+	const top = ticks[ticks.length - 1] ?? 1;
+	return ticks.filter((tick) => tick === 0 || tick === top || tick === top / 2);
+};
+
 export type HistoryPeriod = 'week' | 'month' | 'custom';
 
 /** The days of a period up to today: the last 7 or 30 days, or the chosen range (at most a year). */

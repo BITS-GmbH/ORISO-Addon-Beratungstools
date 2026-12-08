@@ -4,6 +4,7 @@ import {
 	areaIn,
 	areaTexts,
 	axisTicks,
+	compactTicks,
 	consumedOn,
 	countsOf,
 	daySum,
@@ -24,7 +25,8 @@ import {
 	phaseSchema,
 	summarySchema,
 	topicsSchema,
-	writeHistory
+	writeHistory,
+	writeHistoryAll
 } from '../src/tools/consumption-diary/index.ts';
 import { createWriter } from './pdfWriter.ts';
 
@@ -155,6 +157,8 @@ describe('consumption-diary', () => {
 		]);
 		expect(countsOf(days)).toEqual({ consumed: 2, none: 1, empty: 1, total: 4 });
 		expect(axisTicks(38)).toEqual([0, 10, 20, 30, 40]);
+		expect(compactTicks([0, 10, 20, 30, 40])).toEqual([0, 20, 40]);
+		expect(compactTicks([0, 20, 40, 60])).toEqual([0, 60]);
 		expect(periodRange('week', '2026-11-21')).toEqual({ from: '2026-11-15', to: '2026-11-21' });
 		expect(periodRange('custom', '2026-11-21', { from: '2026-11-01', to: '2026-12-31' })).toEqual({
 			from: '2026-11-01',
@@ -205,6 +209,51 @@ describe('consumption-diary', () => {
 		expect(text()).toContain('Konsummenge: −25 % (Zum vorherigen Zeitraum)');
 		expect(text()).toContain('Konsumfreie Tage: 4 von 7 (3 Tage mehr als zuvor)');
 		expect(text()).toContain('Aktuell konsumfrei: 2 Tage');
+	});
+
+	it('writes the history of all areas one below the other over the same days', async () => {
+		const custom = [{ id: 'c-nikotin1', type: 'substance', name: 'Nikotin', unit: 'cigarette' }];
+		const diary = diaryOf([
+			entry('topics', { topics: ['alcohol', 'media', 'c-nikotin1'], custom }, null, 'main'),
+			entry('phase', { topic: 'alcohol', items: [{ drink: 'beer', size: '0,5 l', count: 2 }] }, '2026-11-18'),
+			entry('day-summary', { topic: 'alcohol', consumed: false }, '2026-11-19', '2026-11-19_alcohol'),
+			entry('phase', { topic: 'media', items: [{ activity: 'video', minutes: 150 }] }, '2026-11-19'),
+			entry('phase', { topic: 'c-nikotin1', amount: 12 }, '2026-11-21')
+		]);
+		const { writer, text } = createWriter();
+		writeHistoryAll(writer, diary, { from: '2026-11-18', to: '2026-11-21' }, i18n('de'));
+		const out = text();
+		expect(out).toContain('# Alle Bereiche');
+		expect(out).toContain('Zeitraum: 18.11. bis 21.11.2026');
+		expect(out).toContain('Alkohol | Noch kein Vergleich möglich | 1 von 4 | 0 Tage | 1 Tag');
+		expect(out).toContain('## Alkohol');
+		expect(out).toContain('## Medien');
+		expect(out).toContain('## Nikotin');
+		expect(out).toContain(
+			'Einheit: Gramm Alkohol. 1 von 4 Tagen mit Konsum, 1 konsumfreier Tag, 2 Tage ohne Angabe'
+		);
+		expect(out).toContain('Einheit: Stunden. 1 von 4 Tagen mit Konsum');
+		expect(out).toContain('Einheit: Zigaretten. 1 von 4 Tagen mit Konsum');
+		expect(out).toContain('Datum | Alkohol | Medien | Nikotin');
+		expect(out).toContain('19.11.2026 | kein Konsum | 2 Std. 30 Min. | keine Angabe');
+		expect(out).toContain('21.11.2026 | keine Angabe | keine Angabe | 12 Zigaretten');
+		expect(out.split('\n').filter((line) => /^\d\d\.11\.2026 \|/.test(line))).toHaveLength(4);
+		const all = createWriter();
+		consumptionDiary.clientExports?.history?.write(all.writer, {
+			entries: [entry('topics', { topics: ['alcohol', 'cannabis'] }, null, 'main')],
+			params: { from: '2026-11-15', to: '2026-11-21' },
+			i18n: i18n('en')
+		} as never);
+		expect(all.text()).toContain('# All areas');
+		expect(all.text()).toContain('## Cannabis');
+		const one = createWriter();
+		consumptionDiary.clientExports?.history?.write(one.writer, {
+			entries: [entry('topics', { topics: ['alcohol', 'cannabis'] }, null, 'main')],
+			params: { area: 'cannabis', from: '2026-11-15', to: '2026-11-21' },
+			i18n: i18n('de')
+		} as never);
+		expect(one.text()).toContain('# Cannabis');
+		expect(one.text()).not.toContain('## Alkohol');
 	});
 
 	it('sums a day per topic for the counsellor week grid', () => {

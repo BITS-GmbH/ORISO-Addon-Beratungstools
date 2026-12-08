@@ -552,22 +552,78 @@ describe('Konsumtagebuch', () => {
 		);
 	});
 
-	it('shows the history of one area with gaps, days without use and the PDF', async () => {
-		const download = vi.fn(async () => undefined);
+	const historyDiary = () => {
 		const yesterday = addDays(today, -1);
-		renderWith(
+		return diaryOf([
+			topics(['alcohol', 'cannabis']),
+			record('phase', { topic: 'alcohol', items: [{ drink: 'beer', size: '0,5 l', count: 2 }] }, today),
+			record('day-summary', { topic: 'alcohol', consumed: false }, yesterday, `${yesterday}_alcohol`),
+			record('phase', { topic: 'cannabis', items: [{ unit: 'joint', count: 2 }] }, yesterday)
+		]);
+	};
+
+	it('stacks the history of all areas over the same days with one overview row per area', async () => {
+		const download = vi.fn(async () => undefined);
+		const { container } = renderWith(
 			fakeHost({}).host,
-			<History
-				diary={diaryOf([
-					topics(['alcohol', 'cannabis']),
-					record('phase', { topic: 'alcohol', items: [{ drink: 'beer', size: '0,5 l', count: 2 }] }, today),
-					record('day-summary', { topic: 'alcohol', consumed: false }, yesterday, `${yesterday}_alcohol`)
-				])}
-				today={today}
-				download={download}
-			/>
+			<History diary={historyDiary()} today={today} download={download} />
 		);
+		expect((screen.getByLabelText('Bereich') as HTMLSelectElement).value).toBe('all');
+		const alcohol = screen.getByRole('img', { name: /^Diagramm Alkohol: Gramm Alkohol pro Tag, / });
+		const cannabis = screen.getByRole('img', { name: /^Diagramm Cannabis: Konsumeinheiten pro Tag, / });
+		const slots = (chart: Element) => chart.querySelectorAll('.bt-chart__day').length;
+		expect(slots(alcohol)).toBe(7);
+		expect(slots(cannabis)).toBe(7);
+		expect(alcohol.getAttribute('width')).toBe(cannabis.getAttribute('width'));
+		expect(alcohol.querySelectorAll('.bt-chart__day.is-none')).toHaveLength(1);
+		expect(alcohol.querySelectorAll('.bt-chart__day.is-empty')).toHaveLength(5);
+		expect(screen.getAllByText('1 von 7 Tagen mit Konsum')).toHaveLength(2);
+		const overview = screen.getByRole('region', { name: 'Mein Konsumverlauf' });
+		const rows = within(overview).getAllByRole('row');
+		expect(rows.map((row) => within(row).queryAllByRole('rowheader')[0]?.textContent ?? '')).toEqual([
+			'',
+			'Alkohol',
+			'Cannabis'
+		]);
+		expect(within(rows[1]!).getByText('1 von 7')).toBeTruthy();
+		fireEvent.click(screen.getByRole('radio', { name: 'Letzte 30 Tage' }));
+		expect(slots(screen.getByRole('img', { name: /^Diagramm Alkohol/ }))).toBe(30);
+		expect(slots(screen.getByRole('img', { name: /^Diagramm Cannabis/ }))).toBe(30);
+		const table = container.querySelector('.bt-history__table table') as HTMLTableElement;
+		expect([...table.querySelectorAll('thead th')].map((cell) => cell.textContent)).toEqual([
+			'Datum',
+			'Alkohol',
+			'Cannabis'
+		]);
+		expect(table.querySelectorAll('tbody tr')).toHaveLength(30);
+		fireEvent.click(screen.getByText('Als PDF exportieren'));
+		await waitFor(() =>
+			expect(download).toHaveBeenCalledWith('history', { area: 'all', from: addDays(today, -29), to: today })
+		);
+	});
+
+	it('marks a day in every chart and shows the values of all areas, also by keyboard', () => {
+		renderWith(fakeHost({}).host, <History diary={historyDiary()} today={today} />);
+		const charts = screen.getByRole('group', { name: /^Verlauf je Bereich/ });
+		fireEvent.keyDown(charts, { key: 'End' });
+		expect(document.querySelectorAll('.bt-chart__cursor')).toHaveLength(2);
+		expect(within(charts).getByText(`${formatDayShort(today, 'de')}`)).toBeTruthy();
+		expect(within(charts).getByText(/Alkohol: 38 g Alkohol/)).toBeTruthy();
+		expect(within(charts).getByText(/Cannabis: keine Angabe/)).toBeTruthy();
+		fireEvent.keyDown(charts, { key: 'ArrowLeft' });
+		expect(within(charts).getByText(/Alkohol: kein Konsum/)).toBeTruthy();
+		expect(within(charts).getByText(/Cannabis: 2 Konsumeinheiten/)).toBeTruthy();
+		fireEvent.keyDown(charts, { key: 'Escape' });
+		expect(document.querySelectorAll('.bt-chart__cursor')).toHaveLength(0);
+	});
+
+	it('narrows the history to one area with gaps, days without use and the PDF', async () => {
+		const download = vi.fn(async () => undefined);
+		renderWith(fakeHost({}).host, <History diary={historyDiary()} today={today} download={download} />);
+		fireEvent.change(screen.getByLabelText('Bereich'), { target: { value: 'alcohol' } });
+		expect(screen.getAllByRole('img')).toHaveLength(1);
 		expect(screen.getByRole('img', { name: /^Diagramm Alkohol: Gramm Alkohol pro Tag, / })).toBeTruthy();
+		expect(screen.getByRole('img').getAttribute('height')).toBe('250');
 		expect(screen.getByText('1 von 7 Tagen mit Konsum')).toBeTruthy();
 		const overview = screen.getByRole('region', { name: 'Mein Konsumverlauf' });
 		expect(within(overview).getByText('1 von 7')).toBeTruthy();
@@ -579,7 +635,8 @@ describe('Konsumtagebuch', () => {
 		fireEvent.click(screen.getByRole('radio', { name: 'Letzte 30 Tage' }));
 		expect(screen.getByText('1 von 30 Tagen mit Konsum')).toBeTruthy();
 		fireEvent.change(screen.getByLabelText('Bereich'), { target: { value: 'cannabis' } });
-		expect(screen.getByText('0 von 30 Tagen mit Konsum')).toBeTruthy();
+		expect(screen.getByText('1 von 30 Tagen mit Konsum')).toBeTruthy();
+		expect(screen.queryByRole('img', { name: /^Diagramm Alkohol/ })).toBeNull();
 		fireEvent.click(screen.getByText('Als PDF exportieren'));
 		await waitFor(() =>
 			expect(download).toHaveBeenCalledWith('history', {

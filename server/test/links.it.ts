@@ -170,6 +170,19 @@ describe('diaries', () => {
 		const pdf = await t.call('GET', path, counsellor);
 		expect(pdf.status).toBe(200);
 		expect(pdf.headers['content-type']).toBe('application/pdf');
+		for (const area of ['all', '']) {
+			const all = await t.call(
+				'GET',
+				`/api/case/tools/consumption-diary/export/history?${area ? `area=${area}&` : ''}from=2026-11-14&to=${day}`,
+				counsellor
+			);
+			expect(all.status).toBe(200);
+			expect(all.headers['content-type']).toBe('application/pdf');
+		}
+		expect(
+			(await t.call('GET', '/api/case/tools/consumption-diary/export/history?area=everything', counsellor))
+				.status
+		).toBe(400);
 		expect((await t.call('GET', '/api/case/tools/emergency-kit/export/card', counsellor)).status).not.toBe(
 			200
 		);

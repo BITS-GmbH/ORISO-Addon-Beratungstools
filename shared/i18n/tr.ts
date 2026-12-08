@@ -932,6 +932,10 @@ export const tr: Catalogue = {
 		},
 		history: {
 			area: 'Alan',
+			allAreas: 'Tüm alanlar',
+			changeColumn: 'Önceki döneme göre miktar veya süre',
+			legendBars: 'Günlük miktar veya süre, alanın renginde',
+			chartsHint: 'Alanlara göre seyir. Günler arasında ok tuşlarıyla gezinin.',
 			period: 'Dönem',
 			week: 'Son 7 gün',
 			month: 'Son 30 gün',

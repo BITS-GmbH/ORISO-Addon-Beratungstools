@@ -1454,6 +1454,10 @@ export const de = {
 		},
 		history: {
 			area: 'Bereich',
+			allAreas: 'Alle Bereiche',
+			changeColumn: 'Menge oder Dauer zum vorherigen Zeitraum',
+			legendBars: 'Menge oder Dauer pro Tag, in der Farbe des Bereichs',
+			chartsHint: 'Verlauf je Bereich. Mit den Pfeiltasten von Tag zu Tag gehen.',
 			period: 'Zeitraum',
 			week: 'Letzte 7 Tage',
 			month: 'Letzte 30 Tage',

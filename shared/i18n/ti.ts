@@ -887,6 +887,10 @@ export const ti: Catalogue = {
 		},
 		history: {
 			area: 'ዓውዲ',
+			allAreas: 'ኩሎም ዓውድታት',
+			changeColumn: 'መጠን ወይ ግዜ ምስ ዝሓለፈ እዋን ብምንጽጻር',
+			legendBars: 'መጠን ወይ ግዜ ብመዓልቲ፣ ብሕብሪ እቲ ዓውዲ',
+			chartsHint: 'ምዕባለ ብዓውዲ። ብመልከት ቁልፍታት ካብ መዓልቲ ናብ መዓልቲ ኺዱ።',
 			period: 'እዋን',
 			week: 'ዝሓለፋ 7 መዓልታት',
 			month: 'ዝሓለፋ 30 መዓልታት',

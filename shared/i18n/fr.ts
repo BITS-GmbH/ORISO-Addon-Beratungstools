@@ -945,6 +945,10 @@ export const fr: Catalogue = {
 		},
 		history: {
 			area: 'Domaine',
+			allAreas: 'Tous les domaines',
+			changeColumn: 'Quantité ou durée par rapport à la période précédente',
+			legendBars: 'Quantité ou durée par jour, dans la couleur du domaine',
+			chartsHint: 'Évolution par domaine. Utilisez les flèches pour passer d’un jour à l’autre.',
 			period: 'Période',
 			week: '7 derniers jours',
 			month: '30 derniers jours',
