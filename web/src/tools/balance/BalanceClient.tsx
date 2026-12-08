@@ -1,5 +1,5 @@
 import { Button, Card, Headline, RadioGroup, Select } from '@oriso/web-kit';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
 	ARGUMENT_KIND,
 	CATEGORIES,
@@ -99,6 +99,8 @@ export function BalanceClient({ tool, entries, store }: ClientViewProps) {
 	);
 }
 
+const AUTOSAVE_DELAY_MS = 1000;
+
 function Area({
 	half,
 	category,
@@ -158,14 +160,34 @@ function Conclusion({
 	const [draft, setDraft] = useState<string | null>(null);
 	const [state, setState] = useState<SaveState>('idle');
 	const text = draft ?? value;
+	const latest = useRef({ draft, value, onSave });
+	useEffect(() => {
+		latest.current = { draft, value, onSave };
+	});
+
 	const save = async () => {
+		const { draft: pending, value: stored, onSave: store } = latest.current;
+		if (pending === null || pending.trim() === stored) {
+			return;
+		}
 		setState('saving');
-		const saved = await onSave(text.trim());
+		const saved = await store(pending.trim());
 		setState(saved ? 'saved' : 'error');
-		if (saved) {
+		if (saved && latest.current.draft === pending) {
 			setDraft(null);
 		}
 	};
+
+	useEffect(() => {
+		if (draft === null) {
+			return;
+		}
+		const timer = setTimeout(() => void save(), AUTOSAVE_DELAY_MS);
+		return () => clearTimeout(timer);
+	}, [draft]);
+
+	useEffect(() => () => void save(), []);
+
 	return (
 		<Card>
 			<section className="bt-stack bt-stack--tight" aria-labelledby="balance-conclusion-title">
@@ -188,12 +210,7 @@ function Conclusion({
 								setState('idle');
 							}}
 						/>
-						<div className="bt-row">
-							<Button disabled={draft === null || draft.trim() === value} onClick={() => void save()}>
-								{texts.saveConclusion}
-							</Button>
-							<SaveStatus state={state} />
-						</div>
+						<SaveStatus state={state} />
 					</>
 				)}
 			</section>

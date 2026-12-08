@@ -194,7 +194,7 @@ describe('Motivationswaage', () => {
 		expect(screen.getByText('Was bleibt angenehm? Was behalte ich?')).toBeTruthy();
 	});
 
-	it('saves the conclusion right below the result', async () => {
+	it('saves the conclusion right below the result automatically while typing', async () => {
 		let saved: unknown = null;
 		const { host } = fakeHost({
 			'GET /me/tools/balance': mixed,
@@ -208,11 +208,10 @@ describe('Motivationswaage', () => {
 			<ToolPage toolId="balance" mode="client" backLabel="Meine Tools" onBack={() => undefined} />
 		);
 		const field = await screen.findByLabelText('Was bedeutet das Ergebnis für mich?');
-		const save = screen.getByText('Fazit speichern').closest('button') as HTMLButtonElement;
-		expect(save.disabled).toBe(true);
+		expect(screen.queryByText('Fazit speichern')).toBeNull();
 		fireEvent.change(field, { target: { value: 'Ich versuche es.' } });
-		fireEvent.click(save);
-		await waitFor(() => expect(saved).toEqual({ data: { text: 'Ich versuche es.' } }));
+		await waitFor(() => expect(saved).toEqual({ data: { text: 'Ich versuche es.' } }), { timeout: 3000 });
+		expect((await screen.findAllByText('Automatisch gespeichert')).length).toBeGreaterThan(0);
 	});
 
 	it('shows a fixed marker from CONTRA to PRO in the editor and leads back to the overview', async () => {
