@@ -56,6 +56,7 @@ describe('internal reads', () => {
 		]);
 		const text = await t.call('GET', '/internal/case/tools/goals/text', reader);
 		expect(text.body.text).toContain('Aktuelle Situation: Viel Stress');
+		expect(text.body.html).toContain('<tr><td>Aktuelle Situation</td><td>Viel Stress</td></tr>');
 		expect((await t.call('GET', '/api/case/tools', counsellor)).body.tools[0].newCount).toBe(1);
 	});
 });

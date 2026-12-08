@@ -354,6 +354,17 @@ export const tr: Catalogue = {
 		noEntries: 'Kayıt yok',
 		fileCase: 'vaka'
 	},
+	documentation: {
+		question: 'Soru',
+		answer: 'Cevap',
+		activity: 'Etkinlik',
+		date: 'Tarih',
+		status: 'Durum',
+		perDay: 'Günlük kullanım',
+		day: 'Gün',
+		details: 'Günlere göre ayrıntılar',
+		total: 'Toplam'
+	},
 	notifications: {
 		someone: 'Bir danışan',
 		sharedTitle: 'Araç görüntülemenize açıldı',

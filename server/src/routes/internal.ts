@@ -4,6 +4,7 @@ import { toolTexts } from '../../../shared/catalog.ts';
 import { i18n, langOf } from '../../../shared/i18n/index.ts';
 import type { Core } from '../app.ts';
 import { isReadable } from '../core/access.ts';
+import { createHtmlWriter, escapeHtml } from '../core/html.ts';
 import { createTextWriter } from '../core/text.ts';
 import { caseReader } from './case.ts';
 
@@ -16,7 +17,10 @@ export interface InternalCaseTools {
 export interface InternalCaseText {
 	id: string;
 	title: string;
+	/** Plain text with `#` before headings, as in earlier versions. */
 	text: string;
+	/** The same content formatted: escaped HTML of `p`, `br`, `strong`, `em`, `h4`, `ul`, `li` and tables. */
+	html: string;
 }
 
 /**
@@ -49,13 +53,21 @@ export const registerInternalRoutes = (app: FastifyInstance, core: Core): void =
 	});
 
 	app.get('/internal/case/tools/:tool/text', async (request): Promise<InternalCaseText> => {
-		const { tool, language, title, period, write } = await reader.exportOf(
+		const { tool, language, title, period, write, writeDocumentation } = await reader.exportOf(
 			request.claims,
 			(request.params as { tool: string }).tool,
 			request.query
 		);
-		const { writer, text } = createTextWriter();
-		write(writer);
-		return { id: tool.id, title, text: `${language.m.pdf.period}: ${period}\n\n${text()}` };
+		const periodLine = `${language.m.pdf.period}: ${period}`;
+		const plain = createTextWriter();
+		write(plain.writer);
+		const formatted = createHtmlWriter();
+		writeDocumentation(formatted.writer);
+		return {
+			id: tool.id,
+			title,
+			text: `${periodLine}\n\n${plain.text()}`,
+			html: `<p><em>${escapeHtml(periodLine)}</em></p>${formatted.html()}`
+		};
 	});
 };

@@ -252,10 +252,19 @@ the counsellor's access to the session.
   nor write audit entries.
 - `GET /internal/case/tools?lang=`: `{ tools: [{ id, title, lastChangedAt }] }`, the tools the
   counsellor may read now, in catalogue order.
-- `GET /internal/case/tools/<tool>/text?lang=&from=&to=`: `{ id, title, text }`, the counsellor PDF
-  export of the tool as plain text (first line the period of the entries; headings with `#`,
-  list items with `- `, table rows with ` | ` between cells; drawings left out). 403 when not
-  readable.
+- `GET /internal/case/tools/<tool>/text?lang=&from=&to=`: `{ id, title, text, html }`. `text` is
+  the counsellor PDF export of the tool as plain text (first line the period of the entries;
+  headings with `#`, list items with `- `, table rows with ` | ` between cells; drawings left
+  out), unchanged for older readers. `html` is the same content formatted for the reader's
+  editor, built on the server with every text escaped and only `p`, `br`, `strong`, `em`, `h4`,
+  `ul`, `li` and tables (`thead`, `tbody`, `tr`, `th`, `td`, no attributes); the reader puts the
+  tool's title above it. A tool may write it differently from its PDF (`exportDocumentation`),
+  with tables where the PDF draws: Ziele as questions and answers, Konsumtagebuch as days by
+  areas with the days without use and then the details per day, Motivationswaage as CONTRA
+  against PRO with the relevance of each argument, Ampelmodell with one column per colour, Aktiv
+  sein as activity, date, level and status (past dates and the next one), Risikosituationen as the
+  situation table and every relapse analysis as questions and answers. The other tools use their
+  PDF content as headings, paragraphs and lists. 403 when not readable.
 
 The host API answers `/settings` for the add-on the token was issued for, so a reader's token
 would get the reader's settings. Therefore every regular request that gets settings from the host

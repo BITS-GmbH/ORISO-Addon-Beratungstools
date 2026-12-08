@@ -88,19 +88,21 @@ export const caseReader = (core: Core) => {
 		const days = entries.map((entry) => entry.day ?? entry.updatedAt.slice(0, 10)).sort();
 		const first = range.from ?? days[0];
 		const last = range.to ?? days[days.length - 1];
+		const input = {
+			entries,
+			options: optionsOf(settings, tool),
+			linked,
+			counsellors: counsellorNames(context, claims.agencyId),
+			i18n: language
+		};
 		return {
 			tool,
 			language,
 			title: toolTexts(language.m, tool.id).title,
 			period: !first || !last ? language.m.pdf.noEntries : formatPeriod(first, last, language.lang),
-			write: (writer: PdfWriter) =>
-				tool.exportPdf(writer, {
-					entries,
-					options: optionsOf(settings, tool),
-					linked,
-					counsellors: counsellorNames(context, claims.agencyId),
-					i18n: language
-				})
+			write: (writer: PdfWriter) => tool.exportPdf(writer, input),
+			writeDocumentation: (writer: PdfWriter) =>
+				tool.exportDocumentation ? tool.exportDocumentation(writer, input) : tool.exportPdf(writer, input)
 		};
 	};
 

@@ -60,6 +60,24 @@ export const trafficLight: ServerTool = {
 			pdf.spacer(6);
 		}
 	},
+	exportDocumentation(writer, { entries, i18n }) {
+		const texts = i18n.m.trafficLight;
+		const activities = entries.filter((e) => e.kind === ACTIVITY_KIND).map((e) => e.data as Activity);
+		if (activities.length === 0) {
+			writer.paragraph(texts.empty, { muted: true });
+			return;
+		}
+		const columns = LEVEL_VALUES.map((level) => activities.filter((activity) => activity.level === level));
+		const rows = Math.max(...columns.map((items) => items.length));
+		writer.table(
+			LEVEL_VALUES.map((level, index) => {
+				const { colourName, danger } = texts.levels[LEVEL_COLOURS[level]];
+				const count = columns[index]?.length ?? 0;
+				return { label: i18n.t(texts.pdfLevelHeading, { colour: colourName, danger, count }), width: 1 };
+			}),
+			Array.from({ length: rows }, (_, row) => columns.map((items) => items[row]?.text ?? ''))
+		);
+	},
 	demo: ({ m }) =>
 		LEVEL_VALUES.map((level) => ({
 			kind: ACTIVITY_KIND,

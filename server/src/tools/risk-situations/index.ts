@@ -100,6 +100,39 @@ const writeAll = (pdf: PdfWriter, i18n: I18n, entries: Entry[]) => {
 	}
 };
 
+/** The table of situations, then every relapse analysis as questions and answers. */
+const writeDocumentation = (writer: PdfWriter, i18n: I18n, entries: Entry[]) => {
+	const { m, t } = i18n;
+	const texts = m.riskSituations;
+	const situations = situationsOf(entries);
+	if (situations.length === 0) {
+		writer.paragraph(texts.noSituations, { muted: true });
+		return;
+	}
+	writeTable(writer, i18n, situations, entries);
+	for (const item of situations) {
+		const relapses = relapsesOf(entries, item.id);
+		if (relapses.length === 0) {
+			continue;
+		}
+		writer.heading(t(texts.pdfRelapses, { situation: item.situation }));
+		for (const relapse of relapses) {
+			writer.subheading(t(texts.analysisOf, { date: formatDay(i18n, relapse.entry.createdAt) }));
+			writer.table(
+				[
+					{ label: m.documentation.question, width: 1 },
+					{ label: m.documentation.answer, width: 2 }
+				],
+				[
+					...RELAPSE_ANSWERS.map((id) => [texts.answers[id], relapse[id] || texts.noAnswer]),
+					[texts.previousStrategy, relapse.previousStrategy || texts.noAnswer],
+					[texts.newStrategy, relapse.newStrategy || texts.noAnswer]
+				]
+			);
+		}
+	}
+};
+
 const DEMO_DIFFICULTIES: Difficulty[] = ['hard', 'medium'];
 
 export const riskSituations: ServerTool = {
@@ -110,6 +143,9 @@ export const riskSituations: ServerTool = {
 	},
 	exportPdf(pdf, { entries, i18n }) {
 		writeAll(pdf, i18n, entries);
+	},
+	exportDocumentation(writer, { entries, i18n }) {
+		writeDocumentation(writer, i18n, entries);
 	},
 	clientExports: {
 		table: {

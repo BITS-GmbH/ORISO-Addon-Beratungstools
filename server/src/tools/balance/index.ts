@@ -1,5 +1,7 @@
 import { z } from 'zod';
-import type { Argument } from '../../../../shared/tools/balance.ts';
+import type { Entry } from '../../../../shared/api.ts';
+import type { I18n } from '../../../../shared/i18n/index.ts';
+import type { Argument, Side } from '../../../../shared/tools/balance.ts';
 import {
 	ARGUMENT_KIND,
 	calculate,
@@ -16,6 +18,7 @@ import {
 	ratingLabel,
 	tendency
 } from '../../../../shared/tools/balance.ts';
+import type { PdfWriter } from '../../core/pdf.ts';
 import type { ServerTool } from '../types.ts';
 
 export const argumentSchema = z.object({
@@ -34,6 +37,68 @@ const CONTRA_FIRST = [...CATEGORY_IDS].sort(
 );
 
 const withSide = (label: string, side: string) => (label.includes(side) ? label : `${label} (${side})`);
+
+const summaryOf = (args: Argument[], i18n: I18n) => {
+	const { m, t } = i18n;
+	const texts = m.balance;
+	const result = calculate(args);
+	return result.value === null
+		? texts.pdf.inactive
+		: t(texts.pdf.summary, {
+				value: formatValue(result.value, i18n),
+				tendency: tendency(result.value, i18n),
+				pro: t(texts.sidePoints, { side: texts.sides.pro, count: result.pro }),
+				contra: t(texts.sidePoints, { side: texts.sides.contra, count: result.contra })
+			});
+};
+
+const argumentsOf = (entries: Entry[]) =>
+	entries.filter((e) => e.kind === ARGUMENT_KIND).map((e) => e.data as Argument);
+
+const conclusionOf = (entries: Entry[]) =>
+	entries.find((e) => e.kind === CONCLUSION_KIND)?.data as { text: string } | undefined;
+
+/** CONTRA and PRO side by side, each argument with its relevance, then the points of each side. */
+const writeSides = (
+	writer: PdfWriter,
+	args: Argument[],
+	poles: { contra: string; pro: string },
+	i18n: I18n
+) => {
+	const { m, t } = i18n;
+	const texts = m.balance;
+	const result = calculate(args);
+	const side = (name: Side) =>
+		CONTRA_FIRST.filter((id) => CATEGORIES[id].side === name).flatMap((id) =>
+			args.filter((arg) => arg.category === id)
+		);
+	const contra = side('contra');
+	const pro = side('pro');
+	const relevance = (arg: Argument | undefined) =>
+		arg ? t(texts.counsellor.relevanceValue, { label: ratingLabel(arg.rating, m), count: arg.rating }) : '';
+	writer.table(
+		[
+			{ label: withSide(poles.contra, texts.sides.contra), width: 3 },
+			{ label: texts.counsellor.relevance, width: 1.5 },
+			{ label: withSide(poles.pro, texts.sides.pro), width: 3 },
+			{ label: texts.counsellor.relevance, width: 1.5 }
+		],
+		[
+			...Array.from({ length: Math.max(contra.length, pro.length) }, (_, row) => [
+				contra[row]?.text ?? '',
+				relevance(contra[row]),
+				pro[row]?.text ?? '',
+				relevance(pro[row])
+			]),
+			[
+				m.documentation.total,
+				t(texts.sidePoints, { side: texts.sides.contra, count: result.contra }),
+				m.documentation.total,
+				t(texts.sidePoints, { side: texts.sides.pro, count: result.pro })
+			]
+		]
+	);
+};
 
 export const balance: ServerTool = {
 	id: 'balance',
@@ -61,8 +126,8 @@ export const balance: ServerTool = {
 	exportPdf(pdf, { entries, options, i18n }) {
 		const { m, t } = i18n;
 		const texts = m.balance;
-		const args = entries.filter((e) => e.kind === ARGUMENT_KIND).map((e) => e.data as Argument);
-		const conclusion = entries.find((e) => e.kind === CONCLUSION_KIND)?.data as { text: string } | undefined;
+		const args = argumentsOf(entries);
+		const conclusion = conclusionOf(entries);
 		const result = calculate(args);
 		const poles = polesOf(options.poles, m);
 
@@ -91,16 +156,7 @@ export const balance: ServerTool = {
 				doc.polygon([markerX - 5, barY - 12], [markerX + 5, barY - 12], [markerX, barY - 6]).fill('#1a1c1e');
 			}
 		});
-		pdf.paragraph(
-			result.value === null
-				? texts.pdf.inactive
-				: t(texts.pdf.summary, {
-						value: formatValue(result.value, i18n),
-						tendency: tendency(result.value, i18n),
-						pro: t(texts.sidePoints, { side: texts.sides.pro, count: result.pro }),
-						contra: t(texts.sidePoints, { side: texts.sides.contra, count: result.contra })
-					})
-		);
+		pdf.paragraph(summaryOf(args, i18n));
 
 		pdf.heading(texts.pdf.conclusion);
 		pdf.paragraph(conclusion?.text ?? texts.pdf.noConclusion, { muted: !conclusion });
@@ -122,5 +178,20 @@ export const balance: ServerTool = {
 			}
 			pdf.spacer(4);
 		}
+	},
+	exportDocumentation(writer, { entries, options, i18n }) {
+		const texts = i18n.m.balance;
+		const args = argumentsOf(entries);
+		const conclusion = conclusionOf(entries);
+		writer.heading(texts.pdf.result);
+		writer.paragraph(summaryOf(args, i18n));
+		writer.heading(texts.pdf.conclusion);
+		writer.paragraph(conclusion?.text ?? texts.pdf.noConclusion, { muted: !conclusion });
+		writer.heading(texts.pdf.arguments);
+		if (args.length === 0) {
+			writer.paragraph(texts.pdf.noEntries, { muted: true });
+			return;
+		}
+		writeSides(writer, args, polesOf(options.poles, i18n.m), i18n);
 	}
 };

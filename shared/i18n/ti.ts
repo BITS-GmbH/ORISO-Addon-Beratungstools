@@ -333,6 +333,17 @@ export const ti: Catalogue = {
 		noEntries: 'ምዝገባ የለን',
 		fileCase: 'guday'
 	},
+	documentation: {
+		question: 'ሕቶ',
+		answer: 'መልሲ',
+		activity: 'ንጥፈት',
+		date: 'ዕለት',
+		status: 'ኩነታት',
+		perDay: 'ኣጠቓቕማ ብመዓልቲ',
+		day: 'መዓልቲ',
+		details: 'ዝርዝር ብመዓልቲ',
+		total: 'ድምር'
+	},
 	notifications: {
 		someone: 'ሓደ ደላዪ ምኽሪ',
 		sharedTitle: 'መሳርሒ ምሳኹም ተኻፊሉ',

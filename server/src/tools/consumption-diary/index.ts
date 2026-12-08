@@ -449,6 +449,83 @@ const writeDiary = (pdf: PdfWriter, entries: Entry[], i18n: I18n) => {
 	}
 };
 
+/** Days by areas (amount, "kein Konsum" or no answer) with the days without use, then the details per day. */
+const writeDocumentation = (writer: PdfWriter, entries: Entry[], i18n: I18n) => {
+	const { m, t, lang } = i18n;
+	const texts = m.consumptionDiary;
+	const diary = diaryOf(entries);
+	const days = daysOf(diary);
+	if (days.length === 0) {
+		writer.paragraph(texts.pdf.noEntries, { muted: true });
+		return;
+	}
+	const areas = diary.topics.filter((id) => days.some((day) => consumedOn(diary, day, id) !== null));
+	const amount = (day: string, id: AreaId) => {
+		const consumed = consumedOn(diary, day, id);
+		if (consumed === null) {
+			return '–';
+		}
+		const phases = phasesOn(diary, day, id).map((phase) => phase.data);
+		if (!consumed) {
+			return texts.history.stateNone;
+		}
+		return phases.length ? daySum(areaIn(diary, id), phases, i18n) : texts.history.stateUnknown;
+	};
+	const freeDays = (id: AreaId) => {
+		const answered = days.map((day) => consumedOn(diary, day, id)).filter((consumed) => consumed !== null);
+		return t(texts.history.freeOf, {
+			count: answered.filter((consumed) => !consumed).length,
+			total: answered.length
+		});
+	};
+	if (areas.length > 0) {
+		writer.heading(m.documentation.perDay);
+		writer.table(
+			[
+				{ label: m.documentation.day, width: 1 },
+				...areas.map((id) => ({ label: areaTexts(areaIn(diary, id), i18n).label, width: 1.5 }))
+			],
+			[
+				...days.map((day) => [formatDay(day, lang), ...areas.map((id) => amount(day, id))]),
+				[texts.history.freeDays, ...areas.map(freeDays)]
+			]
+		);
+	}
+	const details = days.flatMap((day) => {
+		const phases = areas.flatMap((id) => {
+			const area = areaIn(diary, id);
+			const label = areaTexts(area, i18n).label;
+			return phasesOn(diary, day, id).map(({ data: phase }) =>
+				[
+					`${label}: ${phaseLabel(phase, area, i18n)}`,
+					timeRange(phase, i18n),
+					phase.topic === 'media' && phase.device ? t(texts.pdf.device, { device: phase.device }) : '',
+					phase.context ? t(texts.pdf.context, { context: phase.context }) : '',
+					phase.trigger ? t(texts.pdf.trigger, { trigger: phase.trigger }) : ''
+				]
+					.filter(Boolean)
+					.join(', ')
+			);
+		});
+		const note = diary.notes.get(day)?.data;
+		const lines = [
+			...phases,
+			...(note?.rating ? [`${texts.pdf.summary}: ${note.rating}`] : []),
+			...(note?.plan ? [`${texts.pdf.plan}: ${note.plan}`] : [])
+		];
+		return lines.length ? [{ day, lines }] : [];
+	});
+	if (details.length > 0) {
+		writer.heading(m.documentation.details);
+		for (const { day, lines } of details) {
+			writer.subheading(formatDayLong(day, lang));
+			for (const line of lines) {
+				writer.item(line);
+			}
+		}
+	}
+};
+
 export const consumptionDiary: ServerTool = {
 	id: 'consumption-diary',
 	kinds: {
@@ -472,6 +549,9 @@ export const consumptionDiary: ServerTool = {
 	},
 	exportPdf(pdf, { entries, i18n }) {
 		writeDiary(pdf, entries, i18n);
+	},
+	exportDocumentation(writer, { entries, i18n }) {
+		writeDocumentation(writer, entries, i18n);
 	},
 	clientExports: {
 		history: {

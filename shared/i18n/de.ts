@@ -574,6 +574,17 @@ export const de = {
 		noEntries: 'Keine Einträge',
 		fileCase: 'fall'
 	},
+	documentation: {
+		question: 'Frage',
+		answer: 'Antwort',
+		activity: 'Aktivität',
+		date: 'Termin',
+		status: 'Status',
+		perDay: 'Konsum je Tag',
+		day: 'Tag',
+		details: 'Einzelheiten je Tag',
+		total: 'Summe'
+	},
 	notifications: {
 		someone: 'Eine ratsuchende Person',
 		sharedTitle: 'Tool zur Einsicht freigegeben',

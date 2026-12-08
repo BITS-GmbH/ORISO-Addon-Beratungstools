@@ -134,6 +134,10 @@ describe('internal reads for trusted add-ons', () => {
 		expect(response.body.text).toMatch(/^Zeitraum der Einträge: 03.11.2026\n\n/);
 		expect(response.body.text).toContain('Viel Stress im Job');
 		expect(response.body.text).toContain('Weniger trinken');
+		expect(response.body.html).toMatch(
+			/^<p><em>Zeitraum der Einträge: 03.11.2026<\/em><\/p><table><thead><tr><th>Frage<\/th>/
+		);
+		expect(response.body.html).toContain('<td>Viel Stress im Job</td>');
 		expect(store.seen).not.toHaveBeenCalled();
 		expect(host.take()).toEqual({ notifications: [], audits: [] });
 	});

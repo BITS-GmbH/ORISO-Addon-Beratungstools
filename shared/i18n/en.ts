@@ -353,6 +353,17 @@ export const en: Complete = {
 		noEntries: 'No entries',
 		fileCase: 'case'
 	},
+	documentation: {
+		question: 'Question',
+		answer: 'Answer',
+		activity: 'Activity',
+		date: 'Date',
+		status: 'Status',
+		perDay: 'Use per day',
+		day: 'Day',
+		details: 'Details per day',
+		total: 'Total'
+	},
 	notifications: {
 		someone: 'A client',
 		sharedTitle: 'Tool shared with you',

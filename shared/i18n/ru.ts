@@ -365,6 +365,17 @@ export const ru: Catalogue = {
 		noEntries: 'Нет записей',
 		fileCase: 'sluchai'
 	},
+	documentation: {
+		question: 'Вопрос',
+		answer: 'Ответ',
+		activity: 'Занятие',
+		date: 'Дата',
+		status: 'Статус',
+		perDay: 'Употребление по дням',
+		day: 'День',
+		details: 'Подробности по дням',
+		total: 'Итого'
+	},
 	notifications: {
 		someone: 'Клиент',
 		sharedTitle: 'Предоставлен доступ к инструменту',

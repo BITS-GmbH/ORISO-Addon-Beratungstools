@@ -211,6 +211,39 @@ const seriesLines = (activity: Activity, today: string, now: string, i18n: I18n)
 	];
 };
 
+/** Past dates with their state and the next planned one; one row without a date. */
+const documentationRows = (activity: Activity, today: string, now: string, i18n: I18n): string[][] => {
+	const { m, t } = i18n;
+	const texts = m.active;
+	const level = activity.level
+		? t(texts.counsellor.levelValue, { level: activity.level })
+		: texts.counsellor.noLevel;
+	const details = [
+		activity.title,
+		...(isSeries(activity) ? [t(texts.repeatLine, { repeat: ruleText(activity, i18n) })] : []),
+		...(activity.companion ? [t(texts.companionLine, { companion: activity.companion })] : [])
+	].join('\n');
+	if (!activity.date) {
+		return [[details, texts.noDate, level, '']];
+	}
+	const dates = listedDates(activity, today).map((date) => ({
+		date,
+		status: dateStatus(activity, date, today, now)
+	}));
+	const firstPlanned = dates.findIndex(({ status }) => status === 'planned');
+	return dates
+		.filter(({ status }, index) => status !== 'planned' || index === firstPlanned)
+		.map(({ date, status }, index) => [
+			index === 0 ? details : activity.title,
+			dateDescription(date, activity, i18n),
+			level,
+			[
+				dateStatusText(status, i18n),
+				...noteLines(date.skipped ? undefined : reviewOf(activity, date.key)?.note, i18n)
+			].join('\n')
+		]);
+};
+
 const CALENDAR_PAST_DAYS = 7;
 const CALENDAR_FUTURE_DAYS = 90;
 
@@ -256,6 +289,25 @@ export const active: ServerTool = {
 			];
 			pdf.paragraph(details.join('\n'));
 		}
+	},
+	exportDocumentation(writer, { entries, i18n }) {
+		const { m } = i18n;
+		const activities = activitiesOf(entries);
+		if (activities.length === 0) {
+			writer.paragraph(m.active.empty, { muted: true });
+			return;
+		}
+		const today = localToday();
+		const now = localTime();
+		writer.table(
+			[
+				{ label: m.documentation.activity, width: 3 },
+				{ label: m.documentation.date, width: 2 },
+				{ label: m.active.counsellor.level, width: 1 },
+				{ label: m.documentation.status, width: 2 }
+			],
+			activities.flatMap(({ data }) => documentationRows(data, today, now, i18n))
+		);
 	},
 	demo: ({ m }) => {
 		const today = new Date().toISOString().slice(0, 10);

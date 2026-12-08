@@ -101,6 +101,11 @@ export interface ServerTool {
 	exportRange?: boolean;
 	/** Writes the tool's part of the PDF below the common header. */
 	exportPdf(pdf: PdfWriter, input: ExportInput): void;
+	/**
+	 * The formatted content for the documentation of trusted add-ons (`/internal/**`, as HTML), where
+	 * tables say more than the PDF's drawings. Without it, `exportPdf` writes that content too.
+	 */
+	exportDocumentation?(writer: PdfWriter, input: ExportInput): void;
 	/** PDFs for the client, `GET /api/me/tools/<tool>/export/<format>`. */
 	clientExports?: Record<string, ClientExport>;
 	/**

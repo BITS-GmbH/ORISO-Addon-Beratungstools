@@ -356,6 +356,17 @@ export const fr: Catalogue = {
 		noEntries: 'Aucune entrée',
 		fileCase: 'dossier'
 	},
+	documentation: {
+		question: 'Question',
+		answer: 'Réponse',
+		activity: 'Activité',
+		date: 'Date',
+		status: 'Statut',
+		perDay: 'Consommation par jour',
+		day: 'Jour',
+		details: 'Détails par jour',
+		total: 'Total'
+	},
 	notifications: {
 		someone: 'Une personne accompagnée',
 		sharedTitle: 'Accès à un outil autorisé',
