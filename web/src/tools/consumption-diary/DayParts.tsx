@@ -1,5 +1,5 @@
 import { Button } from '@oriso/web-kit';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Entry } from '../../../../shared/api.ts';
 import {
 	areaIn,
@@ -13,7 +13,7 @@ import {
 	type Phase
 } from '../../../../shared/tools/consumption-diary.ts';
 import { useI18n } from '../../host.ts';
-import { DangerButton, IconButton, LabelledTextarea } from '../../ui.tsx';
+import { DangerButton, Icon, IconButton, LabelledTextarea } from '../../ui.tsx';
 import type { DiaryActions } from './ConsumptionClient.tsx';
 import { closeOnEscape, useFocusFirst } from './parts.tsx';
 import { PhaseForm } from './PhaseForm.tsx';
@@ -25,7 +25,7 @@ export type Edit =
 	| { kind: 'askNo'; day: string; area: AreaId }
 	| { kind: 'summary'; day: string };
 
-export function AddButton({ area, active, onClick }: { area: Area; active: boolean; onClick: () => void }) {
+function AddButton({ area, active, onClick }: { area: Area; active: boolean; onClick: () => void }) {
 	const i18n = useI18n();
 	return (
 		<IconButton
@@ -36,6 +36,38 @@ export function AddButton({ area, active, onClick }: { area: Area; active: boole
 			aria-expanded={active}
 			onClick={onClick}
 		/>
+	);
+}
+
+/**
+ * Below an area of the open day: "+" once answered "ja"; the area's no-use sentence once answered
+ * "nein"; "Noch keine Angabe" and a "+" that answers "ja" when the day is still open.
+ */
+export function AreaAdd({
+	area,
+	consumed,
+	active,
+	onAdd,
+	onAnswerYes
+}: {
+	area: Area;
+	consumed: boolean | null;
+	active: boolean;
+	onAdd: () => void;
+	onAnswerYes: () => void;
+}) {
+	const i18n = useI18n();
+	if (consumed === false) {
+		return <span className="bt-muted bt-small bt-areaadd">{areaTexts(area, i18n).none}</span>;
+	}
+	const button = <AddButton area={area} active={active} onClick={consumed ? onAdd : onAnswerYes} />;
+	return consumed ? (
+		button
+	) : (
+		<span className="bt-areaadd">
+			<span className="bt-muted bt-small">{i18n.m.consumptionDiary.week.notAnswered}</span>
+			{button}
+		</span>
 	);
 }
 
@@ -161,7 +193,10 @@ function Confirm({
 	);
 }
 
-/** "Resümee des Tages": what was written, or "+"; opened, the two questions with save. */
+/**
+ * "Resümee des Tages" as its own block below the day's entries: a button to write it, or what was
+ * written with a pencil to edit; opened, the two questions with save.
+ */
 export function DaySummary({
 	day,
 	actions,
@@ -181,28 +216,31 @@ export function DaySummary({
 	const { diary, today } = actions;
 	const note = diary.notes.get(day)?.data;
 	const [saved, setSaved] = useState(false);
-	const written = Boolean(note?.rating || note?.plan);
+	const ref = useRef<HTMLDivElement>(null);
+	const wasOpen = useRef(open);
+	useEffect(() => {
+		const focusLost = !document.activeElement || document.activeElement === document.body;
+		if (wasOpen.current && !open && focusLost) {
+			ref.current?.querySelector<HTMLElement>('[data-summary-open]')?.focus();
+		}
+		wasOpen.current = open;
+	}, [open]);
 
 	if (!open) {
 		return (
-			<div className="bt-daysummary">
-				{written ? (
-					<button
-						type="button"
-						className="bt-cdentry__text bt-daysummary__text"
-						aria-label={t(texts.week.entryLabel, { entry: texts.day.summary, action: texts.day.editTitle })}
-						onClick={onOpen}
-					>
-						{[note?.rating, note?.plan].filter(Boolean).join(' / ')}
-					</button>
-				) : (
-					<IconButton
-						icon="add"
-						className="bt-addbtn"
-						label={t(texts.day.addLabel, { area: texts.day.summary })}
-						tooltip={texts.day.add}
-						onClick={onOpen}
+			<div ref={ref} className="bt-daysummary">
+				{note?.rating || note?.plan ? (
+					<WrittenSummary
+						rating={note.rating}
+						plan={note.plan}
+						editLabel={t(texts.week.entryLabel, { entry: texts.day.summary, action: texts.day.editTitle })}
+						onOpen={onOpen}
 					/>
+				) : (
+					<button type="button" className="bt-daysummary__write" data-summary-open onClick={onOpen}>
+						<Icon name="edit" />
+						{texts.day.write}
+					</button>
 				)}
 				{saved && (
 					<span className="bt-muted bt-small" role="status">
@@ -242,6 +280,62 @@ export function DaySummary({
 			}}
 			onClose={onClose}
 		/>
+	);
+}
+
+const LONG_SUMMARY = 120;
+
+function WrittenSummary({
+	rating,
+	plan,
+	editLabel,
+	onOpen
+}: {
+	rating?: string;
+	plan?: string;
+	editLabel: string;
+	onOpen: () => void;
+}) {
+	const texts = useI18n().m.consumptionDiary.day;
+	const [expanded, setExpanded] = useState(false);
+	const parts = [
+		[texts.ratingShort, rating],
+		[texts.planShort, plan]
+	].filter((part): part is [string, string] => Boolean(part[1]));
+	const long = parts.some(([, text]) => text.length > LONG_SUMMARY || text.includes('\n'));
+	return (
+		<div className="bt-daysummary__written">
+			<div className="bt-daysummary__head">
+				<strong>{texts.summary}</strong>
+				<IconButton
+					icon="edit"
+					className="bt-iconbtn--small"
+					label={editLabel}
+					tooltip={texts.editTitle}
+					data-summary-open
+					onClick={onOpen}
+				/>
+			</div>
+			{parts.map(([label, text]) => (
+				<p
+					key={label}
+					className={`bt-daysummary__text${long && !expanded ? ' bt-daysummary__text--clamped' : ''}`}
+				>
+					<span className="bt-daysummary__label">{label}: </span>
+					{text}
+				</p>
+			))}
+			{long && (
+				<button
+					type="button"
+					className="bt-linkbtn bt-small"
+					aria-expanded={expanded}
+					onClick={() => setExpanded(!expanded)}
+				>
+					{expanded ? texts.showLess : texts.showMore}
+				</button>
+			)}
+		</div>
 	);
 }
 

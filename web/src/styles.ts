@@ -441,10 +441,10 @@ export const CSS = `
 .bt-weektable tbody.is-open > tr:first-child > :last-child { border-top-right-radius: 10px; }
 .bt-weektable tbody.is-open > tr:last-child > :first-child { border-bottom-left-radius: 10px; }
 .bt-weektable tbody.is-open > tr:last-child > :last-child { border-bottom-right-radius: 10px; }
-.bt-weektable__slot th, .bt-weektable__summary th { font-size: 13px; font-weight: 600; color: var(--bt-muted); }
+.bt-weektable__slot th { font-size: 13px; font-weight: 600; color: var(--bt-muted); }
 .bt-weektable__slot > *, .bt-weektable__add > * { padding-top: 2px; padding-bottom: 2px; vertical-align: top; }
 .bt-weektable__slot th { padding-top: 5px; }
-.bt-weektable__summary > * { padding-top: 8px; padding-bottom: 10px; }
+.bt-weektable tbody.is-open > tr.bt-weektable__summary > td { padding: 12px 8px; border-top: 1px solid var(--bt-outline-soft); }
 .bt-weektable__panel > td { padding: 4px 8px 8px; }
 .bt-cdentries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .bt-cdentry { display: flex; align-items: center; gap: 2px; min-width: 0; }
@@ -459,8 +459,16 @@ button.bt-cdentry__text:hover { background: var(--bt-surface-high); }
 .bt-addbtn { width: 28px; height: 28px; color: var(--bt-primary); border: 1px dashed var(--bt-outline); background: var(--bt-surface); }
 .bt-addbtn:hover { color: var(--bt-primary); border-style: solid; }
 .bt-addbtn[aria-expanded='true'] { background: var(--bt-primary); color: var(--bt-on-primary); border-style: solid; }
-.bt-daysummary { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.bt-daysummary__text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bt-areaadd { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bt-weektable__add .bt-areaadd.bt-muted { padding: 5px 0; }
+.bt-daysummary { display: flex; flex-direction: column; gap: 6px; }
+.bt-daysummary__write { font: inherit; font-size: 14px; font-weight: 600; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 14px; color: var(--bt-primary); background: var(--bt-surface); border: 1px solid var(--bt-outline); border-radius: 999px; cursor: pointer; }
+.bt-daysummary__write:hover { border-color: var(--bt-primary); background: var(--bt-surface-low); }
+.bt-daysummary__written { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px 10px; background: var(--bt-surface); border: 1px solid var(--bt-outline-soft); border-left: 4px solid var(--bt-primary); border-radius: 10px; }
+.bt-daysummary__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bt-daysummary__text { margin: 0; font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+.bt-daysummary__text--clamped { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bt-daysummary__label { font-weight: 600; color: var(--bt-muted); }
 .bt-phaseform, .bt-inlineform { border: 1px solid var(--bt-outline-soft); border-radius: 10px; padding: 10px 12px; background: var(--bt-surface); }
 .bt-phaseform__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .bt-phaseform__head .bt-title { font-size: 15px; margin: 0; }
@@ -474,8 +482,9 @@ button.bt-cdentry__text:hover { background: var(--bt-surface-high); }
 .bt-weeklist .bt-yesno button { padding: 7px 14px; }
 .bt-weeklist__area { background: var(--bt-surface); border: 1px solid var(--bt-outline-soft); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
 .bt-weeklist__area .bt-phaseform { border: 0; padding: 4px 0 0; border-top: 1px solid var(--bt-outline-soft); border-radius: 0; }
-.bt-weeklist__areahead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bt-weeklist__areahead { display: flex; align-items: center; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; min-height: 36px; }
 .bt-weeklist .bt-addbtn { width: 36px; height: 36px; }
+.bt-weeklist__summary { border-top: 1px solid var(--bt-outline-soft); margin-top: 4px; padding-top: 10px; }
 .bt-title--small { font-size: 15px; }
 .bt-history__controls { display: grid; gap: 12px; grid-template-columns: 1fr; align-items: end; }
 @container (min-width: 600px) { .bt-history__controls { grid-template-columns: minmax(0, 1fr) auto; } .bt-history__controls > .bt-range { grid-column: 1 / -1; } }

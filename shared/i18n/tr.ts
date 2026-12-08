@@ -533,6 +533,7 @@ export const tr: Catalogue = {
 			noTime: 'saatsiz',
 			newEntry: 'Yeni kayıt',
 			entryLabel: '{entry}, {action}',
+			notAnswered: 'Henüz yanıt yok',
 			formTitle: '{area}: {action}',
 			more: 'Daha fazla bilgi'
 		},
@@ -565,10 +566,14 @@ export const tr: Catalogue = {
 			planHint:
 				'Yarın için somut bir görev veya küçük bir hedef belirlemek ister misiniz? Örneğin kullanmamaya, bir davranışı zamanla sınırlamaya, yararlı bir strateji uygulamaya, bir işi bitirmeye veya güzel bir şey yapmaya karar verebilirsiniz.',
 			saved: 'Kaydedildi',
-			addLabel: 'Ekle: {area}'
+			addLabel: 'Ekle: {area}',
+			write: 'Günün özetini yaz',
+			ratingShort: 'Değerlendirme',
+			planShort: 'Plan',
+			showMore: 'daha fazla',
+			showLess: 'daha az'
 		},
 		phase: {
-			date: 'Tarih',
 			start: 'Saat (başlangıç)',
 			end: 'Saat (bitiş)',
 			nothingYet: 'Henüz bir şey girilmedi.',
@@ -592,6 +597,8 @@ export const tr: Catalogue = {
 			add: 'ekle',
 			cancel: 'İptal',
 			timeRange: 'saat {start} ile {end} arası',
+			timeRangeOvernight: 'saat {start} ile ertesi gün {end} arası',
+			nextDayHint: 'Ertesi gün biter',
 			time: 'saat {time}',
 			when: '{time}:',
 			noItems: 'Kullanımla ilgili bilgi yok',
@@ -742,7 +749,7 @@ export const tr: Catalogue = {
 			behaviour: {
 				label: '{name}',
 				ratingSubject: 'değiştirmek istediğiniz davranış',
-				weekQuestion: 'Davranışı gösterdiniz mi ({name})?',
+				weekQuestion: '“{name}”',
 				dayQuestion: 'Bugün değiştirmek istediğiniz davranışı gösterdiniz mi?',
 				pastDayQuestion: 'Bu gün değiştirmek istediğiniz davranışı gösterdiniz mi?',
 				yesIntro:

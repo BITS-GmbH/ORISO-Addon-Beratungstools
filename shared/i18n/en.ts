@@ -532,6 +532,7 @@ export const en: Complete = {
 			noTime: 'no time',
 			newEntry: 'New entry',
 			entryLabel: '{entry}, {action}',
+			notAnswered: 'Not answered yet',
 			formTitle: '{area}: {action}',
 			more: 'More details'
 		},
@@ -563,10 +564,14 @@ export const en: Complete = {
 			planHint:
 				'Would you like to set yourself a specific task or a small goal for tomorrow? For example, you could decide not to use, to limit a behaviour in time, to apply a helpful strategy, to get a task done or to do something nice.',
 			saved: 'Saved',
-			addLabel: 'Add: {area}'
+			addLabel: 'Add: {area}',
+			write: 'Write review of the day',
+			ratingShort: 'Rating',
+			planShort: 'Plan',
+			showMore: 'more',
+			showLess: 'less'
 		},
 		phase: {
-			date: 'Date',
 			start: 'Time (start)',
 			end: 'Time (end)',
 			nothingYet: 'Nothing added yet.',
@@ -590,6 +595,8 @@ export const en: Complete = {
 			add: 'Add',
 			cancel: 'Cancel',
 			timeRange: '{start} to {end}',
+			timeRangeOvernight: '{start} to {end} (next day)',
+			nextDayHint: 'Ends the next day',
 			time: '{time}',
 			when: '{time}:',
 			noItems: 'No details about use',
@@ -736,7 +743,7 @@ export const en: Complete = {
 			behaviour: {
 				label: '{name}',
 				ratingSubject: 'the behaviour you want to change',
-				weekQuestion: 'Did you show the behaviour ({name})?',
+				weekQuestion: '“{name}”',
 				dayQuestion: 'Did you show the behaviour you want to change today?',
 				pastDayQuestion: 'Did you show the behaviour you want to change on this day?',
 				yesIntro:

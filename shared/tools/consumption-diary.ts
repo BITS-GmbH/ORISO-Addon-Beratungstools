@@ -329,15 +329,40 @@ export const itemLabel = (kind: AreaKind, item: Item, i18n: I18n): string => {
 
 const itemsOf = (phase: Phase): Item[] => ('items' in phase ? phase.items : []);
 
+const sameKind = (item: Item): string =>
+	'drink' in item
+		? `drink:${item.drink}:${item.size}`
+		: 'unit' in item
+			? `unit:${item.unit}:${item.unit === 'other' ? (item.text ?? '').trim().toLowerCase() : ''}`
+			: `activity:${item.activity}`;
+
+/** Items of the same drink and size, unit or activity added up, in the order they first appear. */
+export const mergedItems = (items: Item[]): Item[] => {
+	const merged = new Map<string, Item>();
+	for (const item of items) {
+		const key = sameKind(item);
+		const known = merged.get(key);
+		merged.set(
+			key,
+			!known
+				? item
+				: 'minutes' in known
+					? { ...known, minutes: known.minutes + (item as DurationItem).minutes }
+					: { ...known, count: known.count + (item as AlcoholItem | CannabisItem).count }
+		);
+	}
+	return [...merged.values()];
+};
+
 /** What one entry records, in a few words. */
 export const phaseLabel = (phase: Phase, area: Area, i18n: I18n): string => {
 	if ('amount' in phase) {
 		return amountLabel(phase.amount, area.unit ?? 'piece', i18n);
 	}
 	return (
-		itemsOf(phase)
+		mergedItems(itemsOf(phase))
 			.map((item) => itemLabel(area.kind, item, i18n))
-			.join('; ') || i18n.m.consumptionDiary.phase.noItems
+			.join(', ') || i18n.m.consumptionDiary.phase.noItems
 	);
 };
 
@@ -346,12 +371,12 @@ export const phaseGrams = (phase: Phase): number =>
 		? phase.items.reduce((sum, item) => sum + (gramsOf(item.drink, item.size) ?? 0) * item.count, 0)
 		: 0;
 
-/** "19:00 bis 22:30 Uhr", "19:00 Uhr" or nothing. */
+/** "19:00 bis 22:30 Uhr", "23:00 bis 01:00 Uhr (Folgetag)" when it ends before it starts, "19:00 Uhr" or nothing. */
 export const timeRange = (phase: Phase, { m, t }: I18n): string => {
 	const texts = m.consumptionDiary.phase;
 	const { start, end } = phase;
 	if (start && end) {
-		return t(texts.timeRange, { start, end });
+		return t(end < start ? texts.timeRangeOvernight : texts.timeRange, { start, end });
 	}
 	const time = start || end;
 	return time ? t(texts.time, { time }) : '';

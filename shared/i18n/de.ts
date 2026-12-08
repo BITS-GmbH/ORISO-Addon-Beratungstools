@@ -809,6 +809,7 @@ export const de = {
 			noTime: 'ohne Uhrzeit',
 			newEntry: 'Neuer Eintrag',
 			entryLabel: '{entry}, {action}',
+			notAnswered: 'Noch keine Angabe',
 			formTitle: '{area}: {action}',
 			more: 'Mehr Angaben'
 		},
@@ -872,10 +873,14 @@ export const de = {
 					'Möchtest du dir für morgen eine konkrete Aufgabe oder ein kleines Ziel setzen? Du kannst dir beispielsweise vornehmen, nicht zu konsumieren, ein Verhalten zeitlich zu begrenzen, eine hilfreiche Strategie anzuwenden, eine Aufgabe zu erledigen oder etwas Schönes zu unternehmen.'
 			},
 			saved: 'Gespeichert',
-			addLabel: 'Hinzufügen: {area}'
+			addLabel: 'Hinzufügen: {area}',
+			write: 'Resümee des Tages schreiben',
+			ratingShort: 'Bewertung',
+			planShort: 'Vorsatz',
+			showMore: 'mehr',
+			showLess: 'weniger'
 		},
 		phase: {
-			date: 'Datum',
 			start: 'Uhrzeit (Beginn)',
 			end: 'Uhrzeit (Ende)',
 			nothingYet: 'Noch nichts eingetragen.',
@@ -906,6 +911,8 @@ export const de = {
 			add: 'eintragen',
 			cancel: 'Abbrechen',
 			timeRange: '{start} bis {end} Uhr',
+			timeRangeOvernight: '{start} bis {end} Uhr (Folgetag)',
+			nextDayHint: 'Endet am Folgetag',
 			time: '{time} Uhr',
 			when: '{time}:',
 			noItems: 'Keine Angaben zum Konsum',
@@ -1241,10 +1248,7 @@ export const de = {
 					formal: 'das Verhalten, das Sie verändern möchten',
 					informal: 'das Verhalten, das du verändern möchtest'
 				},
-				weekQuestion: {
-					formal: 'Haben Sie das Verhalten gezeigt ({name})?',
-					informal: 'Hast du das Verhalten gezeigt ({name})?'
-				},
+				weekQuestion: '„{name}“',
 				dayQuestion: {
 					formal: 'Haben Sie heute das Verhalten gezeigt, das Sie verändern möchten?',
 					informal: 'Hast du heute das Verhalten gezeigt, das du verändern möchtest?'

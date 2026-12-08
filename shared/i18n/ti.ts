@@ -509,6 +509,7 @@ export const ti: Catalogue = {
 			noTime: 'ብዘይ ሰዓት',
 			newEntry: 'ሓድሽ ምዝገባ',
 			entryLabel: '{entry}፣ {action}',
+			notAnswered: 'ገና መልሲ የለን',
 			formTitle: '{area}፦ {action}',
 			more: 'ተወሳኺ ሓበሬታ'
 		},
@@ -539,10 +540,14 @@ export const ti: Catalogue = {
 			planHint:
 				'ንጽባሕ ፍሉይ ዕማም ወይ ንእሽቶ ዕላማ ከተቐምጡ ትደልዩ ዶ? ንኣብነት ዘይምጥቃም፣ ሓደ ጠባይ ብግዜ ምድራት፣ ሓጋዚ ሜላ ምጥቃም፣ ሓደ ዕማም ምፍጻም ወይ ደስ ዘብል ነገር ምግባር ክትውስኑ ትኽእሉ ኢኹም።',
 			saved: 'ተዓቂቡ',
-			addLabel: 'ወስኽ፦ {area}'
+			addLabel: 'ወስኽ፦ {area}',
+			write: 'ገምጋም ናይታ መዓልቲ ጽሓፍ',
+			ratingShort: 'ግምገማ',
+			planShort: 'መደብ',
+			showMore: 'ተወሳኺ',
+			showLess: 'ውሑድ'
 		},
 		phase: {
-			date: 'ዕለት',
 			start: 'ሰዓት (መጀመርታ)',
 			end: 'ሰዓት (መወዳእታ)',
 			nothingYet: 'ገና ዝተወሰኸ የለን።',
@@ -565,6 +570,8 @@ export const ti: Catalogue = {
 			add: 'ወስኽ',
 			cancel: 'ሰርዝ',
 			timeRange: '{start} ክሳብ {end}',
+			timeRangeOvernight: '{start} ክሳብ {end} (ዝቕጽል መዓልቲ)',
+			nextDayHint: 'ኣብ ዝቕጽል መዓልቲ ይውዳእ',
 			time: 'ሰዓት {time}',
 			when: '{time}፦',
 			noItems: 'ብዛዕባ ኣጠቓቕማ ዝርዝር የለን',
@@ -701,7 +708,7 @@ export const ti: Catalogue = {
 			behaviour: {
 				label: '{name}',
 				ratingSubject: 'ክትቅይርዎ እትደልዩ ባህሪ',
-				weekQuestion: 'እቲ ጠባይ ኣርኢኹም ዶ ({name})?',
+				weekQuestion: '«{name}»',
 				dayQuestion: 'ሎሚ ክትቕይርዎ እትደልዩ ጠባይ ኣርኢኹም ዶ?',
 				pastDayQuestion: 'በዛ መዓልቲ ክትቕይርዎ እትደልዩ ጠባይ ኣርኢኹም ዶ?',
 				yesIntro: 'ጠባይኩም ኣብዚ መዝግቡ። በጃኹም ንነፍሲ ወከፍ ኩነታት ወይ እዋን ጠባይ ሓድሽ ምዝገባ ግበሩ።',

@@ -13,6 +13,7 @@ import {
 	summaryOf,
 	gramsOf,
 	itemLabel,
+	phaseLabel,
 	sizeLabel,
 	type Phase
 } from '../../shared/tools/consumption-diary.ts';
@@ -242,6 +243,43 @@ describe('consumption-diary', () => {
 		expect(itemLabel('gambling', { activity: 'sports', minutes: 45 }, en)).toMatch(/^Sports betting, /);
 	});
 
+	it('adds up items of the same kind within one entry for display', () => {
+		const de = i18n('de');
+		const label = (phase: Phase) => phaseLabel(phase, { id: phase.topic, kind: phase.topic } as never, de);
+		const cannabis: Phase = {
+			topic: 'cannabis',
+			items: [
+				{ unit: 'joint', count: 2 },
+				{ unit: 'bong', count: 3 },
+				{ unit: 'bong', count: 2 },
+				{ unit: 'bong', count: 99 },
+				{ unit: 'other', count: 1, text: 'Kekse' },
+				{ unit: 'other', count: 1, text: 'Tee' }
+			]
+		};
+		expect(label(cannabis)).toBe('2x Joint, 104x Bong, Anderes: Kekse, Anderes: Tee');
+		expect(cannabis.items).toHaveLength(6);
+		expect(
+			label({
+				topic: 'alcohol',
+				items: [
+					{ drink: 'beer', size: '0,5 l', count: 2 },
+					{ drink: 'beer', size: '0,33 l', count: 1 },
+					{ drink: 'beer', size: '0,5 l', count: 1 }
+				]
+			})
+		).toBe('3x 0,5 l Bier, 1x 0,33 l Bier');
+		expect(
+			label({
+				topic: 'gambling',
+				items: [
+					{ activity: 'sports', minutes: 30 },
+					{ activity: 'sports', minutes: 45 }
+				]
+			})
+		).toBe(itemLabel('gambling', { activity: 'sports', minutes: 75 }, de));
+	});
+
 	it('reads yes from phases when the day has no answer', () => {
 		const diary = diaryOf([
 			entry('topics', { topics: ['alcohol'] }, null, 'main'),
@@ -294,7 +332,7 @@ describe('consumption-diary', () => {
 		const out = text();
 		expect(out).toContain('Dokumentierte Themen: Alkohol, Glücksspiel');
 		expect(out).toContain('## Alkohol: ja (4 Getränke, ca. 63 g Alkohol)');
-		expect(out).toContain('- 3x 0,5 l Bier; 1x 0,02 l / 2 cl Schnaps (19:00 bis 22:30 Uhr)');
+		expect(out).toContain('- 3x 0,5 l Bier, 1x 0,02 l / 2 cl Schnaps (19:00 bis 22:30 Uhr)');
 		expect(out).toContain('## Glücksspiel: nein');
 		expect(out).toContain('An diesem Tag wurde nicht gespielt.');
 		expect(out).toContain('Resümee des Tages: Abends Sport gemacht statt Bier.');
@@ -316,7 +354,7 @@ describe('consumption-diary', () => {
 		const out = text();
 		expect(out).toContain('Topics recorded: Alcohol, Gambling');
 		expect(out).toContain('## Alcohol: yes (4 drinks, about 63 g of alcohol)');
-		expect(out).toContain('- 3x 0.5 l Beer; 1x 0.02 l / 2 cl Spirits (19:00 to 22:30)');
+		expect(out).toContain('- 3x 0.5 l Beer, 1x 0.02 l / 2 cl Spirits (19:00 to 22:30)');
 		expect(out).toContain('## Gambling: no');
 		expect(out).toContain('Plan for tomorrow: Go to sport again.');
 		expect(out).toContain('Reason or trigger: Argument on the phone');

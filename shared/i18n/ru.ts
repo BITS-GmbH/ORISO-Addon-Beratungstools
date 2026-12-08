@@ -544,6 +544,7 @@ export const ru: Catalogue = {
 			noTime: 'без времени',
 			newEntry: 'Новая запись',
 			entryLabel: '{entry}, {action}',
+			notAnswered: 'Пока нет ответа',
 			formTitle: '{area}: {action}',
 			more: 'Подробнее'
 		},
@@ -576,10 +577,14 @@ export const ru: Catalogue = {
 			planHint:
 				'Хотите поставить себе на завтра конкретную задачу или небольшую цель? Например, можно решить не употреблять, ограничить поведение по времени, применить полезную стратегию, выполнить задачу или сделать что-то приятное.',
 			saved: 'Сохранено',
-			addLabel: 'Добавить: {area}'
+			addLabel: 'Добавить: {area}',
+			write: 'Написать итог дня',
+			ratingShort: 'Оценка',
+			planShort: 'План',
+			showMore: 'ещё',
+			showLess: 'меньше'
 		},
 		phase: {
-			date: 'Дата',
 			start: 'Время (начало)',
 			end: 'Время (конец)',
 			nothingYet: 'Пока ничего не внесено.',
@@ -603,6 +608,8 @@ export const ru: Catalogue = {
 			add: 'Внести',
 			cancel: 'Отмена',
 			timeRange: 'с {start} до {end}',
+			timeRangeOvernight: 'с {start} до {end} (следующего дня)',
+			nextDayHint: 'Заканчивается на следующий день',
 			time: '{time}',
 			when: '{time}:',
 			noItems: 'Нет данных об употреблении',
@@ -757,7 +764,7 @@ export const ru: Catalogue = {
 			behaviour: {
 				label: '{name}',
 				ratingSubject: 'поведения, которое вы хотите изменить',
-				weekQuestion: 'Проявлялось ли поведение ({name})?',
+				weekQuestion: '«{name}»',
 				dayQuestion: 'Проявлялось ли сегодня поведение, которое вы хотите изменить?',
 				pastDayQuestion: 'Проявлялось ли в этот день поведение, которое вы хотите изменить?',
 				yesIntro:

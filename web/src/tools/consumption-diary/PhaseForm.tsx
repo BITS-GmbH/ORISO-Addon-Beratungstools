@@ -1,4 +1,4 @@
-import { Button, DatePicker, NumberField, Select, TextField } from '@oriso/web-kit';
+import { Button, NumberField, Select, TextField } from '@oriso/web-kit';
 import { useState } from 'react';
 import type { I18n } from '../../../../shared/i18n/index.ts';
 import {
@@ -30,7 +30,10 @@ import { closeOnEscape, useFocusFirst } from './parts.tsx';
 
 type Item = AlcoholItem | CannabisItem | DurationItem;
 
-/** One entry of an area, inline in the week: what and how much, the time, and under "Mehr Angaben" date, where and why. */
+/**
+ * One entry of an area, inline in the week on the day of its row: what and how much, the time
+ * (an end before the start runs past midnight), and under "Mehr Angaben" where and why.
+ */
 export function PhaseForm({
 	area,
 	day,
@@ -47,11 +50,10 @@ export function PhaseForm({
 	const i18n = useI18n();
 	const texts = i18n.m.consumptionDiary;
 	const text = areaTexts(area, i18n);
-	const { diary, store, today } = actions;
+	const { diary, store } = actions;
 	const existing = id ? diary.phases.find((phase) => phase.id === id) : undefined;
 	const initial = existing?.data;
 	const substance = area.kind === 'substance';
-	const [date, setDate] = useState(existing?.day ?? day);
 	const [start, setStart] = useState(initial?.start ?? '');
 	const [end, setEnd] = useState(initial?.end ?? '');
 	const [items, setItems] = useState<Item[]>(initial && 'items' in initial ? initial.items : []);
@@ -84,9 +86,9 @@ export function PhaseForm({
 			...(trigger.trim() ? { trigger: trigger.trim() } : {}),
 			...(area.kind === 'media' && device.trim() ? { device: device.trim() } : {})
 		};
-		void (existing ? store.update(existing.id, data, date) : store.create(PHASE_KIND, data, date));
-		if (consumedOn(diary, date, area.id) !== true) {
-			actions.answer(date, area.id, true);
+		void (existing ? store.update(existing.id, data, day) : store.create(PHASE_KIND, data, day));
+		if (consumedOn(diary, day, area.id) !== true) {
+			actions.answer(day, area.id, true);
 		}
 		onClose();
 	};
@@ -176,20 +178,13 @@ export function PhaseForm({
 				<TimeField label={texts.phase.start} value={start} onChange={setStart} />
 				<TimeField label={texts.phase.end} value={end} onChange={setEnd} />
 			</div>
+			{start && end && end < start && <p className="bt-muted bt-small">{texts.phase.nextDayHint}</p>}
 			<Disclosure
 				open={more}
 				onToggle={() => setMore(!more)}
 				summary={<span className="bt-small">{texts.week.more}</span>}
 			>
 				<div className="bt-stack bt-stack--tight">
-					<div className="bt-fields">
-						<DatePicker
-							label={texts.phase.date}
-							value={date}
-							max={today}
-							onChange={(value) => setDate(value || day)}
-						/>
-					</div>
 					{area.kind === 'media' && (
 						<LabelledTextField
 							id={`${fieldId}-device`}

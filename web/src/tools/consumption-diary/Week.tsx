@@ -17,7 +17,7 @@ import { useI18n } from '../../host.ts';
 import { Icon, WeekNav } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
 import type { DiaryActions } from './ConsumptionClient.tsx';
-import { AddButton, DaySummary, EditPanel, EntryLine, type Edit } from './DayParts.tsx';
+import { AreaAdd, DaySummary, EditPanel, EntryLine, type Edit } from './DayParts.tsx';
 import { YesNo } from './parts.tsx';
 
 const NARROW = 600;
@@ -66,7 +66,8 @@ const slotsOf = (phases: Array<Entry<Phase>>, noTime: string, label: (phase: Pha
 
 /**
  * "Meine Woche": per day and area "nein / ja"; a day opens below its row with the entries by time
- * in the area's column, "+" per area and the "Resümee des Tages". "ja" opens the input right away.
+ * in the area's column, "+" or the area's answer per area and the "Resümee des Tages" as a block of its own. "ja" opens
+ * the input right away.
  * Narrow containers show the days stacked with the entries grouped per area.
  */
 export function Week({
@@ -210,12 +211,15 @@ function Answer({
 }) {
 	const i18n = useI18n();
 	const consumed = consumedOn(actions.diary, day, area.id);
+	const texts = areaTexts(area, i18n);
+	const cell = i18n.t(i18n.m.consumptionDiary.week.cell, {
+		area: texts.label,
+		day: formatDayShort(day, i18n.lang)
+	});
+	const question = day === actions.today ? texts.dayQuestion : texts.pastDayQuestion;
 	return (
 		<YesNo
-			label={i18n.t(i18n.m.consumptionDiary.week.cell, {
-				area: areaTexts(area, i18n).label,
-				day: formatDayShort(day, i18n.lang)
-			})}
+			label={area.kind === 'behaviour' ? `${question} ${cell}` : cell}
 			value={consumed}
 			empty={consumed === null && day <= actions.today}
 			disabled={day > actions.today}
@@ -243,7 +247,11 @@ function WeekTable({ actions, monday, openDay, edit, onToggleDay, onChoose, onEd
 						<span className="bt-visually-hidden">{texts.week.day}</span>
 					</th>
 					{areas.map((area) => (
-						<th key={area.id} scope="col">
+						<th
+							key={area.id}
+							scope="col"
+							title={area.kind === 'behaviour' ? areaTexts(area, i18n).dayQuestion : undefined}
+						>
 							{areaTexts(area, i18n).weekQuestion}
 						</th>
 					))}
@@ -304,18 +312,19 @@ function WeekTable({ actions, monday, openDay, edit, onToggleDay, onChoose, onEd
 									</th>
 									{areas.map((area) => (
 										<td key={area.id}>
-											<AddButton
+											<AreaAdd
 												area={area}
+												consumed={consumedOn(diary, day, area.id)}
 												active={dayEdit?.kind === 'phase' && !dayEdit.id && dayEdit.area === area.id}
-												onClick={() => onEdit({ kind: 'phase', day, area: area.id })}
+												onAdd={() => onEdit({ kind: 'phase', day, area: area.id })}
+												onAnswerYes={() => onChoose(day, area.id, true)}
 											/>
 										</td>
 									))}
 								</tr>
 								{!editsEntry && dayEdit?.kind !== 'summary' && panel(dayEdit)}
 								<tr className="bt-weektable__summary">
-									<th scope="row">{texts.day.summary}</th>
-									<td colSpan={areas.length}>
+									<td colSpan={columns}>
 										<DaySummary
 											day={day}
 											actions={actions}
@@ -387,7 +396,14 @@ function WeekList({ actions, monday, openDay, edit, onToggleDay, onChoose, onEdi
 						<div className="bt-weeklist__answers">
 							{areas.map((area) => (
 								<div key={area.id} className="bt-weeklist__answer">
-									<span aria-hidden>{areaTexts(area, i18n).label}</span>
+									<span
+										aria-hidden
+										title={area.kind === 'behaviour' ? areaTexts(area, i18n).dayQuestion : undefined}
+									>
+										{area.kind === 'behaviour'
+											? areaTexts(area, i18n).weekQuestion
+											: areaTexts(area, i18n).label}
+									</span>
 									<Answer actions={actions} area={area} day={day} onChoose={onChoose} />
 								</div>
 							))}
@@ -404,10 +420,12 @@ function WeekList({ actions, monday, openDay, edit, onToggleDay, onChoose, onEdi
 										<div key={area.id} className="bt-weeklist__area">
 											<div className="bt-weeklist__areahead">
 												<strong>{areaTexts(area, i18n).label}</strong>
-												<AddButton
+												<AreaAdd
 													area={area}
+													consumed={consumedOn(diary, day, area.id)}
 													active={areaEdit?.kind === 'phase' && !areaEdit.id}
-													onClick={() => onEdit({ kind: 'phase', day, area: area.id })}
+													onAdd={() => onEdit({ kind: 'phase', day, area: area.id })}
+													onAnswerYes={() => onChoose(day, area.id, true)}
 												/>
 											</div>
 											{phases.length > 0 && (
@@ -421,8 +439,7 @@ function WeekList({ actions, monday, openDay, edit, onToggleDay, onChoose, onEdi
 										</div>
 									);
 								})}
-								<div className="bt-weeklist__area">
-									<strong>{texts.day.summary}</strong>
+								<div className="bt-weeklist__summary">
 									<DaySummary
 										day={day}
 										actions={actions}

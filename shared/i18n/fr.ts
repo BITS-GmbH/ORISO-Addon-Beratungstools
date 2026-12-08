@@ -542,6 +542,7 @@ export const fr: Catalogue = {
 			noTime: 'sans heure',
 			newEntry: 'Nouvelle entrée',
 			entryLabel: '{entry}, {action}',
+			notAnswered: 'Pas encore de réponse',
 			formTitle: '{area} : {action}',
 			more: 'Plus de détails'
 		},
@@ -574,10 +575,14 @@ export const fr: Catalogue = {
 			planHint:
 				'Souhaitez-vous vous fixer une tâche concrète ou un petit objectif pour demain ? Vous pouvez par exemple décider de ne pas consommer, de limiter un comportement dans le temps, d’appliquer une stratégie utile, d’accomplir une tâche ou de faire quelque chose d’agréable.',
 			saved: 'Enregistré',
-			addLabel: 'Ajouter : {area}'
+			addLabel: 'Ajouter : {area}',
+			write: 'Rédiger le bilan de la journée',
+			ratingShort: 'Évaluation',
+			planShort: 'Résolution',
+			showMore: 'plus',
+			showLess: 'moins'
 		},
 		phase: {
-			date: 'Date',
 			start: 'Heure (début)',
 			end: 'Heure (fin)',
 			nothingYet: 'Rien de saisi pour le moment.',
@@ -601,6 +606,8 @@ export const fr: Catalogue = {
 			add: 'Ajouter',
 			cancel: 'Annuler',
 			timeRange: 'de {start} à {end}',
+			timeRangeOvernight: 'de {start} à {end} (le lendemain)',
+			nextDayHint: 'Se termine le lendemain',
 			time: '{time}',
 			when: '{time} :',
 			noItems: 'Aucune indication sur la consommation',
@@ -755,7 +762,7 @@ export const fr: Catalogue = {
 			behaviour: {
 				label: '{name}',
 				ratingSubject: 'le comportement que vous souhaitez changer',
-				weekQuestion: 'Avez-vous eu le comportement ({name}) ?',
+				weekQuestion: '« {name} »',
 				dayQuestion: 'Avez-vous eu aujourd’hui le comportement que vous souhaitez changer ?',
 				pastDayQuestion: 'Avez-vous eu ce jour-là le comportement que vous souhaitez changer ?',
 				yesIntro:
