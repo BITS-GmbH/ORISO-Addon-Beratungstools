@@ -1,20 +1,21 @@
 import { Headline, Notice, Spinner } from '@oriso/web-kit';
-import { useState } from 'react';
 import { previewTools } from '../api.ts';
 import { useHost, useI18n } from '../host.ts';
+import type { AppRoute } from '../route.ts';
 import { useLoad } from '../ui.tsx';
 import { DemoView } from './DemoView.tsx';
 import { ToolRow } from './ToolRow.tsx';
 
 /** "Tool-Vorschau" for counsellors outside a case: every offered tool on their own test data. */
-export function PreviewApp() {
+export function PreviewApp({ route }: { route: AppRoute }) {
 	const host = useHost();
 	const { m } = useI18n();
-	const [open, setOpen] = useState<string | null>(null);
 	const { data, error } = useLoad(() => previewTools(host.api), [host.api]);
+	const [page, open] = route.segments;
+	const openTool = (id: string) => route.go(['tool', id]);
 
-	if (open) {
-		return <DemoView key={open} toolId={open} onClose={() => setOpen(null)} onOpenTool={setOpen} />;
+	if (page === 'tool' && open) {
+		return <DemoView key={open} toolId={open} onClose={() => route.go([])} onOpenTool={openTool} />;
 	}
 	if (error && !data) {
 		return <Notice type="error" title={m.preview.loadError} />;
@@ -34,7 +35,7 @@ export function PreviewApp() {
 				<ul className="bt-toollist">
 					{data.tools.map((id) => (
 						<li key={id}>
-							<ToolRow toolId={id} onOpen={() => setOpen(id)} />
+							<ToolRow toolId={id} onOpen={() => openTool(id)} />
 						</li>
 					))}
 				</ul>

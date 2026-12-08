@@ -1,7 +1,7 @@
 import { Headline, Notice, Spinner } from '@oriso/web-kit';
-import { useState } from 'react';
 import { clientTools } from '../api.ts';
 import { useHost, useI18n } from '../host.ts';
+import { useAppRoute, useOnRouteChange } from '../route.ts';
 import { Pill, useLoad } from '../ui.tsx';
 import { ToolPage } from './ToolPage.tsx';
 import { ToolRow } from './ToolRow.tsx';
@@ -10,21 +10,25 @@ import { ToolRow } from './ToolRow.tsx';
 export function ClientApp() {
 	const host = useHost();
 	const { m } = useI18n();
-	const [open, setOpen] = useState<string | null>(null);
+	const route = useAppRoute();
 	const { data, error, reload } = useLoad(() => clientTools(host.api), [host.api]);
+	const [page, open] = route.segments;
+	const openTool = (id: string) => route.go(['tool', id]);
+	useOnRouteChange(page ?? '', () => {
+		if (!page) {
+			void reload();
+		}
+	});
 
-	if (open) {
+	if (page === 'tool' && open) {
 		return (
 			<ToolPage
 				key={open}
 				toolId={open}
 				mode="client"
 				backLabel={m.client.myTools}
-				onOpenTool={setOpen}
-				onBack={() => {
-					setOpen(null);
-					void reload();
-				}}
+				onOpenTool={openTool}
+				onBack={() => route.go([])}
 			/>
 		);
 	}
@@ -58,7 +62,7 @@ export function ClientApp() {
 										{tool.shared && <Pill tone="shared">{m.client.shared}</Pill>}
 									</>
 								}
-								onOpen={() => setOpen(tool.id)}
+								onOpen={() => openTool(tool.id)}
 							/>
 						</li>
 					))}

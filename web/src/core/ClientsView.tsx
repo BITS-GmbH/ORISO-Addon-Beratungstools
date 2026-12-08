@@ -5,6 +5,7 @@ import { CATALOG, toolTexts } from '../../../shared/catalog.ts';
 import type { I18n } from '../../../shared/i18n/index.ts';
 import { clientCaseApi, counsellorClients } from '../api.ts';
 import { useHost, useI18n } from '../host.ts';
+import { type AppRoute, useOnRouteChange } from '../route.ts';
 import { Icon, Pill, useLoad } from '../ui.tsx';
 import { caseLink } from './caseLink.ts';
 import { EntriesView } from './EntriesView.tsx';
@@ -13,8 +14,16 @@ import { ToolRow } from './ToolRow.tsx';
 const labelOf = (client: CounsellorClient, { m, t }: I18n) =>
 	client.name ?? t(m.overview.unnamed, { id: String(client.sessionId) });
 
+/** `client/<sessionId>/tool/<toolId>`: the shared entries of a client's tool. */
+const openedTool = ([page, session, part, tool]: string[]) => {
+	const sessionId = Number(session);
+	return page === 'client' && Number.isSafeInteger(sessionId) && sessionId > 0 && part === 'tool' && tool
+		? { sessionId, tool }
+		: null;
+};
+
 /** "Meine Ratsuchenden": the counsellor's clients with released tools and what they share. */
-export function ClientsView() {
+export function ClientsView({ route }: { route: AppRoute }) {
 	const host = useHost();
 	const i18n = useI18n();
 	const { m } = i18n;
@@ -23,22 +32,25 @@ export function ClientsView() {
 	const [toolFilter, setToolFilter] = useState('');
 	const [onlyNew, setOnlyNew] = useState(false);
 	const [expanded, setExpanded] = useState<number[]>([]);
-	const [open, setOpen] = useState<{ sessionId: number; tool: string } | null>(null);
+	const open = openedTool(route.segments);
 	const openSession = open?.sessionId;
 	const source = useMemo(
 		() => (openSession === undefined ? null : clientCaseApi(host.api, openSession)),
 		[host.api, openSession]
 	);
 
+	useOnRouteChange(route.segments.join('/'), () => {
+		if (!open) {
+			void reload();
+		}
+	});
+
 	if (open && source) {
 		return (
 			<EntriesView
 				key={`${open.sessionId}:${open.tool}`}
 				toolId={open.tool}
-				onBack={() => {
-					setOpen(null);
-					void reload();
-				}}
+				onBack={() => route.go([])}
 				outside={{ source, onOpenCase: () => host.navigate(caseLink(open.sessionId)) }}
 			/>
 		);
@@ -101,7 +113,7 @@ export function ClientsView() {
 								client={client}
 								open={expanded.includes(client.sessionId)}
 								onToggle={() => toggle(client.sessionId)}
-								onOpenTool={(tool) => setOpen({ sessionId: client.sessionId, tool })}
+								onOpenTool={(tool) => route.go(['client', String(client.sessionId), 'tool', tool])}
 							/>
 						</li>
 					))}

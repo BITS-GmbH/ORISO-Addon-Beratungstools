@@ -6,6 +6,7 @@ import type { I18n } from '../../../shared/i18n/index.ts';
 import { ApiError, caseApi } from '../api.ts';
 import { useHost, useI18n } from '../host.ts';
 import { webTool } from '../tools/index.ts';
+import { useAppRoute, useOnRouteChange } from '../route.ts';
 import { DangerButton, Pill, useLoad } from '../ui.tsx';
 import { DemoView } from './DemoView.tsx';
 import { EntriesView } from './EntriesView.tsx';
@@ -14,46 +15,42 @@ import { PreviewApp } from './PreviewApp.tsx';
 import { ToolIcon } from './ToolIcon.tsx';
 import { ToolRow } from './ToolRow.tsx';
 
-type View =
-	| { type: 'overview' }
-	| { type: 'detail'; tool: string }
-	| { type: 'entries'; tool: string }
-	| { type: 'demo'; tool: string };
-
 /** The tools of a case (slot `consultant.session`): release, read shared entries, try the demo. */
 export function CounsellorApp() {
 	const host = useHost();
 	const i18n = useI18n();
 	const { m } = i18n;
 	const api = useMemo(() => caseApi(host.api), [host.api]);
-	const [view, setView] = useState<View>({ type: 'overview' });
+	const route = useAppRoute();
 	const [prefsOpen, setPrefsOpen] = useState(false);
 	const [selected, setSelected] = useState<string[]>([]);
 	const [releasing, setReleasing] = useState(false);
 	const overview = useLoad(api.overview, [api]);
-	const show = (next: View) => {
-		setView(next);
-		if (next.type === 'overview' || next.type === 'detail') {
+	const [page, toolId, part] = route.segments;
+	const openTool = page === 'tool' && toolId ? toolId : null;
+	const showTool = (id: string, next?: 'entries' | 'demo') => route.go(['tool', id, ...(next ? [next] : [])]);
+	useOnRouteChange(route.segments.join('/'), () => {
+		if (!part) {
 			void overview.reload();
 		}
-	};
+	});
 
-	if (view.type === 'demo') {
+	if (openTool && part === 'demo') {
 		return (
 			<DemoView
-				key={view.tool}
-				toolId={view.tool}
-				onClose={() => show({ type: 'detail', tool: view.tool })}
-				onOpenTool={(tool) => show({ type: 'demo', tool })}
+				key={openTool}
+				toolId={openTool}
+				onClose={() => showTool(openTool)}
+				onOpenTool={(tool) => showTool(tool, 'demo')}
 			/>
 		);
 	}
-	if (view.type === 'entries') {
-		return <EntriesView toolId={view.tool} onBack={() => show({ type: 'detail', tool: view.tool })} />;
+	if (openTool && part === 'entries') {
+		return <EntriesView toolId={openTool} onBack={() => showTool(openTool)} />;
 	}
 	if (overview.error && !overview.data) {
 		if (overview.error instanceof ApiError && overview.error.status === 400) {
-			return <PreviewApp />;
+			return <PreviewApp route={route} />;
 		}
 		return (
 			<Notice type="error" title={m.counsellor.loadError}>
@@ -66,16 +63,16 @@ export function CounsellorApp() {
 	}
 
 	const { tools } = overview.data;
-	if (view.type === 'detail') {
-		const tool = tools.find((candidate) => candidate.id === view.tool);
+	if (openTool) {
+		const tool = tools.find((candidate) => candidate.id === openTool);
 		if (tool) {
 			return (
 				<ToolDetail
 					tool={tool}
-					onBack={() => show({ type: 'overview' })}
+					onBack={() => route.go([])}
 					onChanged={overview.reload}
-					onEntries={() => show({ type: 'entries', tool: tool.id })}
-					onDemo={() => show({ type: 'demo', tool: tool.id })}
+					onEntries={() => showTool(tool.id, 'entries')}
+					onDemo={() => showTool(tool.id, 'demo')}
 				/>
 			);
 		}
@@ -105,11 +102,7 @@ export function CounsellorApp() {
 	};
 	const row = (tool: CaseTool) => (
 		<li key={tool.id}>
-			<ToolRow
-				toolId={tool.id}
-				badges={newEntries(tool, i18n)}
-				onOpen={() => show({ type: 'detail', tool: tool.id })}
-			/>
+			<ToolRow toolId={tool.id} badges={newEntries(tool, i18n)} onOpen={() => showTool(tool.id)} />
 		</li>
 	);
 
@@ -138,7 +131,7 @@ export function CounsellorApp() {
 									aria-label={i18n.t(m.counsellor.select, { title: toolTexts(m, tool.id).title })}
 									onChange={(event) => toggle(tool.id, event.target.checked)}
 								/>
-								<ToolRow toolId={tool.id} onOpen={() => show({ type: 'detail', tool: tool.id })} />
+								<ToolRow toolId={tool.id} onOpen={() => showTool(tool.id)} />
 							</li>
 						))}
 					</ul>

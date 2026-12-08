@@ -63,6 +63,21 @@ One app, `tools`:
 
 The badge on the counsellor side counts tools with entries the counsellor has not seen.
 
+### Views in the URL
+
+On hosts with add-on location support the open view is part of the host URL and history (prop
+`location`, changed with `navigateApp`): back and forward move between views, a reload keeps the
+view, and the navigation entry leads back to the main page. Older hosts pass no `location`; then
+the view lives in component state as before. Paths, relative to the app (`''` is its main page):
+
+- `asker.navigation`, `asker.session-menu`: `tool/<toolId>`.
+- `consultant.session`: `tool/<toolId>` (detail), `tool/<toolId>/entries`, `tool/<toolId>/demo`;
+  without a client (preview) `tool/<toolId>`.
+- `consultant.navigation`: `client/<sessionId>/tool/<toolId>` (shared entries outside the case),
+  `preview`, `preview/tool/<toolId>`.
+
+Views inside a tool (e.g. a diary day) stay in component state. Back buttons lead one level up.
+
 ## Core concepts
 
 Every tool uses the same three independent states per client and tool, as the specification
@@ -404,9 +419,3 @@ and `INTL_LOCALES` in `shared/i18n/index.ts` and a catalogue file.
 - Notifications by mail in addition to the platform.
 - Export formats besides PDF; storing exports in the documentation (Los 4).
 - Responsive behaviour on narrow screens and for archived cases.
-- The open tool is not in the URL, so a reload or the browser's back button returns to the tool
-  overview. The host passes no route, sub-path or query to add-ons, its route
-  `addons/:addonName/:appId` takes no sub-path, `navigate` is the host router's push and a change
-  of the URL alone does not call `update`. Needed from the host: a sub-path (or a query parameter
-  reserved for the add-on, also on the `?addon=` panel of the case view) passed as a prop, kept
-  in history entries, with `update` on every change.
