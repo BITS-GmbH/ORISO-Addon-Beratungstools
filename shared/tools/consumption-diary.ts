@@ -456,6 +456,10 @@ export interface DiaryData {
 const shown = (id: string, custom: CustomArea[]): id is AreaId =>
 	isTopic(id) || custom.some((area) => area.id === id && !area.deleted);
 
+/** The areas of the "Verlauf": the ones the client keeps; older diaries without a choice show all with entries. */
+export const historyAreas = (diary: DiaryData): AreaId[] =>
+	diary.chosen.length > 0 ? diary.chosen : diary.topics;
+
 export const diaryOf = (entries: Entry[]): DiaryData => {
 	const record = entries.find((e) => e.kind === TOPICS_KIND)?.data as Topics | undefined;
 	const custom = Array.isArray(record?.custom) ? record.custom : [];

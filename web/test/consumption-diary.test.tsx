@@ -635,6 +635,23 @@ describe('Konsumtagebuch', () => {
 		expect(within(single).getByText('38 g → 57 g')).toBeTruthy();
 	});
 
+	it('shows only the areas the client keeps, even when others have older entries', () => {
+		renderWith(
+			fakeHost({}).host,
+			<History
+				diary={diaryOf([
+					topics(['alcohol']),
+					record('phase', { topic: 'alcohol', items: [{ drink: 'beer', size: '0,5 l', count: 1 }] }, today),
+					record('phase', { topic: 'gambling', items: [{ activity: 'slots', minutes: 30 }] }, today)
+				])}
+				today={today}
+			/>
+		);
+		expect(screen.getByRole('img', { name: /^Diagramm Alkohol/ })).toBeTruthy();
+		expect(screen.queryByRole('img', { name: /^Diagramm Glücksspiel/ })).toBeNull();
+		expect(screen.queryByText('Glücksspiel')).toBeNull();
+	});
+
 	it('marks a day in every chart and shows the values of all areas, also by keyboard', () => {
 		renderWith(fakeHost({}).host, <History diary={historyDiary()} today={today} />);
 		const charts = screen.getByRole('group', { name: /^Verlauf je Bereich/ });

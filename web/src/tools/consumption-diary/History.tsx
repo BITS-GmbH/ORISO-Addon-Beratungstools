@@ -34,7 +34,8 @@ import {
 	type HistoryDay,
 	type HistoryPeriod,
 	type HistoryScale,
-	type HistorySummary
+	type HistorySummary,
+	historyAreas
 } from '../../../../shared/tools/consumption-diary.ts';
 import { DateRangePicker, type DayRange } from '../../core/DateRangePicker.tsx';
 import { useI18n } from '../../host.ts';
@@ -72,7 +73,7 @@ export function History({
 	const i18n = useI18n();
 	const { m, t, lang } = i18n;
 	const texts = m.consumptionDiary.history;
-	const areas = diary.topics.map((id) => areaIn(diary, id));
+	const areas = historyAreas(diary).map((id) => areaIn(diary, id));
 	const [filter, setFilter] = useState<Filter>(ALL_AREAS);
 	const [period, setPeriod] = useState<HistoryPeriod>('week');
 	const [range, setRange] = useState<DayRange>({ from: '', to: '' });

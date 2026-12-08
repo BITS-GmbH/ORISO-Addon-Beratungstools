@@ -64,7 +64,8 @@ import {
 	type DiaryData,
 	type HistoryDay,
 	type HistoryScale,
-	type HistorySummary
+	type HistorySummary,
+	historyAreas
 } from '../../../../shared/tools/consumption-diary.ts';
 import type { Entry } from '../../../../shared/api.ts';
 import type { PdfWriter } from '../../core/pdf.ts';
@@ -453,7 +454,7 @@ export const writeHistoryAll = (
 ) => {
 	const { m, t, lang } = i18n;
 	const texts = m.consumptionDiary.history;
-	const series = diary.topics.map((id) => seriesOf(diary, id, period, i18n));
+	const series = historyAreas(diary).map((id) => seriesOf(diary, id, period, i18n));
 	pdf.heading(texts.allAreas);
 	pdf.paragraph(periodLine(period, i18n), { muted: true });
 	if (series.length === 0) {
