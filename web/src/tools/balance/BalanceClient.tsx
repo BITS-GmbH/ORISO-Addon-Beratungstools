@@ -1,5 +1,5 @@
-import { Button, Card, Headline, RadioGroup, Select } from '@oriso/web-kit';
-import { useEffect, useRef, useState } from 'react';
+import { Button, Card, Select, TextField } from '@oriso/web-kit';
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
 	ARGUMENT_KIND,
 	CATEGORIES,
@@ -14,39 +14,19 @@ import {
 } from '../../../../shared/tools/balance.ts';
 import { ToolIntro } from '../../core/ToolIntro.tsx';
 import { useI18n } from '../../host.ts';
-import { BackButton, IconButton, LabelledTextarea, SaveStatus, type SaveState } from '../../ui.tsx';
+import { DangerButton, IconButton, LabelledTextarea, SaveStatus, type SaveState } from '../../ui.tsx';
 import type { ClientViewProps } from '../types.ts';
-import {
-	AreaCaption,
-	argumentsOf,
-	conclusionOf,
-	MiniResult,
-	ResultCard,
-	SideBadge,
-	Stars,
-	type Item
-} from './parts.tsx';
+import { AreaCaption, argumentsOf, conclusionOf, ResultCard, SideBadge, Stars, type Item } from './parts.tsx';
 
-/** The Motivationswaage as the client uses it (section 2.4): overview with scale, conclusion and lists, and the editor. */
+type Store = ClientViewProps['store'];
+
+/** The Motivationswaage as the client uses it (section 2.4): result, conclusion and the four lists. */
 export function BalanceClient({ tool, entries, store }: ClientViewProps) {
 	const { m } = useI18n();
 	const texts = m.balance;
-	const [editing, setEditing] = useState<{ half: Half; category: CategoryId } | null>(null);
 	const items = argumentsOf(entries);
 	const conclusion = conclusionOf(entries);
 
-	if (editing) {
-		return (
-			<Editor
-				key={editing.half}
-				half={editing.half}
-				initialCategory={editing.category}
-				items={items}
-				store={store}
-				onClose={() => setEditing(null)}
-			/>
-		);
-	}
 	return (
 		<div className="bt-stack">
 			<ToolIntro />
@@ -54,6 +34,7 @@ export function BalanceClient({ tool, entries, store }: ClientViewProps) {
 				items={items}
 				poles={tool.options.poles}
 				hint={texts.workOnExerciseFirst}
+				collapsible
 				renderItems={(list) => (
 					<ul className="bt-list">
 						{list.map((item) => (
@@ -87,8 +68,9 @@ export function BalanceClient({ tool, entries, store }: ClientViewProps) {
 									key={category}
 									half={half}
 									category={category}
-									count={items.filter((item) => item.category === category).length}
-									onEdit={() => setEditing({ half, category })}
+									items={items.filter((item) => item.category === category)}
+									usedTexts={items.map((item) => item.text)}
+									store={store}
 								/>
 							))}
 						</div>
@@ -104,24 +86,29 @@ const AUTOSAVE_DELAY_MS = 1000;
 function Area({
 	half,
 	category,
-	count,
-	onEdit
+	items,
+	usedTexts,
+	store
 }: {
 	half: Half;
 	category: CategoryId;
-	count: number;
-	onEdit: () => void;
+	items: Item[];
+	usedTexts: string[];
+	store: Store;
 }) {
 	const { m, t } = useI18n();
 	const texts = m.balance;
 	const [showHint, setShowHint] = useState(false);
+	const titleId = useId();
 	const title = texts.areaTitles[category];
 	const area = `${texts.areas[half]} ${title}`;
 	return (
-		<div className="bt-column">
+		<section className="bt-column bt-balance-area" aria-labelledby={titleId}>
 			<div className="bt-row bt-row--between" style={{ flexWrap: 'nowrap' }}>
 				<span className="bt-row" style={{ gap: 2, flexWrap: 'nowrap' }}>
-					<strong>{title}</strong>
+					<h4 id={titleId} className="bt-balance-area__title">
+						{title}
+					</h4>
 					<IconButton
 						icon="info"
 						label={t(texts.hintLabel, { area })}
@@ -132,17 +119,280 @@ function Area({
 				<SideBadge category={category} />
 			</div>
 			{showHint && <p className="bt-small bt-hint">{texts.areaHints[category]}</p>}
-			<div className="bt-row bt-row--between" style={{ flexWrap: 'nowrap' }}>
-				<span className="bt-small bt-muted">
-					{count ? t(texts.entryCount, { count }) : texts.noEntriesYet}
-				</span>
-				<IconButton
-					icon={count ? 'edit' : 'add'}
-					label={t(count ? texts.editArea : texts.addArea, { area })}
-					onClick={onEdit}
-				/>
+			{items.length === 0 ? (
+				<p className="bt-small bt-muted">{texts.noEntriesYet}</p>
+			) : (
+				<ul className="bt-list" aria-label={area}>
+					{items.map((item) => (
+						<ArgumentRow key={item.id} item={item} store={store} />
+					))}
+				</ul>
+			)}
+			<AddRow category={category} usedTexts={usedTexts} store={store} />
+		</section>
+	);
+}
+
+const ratingOptions = (m: ReturnType<typeof useI18n>['m'], t: ReturnType<typeof useI18n>['t']) =>
+	RATINGS.map((option) => ({
+		value: String(option.value),
+		label: t(m.balance.ratingOption, {
+			label: m.balance.ratings[option.id],
+			stars: '★'.repeat(option.value) || '–'
+		})
+	}));
+
+/** Text and rating of an argument, checked before saving; null and a message when incomplete. */
+const useArgumentForm = (category: CategoryId, initial: { text: string; rating: string }) => {
+	const { m } = useI18n();
+	const texts = m.balance;
+	const [text, setText] = useState(initial.text);
+	const [rating, setRating] = useState(initial.rating);
+	const [problem, setProblem] = useState<string | null>(null);
+	const check = () => {
+		if (!text.trim()) {
+			setProblem(texts.argumentKinds[CATEGORIES[category].kind].missing);
+			return null;
+		}
+		if (rating === '') {
+			setProblem(texts.ratingMissing);
+			return null;
+		}
+		setProblem(null);
+		return { category, text: text.trim(), rating: Number(rating) };
+	};
+	return { text, setText, rating, setRating, problem, setProblem, check };
+};
+
+function AddRow({ category, usedTexts, store }: { category: CategoryId; usedTexts: string[]; store: Store }) {
+	const { m, t } = useI18n();
+	const texts = m.balance;
+	const form = useArgumentForm(category, { text: '', rating: '' });
+	const [showExamples, setShowExamples] = useState(false);
+	const id = `balance-new-${category}`;
+	const area = texts.areaNames[category];
+
+	const submit = (event: FormEvent) => {
+		event.preventDefault();
+		const data = form.check();
+		if (data) {
+			void store.create(ARGUMENT_KIND, data);
+			form.setText('');
+			form.setRating('');
+		}
+		document.getElementById(id)?.focus();
+	};
+
+	const used = new Set(usedTexts);
+	const examples = texts.examples[category].filter((example) => !used.has(example));
+
+	return (
+		<form className="bt-balance-add" onSubmit={submit} noValidate>
+			<span className="bt-small bt-balance-add__label" aria-hidden="true">
+				{texts.addArgument}
+			</span>
+			<div className="bt-balance-fields">
+				<div className="bt-balance-fields__text">
+					<label className="bt-visually-hidden" htmlFor={id}>
+						{t(texts.newArgument, { area })}
+					</label>
+					<TextField
+						id={id}
+						label=""
+						value={form.text}
+						maxLength={MAX_TEXT_LENGTH}
+						error={Boolean(form.problem) && !form.text.trim()}
+						onChange={form.setText}
+					/>
+				</div>
+				<div className="bt-balance-fields__rating">
+					<label className="bt-visually-hidden" htmlFor={`${id}-rating`}>
+						{t(texts.newRating, { area })}
+					</label>
+					<Select
+						id={`${id}-rating`}
+						label=""
+						value={form.rating}
+						error={Boolean(form.problem) && Boolean(form.text.trim()) && form.rating === ''}
+						options={[{ value: '', label: texts.ratingPlaceholder }, ...ratingOptions(m, t)]}
+						onChange={form.setRating}
+					/>
+				</div>
+				<div className="bt-balance-fields__actions">
+					<Button type="submit" variant="secondary">
+						{texts.add}
+					</Button>
+				</div>
 			</div>
-		</div>
+			{form.problem && (
+				<p role="alert" className="bt-small bt-alert">
+					{form.problem}
+				</p>
+			)}
+			<div>
+				<button
+					type="button"
+					className="bt-linkbtn bt-small"
+					aria-expanded={showExamples}
+					onClick={() => setShowExamples(!showExamples)}
+				>
+					{showExamples ? texts.hideExamples : texts.showExamples}
+				</button>
+			</div>
+			{showExamples &&
+				(examples.length ? (
+					<div className="bt-chips">
+						{examples.map((example) => (
+							<button
+								key={example}
+								type="button"
+								className="bt-chip"
+								onClick={() => {
+									form.setText(example);
+									document.getElementById(id)?.focus();
+								}}
+							>
+								{example}
+							</button>
+						))}
+					</div>
+				) : (
+					<p className="bt-muted bt-small">{texts.allExamplesUsed}</p>
+				))}
+		</form>
+	);
+}
+
+function ArgumentRow({ item, store }: { item: Item; store: Store }) {
+	const { m, t } = useI18n();
+	const texts = m.balance;
+	const [mode, setMode] = useState<'view' | 'edit' | 'confirm'>('view');
+	const returnFocus = useRef(false);
+	const editId = `balance-edit-${item.id}`;
+
+	useEffect(() => {
+		if (mode === 'view' && returnFocus.current) {
+			returnFocus.current = false;
+			document.getElementById(editId)?.focus();
+		}
+	}, [mode, editId]);
+
+	const close = () => {
+		returnFocus.current = true;
+		setMode('view');
+	};
+
+	if (mode === 'edit') {
+		return (
+			<li className="bt-item bt-item--editing">
+				<EditForm item={item} store={store} onClose={close} />
+			</li>
+		);
+	}
+	if (mode === 'confirm') {
+		return (
+			<li className="bt-item">
+				<div className="bt-confirm" role="group" aria-label={texts.confirmDelete} style={{ flex: 1 }}>
+					<span style={{ flex: 1 }}>{texts.confirmDelete}</span>
+					<DangerButton onClick={() => void store.remove(item.id)}>{texts.delete}</DangerButton>
+					<Button variant="secondary" onClick={close}>
+						{m.common.cancel}
+					</Button>
+				</div>
+			</li>
+		);
+	}
+	return (
+		<li className="bt-item">
+			<span className="bt-item__text">{item.text}</span>
+			<Stars rating={item.rating} />
+			<span className="bt-item__actions">
+				<IconButton
+					id={editId}
+					icon="edit"
+					label={t(texts.editItem, { text: item.text })}
+					onClick={() => setMode('edit')}
+				/>
+				<IconButton
+					icon="delete"
+					label={t(texts.deleteItem, { text: item.text })}
+					onClick={() => setMode('confirm')}
+				/>
+			</span>
+		</li>
+	);
+}
+
+function EditForm({ item, store, onClose }: { item: Item; store: Store; onClose: () => void }) {
+	const { m, t } = useI18n();
+	const texts = m.balance;
+	const form = useArgumentForm(item.category, { text: item.text, rating: String(item.rating) });
+	const id = `balance-text-${item.id}`;
+
+	useEffect(() => {
+		document.getElementById(id)?.focus();
+	}, [id]);
+
+	const submit = (event: FormEvent) => {
+		event.preventDefault();
+		const data = form.check();
+		if (!data) {
+			return;
+		}
+		if (data.text !== item.text || data.rating !== item.rating) {
+			void store.update(item.id, data);
+		}
+		onClose();
+	};
+
+	const onKeyDown = (event: KeyboardEvent) => {
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			onClose();
+		}
+	};
+
+	return (
+		<form className="bt-balance-edit" onSubmit={submit} onKeyDown={onKeyDown} noValidate>
+			<div className="bt-balance-fields">
+				<div className="bt-balance-fields__text">
+					<label className="bt-visually-hidden" htmlFor={id}>
+						{texts.argumentKinds[CATEGORIES[item.category].kind].edit}
+					</label>
+					<TextField
+						id={id}
+						label=""
+						value={form.text}
+						maxLength={MAX_TEXT_LENGTH}
+						error={Boolean(form.problem) && !form.text.trim()}
+						onChange={form.setText}
+					/>
+				</div>
+				<div className="bt-balance-fields__rating">
+					<label className="bt-visually-hidden" htmlFor={`${id}-rating`}>
+						{texts.ratingQuestion}
+					</label>
+					<Select
+						id={`${id}-rating`}
+						label=""
+						value={form.rating}
+						options={ratingOptions(m, t)}
+						onChange={form.setRating}
+					/>
+				</div>
+				<div className="bt-balance-fields__actions">
+					<Button type="submit">{texts.save}</Button>
+					<Button variant="secondary" onClick={onClose}>
+						{m.common.cancel}
+					</Button>
+				</div>
+			</div>
+			{form.problem && (
+				<p role="alert" className="bt-small bt-alert">
+					{form.problem}
+				</p>
+			)}
+		</form>
 	);
 }
 
@@ -215,211 +465,5 @@ function Conclusion({
 				)}
 			</section>
 		</Card>
-	);
-}
-
-interface EditorProps {
-	half: Half;
-	initialCategory: CategoryId;
-	items: Item[];
-	store: ClientViewProps['store'];
-	onClose: () => void;
-}
-
-function Editor({ half, initialCategory, items, store, onClose }: EditorProps) {
-	const { m, t } = useI18n();
-	const texts = m.balance;
-	const [category, setCategory] = useState<CategoryId>(initialCategory);
-	const [text, setText] = useState('');
-	const [rating, setRating] = useState<string>('');
-	const [editingId, setEditingId] = useState<string | null>(null);
-	const [showExamples, setShowExamples] = useState(true);
-	const [problem, setProblem] = useState<string | null>(null);
-	const [confirming, setConfirming] = useState<string | null>(null);
-	const formRef = useRef<HTMLDivElement>(null);
-	const kind = texts.argumentKinds[CATEGORIES[category].kind];
-
-	const reset = () => {
-		setText('');
-		setRating('');
-		setEditingId(null);
-		setProblem(null);
-	};
-
-	const startEdit = (item: Item) => {
-		setCategory(item.category);
-		setText(item.text);
-		setRating(String(item.rating));
-		setEditingId(item.id);
-		setProblem(null);
-		formRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-	};
-
-	const submit = () => {
-		if (!text.trim()) {
-			setProblem(kind.missing);
-			return;
-		}
-		if (rating === '') {
-			setProblem(texts.ratingMissing);
-			return;
-		}
-		const data = { category, text: text.trim(), rating: Number(rating) };
-		void (editingId ? store.update(editingId, data) : store.create(ARGUMENT_KIND, data));
-		reset();
-	};
-
-	const used = new Set(items.map((item) => item.text));
-	const examples = texts.examples[category].filter((example) => !used.has(example));
-
-	return (
-		<div className="bt-stack">
-			<BackButton onClick={onClose}>{texts.backToOverview}</BackButton>
-			<Card>
-				<div className="bt-stack" ref={formRef}>
-					<Headline level={3}>{texts.areas[half]}</Headline>
-					<Select
-						label={texts.argumentType}
-						value={category}
-						options={HALVES[half].map((id) => ({
-							value: id,
-							label: texts.areaTitles[id]
-						}))}
-						onChange={(value) => {
-							setCategory(value as CategoryId);
-							reset();
-						}}
-					/>
-					<LabelledTextarea
-						id="balance-argument"
-						label={editingId ? kind.edit : kind.add}
-						hint={kind.placeholder}
-						value={text}
-						maxLength={MAX_TEXT_LENGTH}
-						helperText={`${text.length} / ${MAX_TEXT_LENGTH}`}
-						onChange={setText}
-					/>
-					<div className="bt-stack bt-stack--tight">
-						<div>
-							<button
-								type="button"
-								className="bt-linkbtn"
-								aria-expanded={showExamples}
-								onClick={() => setShowExamples(!showExamples)}
-							>
-								{showExamples ? texts.hideExamples : texts.showExamples}
-							</button>
-						</div>
-						{showExamples &&
-							(examples.length ? (
-								<div className="bt-chips">
-									{examples.map((example) => (
-										<button key={example} type="button" className="bt-chip" onClick={() => setText(example)}>
-											{example}
-										</button>
-									))}
-								</div>
-							) : (
-								<p className="bt-muted bt-small">{texts.allExamplesUsed}</p>
-							))}
-					</div>
-					<RadioGroup
-						label={texts.ratingQuestion}
-						value={rating}
-						options={RATINGS.map((option) => ({
-							value: String(option.value),
-							label: t(texts.ratingOption, {
-								label: texts.ratings[option.id],
-								stars: '★'.repeat(option.value) || '–'
-							})
-						}))}
-						onChange={setRating}
-						error={Boolean(problem) && rating === ''}
-					/>
-					{problem && (
-						<p role="alert" style={{ color: 'var(--bt-error)' }}>
-							{problem}
-						</p>
-					)}
-					<div className="bt-row">
-						<Button onClick={submit}>{editingId ? texts.saveChange : texts.addEntry}</Button>
-						{editingId && (
-							<Button variant="secondary" onClick={reset}>
-								{m.common.cancel}
-							</Button>
-						)}
-					</div>
-				</div>
-			</Card>
-			<Card>
-				<MiniResult items={items} />
-			</Card>
-			{HALVES[half].map((id) => {
-				const list = items.filter((item) => item.category === id);
-				return (
-					<Card key={id}>
-						<div className="bt-stack bt-stack--tight">
-							<div className="bt-row bt-row--between">
-								<h3 className="bt-title">{texts.categories[id].listTitle}</h3>
-								<SideBadge category={id} />
-							</div>
-							{list.length === 0 ? (
-								<p className="bt-muted bt-small">{texts.noEntriesYet}</p>
-							) : (
-								<ul className="bt-list">
-									{list.map((item) => (
-										<li
-											key={item.id}
-											className="bt-item"
-											style={editingId === item.id ? { borderColor: 'var(--bt-primary)' } : undefined}
-										>
-											{confirming === item.id ? (
-												<div className="bt-row" style={{ flex: 1 }}>
-													<span style={{ flex: 1 }}>{texts.confirmDelete}</span>
-													<Button
-														onClick={() => {
-															setConfirming(null);
-															if (editingId === item.id) {
-																reset();
-															}
-															void store.remove(item.id);
-														}}
-													>
-														{texts.delete}
-													</Button>
-													<Button variant="secondary" onClick={() => setConfirming(null)}>
-														{m.common.cancel}
-													</Button>
-												</div>
-											) : (
-												<>
-													<span className="bt-item__text">{item.text}</span>
-													<Stars rating={item.rating} />
-													<IconButton
-														icon="edit"
-														label={t(texts.editItem, { text: item.text })}
-														onClick={() => startEdit(item)}
-													/>
-													<IconButton
-														icon="delete"
-														label={t(texts.deleteItem, { text: item.text })}
-														onClick={() => setConfirming(item.id)}
-													/>
-												</>
-											)}
-										</li>
-									))}
-								</ul>
-							)}
-						</div>
-					</Card>
-				);
-			})}
-			<div>
-				<Button variant="secondary" onClick={onClose}>
-					{texts.finish}
-				</Button>
-			</div>
-		</div>
 	);
 }

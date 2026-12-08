@@ -1097,9 +1097,20 @@ export const tr: Catalogue = {
 			D: 'Ne zor kalmaya devam eder? Ne daha da kötüleşebilir?'
 		},
 		hintLabel: 'İpucu: {area}',
-		editArea: 'Düzenle: {area}',
-		addArea: 'Ekle: {area}',
-		entryCount: { one: '{count} kayıt', other: '{count} kayıt' },
+		areaNames: {
+			A: 'Davranışımı değiştirirsem, lehine olanlar',
+			B: 'Davranışımı değiştirirsem, aleyhine olanlar',
+			C: 'Davranışımı değiştirmezsem, lehine olanlar',
+			D: 'Davranışımı değiştirmezsem, aleyhine olanlar'
+		},
+		addArgument: 'Argüman ekle',
+		newArgument: 'Yeni argüman: {area}',
+		newRating: 'Yeni argümanın önemi: {area}',
+		ratingPlaceholder: 'Ne kadar önemli?',
+		add: 'Ekle',
+		save: 'Kaydet',
+		showArguments: 'Argümanları göster',
+		hideArguments: 'Argümanları gizle',
 		groups: {
 			contra: 'Bir değişikliğe karşı ne var?',
 			pro: 'Bir değişiklikten yana ne var?'
@@ -1108,37 +1119,29 @@ export const tr: Catalogue = {
 		categories: {
 			A: {
 				title: 'avantajları olur',
-				long: 'Davranış değişikliğinin avantajları',
-				listTitle: 'Hedefinize ulaşırsanız girdiğiniz avantajlar:'
+				long: 'Davranış değişikliğinin avantajları'
 			},
 			B: {
 				title: 'dezavantajları olur',
-				long: 'Davranış değişikliğinin dezavantajları',
-				listTitle: 'Hedefinize ulaşırsanız girdiğiniz dezavantajlar:'
+				long: 'Davranış değişikliğinin dezavantajları'
 			},
 			C: {
 				title: 'avantajları olur',
-				long: 'Hiçbir şey değişmezse avantajlar',
-				listTitle: 'Davranışınızı değiştirmezseniz girdiğiniz avantajlar:'
+				long: 'Hiçbir şey değişmezse avantajlar'
 			},
 			D: {
 				title: 'dezavantajları olur',
-				long: 'Hiçbir şey değişmezse dezavantajlar',
-				listTitle: 'Davranışınızı değiştirmezseniz girdiğiniz dezavantajlar:'
+				long: 'Hiçbir şey değişmezse dezavantajlar'
 			}
 		},
 		argumentKinds: {
 			advantage: {
 				missing: 'Lütfen bir avantaj girin.',
-				add: 'Yeni avantaj',
-				edit: 'Avantajı düzenle',
-				placeholder: 'Avantajı buraya yazın. Her avantaj için yeni bir kayıt kullanın.'
+				edit: 'Avantajı düzenle'
 			},
 			disadvantage: {
 				missing: 'Lütfen bir dezavantaj girin.',
-				add: 'Yeni dezavantaj',
-				edit: 'Dezavantajı düzenle',
-				placeholder: 'Dezavantajı buraya yazın. Her dezavantaj için yeni bir kayıt kullanın.'
+				edit: 'Dezavantajı düzenle'
 			}
 		},
 		examples: {
@@ -1190,27 +1193,19 @@ export const tr: Catalogue = {
 		scaleInactiveTitle: 'Motivasyon terazisi: henüz etkin değil',
 		allRatedZero: 'Tüm gerekçeler “hiç önemli değil” olarak değerlendirildiği için terazi henüz etkin değil.',
 		sidePoints: { one: '{side} {count} puan', other: '{side} {count} puan' },
-		valueWithTendency: '{value}, {tendency}',
-		miniInactive: 'Terazi henüz etkin değil',
 		conclusionTitle: 'Vardığım sonuç',
 		conclusionQuestion: 'Bu sonuç benim için ne anlama geliyor?',
 		conclusionPrompt:
 			'Tüm gerekçeleri topladıktan sonra nasıl bir tablo ortaya çıkıyor? Şu an için kendiniz adına hangi sonuçları çıkarıyorsunuz?',
-		saveConclusion: 'Sonucu kaydet',
 		noEntriesYet: 'Henüz kayıt yok.',
-		backToOverview: 'Motivasyon terazisine genel bakışa dön',
-		argumentType: 'Gerekçe türü',
 		showExamples: 'Örnekleri göster',
 		hideExamples: 'Örnekleri gizle',
 		allExamplesUsed: 'Tüm örnekler zaten eklendi.',
 		ratingMissing: 'Lütfen bu konunun sizin için ne kadar önemli olduğunu değerlendirin.',
-		saveChange: 'Değişikliği kaydet',
-		addEntry: 'Kayıt ekle',
 		confirmDelete: 'Bu kayıt silinsin mi?',
 		delete: 'Sil',
 		editItem: 'Düzenle: {text}',
 		deleteItem: 'Sil: {text}',
-		finish: 'Genel bakışa',
 		counsellor: {
 			noArguments: 'Henüz gerekçe girilmedi.',
 			conclusion: 'Sonuç',

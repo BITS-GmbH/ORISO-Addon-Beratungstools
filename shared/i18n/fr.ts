@@ -1110,9 +1110,20 @@ export const fr: Catalogue = {
 			D: 'Qu’est-ce qui reste difficile ? Qu’est-ce qui pourrait empirer ?'
 		},
 		hintLabel: 'Remarque : {area}',
-		editArea: 'Modifier : {area}',
-		addArea: 'Ajouter : {area}',
-		entryCount: { one: '{count} entrée', other: '{count} entrées' },
+		areaNames: {
+			A: 'Si je change mon comportement, ce qui plaide pour',
+			B: 'Si je change mon comportement, ce qui plaide contre',
+			C: 'Si je ne change pas mon comportement, ce qui plaide pour',
+			D: 'Si je ne change pas mon comportement, ce qui plaide contre'
+		},
+		addArgument: 'Ajouter un argument',
+		newArgument: 'Nouvel argument : {area}',
+		newRating: 'Importance du nouvel argument : {area}',
+		ratingPlaceholder: 'Quelle importance ?',
+		add: 'Ajouter',
+		save: 'Enregistrer',
+		showArguments: 'Afficher les arguments',
+		hideArguments: 'Masquer les arguments',
 		groups: {
 			contra: 'Qu’est-ce qui plaide contre un changement ?',
 			pro: 'Qu’est-ce qui plaide pour un changement ?'
@@ -1121,37 +1132,29 @@ export const fr: Catalogue = {
 		categories: {
 			A: {
 				title: 'avantages suivants',
-				long: 'Avantages du changement de comportement',
-				listTitle: 'Les avantages que vous avez saisis si vous atteignez votre objectif :'
+				long: 'Avantages du changement de comportement'
 			},
 			B: {
 				title: 'inconvénients suivants',
-				long: 'Inconvénients du changement de comportement',
-				listTitle: 'Les inconvénients que vous avez saisis si vous atteignez votre objectif :'
+				long: 'Inconvénients du changement de comportement'
 			},
 			C: {
 				title: 'avantages suivants',
-				long: 'Avantages si rien ne change',
-				listTitle: 'Les avantages que vous avez saisis si vous ne changez pas votre comportement :'
+				long: 'Avantages si rien ne change'
 			},
 			D: {
 				title: 'inconvénients suivants',
-				long: 'Inconvénients si rien ne change',
-				listTitle: 'Les inconvénients que vous avez saisis si vous ne changez pas votre comportement :'
+				long: 'Inconvénients si rien ne change'
 			}
 		},
 		argumentKinds: {
 			advantage: {
 				missing: 'Veuillez saisir un avantage.',
-				add: 'Nouvel avantage',
-				edit: 'Modifier l’avantage',
-				placeholder: 'Saisissez un avantage ici. Faites une nouvelle entrée pour chaque avantage.'
+				edit: 'Modifier l’avantage'
 			},
 			disadvantage: {
 				missing: 'Veuillez saisir un inconvénient.',
-				add: 'Nouvel inconvénient',
-				edit: 'Modifier l’inconvénient',
-				placeholder: 'Saisissez un inconvénient ici. Faites une nouvelle entrée pour chaque inconvénient.'
+				edit: 'Modifier l’inconvénient'
 			}
 		},
 		examples: {
@@ -1204,27 +1207,19 @@ export const fr: Catalogue = {
 		allRatedZero:
 			'Tous les arguments sont évalués comme « pas important du tout », c’est pourquoi la balance n’est pas encore active.',
 		sidePoints: { one: '{side} {count} point', other: '{side} {count} points' },
-		valueWithTendency: '{value}, {tendency}',
-		miniInactive: 'Balance pas encore active',
 		conclusionTitle: 'Mon bilan',
 		conclusionQuestion: 'Que signifie ce résultat pour moi ?',
 		conclusionPrompt:
 			'Quelle image se dégage pour vous, maintenant que vous avez rassemblé tous les arguments ? Quelles conclusions en tirez-vous pour vous-même à ce stade ?',
-		saveConclusion: 'Enregistrer le bilan',
 		noEntriesYet: 'Pas encore d’entrées.',
-		backToOverview: 'Retour à la vue d’ensemble de la balance décisionnelle',
-		argumentType: 'Type d’argument',
 		showExamples: 'Afficher des exemples',
 		hideExamples: 'Masquer les exemples',
 		allExamplesUsed: 'Tous les exemples ont déjà été ajoutés.',
 		ratingMissing: 'Veuillez évaluer l’importance de cet aspect pour vous.',
-		saveChange: 'Enregistrer la modification',
-		addEntry: 'Ajouter une entrée',
 		confirmDelete: 'Supprimer cette entrée ?',
 		delete: 'Supprimer',
 		editItem: 'Modifier : {text}',
 		deleteItem: 'Supprimer : {text}',
-		finish: 'Vers la vue d’ensemble',
 		counsellor: {
 			noArguments: 'Aucun argument saisi pour le moment.',
 			conclusion: 'Bilan',

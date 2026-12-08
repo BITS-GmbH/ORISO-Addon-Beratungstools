@@ -1043,9 +1043,20 @@ export const ti: Catalogue = {
 			D: 'እንታይ ከቢድ ኮይኑ ይጸንሕ? እንታይ ክገድድ ይኽእል?'
 		},
 		hintLabel: 'ሓበሬታ፦ {area}',
-		editArea: 'ኣርትዕ፦ {area}',
-		addArea: 'ወስኽ፦ {area}',
-		entryCount: { one: '{count} ምዝገባ', other: '{count} ምዝገባታት' },
+		areaNames: {
+			A: 'ባህሪየ እንተ ቐየርኩ፣ ዝድግፎ',
+			B: 'ባህሪየ እንተ ቐየርኩ፣ ዝቃወሞ',
+			C: 'ባህሪየ እንተ ዘይቀየርኩ፣ ዝድግፎ',
+			D: 'ባህሪየ እንተ ዘይቀየርኩ፣ ዝቃወሞ'
+		},
+		addArgument: 'ምኽንያት ወስኽ',
+		newArgument: 'ሓድሽ ምኽንያት፦ {area}',
+		newRating: 'ኣገዳስነት ናይቲ ሓድሽ ምኽንያት፦ {area}',
+		ratingPlaceholder: 'ክንደይ ኣገዳሲ?',
+		add: 'ወስኽ',
+		save: 'ዓቅብ',
+		showArguments: 'ምኽንያታት ኣርኢ',
+		hideArguments: 'ምኽንያታት ሕባእ',
 		groups: {
 			contra: 'ንለውጢ እንታይ ይቃወሞ?',
 			pro: 'ንለውጢ እንታይ ይድግፎ?'
@@ -1054,37 +1065,29 @@ export const ti: Catalogue = {
 		categories: {
 			A: {
 				title: 'ረብሓታት',
-				long: 'ረብሓታት ምቕያር ጠባየይ',
-				listTitle: 'ዕላማኹም እንተ በጺሕኩም፣ ዘእተኹምዎም ረብሓታት፦'
+				long: 'ረብሓታት ምቕያር ጠባየይ'
 			},
 			B: {
 				title: 'ጉድኣታት',
-				long: 'ጉድኣታት ምቕያር ጠባየይ',
-				listTitle: 'ዕላማኹም እንተ በጺሕኩም፣ ዘእተኹምዎም ጉድኣታት፦'
+				long: 'ጉድኣታት ምቕያር ጠባየይ'
 			},
 			C: {
 				title: 'ረብሓታት',
-				long: 'ረብሓታት ዋላ ሓንቲ እንተ ዘይተቐየረ',
-				listTitle: 'ጠባይኩም እንተ ዘይቀየርኩም፣ ዘእተኹምዎም ረብሓታት፦'
+				long: 'ረብሓታት ዋላ ሓንቲ እንተ ዘይተቐየረ'
 			},
 			D: {
 				title: 'ጉድኣታት',
-				long: 'ጉድኣታት ዋላ ሓንቲ እንተ ዘይተቐየረ',
-				listTitle: 'ጠባይኩም እንተ ዘይቀየርኩም፣ ዘእተኹምዎም ጉድኣታት፦'
+				long: 'ጉድኣታት ዋላ ሓንቲ እንተ ዘይተቐየረ'
 			}
 		},
 		argumentKinds: {
 			advantage: {
 				missing: 'በጃኹም ሓደ ረብሓ ኣእትዉ።',
-				add: 'ሓድሽ ረብሓ',
-				edit: 'ረብሓ ኣርትዕ',
-				placeholder: 'ኣብዚ ሓደ ረብሓ ኣእትዉ። ንነፍሲ ወከፍ ረብሓ ሓድሽ ምዝገባ ተጠቐሙ።'
+				edit: 'ረብሓ ኣርትዕ'
 			},
 			disadvantage: {
 				missing: 'በጃኹም ሓደ ጉድኣት ኣእትዉ።',
-				add: 'ሓድሽ ጉድኣት',
-				edit: 'ጉድኣት ኣርትዕ',
-				placeholder: 'ኣብዚ ሓደ ጉድኣት ኣእትዉ። ንነፍሲ ወከፍ ጉድኣት ሓድሽ ምዝገባ ተጠቐሙ።'
+				edit: 'ጉድኣት ኣርትዕ'
 			}
 		},
 		examples: {
@@ -1136,26 +1139,18 @@ export const ti: Catalogue = {
 		scaleInactiveTitle: 'ሚዛን ውሳነ፦ ገና ኣይነጥፈን',
 		allRatedZero: 'ኩሎም ምኽንያታት «ፈጺሙ ኣገዳሲ ኣይኮነን» ተባሂሎም ስለ ዝተገምገሙ፣ እቲ ሚዛን ገና ኣይነጥፈን።',
 		sidePoints: { one: '{side} {count} ነጥቢ', other: '{side} {count} ነጥብታት' },
-		valueWithTendency: '{value}፣ {tendency}',
-		miniInactive: 'ሚዛን ገና ኣይነጥፈን',
 		conclusionTitle: 'መደምደምታይ',
 		conclusionQuestion: 'እዚ ውጽኢት ንዓይ እንታይ ማለት እዩ?',
 		conclusionPrompt: 'ኩሎም ምኽንያታት ምስ ኣኻኸብኩም እንታይ ስእሊ ይረኣየኩም? ኣብዚ እዋን ንገዛእ ርእስኹም እንታይ መደምደምታ ትወስዱ?',
-		saveConclusion: 'መደምደምታ ዓቅብ',
 		noEntriesYet: 'ገና ምዝገባ የለን።',
-		backToOverview: 'ናብ ሓፈሻዊ ትሕዝቶ ሚዛን ውሳነ ተመለስ',
-		argumentType: 'ዓይነት ምኽንያት',
 		showExamples: 'ኣብነታት ኣርኢ',
 		hideExamples: 'ኣብነታት ሕባእ',
 		allExamplesUsed: 'ኩሎም ኣብነታት ድሮ ኣትዮም ኣለዉ።',
 		ratingMissing: 'በጃኹም እዚ ንዓኹም ክንደይ ኣገዳሲ ምዃኑ ገምግሙ።',
-		saveChange: 'ለውጢ ዓቅብ',
-		addEntry: 'ምዝገባ ወስኽ',
 		confirmDelete: 'እዚ ምዝገባ ይደምሰስ ዶ?',
 		delete: 'ደምስስ',
 		editItem: 'ኣርትዕ፦ {text}',
 		deleteItem: 'ደምስስ፦ {text}',
-		finish: 'ናብ ሓፈሻዊ ትሕዝቶ',
 		counsellor: {
 			noArguments: 'ገና ዝኣተወ ምኽንያት የለን።',
 			conclusion: 'መደምደምታ',

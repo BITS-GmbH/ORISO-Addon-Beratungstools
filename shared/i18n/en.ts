@@ -1085,9 +1085,20 @@ export const en: Complete = {
 			D: 'What stays difficult? What could get worse?'
 		},
 		hintLabel: 'Hint: {area}',
-		editArea: 'Edit: {area}',
-		addArea: 'Add: {area}',
-		entryCount: { one: '{count} entry', other: '{count} entries' },
+		areaNames: {
+			A: 'If I change my behaviour, in favour of it',
+			B: 'If I change my behaviour, against it',
+			C: 'If I do not change my behaviour, in favour of it',
+			D: 'If I do not change my behaviour, against it'
+		},
+		addArgument: 'Add argument',
+		newArgument: 'New argument: {area}',
+		newRating: 'Weight of the new argument: {area}',
+		ratingPlaceholder: 'How important?',
+		add: 'Add',
+		save: 'Save',
+		showArguments: 'Show arguments',
+		hideArguments: 'Hide arguments',
 		groups: {
 			contra: 'What speaks against a change?',
 			pro: 'What speaks for a change?'
@@ -1096,37 +1107,29 @@ export const en: Complete = {
 		categories: {
 			A: {
 				title: 'advantages',
-				long: 'Advantages of changing my behaviour',
-				listTitle: 'The advantages you entered if you reach your goal:'
+				long: 'Advantages of changing my behaviour'
 			},
 			B: {
 				title: 'disadvantages',
-				long: 'Disadvantages of changing my behaviour',
-				listTitle: 'The disadvantages you entered if you reach your goal:'
+				long: 'Disadvantages of changing my behaviour'
 			},
 			C: {
 				title: 'advantages',
-				long: 'Advantages if nothing changes',
-				listTitle: 'The advantages you entered if you do not change your behaviour:'
+				long: 'Advantages if nothing changes'
 			},
 			D: {
 				title: 'disadvantages',
-				long: 'Disadvantages if nothing changes',
-				listTitle: 'The disadvantages you entered if you do not change your behaviour:'
+				long: 'Disadvantages if nothing changes'
 			}
 		},
 		argumentKinds: {
 			advantage: {
 				missing: 'Please enter an advantage.',
-				add: 'New advantage',
-				edit: 'Edit advantage',
-				placeholder: 'Enter an advantage here. Use a new entry for each advantage.'
+				edit: 'Edit advantage'
 			},
 			disadvantage: {
 				missing: 'Please enter a disadvantage.',
-				add: 'New disadvantage',
-				edit: 'Edit disadvantage',
-				placeholder: 'Enter a disadvantage here. Use a new entry for each disadvantage.'
+				edit: 'Edit disadvantage'
 			}
 		},
 		examples: {
@@ -1178,27 +1181,19 @@ export const en: Complete = {
 		scaleInactiveTitle: 'Decisional balance: not active yet',
 		allRatedZero: 'All arguments are rated “not important at all”, so the scale is not active yet.',
 		sidePoints: { one: '{side} {count} point', other: '{side} {count} points' },
-		valueWithTendency: '{value}, {tendency}',
-		miniInactive: 'Scale not active yet',
 		conclusionTitle: 'My conclusion',
 		conclusionQuestion: 'What does the result mean for me?',
 		conclusionPrompt:
 			'What picture do you get after collecting all the arguments? What conclusions do you draw for yourself at the moment?',
-		saveConclusion: 'Save conclusion',
 		noEntriesYet: 'No entries yet.',
-		backToOverview: 'Back to the decisional balance overview',
-		argumentType: 'Type of argument',
 		showExamples: 'Show examples',
 		hideExamples: 'Hide examples',
 		allExamplesUsed: 'All examples have already been entered.',
 		ratingMissing: 'Please rate how important this is to you.',
-		saveChange: 'Save change',
-		addEntry: 'Add entry',
 		confirmDelete: 'Delete this entry?',
 		delete: 'Delete',
 		editItem: 'Edit: {text}',
 		deleteItem: 'Delete: {text}',
-		finish: 'To the overview',
 		counsellor: {
 			noArguments: 'No arguments entered yet.',
 			conclusion: 'Conclusion',

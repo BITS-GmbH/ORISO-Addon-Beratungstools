@@ -13,6 +13,8 @@ const tool = (entries: unknown[]) => ({
 	entries
 });
 
+const page = <ToolPage toolId="balance" mode="client" backLabel="Meine Tools" onBack={() => undefined} />;
+
 describe('Motivationswaage', () => {
 	it('stays inactive without points and asks to work on the exercise first', async () => {
 		const { host } = fakeHost({ 'GET /me/tools/balance': () => tool([]) });
@@ -25,7 +27,7 @@ describe('Motivationswaage', () => {
 		expect(screen.getByText('Ich möchte etwas ändern!')).toBeTruthy();
 	});
 
-	it('adds a rated argument and moves the scale', async () => {
+	it('adds a rated argument inline and keeps the focus in the add row', async () => {
 		let created: unknown = null;
 		const { host } = fakeHost({
 			'GET /me/tools/balance': () =>
@@ -35,100 +37,86 @@ describe('Motivationswaage', () => {
 				return entry(body.kind, body.data);
 			}
 		});
-		renderWith(
-			host,
-			<ToolPage toolId="balance" mode="client" backLabel="Meine Tools" onBack={() => undefined} />
-		);
+		renderWith(host, page);
 		expect(await screen.findByText('−10,0')).toBeTruthy();
-		fireEvent.click(screen.getAllByText('Hinzufügen')[0]!);
-		fireEvent.click(screen.getByText('Eintrag hinzufügen'));
-		expect(screen.getByRole('alert').textContent).toBe('Bitte tragen Sie einen Vorteil ein.');
-		fireEvent.change(screen.getByLabelText('Neuer Vorteil'), { target: { value: 'Mehr Geld' } });
-		fireEvent.click(screen.getByText('Eintrag hinzufügen'));
-		expect(screen.getByRole('alert').textContent).toBe(
+		const field = screen.getByLabelText('Neues Argument: Wenn ich mein Verhalten ändere, dafür spricht');
+		const row = field.closest('form') as HTMLElement;
+		fireEvent.click(within(row).getByText('Hinzufügen'));
+		expect(within(row).getByRole('alert').textContent).toBe('Bitte tragen Sie einen Vorteil ein.');
+		fireEvent.change(field, { target: { value: 'Mehr Geld' } });
+		fireEvent.submit(row);
+		expect(within(row).getByRole('alert').textContent).toBe(
 			'Bitte bewerten Sie, wie wichtig dieser Aspekt für Sie ist.'
 		);
-		fireEvent.click(screen.getByLabelText('sehr wichtig (★★★)'));
-		fireEvent.click(screen.getByText('Eintrag hinzufügen'));
+		fireEvent.change(
+			screen.getByLabelText('Gewichtung des neuen Arguments: Wenn ich mein Verhalten ändere, dafür spricht'),
+			{ target: { value: '3' } }
+		);
+		fireEvent.submit(row);
 		await waitFor(() =>
 			expect(created).toEqual({ kind: 'argument', data: { category: 'A', text: 'Mehr Geld', rating: 3 } })
 		);
-		expect(await screen.findByText('+5,0, PRO-Tendenz')).toBeTruthy();
+		expect((field as HTMLInputElement).value).toBe('');
+		expect(document.activeElement).toBe(field);
+		expect(await screen.findByText('Mehr Geld')).toBeTruthy();
+		expect(screen.getByText('+5,0')).toBeTruthy();
 	});
 
-	it('deletes an argument only after confirmation', async () => {
-		const argument = entry('argument', { category: 'A', text: 'Weg damit', rating: 2 });
-		const { host, calls } = fakeHost({
-			'GET /me/tools/balance': () => tool([argument]),
-			[`DELETE /me/tools/balance/entries/${argument.id}`]: () => undefined
+	it('lists the arguments of each area with their weight, and a hint when empty', async () => {
+		const { host } = fakeHost({
+			'GET /me/tools/balance': () =>
+				tool([
+					entry('argument', { category: 'A', text: 'Klarer Kopf', rating: 3 }),
+					entry('argument', { category: 'A', text: 'Mehr Geld', rating: 1 })
+				])
 		});
-		renderWith(
-			host,
-			<ToolPage toolId="balance" mode="client" backLabel="Meine Tools" onBack={() => undefined} />
-		);
-		fireEvent.click(
-			await screen.findByLabelText('Bearbeiten: Wenn ich mein Verhalten ändere … Dafür spricht …')
-		);
-		fireEvent.click(screen.getByLabelText('Löschen: Weg damit'));
-		const item = screen.getByText('Diesen Eintrag löschen?').parentElement as HTMLElement;
-		fireEvent.click(within(item).getByText('Löschen'));
-		await waitFor(() => expect(calls.some((c) => c.method === 'DELETE')).toBe(true));
-		await waitFor(() => expect(screen.queryByText('Weg damit')).toBeNull());
+		renderWith(host, page);
+		const list = await screen.findByRole('list', {
+			name: 'Wenn ich mein Verhalten ändere … Dafür spricht …'
+		});
+		const rows = within(list).getAllByRole('listitem');
+		expect(rows.map((row) => row.querySelector('.bt-item__text')?.textContent)).toEqual([
+			'Klarer Kopf',
+			'Mehr Geld'
+		]);
+		expect(within(rows[0]!).getByRole('img').getAttribute('aria-label')).toBe('sehr wichtig');
+		expect(within(rows[1]!).getByLabelText('Bearbeiten: Mehr Geld')).toBeTruthy();
+		expect(within(rows[1]!).getByLabelText('Löschen: Mehr Geld')).toBeTruthy();
+		expect(screen.getAllByText('Noch keine Einträge.')).toHaveLength(3);
 	});
 
-	it('addresses the client informally', async () => {
-		const { host } = fakeHost({ 'GET /me/tools/balance': () => tool([]) }, { informal: true });
-		renderWith(
-			host,
-			<ToolPage toolId="balance" mode="client" backLabel="Meine Tools" onBack={() => undefined} />
-		);
-		expect(await screen.findAllByText('Bitte bearbeite zunächst die Übung.')).toHaveLength(2);
-		fireEvent.click(screen.getAllByText('Hinzufügen')[0]!);
-		fireEvent.click(screen.getByText('Eintrag hinzufügen'));
-		expect(screen.getByRole('alert').textContent).toBe('Bitte trage einen Vorteil ein.');
-		expect(screen.getByText('Deine eingetragenen Vorteile, wenn du dein Ziel erreichst:')).toBeTruthy();
-	});
+	it('edits an argument in its row, Escape cancels, and the focus returns to the pencil', async () => {
+		const argument = entry('argument', { category: 'A', text: 'Klarer Kopf', rating: 2 });
+		let updated: unknown = null;
+		const { host } = fakeHost({
+			'GET /me/tools/balance': () => tool([argument]),
+			[`PUT /me/tools/balance/entries/${argument.id}`]: (body) => {
+				updated = body;
+				return { ...argument, data: body.data };
+			}
+		});
+		renderWith(host, page);
+		fireEvent.click(await screen.findByLabelText('Bearbeiten: Klarer Kopf'));
+		const field = screen.getByLabelText('Vorteil bearbeiten') as HTMLInputElement;
+		expect(document.activeElement).toBe(field);
+		fireEvent.change(field, { target: { value: 'Verworfen' } });
+		fireEvent.keyDown(field, { key: 'Escape' });
+		expect(screen.queryByLabelText('Vorteil bearbeiten')).toBeNull();
+		expect(document.activeElement).toBe(screen.getByLabelText('Bearbeiten: Klarer Kopf'));
 
-	it('shows the exercise in English', async () => {
-		const { host } = fakeHost(
-			{
-				'GET /me/tools/balance': () =>
-					tool([entry('argument', { category: 'B', text: 'Der Rausch wird mir fehlen.', rating: 1 })])
-			},
-			{ locale: 'en' }
+		fireEvent.click(screen.getByLabelText('Bearbeiten: Klarer Kopf'));
+		fireEvent.change(screen.getByLabelText('Vorteil bearbeiten'), {
+			target: { value: 'Wieder klar denken' }
+		});
+		fireEvent.change(screen.getByLabelText('Wie wichtig ist dieser Aspekt für Sie?'), {
+			target: { value: '3' }
+		});
+		fireEvent.click(screen.getByText('Speichern'));
+		await waitFor(() =>
+			expect(updated).toEqual({ data: { category: 'A', text: 'Wieder klar denken', rating: 3 } })
 		);
-		renderWith(
-			host,
-			<ToolPage toolId="balance" mode="client" backLabel="My tools" onBack={() => undefined} />
-		);
-		expect(await screen.findByText('−10.0')).toBeTruthy();
-		expect(screen.getByText('Maximum CON tendency')).toBeTruthy();
-		expect(screen.getByText('I want to change something!')).toBeTruthy();
-		expect(screen.getByText('CON 1 point')).toBeTruthy();
-		expect(screen.getByText('If I change my behaviour …')).toBeTruthy();
-		expect(screen.getByText('What speaks against a change?')).toBeTruthy();
-		fireEvent.click(screen.getByLabelText('Add: If I change my behaviour … In favour of it …'));
-		expect(screen.getByText('I can think clearly again.')).toBeTruthy();
-		fireEvent.click(screen.getByText('Add entry'));
-		expect(screen.getByRole('alert').textContent).toBe('Please enter an advantage.');
-		expect(screen.getByLabelText('very important (★★★)')).toBeTruthy();
-		expect(screen.getByText('The advantages you entered if you reach your goal:')).toBeTruthy();
-	});
-
-	it('shows the examples while adding arguments, and hides them on request', async () => {
-		const { host } = fakeHost({ 'GET /me/tools/balance': () => tool([]) });
-		renderWith(
-			host,
-			<ToolPage toolId="balance" mode="client" backLabel="Meine Tools" onBack={() => undefined} />
-		);
-		fireEvent.click((await screen.findAllByText('Hinzufügen'))[0]!);
-		expect(screen.getByText('Ich kann wieder klar denken.')).toBeTruthy();
-		const toggle = screen.getByText('Beispiele ausblenden');
-		expect(toggle.getAttribute('aria-expanded')).toBe('true');
-		fireEvent.click(toggle);
-		expect(screen.queryByText('Ich kann wieder klar denken.')).toBeNull();
-		fireEvent.click(screen.getByText('Beispiele anzeigen'));
-		expect(screen.getByText('Ich kann wieder klar denken.')).toBeTruthy();
+		const pencil = await screen.findByLabelText('Bearbeiten: Wieder klar denken');
+		expect(document.activeElement).toBe(pencil);
 	});
 
 	const mixedEntries = [
@@ -145,7 +133,7 @@ describe('Motivationswaage', () => {
 			host,
 			<ToolPage toolId="balance" mode="client" backLabel="Meine Tools" onBack={() => undefined} />
 		);
-		await screen.findByText('Klarer Kopf');
+		fireEvent.click(await screen.findByText('Argumente anzeigen'));
 		const groups = [...container.querySelectorAll('.bt-sidegroup')] as HTMLElement[];
 		expect(groups.map((group) => group.className)).toEqual([
 			'bt-sidegroup bt-sidegroup--contra',
@@ -214,22 +202,87 @@ describe('Motivationswaage', () => {
 		expect((await screen.findAllByText('Automatisch gespeichert')).length).toBeGreaterThan(0);
 	});
 
-	it('shows a fixed marker from CONTRA to PRO in the editor and leads back to the overview', async () => {
-		const { host } = fakeHost({
-			'GET /me/tools/balance': () =>
-				tool([entry('argument', { category: 'A', text: 'Klarer Kopf', rating: 2 })])
+	it('deletes an argument only after confirmation', async () => {
+		const argument = entry('argument', { category: 'A', text: 'Weg damit', rating: 2 });
+		const { host, calls } = fakeHost({
+			'GET /me/tools/balance': () => tool([argument]),
+			[`DELETE /me/tools/balance/entries/${argument.id}`]: () => undefined
 		});
-		const { container } = renderWith(
-			host,
-			<ToolPage toolId="balance" mode="client" backLabel="Meine Tools" onBack={() => undefined} />
-		);
+		renderWith(host, page);
+		fireEvent.click(await screen.findByLabelText('Löschen: Weg damit'));
+		const confirm = screen.getByRole('group', { name: 'Diesen Eintrag löschen?' });
+		fireEvent.click(within(confirm).getByText('Abbrechen'));
+		expect(calls.some((c) => c.method === 'DELETE')).toBe(false);
+		fireEvent.click(screen.getByLabelText('Löschen: Weg damit'));
 		fireEvent.click(
-			await screen.findByLabelText('Bearbeiten: Wenn ich mein Verhalten ändere … Dafür spricht …')
+			within(screen.getByRole('group', { name: 'Diesen Eintrag löschen?' })).getByText('Löschen')
 		);
-		const marker = container.querySelector('.bt-mini__marker') as HTMLElement;
-		expect(marker.style.left).toBe('100%');
-		expect(container.querySelector('.bt-mini input, .bt-mini [role="slider"]')).toBeNull();
-		fireEvent.click(screen.getByText('Zur Übersicht'));
-		expect(await screen.findByText('Wenn ich mein Verhalten nicht ändere …')).toBeTruthy();
+		await waitFor(() => expect(calls.some((c) => c.method === 'DELETE')).toBe(true));
+		await waitFor(() => expect(screen.queryByText('Weg damit')).toBeNull());
+	});
+
+	it('addresses the client informally', async () => {
+		const { host } = fakeHost({ 'GET /me/tools/balance': () => tool([]) }, { informal: true });
+		renderWith(host, page);
+		expect(await screen.findAllByText('Bitte bearbeite zunächst die Übung.')).toHaveLength(2);
+		const field = screen.getByLabelText('Neues Argument: Wenn ich mein Verhalten ändere, dafür spricht');
+		fireEvent.submit(field.closest('form')!);
+		expect(screen.getByRole('alert').textContent).toBe('Bitte trage einen Vorteil ein.');
+	});
+
+	it('shows the exercise in English', async () => {
+		const { host } = fakeHost(
+			{
+				'GET /me/tools/balance': () =>
+					tool([entry('argument', { category: 'B', text: 'Der Rausch wird mir fehlen.', rating: 1 })])
+			},
+			{ locale: 'en' }
+		);
+		renderWith(
+			host,
+			<ToolPage toolId="balance" mode="client" backLabel="My tools" onBack={() => undefined} />
+		);
+		expect(await screen.findByText('−10.0')).toBeTruthy();
+		expect(screen.getByText('Maximum CON tendency')).toBeTruthy();
+		expect(screen.getByText('I want to change something!')).toBeTruthy();
+		expect(screen.getByText('CON 1 point')).toBeTruthy();
+		expect(screen.getByText('If I change my behaviour …')).toBeTruthy();
+		expect(screen.getByText('What speaks against a change?')).toBeTruthy();
+		expect(screen.getByText('Show arguments')).toBeTruthy();
+		const field = screen.getByLabelText('New argument: If I change my behaviour, in favour of it');
+		fireEvent.submit(field.closest('form')!);
+		expect(screen.getByRole('alert').textContent).toBe('Please enter an advantage.');
+		expect(screen.getAllByText('very important (★★★)').length).toBeGreaterThan(0);
+	});
+
+	it('offers the examples in the add row and fills the field with one', async () => {
+		const { host } = fakeHost({ 'GET /me/tools/balance': () => tool([]) });
+		renderWith(host, page);
+		const field = (await screen.findByLabelText(
+			'Neues Argument: Wenn ich mein Verhalten ändere, dafür spricht'
+		)) as HTMLInputElement;
+		const row = field.closest('form') as HTMLElement;
+		expect(screen.queryByText('Ich kann wieder klar denken.')).toBeNull();
+		const toggle = within(row).getByText('Beispiele anzeigen');
+		expect(toggle.getAttribute('aria-expanded')).toBe('false');
+		fireEvent.click(toggle);
+		fireEvent.click(screen.getByText('Ich kann wieder klar denken.'));
+		expect(field.value).toBe('Ich kann wieder klar denken.');
+		fireEvent.click(within(row).getByText('Beispiele ausblenden'));
+		expect(screen.queryByText('Ich kann wieder klar denken.')).toBeNull();
+	});
+
+	it('keeps the argument lists of the result closed until asked for', async () => {
+		const { host } = fakeHost({ 'GET /me/tools/balance': mixed });
+		const { container } = renderWith(host, page);
+		const toggle = await screen.findByText('Argumente anzeigen');
+		const result = container.querySelector('.bt-sides') as HTMLElement;
+		expect(within(result).getByText('PRO 5 Punkte')).toBeTruthy();
+		expect(within(result).queryByText('Gesundheit')).toBeNull();
+		expect(toggle.getAttribute('aria-expanded')).toBe('false');
+		fireEvent.click(toggle);
+		expect(within(result).getByText('Gesundheit')).toBeTruthy();
+		fireEvent.click(screen.getByText('Argumente ausblenden'));
+		expect(within(result).queryByText('Gesundheit')).toBeNull();
 	});
 });

@@ -1,5 +1,5 @@
 import { Card } from '@oriso/web-kit';
-import { useMemo, type ReactNode } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 import type { Entry } from '../../../../shared/api.ts';
 import {
 	ARGUMENT_KIND,
@@ -14,6 +14,7 @@ import {
 	type CategoryId
 } from '../../../../shared/tools/balance.ts';
 import { useI18n } from '../../host.ts';
+import { Icon } from '../../ui.tsx';
 import { Scale } from './Scale.tsx';
 
 export type Item = Argument & { id: string; entry: Entry };
@@ -57,19 +58,24 @@ export const SIDES_LEFT_TO_RIGHT = ['contra', 'pro'] as const;
 
 /**
  * The result: the scale with its value, and below it the arguments grouped by what they mean,
- * CONTRA on the left and PRO on the right. `renderItems` draws the list of one side.
+ * CONTRA on the left and PRO on the right. `renderItems` draws the list of one side; with
+ * `collapsible` the lists stay closed until asked for.
  */
 export function ResultCard({
 	items,
 	poles,
 	hint,
+	collapsible = false,
 	renderItems
 }: {
 	items: Item[];
 	poles: unknown;
 	hint: string;
+	collapsible?: boolean;
 	renderItems: (items: Item[]) => ReactNode;
 }) {
+	const [listsOpen, setListsOpen] = useState(!collapsible);
+	const sidesId = useId();
 	const i18n = useI18n();
 	const { m, t } = i18n;
 	const texts = m.balance;
@@ -111,17 +117,29 @@ export function ResultCard({
 					</div>
 				</div>
 				{items.length > 0 && (
-					<div className="bt-sides">
+					<div className="bt-sides" id={sidesId}>
 						{SIDES_LEFT_TO_RIGHT.map((side) => (
 							<div key={side} className={`bt-sidegroup bt-sidegroup--${side}`}>
 								<span className={`bt-side bt-side--${side}`}>
 									{t(texts.sidePoints, { side: texts.sides[side], count: result[side] })}
 								</span>
 								<h4 className="bt-title">{texts.groups[side]}</h4>
-								{renderItems(items.filter((item) => CATEGORIES[item.category].side === side))}
+								{listsOpen && renderItems(items.filter((item) => CATEGORIES[item.category].side === side))}
 							</div>
 						))}
 					</div>
+				)}
+				{items.length > 0 && collapsible && (
+					<button
+						type="button"
+						className="bt-linkbtn bt-balance-toggle"
+						aria-expanded={listsOpen}
+						aria-controls={sidesId}
+						onClick={() => setListsOpen(!listsOpen)}
+					>
+						{listsOpen ? texts.hideArguments : texts.showArguments}
+						<Icon name="expand" />
+					</button>
 				)}
 			</section>
 		</Card>
@@ -133,39 +151,3 @@ export const AreaCaption = ({ category }: { category: CategoryId }) => {
 	const { m } = useI18n();
 	return <span className="bt-small bt-muted">{m.balance.categories[category].long}</span>;
 };
-
-/** The value on a fixed scale from CONTRA (−10) to PRO (+10); the marker is not a control. */
-export function MiniResult({ items }: { items: Item[] }) {
-	const i18n = useI18n();
-	const texts = i18n.m.balance;
-	const result = calculate(items);
-	return (
-		<div className="bt-mini" aria-live="polite">
-			<span className="bt-small bt-mini__pole bt-mini__pole--contra">{texts.sides.contra}</span>
-			<div className="bt-mini__scale" aria-hidden>
-				<div className="bt-mini__bar">
-					{[0, 25, 50, 75, 100].map((at) => (
-						<span key={at} className="bt-mini__tick" style={{ left: `${at}%` }} />
-					))}
-					{result.value !== null && (
-						<span className="bt-mini__marker" style={{ left: `${((result.value + 10) / 20) * 100}%` }} />
-					)}
-				</div>
-				<div className="bt-mini__numbers bt-small bt-muted">
-					<span>−10</span>
-					<span>0</span>
-					<span>+10</span>
-				</div>
-			</div>
-			<span className="bt-small bt-mini__pole bt-mini__pole--pro">{texts.sides.pro}</span>
-			<span className="bt-small" style={{ fontWeight: 600, minWidth: '11em' }}>
-				{result.value !== null
-					? i18n.t(texts.valueWithTendency, {
-							value: formatValue(result.value, i18n),
-							tendency: tendency(result.value, i18n)
-						})
-					: texts.miniInactive}
-			</span>
-		</div>
-	);
-}

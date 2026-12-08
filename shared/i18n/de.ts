@@ -1634,9 +1634,20 @@ export const de = {
 			D: 'Was bleibt schwierig? Was könnte sich verschlimmern?'
 		},
 		hintLabel: 'Hinweis: {area}',
-		editArea: 'Bearbeiten: {area}',
-		addArea: 'Hinzufügen: {area}',
-		entryCount: { one: '{count} Eintrag', other: '{count} Einträge' },
+		areaNames: {
+			A: 'Wenn ich mein Verhalten ändere, dafür spricht',
+			B: 'Wenn ich mein Verhalten ändere, dagegen spricht',
+			C: 'Wenn ich mein Verhalten nicht ändere, dafür spricht',
+			D: 'Wenn ich mein Verhalten nicht ändere, dagegen spricht'
+		},
+		addArgument: 'Argument hinzufügen',
+		newArgument: 'Neues Argument: {area}',
+		newRating: 'Gewichtung des neuen Arguments: {area}',
+		ratingPlaceholder: 'Wie wichtig?',
+		add: 'Hinzufügen',
+		save: 'Speichern',
+		showArguments: 'Argumente anzeigen',
+		hideArguments: 'Argumente ausblenden',
 		groups: {
 			contra: 'Was spricht gegen eine Veränderung?',
 			pro: 'Was spricht für eine Veränderung?'
@@ -1645,35 +1656,19 @@ export const de = {
 		categories: {
 			A: {
 				title: 'Vorteile',
-				long: 'Vorteile der Verhaltensänderung',
-				listTitle: {
-					formal: 'Ihre eingetragenen Vorteile, wenn Sie Ihr Ziel erreichen:',
-					informal: 'Deine eingetragenen Vorteile, wenn du dein Ziel erreichst:'
-				}
+				long: 'Vorteile der Verhaltensänderung'
 			},
 			B: {
 				title: 'Nachteile',
-				long: 'Nachteile der Verhaltensänderung',
-				listTitle: {
-					formal: 'Ihre eingetragenen Nachteile, wenn Sie Ihr Ziel erreichen:',
-					informal: 'Deine eingetragenen Nachteile, wenn du dein Ziel erreichst:'
-				}
+				long: 'Nachteile der Verhaltensänderung'
 			},
 			C: {
 				title: 'Vorteile',
-				long: 'Vorteile, wenn sich nichts ändert',
-				listTitle: {
-					formal: 'Ihre eingetragenen Vorteile, wenn Sie Ihr Verhalten nicht ändern:',
-					informal: 'Deine eingetragenen Vorteile, wenn du dein Verhalten nicht änderst:'
-				}
+				long: 'Vorteile, wenn sich nichts ändert'
 			},
 			D: {
 				title: 'Nachteile',
-				long: 'Nachteile, wenn sich nichts ändert',
-				listTitle: {
-					formal: 'Ihre eingetragenen Nachteile, wenn Sie Ihr Verhalten nicht ändern:',
-					informal: 'Deine eingetragenen Nachteile, wenn du dein Verhalten nicht änderst:'
-				}
+				long: 'Nachteile, wenn sich nichts ändert'
 			}
 		},
 		argumentKinds: {
@@ -1682,24 +1677,14 @@ export const de = {
 					formal: 'Bitte tragen Sie einen Vorteil ein.',
 					informal: 'Bitte trage einen Vorteil ein.'
 				},
-				add: 'Neuer Vorteil',
-				edit: 'Vorteil bearbeiten',
-				placeholder: {
-					formal: 'Vorteil hier eintragen. Nutzen Sie für jeden Vorteil einen neuen Eintrag.',
-					informal: 'Vorteil hier eintragen. Nutze für jeden Vorteil einen neuen Eintrag.'
-				}
+				edit: 'Vorteil bearbeiten'
 			},
 			disadvantage: {
 				missing: {
 					formal: 'Bitte tragen Sie einen Nachteil ein.',
 					informal: 'Bitte trage einen Nachteil ein.'
 				},
-				add: 'Neuer Nachteil',
-				edit: 'Nachteil bearbeiten',
-				placeholder: {
-					formal: 'Nachteil hier eintragen. Nutzen Sie für jeden Nachteil einen neuen Eintrag.',
-					informal: 'Nachteil hier eintragen. Nutze für jeden Nachteil einen neuen Eintrag.'
-				}
+				edit: 'Nachteil bearbeiten'
 			}
 		},
 		examples: {
@@ -1752,8 +1737,6 @@ export const de = {
 		allRatedZero:
 			'Alle Argumente sind mit „gar nicht wichtig“ bewertet, die Waage bleibt deshalb noch inaktiv.',
 		sidePoints: { one: '{side} {count} Punkt', other: '{side} {count} Punkte' },
-		valueWithTendency: '{value}, {tendency}',
-		miniInactive: 'Waage noch inaktiv',
 		conclusionTitle: 'Mein Fazit',
 		conclusionQuestion: 'Was bedeutet das Ergebnis für mich?',
 		conclusionPrompt: {
@@ -1762,10 +1745,7 @@ export const de = {
 			informal:
 				'Welches Bild ergibt sich für dich, nachdem du alle Argumente gesammelt hast? Welche Schlussfolgerungen ziehst du für dich zum momentanen Zeitpunkt?'
 		},
-		saveConclusion: 'Fazit speichern',
 		noEntriesYet: 'Noch keine Einträge.',
-		backToOverview: 'Zur Übersicht der Motivationswaage',
-		argumentType: 'Art des Arguments',
 		showExamples: 'Beispiele anzeigen',
 		hideExamples: 'Beispiele ausblenden',
 		allExamplesUsed: 'Alle Beispiele sind schon eingetragen.',
@@ -1773,13 +1753,10 @@ export const de = {
 			formal: 'Bitte bewerten Sie, wie wichtig dieser Aspekt für Sie ist.',
 			informal: 'Bitte bewerte, wie wichtig dieser Aspekt für dich ist.'
 		},
-		saveChange: 'Änderung speichern',
-		addEntry: 'Eintrag hinzufügen',
 		confirmDelete: 'Diesen Eintrag löschen?',
 		delete: 'Löschen',
 		editItem: 'Bearbeiten: {text}',
 		deleteItem: 'Löschen: {text}',
-		finish: 'Zur Übersicht',
 		counsellor: {
 			noArguments: 'Noch keine Argumente eingetragen.',
 			conclusion: 'Fazit',
