@@ -26,7 +26,7 @@ Tagebuch für Angehörige (`relatives-diary`), Motivationswaage (`balance`), Not
 ```sh
 npm install
 npm run db:up             # MariaDB on localhost:3307 (compose.yaml)
-npm run preview           # http://localhost:5179/dev/preview.html: client, counsellor, profile tile, preview (PORT, API_PORT)
+npm run preview           # http://localhost:5179/dev/preview.html: client, counsellor, profile tile, Tools outside a case (PORT, API_PORT)
 npm test                  # unit tests, server and web
 npm run test:integration  # against MariaDB (database beratungstools_test)
 npm run lint && npm run typecheck

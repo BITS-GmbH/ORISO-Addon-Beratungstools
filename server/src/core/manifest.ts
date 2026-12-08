@@ -28,6 +28,7 @@ export const manifest = (tools: ServerTool[]) => ({
 	settings: '/schema/settings.json',
 	calendar: '/calendar',
 	events: ['user.deleted'],
+	context: ['client.profile'],
 	stats: tools.flatMap((tool) =>
 		(
 			[

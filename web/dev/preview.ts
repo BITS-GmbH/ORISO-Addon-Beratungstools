@@ -63,9 +63,12 @@ const record = (kind: string, text: string) => {
 const host: Host = {
 	settings: async () => settings,
 	gates: async () => ({ dpa: { newCounsellingAllowed: true } }),
-	context: async () => ({
+	context: async (_claims, subject) => ({
 		sessions: [{ id: 4711, agencyId: 1, consultantId: 'preview-counsellor' }],
-		consultants: [{ id: 'preview-counsellor', username: 'Beraterin', displayName: 'Maria Beispiel' }]
+		consultants: [{ id: 'preview-counsellor', username: 'Beraterin', displayName: 'Maria Beispiel' }],
+		...(subject === 'asker'
+			? { clientProfile: { sessionId: 4711, username: 'Testuser_Lorenz_02', displayName: null } }
+			: {})
 	}),
 	notify: async (_claims: Claims, notification: HostNotification) => {
 		record(

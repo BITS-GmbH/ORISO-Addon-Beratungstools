@@ -6,9 +6,8 @@ import { caseApi } from '../api.ts';
 import { useHost, useI18n } from '../host.ts';
 import { webTool } from '../tools/index.ts';
 import { Pill, useLoad } from '../ui.tsx';
+import { caseLink } from './caseLink.ts';
 import { useCaseDownload } from './EntriesView.tsx';
-
-const CASE_VIEW = '/sessions/consultant/sessionView/session';
 
 const firstToShow = (tools: CaseTool[]) =>
 	(tools.find((tool) => tool.shared && tool.newCount > 0) ?? tools.find((tool) => tool.shared) ?? tools[0])
@@ -72,14 +71,7 @@ export function ProfileTile() {
 			)}
 			{host.sessionId != null && (
 				<div>
-					<Button
-						variant="secondary"
-						onClick={() =>
-							host.navigate(
-								`${CASE_VIEW}/${host.sessionId}?${new URLSearchParams({ addon: 'beratungstools/tools/consultant.session' })}`
-							)
-						}
-					>
+					<Button variant="secondary" onClick={() => host.navigate(caseLink(host.sessionId as number))}>
 						{m.profile.open}
 					</Button>
 				</div>

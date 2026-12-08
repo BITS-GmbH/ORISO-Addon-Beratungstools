@@ -3,6 +3,7 @@ import type {
 	CaseOverview,
 	ClientTool,
 	ClientToolList,
+	CounsellorClients,
 	Entry,
 	NotificationPrefs,
 	PreviewToolList
@@ -101,3 +102,20 @@ export const caseApi = (api: Call) => ({
 	savePrefs: (prefs: NotificationPrefs) =>
 		request<NotificationPrefs>(api, '/counsellor/notification-prefs', 'PUT', prefs)
 });
+
+/** Reading shared entries: in the case, or outside it through one of the counsellor's cases. */
+export interface EntriesSource {
+	entries: (tool: string) => Promise<CaseEntries>;
+	seen: (tool: string, until?: string) => Promise<{ seenAt: string }>;
+}
+
+export const counsellorClients = (api: Call) => request<CounsellorClients>(api, '/counsellor/clients');
+
+export const clientCaseApi = (api: Call, sessionId: number): EntriesSource => {
+	const root = `/counsellor/clients/${sessionId}/tools`;
+	return {
+		entries: (tool) => request<CaseEntries>(api, `${root}/${encodeURIComponent(tool)}/entries`),
+		seen: (tool, until) =>
+			request<{ seenAt: string }>(api, `${root}/${encodeURIComponent(tool)}/seen`, 'POST', { until })
+	};
+};

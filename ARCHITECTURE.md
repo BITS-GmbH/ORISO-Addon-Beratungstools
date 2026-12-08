@@ -56,8 +56,9 @@ One app, `tools`:
   freigeschaltet" (several can be selected and released at once) and "Freigeschaltet", with
   release, "Einträge ansehen" (only with an effective share) and "User-Vorschau" (demo mode).
 - `consultant.asker-profile`: tile with the state per tool and a link into the case view.
-- `consultant.navigation`: "Tool-Vorschau" outside a case, every offered tool in demo mode. The
-  case view shows the same when it is opened without a client.
+- `consultant.navigation`: "Tools" outside a case, with two tabs: "Meine Ratsuchenden" (default,
+  see "Clients outside a case" below) and "Vorschau", every offered tool in demo mode. The case
+  view shows the preview when it is opened without a client.
 - `asker.session-menu`: entry to the client's tools from the chat menu.
 
 The badge on the counsellor side counts tools with entries the counsellor has not seen.
@@ -104,6 +105,41 @@ Further core services:
   client's form of address.
 - **Languages**: all texts come from one catalogue per language; see "Languages" below.
 
+## Clients outside a case
+
+"Meine Ratsuchenden" lists the clients of the counsellor's own sessions that have at least one
+released tool: per client the released tools (shared or not, as the tiles of the case show them),
+new entries, the last activity (latest release, share or change of a shared tool), sorted with new
+entries first, then by last activity. Expanding a client shows the shared tools; opening one shows
+its entries read only with the tool's counsellor view, marks them as seen like the case does, and
+leads to the case ("Fall öffnen", the same link as the profile tile). PDF exports stay in the case:
+their audit entry names the client (`subject: asker`), which the host accepts only with a token in
+the case.
+
+Access is checked on the server on every request, never from ids the browser sends:
+
+- The navigation app's token has no session. The counsellor's sessions come from
+  `/host/context?subject=self` (cached 30 seconds per counsellor and agency, on top of the
+  AddonService's cache), only those whose `consultantId` is the token's user. Team or supervision
+  access to sessions of other counsellors is not listed.
+- The host context of a counsellor names no clients, so the add-on keeps which client a session
+  belongs to (`case_sessions`), learnt only from verified sources: a counsellor's token in a case
+  (`sessionId` and `askerId`, checked by the AddonService) and a client's own
+  `/host/context?subject=self`, both in the background of any request, at most once an hour per
+  session or client and replica. Sessions without a known client are left out until then.
+- Reads (`GET /api/counsellor/clients/<session>/tools/<tool>/entries`, `POST .../seen`) need a
+  session in that list (else 404) and then go through the same check as the case (offered,
+  released, shared, sharing allowed; else 403), with the settings of the session's agency (its
+  snapshot, see "Internal API"; the token's own settings when there is none).
+
+Names: ORISO shows counsellors the client's registration display name, else the username, and the
+host gives that only in a case (`clientProfile` of `/host/context?subject=asker`, opt-in
+`context: ["client.profile"]` in the manifest). So the add-on stores a snapshot (`client_names`)
+when a counsellor opens the case (refreshed after a day) and the username from the client's own
+token until then; without either the row shows the case number. Lazily filled, nothing is
+migrated: clients appear with a name once their case was opened or they used ORISO after the
+update.
+
 ## Storage
 
 MariaDB, own schema `beratungstools` in the platform's MariaDB (created by a job, like the
@@ -122,6 +158,9 @@ AddonService). The service applies numbered SQL migrations at start.
 - `notification_prefs (counsellor_id, first_share, new_entry, changed_entry, updated_at)`
 - `notification_outbox (tenant_id, asker_id, tool, pending, version, due_at, last_sent_at,
   claim_id, claimed_at)`: one row per client and tool; `pending` is a bit set of event kinds.
+- `case_sessions (tenant_id, session_id, asker_id, recorded_at)` and `client_names (tenant_id,
+  asker_id, username, display_name, profile_at, updated_at)`: see "Clients outside a case";
+  deleted with the client.
 - `settings_snapshots (tenant_id, agency_id, value JSON, updated_at)`: the last settings the host
   API returned for a Träger and agency (agency 0 for requests without one), for the internal API
   below.
@@ -231,6 +270,8 @@ Generic API used by the modules through the core (`/api` behind the AddonService
 | `GET /case/tools/<tool>/entries`, `POST .../seen` | counsellor in a case | shared entries, seen marker |
 | `GET /case/tools/<tool>/export?from=&to=` | counsellor in a case | PDF |
 | `GET /case/tools/<tool>/export/<format>` | counsellor in a case | a tool PDF of `clientExports` with `counsellors` |
+| `GET /counsellor/clients` | counsellor, no case needed | "Meine Ratsuchenden" |
+| `GET /counsellor/clients/<session>/tools/<tool>/entries`, `POST .../seen` | counsellor, a session of theirs | shared entries, seen marker, outside the case |
 | `GET`/`PUT /counsellor/notification-prefs` | counsellor | own notification preferences |
 
 Besides the API: `/.well-known/oriso-addon.json`, `/schema/settings.json`, `/health`, `/ui/**`,

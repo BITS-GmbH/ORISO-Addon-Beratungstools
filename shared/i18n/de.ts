@@ -488,6 +488,27 @@ export const de = {
 		withdrawButton: 'Aufheben',
 		withdrawn: 'Die Freischaltung ist aufgehoben. Die Einträge bleiben gespeichert.'
 	},
+	overview: {
+		title: 'Tools',
+		tabClients: 'Meine Ratsuchenden',
+		tabPreview: 'Vorschau',
+		intro: 'Ratsuchende, für die Tools freigeschaltet sind, und was sie mit Ihnen teilen.',
+		loadError: 'Ihre Ratsuchenden konnten nicht geladen werden.',
+		empty: 'Noch keine Ratsuchenden mit freigeschalteten Tools',
+		emptyHint: 'Tools schalten Sie im Fall einer ratsuchenden Person frei. Danach erscheint sie hier.',
+		search: 'Nach Namen suchen',
+		toolFilter: 'Tool',
+		allTools: 'Alle Tools',
+		onlyNew: 'Nur mit neuen Einträgen',
+		noMatch: 'Keine ratsuchende Person passt zu Ihrer Auswahl.',
+		unnamed: 'Fall {id}',
+		unnamedHint: 'Der Name erscheint, sobald Sie den Fall einmal geöffnet haben.',
+		lastActivity: 'Letzte Aktivität am {date}',
+		sharedTools: 'Tools mit Einsicht',
+		noneShared: 'Noch keine Einsicht in ein Tool freigegeben.',
+		openCase: 'Fall öffnen',
+		exportInCase: 'PDF-Exporte erstellen Sie im Fall.'
+	},
 	preview: {
 		title: 'Tool-Vorschau',
 		intro:

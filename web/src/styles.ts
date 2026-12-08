@@ -240,7 +240,23 @@ export const CSS = `
 .bt-tab { display: inline-flex; align-items: center; gap: 6px; }
 .bt-tab__dot { width: 7px; height: 7px; border-radius: 999px; background: var(--bt-new, #c0392b); }
 .bt-profile-entries { padding-top: 4px; border-top: 1px solid var(--bt-outline-soft); }
-.bt-tab[aria-pressed='true'] { background: var(--bt-primary); border-color: var(--bt-primary); color: var(--bt-on-primary); }
+.bt-tab--large { font-size: 14px; padding: 6px 16px; }
+.bt-tab[aria-selected='true'], .bt-tab[aria-pressed='true'] { background: var(--bt-primary); border-color: var(--bt-primary); color: var(--bt-on-primary); }
+
+/* Meine Ratsuchenden */
+.bt-filters { display: grid; gap: 8px 12px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@container (min-width: 640px) { .bt-filters { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; } }
+.bt-clients { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bt-client { border: 1px solid var(--bt-outline-soft); border-radius: 12px; background: var(--bt-surface); }
+.bt-client__head { width: 100%; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 12px; cursor: pointer; }
+.bt-client__head:hover { background: var(--bt-surface-low); }
+.bt-client__head > .bt-icon { margin-top: 2px; color: var(--bt-primary); transition: transform .15s; }
+.bt-client__head[aria-expanded='true'] > .bt-icon { transform: rotate(180deg); }
+.bt-client__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.bt-client__tools { display: flex; flex-wrap: wrap; gap: 4px; }
+.bt-client__tools .bt-pill { white-space: normal; }
+.bt-pill .bt-icon { width: 14px; height: 14px; }
+.bt-client__body { padding: 0 14px 14px; }
 
 /* Notfallkoffer */
 .bt-kit { display: grid; gap: 12px; grid-template-columns: 1fr; }

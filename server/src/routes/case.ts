@@ -11,6 +11,7 @@ import { counsellorNames, readLinked } from '../core/links.ts';
 import { APP_ID, SLOTS } from '../core/manifest.ts';
 import { renderPdf, type PdfWriter } from '../core/pdf.ts';
 import { isOffered, optionsOf, type Settings } from '../core/settings.ts';
+import type { Share } from '../store.ts';
 import type { ServerTool } from '../tools/types.ts';
 
 const prefsBody = z.object({ firstShare: z.boolean(), newEntry: z.boolean(), changedEntry: z.boolean() });
@@ -35,7 +36,7 @@ export const caseReader = (core: Core) => {
 		return claims;
 	};
 
-	const inCase = (claims: Claims) => {
+	const inCase = (claims: Claims): CaseTarget => {
 		counsellor(claims);
 		if (!claims.askerId) {
 			throw new HttpError(400, 'no client context');
@@ -44,11 +45,9 @@ export const caseReader = (core: Core) => {
 	};
 
 	/** The tool and the client, after checking right now that the counsellor may read its entries. */
-	const readable = async (claims: Claims, toolId: string) => {
-		const target = inCase(claims);
+	const readableFor = async (target: CaseTarget, toolId: string, settings: Settings) => {
 		const tool = core.tool(toolId);
-		const [settings, release, share] = await Promise.all([
-			core.settings(claims),
+		const [release, share] = await Promise.all([
 			store.releaseOf(target.tenantId, target.askerId, tool.id),
 			store.shareOf(target.tenantId, target.askerId, tool.id)
 		]);
@@ -56,6 +55,71 @@ export const caseReader = (core: Core) => {
 			throw new HttpError(403, 'not shared');
 		}
 		return { ...target, tool, settings, share };
+	};
+
+	const readable = async (claims: Claims, toolId: string) =>
+		readableFor(inCase(claims), toolId, await core.settings(claims));
+
+	/** The shared entries of a readable tool, with the counsellor's seen marker. */
+	const entriesOf = async ({
+		tenantId,
+		askerId,
+		counsellorId,
+		tool,
+		settings,
+		share
+	}: Readable): Promise<CaseEntries> => {
+		const [entries, seenAt, linked] = await Promise.all([
+			store.entries(tenantId, askerId, tool.id),
+			store.seenAt(tenantId, counsellorId, askerId, tool.id),
+			linkedOf(tenantId, askerId, tool, settings)
+		]);
+		return {
+			id: tool.id,
+			options: optionsOf(settings, tool),
+			entries,
+			seenAt: seenAt?.toISOString() ?? null,
+			sharedSince: share?.sharedSince?.toISOString() ?? null,
+			exportRange: Boolean(tool.exportRange),
+			linked
+		};
+	};
+
+	/** Marks a readable tool as seen up to the last entry the counsellor was shown (never in the future). */
+	const markSeen = async ({ tenantId, askerId, counsellorId, tool }: Readable, body: unknown) => {
+		const { until } = seenBody.parse(body ?? {});
+		const now = core.now();
+		const at = until && Date.parse(until) < now.getTime() ? new Date(until) : now;
+		await store.markSeen(tenantId, counsellorId, askerId, tool.id, at);
+		return { seenAt: at.toISOString() };
+	};
+
+	/** The tiles of a client's tools for a counsellor; content-related fields only with an effective share. */
+	const toolsOf = async ({ tenantId, askerId, counsellorId }: CaseTarget, settings: Settings) => {
+		const [releases, shares, summaries] = await Promise.all([
+			store.releasesOf(tenantId, askerId),
+			store.sharesOf(tenantId, askerId),
+			store.entrySummaries(tenantId, askerId, counsellorId)
+		]);
+		return core.tools
+			.filter((tool) => isOffered(settings, tool))
+			.map((tool): CaseTool => {
+				const release = releases.get(tool.id);
+				const share = shares.get(tool.id);
+				const summary = summaries.get(tool.id);
+				const readableNow = isReadable(settings, tool, release, share);
+				return {
+					id: tool.id,
+					released: isActive(release),
+					releasedAt: isActive(release) ? release.releasedAt.toISOString() : null,
+					hasEntries: (summary?.total ?? 0) > 0,
+					shared: readableNow,
+					sharedSince: readableNow ? (share?.sharedSince?.toISOString() ?? null) : null,
+					lastChangedAt: readableNow ? (summary?.lastChangedAt?.toISOString() ?? null) : null,
+					newCount: readableNow ? (summary?.unseen ?? 0) : 0,
+					exportRange: Boolean(tool.exportRange)
+				};
+			});
 	};
 
 	/** Linked tools are shown to counsellors only while the client shares them as well. */
@@ -106,7 +170,19 @@ export const caseReader = (core: Core) => {
 		};
 	};
 
-	return { counsellor, inCase, readable, linkedOf, exportOf };
+	return { counsellor, inCase, readable, readableFor, linkedOf, exportOf, entriesOf, markSeen, toolsOf };
+};
+
+export interface CaseTarget {
+	tenantId: number;
+	askerId: string;
+	counsellorId: string;
+}
+
+type Readable = CaseTarget & {
+	tool: ServerTool;
+	settings: Settings;
+	share: Share | null;
 };
 
 /**
@@ -121,32 +197,8 @@ export const registerCaseRoutes = (app: FastifyInstance, core: Core): void => {
 		reader.readable(request.claims, (request.params as { tool: string }).tool);
 
 	app.get('/api/case/tools', async (request): Promise<CaseOverview> => {
-		const { tenantId, askerId, counsellorId } = inCase(request.claims);
-		const [settings, releases, shares, summaries] = await Promise.all([
-			core.settings(request.claims),
-			store.releasesOf(tenantId, askerId),
-			store.sharesOf(tenantId, askerId),
-			store.entrySummaries(tenantId, askerId, counsellorId)
-		]);
-		const tools = core.tools
-			.filter((tool) => isOffered(settings, tool))
-			.map((tool): CaseTool => {
-				const release = releases.get(tool.id);
-				const share = shares.get(tool.id);
-				const summary = summaries.get(tool.id);
-				const readableNow = isReadable(settings, tool, release, share);
-				return {
-					id: tool.id,
-					released: isActive(release),
-					releasedAt: isActive(release) ? release.releasedAt.toISOString() : null,
-					hasEntries: (summary?.total ?? 0) > 0,
-					shared: readableNow,
-					sharedSince: readableNow ? (share?.sharedSince?.toISOString() ?? null) : null,
-					lastChangedAt: readableNow ? (summary?.lastChangedAt?.toISOString() ?? null) : null,
-					newCount: readableNow ? (summary?.unseen ?? 0) : 0,
-					exportRange: Boolean(tool.exportRange)
-				};
-			});
+		const target = inCase(request.claims);
+		const tools = await reader.toolsOf(target, await core.settings(request.claims));
 		return { sessionId: request.claims.sessionId ?? null, tools };
 	});
 
@@ -231,32 +283,13 @@ export const registerCaseRoutes = (app: FastifyInstance, core: Core): void => {
 		return { released: false };
 	});
 
-	app.get('/api/case/tools/:tool/entries', async (request): Promise<CaseEntries> => {
-		const { tenantId, askerId, counsellorId, tool, settings, share } = await readable(request);
-		const [entries, seenAt, linked] = await Promise.all([
-			store.entries(tenantId, askerId, tool.id),
-			store.seenAt(tenantId, counsellorId, askerId, tool.id),
-			linkedOf(tenantId, askerId, tool, settings)
-		]);
-		return {
-			id: tool.id,
-			options: optionsOf(settings, tool),
-			entries,
-			seenAt: seenAt?.toISOString() ?? null,
-			sharedSince: share?.sharedSince?.toISOString() ?? null,
-			exportRange: Boolean(tool.exportRange),
-			linked
-		};
-	});
+	app.get('/api/case/tools/:tool/entries', async (request): Promise<CaseEntries> =>
+		reader.entriesOf(await readable(request))
+	);
 
-	app.post('/api/case/tools/:tool/seen', async (request) => {
-		const { tenantId, askerId, counsellorId, tool } = await readable(request);
-		const { until } = seenBody.parse(request.body ?? {});
-		const now = core.now();
-		const at = until && Date.parse(until) < now.getTime() ? new Date(until) : now;
-		await store.markSeen(tenantId, counsellorId, askerId, tool.id, at);
-		return { seenAt: at.toISOString() };
-	});
+	app.post('/api/case/tools/:tool/seen', async (request) =>
+		reader.markSeen(await readable(request), request.body)
+	);
 
 	app.get('/api/case/tools/:tool/export', async (request, reply) => {
 		const { tool, language, title, period, write } = await exportOf(

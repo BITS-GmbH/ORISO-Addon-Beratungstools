@@ -268,6 +268,27 @@ export const en: Complete = {
 		withdrawButton: 'Lock',
 		withdrawn: 'The tool is locked again. The entries stay saved.'
 	},
+	overview: {
+		title: 'Tools',
+		tabClients: 'My clients',
+		tabPreview: 'Preview',
+		intro: 'Clients with unlocked tools, and what they share with you.',
+		loadError: 'Your clients could not be loaded.',
+		empty: 'No clients with unlocked tools yet',
+		emptyHint: 'You unlock tools in a client’s case. The client then appears here.',
+		search: 'Search by name',
+		toolFilter: 'Tool',
+		allTools: 'All tools',
+		onlyNew: 'Only with new entries',
+		noMatch: 'No client matches your selection.',
+		unnamed: 'Case {id}',
+		unnamedHint: 'The name appears once you have opened the case.',
+		lastActivity: 'Last activity on {date}',
+		sharedTools: 'Shared tools',
+		noneShared: 'No tool shared yet.',
+		openCase: 'Open case',
+		exportInCase: 'PDF exports are made in the case.'
+	},
 	preview: {
 		title: 'Tool preview',
 		intro:

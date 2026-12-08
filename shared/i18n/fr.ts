@@ -271,6 +271,29 @@ export const fr: Catalogue = {
 		withdrawButton: 'Désactiver',
 		withdrawn: 'L’outil est désactivé. Les entrées restent enregistrées.'
 	},
+	overview: {
+		title: 'Outils',
+		tabClients: 'Mes personnes accompagnées',
+		tabPreview: 'Aperçu',
+		intro:
+			'Les personnes accompagnées pour lesquelles des outils sont activés, et ce qu’elles partagent avec vous.',
+		loadError: 'Vos personnes accompagnées n’ont pas pu être chargées.',
+		empty: 'Aucune personne accompagnée avec des outils activés pour l’instant',
+		emptyHint:
+			'Vous activez des outils dans le dossier d’une personne accompagnée. Elle apparaît ensuite ici.',
+		search: 'Rechercher par nom',
+		toolFilter: 'Outil',
+		allTools: 'Tous les outils',
+		onlyNew: 'Seulement avec de nouvelles entrées',
+		noMatch: 'Aucune personne accompagnée ne correspond à votre sélection.',
+		unnamed: 'Dossier {id}',
+		unnamedHint: 'Le nom apparaît dès que vous avez ouvert le dossier une fois.',
+		lastActivity: 'Dernière activité le {date}',
+		sharedTools: 'Outils partagés',
+		noneShared: 'Aucun outil partagé pour l’instant.',
+		openCase: 'Ouvrir le dossier',
+		exportInCase: 'Les exports PDF se font dans le dossier.'
+	},
 	preview: {
 		title: 'Aperçu des outils',
 		intro:

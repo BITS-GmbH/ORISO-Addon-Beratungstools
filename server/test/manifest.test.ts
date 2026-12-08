@@ -12,7 +12,8 @@ describe('manifest', () => {
 		expect(value).toMatchObject({
 			name: 'beratungstools',
 			contract: 'oriso-addon/v1',
-			events: ['user.deleted']
+			events: ['user.deleted'],
+			context: ['client.profile']
 		});
 		expect(value.ui).toMatch(/^\/ui\/[A-Za-z0-9._-]+\/entry\.js$/);
 		expect(value.ui).toBe(`/ui/${value.version}/entry.js`);

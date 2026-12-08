@@ -7,11 +7,13 @@ import { ZodError } from 'zod';
 import { CATALOG } from '../../shared/catalog.ts';
 import type { Claims, Verify } from './auth.ts';
 import { isReadable } from './core/access.ts';
+import { createDirectory, type Directory } from './core/directory.ts';
 import { createNotifier, type Notifier } from './core/notifications.ts';
 import { manifest, NAME, VERSION } from './core/manifest.ts';
 import { settingsSchema, withDefaults, type Settings, type SettingsSchema } from './core/settings.ts';
 import type { Host } from './host.ts';
 import { registerCaseRoutes } from './routes/case.ts';
+import { registerClientsRoutes } from './routes/clients.ts';
 import { registerInternalRoutes } from './routes/internal.ts';
 import { registerOwnerRoutes } from './routes/owner.ts';
 import { registerPlatformRoutes } from './routes/platform.ts';
@@ -54,6 +56,7 @@ export interface Core {
 	tools: ServerTool[];
 	schema: SettingsSchema;
 	notifier: Notifier;
+	directory: Directory;
 	timeZone: string;
 	now: () => Date;
 	tool(id: string): ServerTool;
@@ -63,6 +66,11 @@ export interface Core {
 	 * that this add-on's own requests keep.
 	 */
 	settings(claims: Claims): Promise<Settings>;
+	/**
+	 * The settings of another agency than the token's, for the counsellor's cases outside a case:
+	 * the snapshot of that agency (else of the Träger), else the token's settings.
+	 */
+	settingsFor(claims: Claims, agencyId: number | undefined): Promise<Settings>;
 }
 
 const SNAPSHOT_REFRESH_MS = 5 * 60_000;
@@ -103,6 +111,7 @@ export const buildApp = (options: AppOptions): { app: FastifyInstance; core: Cor
 		timeZone: options.timeZone ?? 'Europe/Berlin',
 		now,
 		notifier: undefined as unknown as Notifier,
+		directory: createDirectory({ store, host, now, log: app.log }),
 		tool(id) {
 			const tool = tools.find((candidate) => candidate.id === id);
 			if (!tool) {
@@ -119,6 +128,13 @@ export const buildApp = (options: AppOptions): { app: FastifyInstance; core: Cor
 				keepSnapshot(claims.tenantId, claims.agencyId ?? 0, values);
 			}
 			return withDefaults(schema, values);
+		},
+		async settingsFor(claims, agencyId) {
+			if (agencyId === undefined || agencyId === claims.agencyId) {
+				return core.settings(claims);
+			}
+			const snapshot = await store.settingsSnapshot(claims.tenantId, agencyId);
+			return snapshot ? withDefaults(schema, snapshot) : core.settings(claims);
 		}
 	};
 	core.notifier = createNotifier({
@@ -234,10 +250,14 @@ export const buildApp = (options: AppOptions): { app: FastifyInstance; core: Cor
 			'onRequest',
 			forAudience((audience) => audience === NAME)
 		);
+		secured.addHook('preHandler', async (request) => {
+			core.directory.note(request.claims);
+		});
 		registerPlatformRoutes(secured, core);
 		registerOwnerRoutes(secured, core, 'client');
 		registerOwnerRoutes(secured, core, 'demo');
 		registerCaseRoutes(secured, core);
+		registerClientsRoutes(secured, core);
 	});
 
 	app.register(async (internal) => {

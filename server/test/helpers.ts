@@ -5,6 +5,7 @@ import { createVerifier } from '../src/auth.ts';
 import { NAME } from '../src/core/manifest.ts';
 import { migrate } from '../src/db/migrate.ts';
 import { openPool } from '../src/db/pool.ts';
+import type { Claims } from '../src/auth.ts';
 import type { Host, HostAudit, HostContext, HostGates, HostNotification } from '../src/host.ts';
 import { Store } from '../src/store.ts';
 import { TOOLS } from '../src/tools/index.ts';
@@ -59,6 +60,8 @@ export class FakeHost implements Host {
 	settingsValue: Record<string, unknown> | null = {};
 	gatesValue: HostGates | null = { dpa: { newCounsellingAllowed: true } };
 	contextValue: HostContext | null = { sessions: [{ id: 4711, consultantId: 'consultant-1' }] };
+	/** Answers per token and subject instead of `contextValue` when set. */
+	contextFor: ((claims: Claims, subject: 'self' | 'asker') => HostContext | null) | null = null;
 	notifyOk = true;
 	notifications: Array<{ token: string; body: HostNotification }> = [];
 	audits: Array<{ token: string; body: HostAudit }> = [];
@@ -69,8 +72,8 @@ export class FakeHost implements Host {
 	async gates() {
 		return this.gatesValue;
 	}
-	async context() {
-		return this.contextValue;
+	async context(claims: Claims, subject: 'self' | 'asker') {
+		return this.contextFor ? this.contextFor(claims, subject) : this.contextValue;
 	}
 	async notify(claims: { token: string }, body: HostNotification) {
 		this.notifications.push({ token: claims.token, body });
@@ -161,6 +164,7 @@ export const startApp = async (trustedReaders: string[] = []): Promise<TestConte
 		},
 		async close() {
 			await core.notifier.settled();
+			await core.directory.settled();
 			await app.close();
 			await pool.end();
 		}

@@ -65,6 +65,22 @@ export interface CaseOverview {
 	tools: CaseTool[];
 }
 
+/** A client of the counsellor in "Meine Ratsuchenden", with the released tools of the client. */
+export interface CounsellorClient {
+	/** The case to open and to read through: the counsellor's latest session with the client. */
+	sessionId: number;
+	/** As the counsellor's client profile shows it; null until the counsellor opened the case once. */
+	name: string | null;
+	tools: CaseTool[];
+	newCount: number;
+	/** Latest release, share or change of a shared tool. */
+	lastActivityAt: string | null;
+}
+
+export interface CounsellorClients {
+	clients: CounsellorClient[];
+}
+
 /** The shared entries of one tool, read only, for a counsellor. */
 export interface CaseEntries {
 	id: ToolId;

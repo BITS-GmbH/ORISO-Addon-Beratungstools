@@ -269,6 +269,27 @@ export const tr: Catalogue = {
 		withdrawButton: 'Geri al',
 		withdrawn: 'Kullanıma açma geri alındı. Kayıtlar saklanmaya devam ediyor.'
 	},
+	overview: {
+		title: 'Araçlar',
+		tabClients: 'Danışanlarım',
+		tabPreview: 'Önizleme',
+		intro: 'Araçları kullanıma açılmış danışanlar ve sizinle paylaştıkları.',
+		loadError: 'Danışanlarınız yüklenemedi.',
+		empty: 'Henüz kullanıma açılmış aracı olan danışan yok',
+		emptyHint: 'Araçları bir danışanın vakasında kullanıma açarsınız. Danışan ardından burada görünür.',
+		search: 'İsme göre ara',
+		toolFilter: 'Araç',
+		allTools: 'Tüm araçlar',
+		onlyNew: 'Yalnızca yeni kayıtlı olanlar',
+		noMatch: 'Seçiminize uyan danışan yok.',
+		unnamed: 'Vaka {id}',
+		unnamedHint: 'İsim, vakayı bir kez açtığınızda görünür.',
+		lastActivity: 'Son etkinlik: {date}',
+		sharedTools: 'Paylaşılan araçlar',
+		noneShared: 'Henüz paylaşılan araç yok.',
+		openCase: 'Vakayı aç',
+		exportInCase: 'PDF dışa aktarımları vakada yapılır.'
+	},
 	preview: {
 		title: 'Araç önizlemesi',
 		intro:

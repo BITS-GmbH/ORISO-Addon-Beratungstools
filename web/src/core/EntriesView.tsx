@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { isNewSince, type CaseEntries, type Entry } from '../../../shared/api.ts';
 import { toolTexts } from '../../../shared/catalog.ts';
 import { localToday } from '../../../shared/days.ts';
-import { ApiError, caseApi } from '../api.ts';
+import { ApiError, caseApi, type EntriesSource } from '../api.ts';
 import { useHost, useI18n } from '../host.ts';
 import { webTool } from '../tools/index.ts';
 import { BackButton, downloadBlob, useLoad } from '../ui.tsx';
@@ -33,10 +33,20 @@ export const useCaseDownload = (toolId: string) => {
 	);
 };
 
+interface EntriesViewProps {
+	toolId: string;
+	onBack: () => void;
+	/**
+	 * Outside the case: where the entries come from. Exports stay in the case, where they are
+	 * audited for the client; `onOpenCase` leads there.
+	 */
+	outside?: { source: EntriesSource; onOpenCase: () => void };
+}
+
 /** The shared entries of one tool, read only; the server checks the access on every request. */
-export function EntriesView({ toolId, onBack }: { toolId: string; onBack: () => void }) {
+export function EntriesView({ toolId, onBack, outside }: EntriesViewProps) {
 	const host = useHost();
-	const api = useMemo(() => caseApi(host.api), [host.api]);
+	const api = useMemo(() => outside?.source ?? caseApi(host.api), [host.api, outside?.source]);
 	const { data, error } = useLoad(() => api.entries(toolId), [api, toolId]);
 	const { m } = useI18n();
 	const title = toolTexts(m, toolId).title;
@@ -57,24 +67,46 @@ export function EntriesView({ toolId, onBack }: { toolId: string; onBack: () => 
 	if (!data) {
 		return <Spinner />;
 	}
-	return <Loaded data={data} title={title} onBack={onBack} />;
+	return <Loaded data={data} title={title} onBack={onBack} source={api} outside={outside} />;
 }
 
-function Loaded({ data, title, onBack }: { data: CaseEntries; title: string; onBack: () => void }) {
+function Loaded({
+	data,
+	title,
+	onBack,
+	source,
+	outside
+}: {
+	data: CaseEntries;
+	title: string;
+	onBack: () => void;
+	source: EntriesSource;
+	outside: EntriesViewProps['outside'];
+}) {
 	const host = useHost();
 	const i18n = useI18n();
 	const { m, t } = i18n;
 	const api = useMemo(() => caseApi(host.api), [host.api]);
 	const module = webTool(data.id);
-	const download = useCaseDownload(data.id);
+	const caseDownload = useCaseDownload(data.id);
+	const download = useCallback(
+		async (format: string, params?: Record<string, string>) => {
+			if (outside) {
+				host.notify({ type: 'info', text: m.overview.exportInCase });
+				return;
+			}
+			await caseDownload(format, params);
+		},
+		[outside, host, m, caseDownload]
+	);
 	const [exporting, setExporting] = useState(false);
 	const [range, setRange] = useState<DayRange>({ from: '', to: '' });
 	const { exportRange } = data;
 	const lastChange = latest(data.entries);
 
 	useEffect(() => {
-		void api.seen(data.id, latest(data.entries)).catch(() => undefined);
-	}, [api, data]);
+		void source.seen(data.id, latest(data.entries)).catch(() => undefined);
+	}, [source, data]);
 
 	const exportPdf = async () => {
 		setExporting(true);
@@ -112,12 +144,21 @@ function Loaded({ data, title, onBack }: { data: CaseEntries; title: string; onB
 						.join(', ')}
 				</p>
 			</div>
-			<div className="bt-row" style={{ alignItems: 'flex-end' }}>
-				{exportRange && <DateRangePicker value={range} onChange={setRange} today={localToday()} />}
-				<Button variant="secondary" disabled={exporting} onClick={exportPdf}>
-					{exporting ? m.entries.exporting : exportRange ? m.entries.createExport : m.entries.exportPdf}
-				</Button>
-			</div>
+			{outside ? (
+				<div className="bt-row">
+					<span className="bt-muted bt-small">{m.overview.exportInCase}</span>
+					<Button variant="secondary" onClick={outside.onOpenCase}>
+						{m.overview.openCase}
+					</Button>
+				</div>
+			) : (
+				<div className="bt-row" style={{ alignItems: 'flex-end' }}>
+					{exportRange && <DateRangePicker value={range} onChange={setRange} today={localToday()} />}
+					<Button variant="secondary" disabled={exporting} onClick={exportPdf}>
+						{exporting ? m.entries.exporting : exportRange ? m.entries.createExport : m.entries.exportPdf}
+					</Button>
+				</div>
+			)}
 			{module ? (
 				<module.CounsellorView
 					entries={data.entries}

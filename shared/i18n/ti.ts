@@ -250,6 +250,27 @@ export const ti: Catalogue = {
 		withdrawButton: 'ኣቋርጽ',
 		withdrawn: 'ፍቓድ እቲ መሳርሒ ተቋሪጹ። እቶም ምዝገባታት ተዓቂቦም ይጸንሑ።'
 	},
+	overview: {
+		title: 'መሳርሒታት',
+		tabClients: 'ናተይ ሓገዝ ደለይቲ',
+		tabPreview: 'ቅድመ-ርእይቶ',
+		intro: 'መሳርሒታት ዝተፈቐደሎም ሓገዝ ደለይቲ፡ ከምኡውን ምሳኹም ዝካፈልዎ።',
+		loadError: 'ሓገዝ ደለይትኹም ክጽዓኑ ኣይከኣሉን።',
+		empty: 'ገና ዝተፈቐደ መሳርሒ ዘለዎ ሓገዝ ደላዪ የለን',
+		emptyHint: 'መሳርሒታት ኣብ ጉዳይ ሓገዝ ደላዪ ትፈቕዱ። ድሕሪኡ ኣብዚ ይርአ።',
+		search: 'ብስም ድለ',
+		toolFilter: 'መሳርሒ',
+		allTools: 'ኩሎም መሳርሒታት',
+		onlyNew: 'ሓደስቲ ምዝገባታት ዘለዎም ጥራይ',
+		noMatch: 'ምስ ምርጫኹም ዝሰማማዕ ሓገዝ ደላዪ የለን።',
+		unnamed: 'ጉዳይ {id}',
+		unnamedHint: 'እቲ ስም ነቲ ጉዳይ ሓንሳብ ምስ ከፈትኩምዎ ይርአ።',
+		lastActivity: 'መወዳእታ ንጥፈት፦ {date}',
+		sharedTools: 'ዝተኻፈሉ መሳርሒታት',
+		noneShared: 'ገና ዝተኻፈለ መሳርሒ የለን።',
+		openCase: 'ጉዳይ ክፈት',
+		exportInCase: 'PDF ኣብቲ ጉዳይ ይፍጠር።'
+	},
 	preview: {
 		title: 'ቅድመ-ርእይቶ መሳርሒታት',
 		intro: 'ደለይቲ ምኽሪ ነቶም መሳርሒታት ከምዚ ይርእይዎም። ኣብዚ ንዓኹም ጥራይ ዝዕቀብ ናይ ፈተነ ዳታ ትጥቀሙ፤ ዳታ ደለይቲ ምኽሪ ኣይርአን ኣይዕቀብን።',

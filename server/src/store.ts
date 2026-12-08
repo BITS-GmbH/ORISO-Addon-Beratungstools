@@ -24,6 +24,12 @@ export interface EntrySummary {
 	unseen: number;
 }
 
+export interface ClientName {
+	username: string | null;
+	displayName: string | null;
+	profileAt: Date | null;
+}
+
 export interface OutboxRow {
 	tenantId: number;
 	askerId: string;
@@ -580,6 +586,74 @@ export class Store {
 		return (typeof row.value === 'string' ? JSON.parse(row.value) : row.value) as Record<string, unknown>;
 	}
 
+	// Cases and client names, for the counsellor's overview outside a case
+
+	/** Which client a session belongs to, as a verified token or the client's own context told. */
+	async recordSession(tenantId: number, sessionId: number, askerId: string, now: Date): Promise<void> {
+		await this.execute(
+			`INSERT INTO case_sessions (tenant_id, session_id, asker_id, recorded_at) VALUES (?, ?, ?, ?)
+			ON DUPLICATE KEY UPDATE asker_id = VALUES(asker_id), recorded_at = VALUES(recorded_at)`,
+			[tenantId, sessionId, askerId, now]
+		);
+	}
+
+	async askersOfSessions(tenantId: number, sessionIds: number[]): Promise<Map<number, string>> {
+		if (sessionIds.length === 0) {
+			return new Map();
+		}
+		const rows = await this.rows(
+			`SELECT session_id, asker_id FROM case_sessions WHERE tenant_id = ? AND session_id IN (${sessionIds.map(() => '?').join(', ')})`,
+			[tenantId, ...sessionIds]
+		);
+		return new Map(rows.map((row) => [Number(row.session_id), String(row.asker_id)]));
+	}
+
+	/** The name from the client profile of a case: display name and username, both as the core shows them. */
+	async saveProfileName(
+		tenantId: number,
+		askerId: string,
+		name: { username: string | null; displayName: string | null },
+		now: Date
+	): Promise<void> {
+		await this.execute(
+			`INSERT INTO client_names (tenant_id, asker_id, username, display_name, profile_at, updated_at)
+			VALUES (?, ?, ?, ?, ?, ?)
+			ON DUPLICATE KEY UPDATE username = COALESCE(VALUES(username), username),
+				display_name = VALUES(display_name), profile_at = VALUES(profile_at), updated_at = VALUES(updated_at)`,
+			[tenantId, askerId, name.username, name.displayName, now, now]
+		);
+	}
+
+	/** The username from the client's own token; a name from the client profile is kept. */
+	async saveUsername(tenantId: number, askerId: string, username: string, now: Date): Promise<void> {
+		await this.execute(
+			`INSERT INTO client_names (tenant_id, asker_id, username, updated_at) VALUES (?, ?, ?, ?)
+			ON DUPLICATE KEY UPDATE username = IF(profile_at IS NULL, VALUES(username), username),
+				updated_at = IF(profile_at IS NULL, VALUES(updated_at), updated_at)`,
+			[tenantId, askerId, username, now]
+		);
+	}
+
+	async clientNames(tenantId: number, askerIds: string[]): Promise<Map<string, ClientName>> {
+		if (askerIds.length === 0) {
+			return new Map();
+		}
+		const rows = await this.rows(
+			`SELECT asker_id, username, display_name, profile_at FROM client_names WHERE tenant_id = ? AND asker_id IN (${askerIds.map(() => '?').join(', ')})`,
+			[tenantId, ...askerIds]
+		);
+		return new Map(
+			rows.map((row) => [
+				String(row.asker_id),
+				{
+					username: row.username === null ? null : String(row.username),
+					displayName: row.display_name === null ? null : String(row.display_name),
+					profileAt: date(row.profile_at)
+				}
+			])
+		);
+	}
+
 	/**
 	 * `user.deleted`: everything of a client, and a counsellor's own data (demo, seen markers,
 	 * preferences). Releases a deleted counsellor made stay with the client, without the name.
@@ -594,6 +668,8 @@ export class Store {
 			['DELETE FROM seen WHERE asker_id = ? OR counsellor_id = ?', [userId, userId]],
 			['DELETE FROM notification_outbox WHERE asker_id = ?', [userId]],
 			['DELETE FROM notification_prefs WHERE counsellor_id = ?', [userId]],
+			['DELETE FROM case_sessions WHERE asker_id = ?', [userId]],
+			['DELETE FROM client_names WHERE asker_id = ?', [userId]],
 			["UPDATE releases SET released_by = 'deleted' WHERE released_by = ?", [userId]]
 		] as Array<[string, unknown[]]>) {
 			removed += await this.execute(sql, params);
