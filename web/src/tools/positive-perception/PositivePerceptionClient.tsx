@@ -1,11 +1,12 @@
 import { Button, Card, Headline, Select, Textarea } from '@oriso/web-kit';
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import {
 	BEHAVIOUR_KIND,
 	MAX_BEHAVIOUR_LENGTH,
 	MAX_PRAISE_LENGTH,
 	PLAN_KEY,
 	PLAN_KIND,
+	type PraisePlan,
 	REMARKS,
 	type Remark,
 	type RemarkId
@@ -30,7 +31,9 @@ export function PositivePerceptionClient({ entries, store, onDone }: ClientViewP
 	const { m, t } = useI18n();
 	const texts = m.positivePerception;
 	const items = behavioursOf(entries);
-	const [page, setPage] = useState(() => (planOf(entries) ? PLAN_PAGE : items.length > 0 ? ASPECTS_PAGE : 0));
+	const plan = planOf(entries)?.data;
+	const [page, setPage] = useState(() => (plan || items.length > 0 ? LAST : 0));
+	const [fromSummary, setFromSummary] = useState(false);
 	const headingRef = useRef<HTMLDivElement>(null);
 	const firstRender = useRef(true);
 
@@ -41,6 +44,13 @@ export function PositivePerceptionClient({ entries, store, onDone }: ClientViewP
 		}
 		headingRef.current?.focus();
 	}, [page]);
+
+	const show = (next: number, editing = false) => {
+		setPage(next);
+		setFromSummary(editing);
+	};
+	const back = () => (fromSummary ? show(LAST) : show(page - 1));
+	const next = () => (fromSummary || page === LAST - 1 ? show(LAST) : show(page + 1));
 
 	return (
 		<Card>
@@ -58,17 +68,33 @@ export function PositivePerceptionClient({ entries, store, onDone }: ClientViewP
 				{page === 1 && <Scheme />}
 				{page === 2 && <Explanation />}
 				{page === ASPECTS_PAGE && <Aspects items={items} store={store} />}
-				{page === PLAN_PAGE && <Plan items={items} entries={entries} store={store} />}
-				{page === LAST && <Summary />}
+				{page === PLAN_PAGE && (
+					<Plan
+						items={items}
+						entries={entries}
+						store={store}
+						onSaved={fromSummary ? () => show(LAST) : undefined}
+					/>
+				)}
+				{page === LAST && <Summary items={items} plan={plan} onEdit={(target) => show(target, true)} />}
 				<div className="bt-row bt-row--between">
 					{page > 0 ? (
-						<Button variant="secondary" onClick={() => setPage(page - 1)}>
+						<Button variant="secondary" onClick={back}>
 							{texts.back}
 						</Button>
 					) : (
 						<span />
 					)}
-					<Button onClick={() => (page === LAST ? onDone() : setPage(page + 1))}>{texts.next}</Button>
+					{page === LAST ? (
+						<div className="bt-row">
+							<Button variant="secondary" onClick={() => show(0)}>
+								{texts.restart}
+							</Button>
+							<Button onClick={onDone}>{texts.done}</Button>
+						</div>
+					) : (
+						<Button onClick={next}>{texts.next}</Button>
+					)}
 				</div>
 			</div>
 		</Card>
@@ -175,11 +201,13 @@ function Explanation() {
 function Plan({
 	items,
 	entries,
-	store
+	store,
+	onSaved
 }: {
 	items: Item[];
 	entries: ClientViewProps['entries'];
 	store: ClientViewProps['store'];
+	onSaved?: () => void;
 }) {
 	const texts = useI18n().m.positivePerception;
 	const saved = planOf(entries)?.data;
@@ -190,16 +218,19 @@ function Plan({
 		...new Set([...items.map((item) => item.text), ...(saved?.behaviour ? [saved.behaviour] : [])])
 	];
 
-	const save = () => {
+	const save = async () => {
 		if (!behaviour && !praise.trim()) {
 			setState('empty');
 			return;
 		}
-		void store.putKeyed(PLAN_KIND, PLAN_KEY, {
+		setState('saved');
+		const saved = await store.putKeyed(PLAN_KIND, PLAN_KEY, {
 			...(behaviour ? { behaviour } : {}),
 			...(praise.trim() ? { praise: praise.trim() } : {})
 		});
-		setState('saved');
+		if (saved && onSaved) {
+			onSaved();
+		}
 	};
 
 	return (
@@ -248,7 +279,7 @@ function Plan({
 				}}
 			/>
 			<div className="bt-row">
-				<Button onClick={save}>{texts.planSave}</Button>
+				<Button onClick={() => void save()}>{texts.planSave}</Button>
 				{state === 'saved' && (
 					<span className="bt-saving" role="status">
 						<Icon name="check" />
@@ -261,7 +292,16 @@ function Plan({
 	);
 }
 
-function Summary() {
+/** delphi's summary text, then what the client entered, each part with a way back to its page. */
+function Summary({
+	items,
+	plan,
+	onEdit
+}: {
+	items: Item[];
+	plan: PraisePlan | undefined;
+	onEdit: (page: number) => void;
+}) {
 	const texts = useI18n().m.positivePerception;
 	return (
 		<div className="bt-stack">
@@ -271,7 +311,79 @@ function Summary() {
 					<li key={point}>{point}</li>
 				))}
 			</ul>
+			<Headline level={4}>{texts.summaryEntriesTitle}</Headline>
+			<SummarySection
+				title={texts.savedTitle}
+				editLabel={texts.summaryEditBehaviours}
+				filled={items.length > 0}
+				emptyText={texts.summaryNoBehaviours}
+				fillLabel={texts.summaryAddBehaviours}
+				onEdit={() => onEdit(ASPECTS_PAGE)}
+			>
+				<ul className="bt-list">
+					{items.map((item) => (
+						<li key={item.id} className="bt-item">
+							<span className="bt-item__text">{item.text}</span>
+						</li>
+					))}
+				</ul>
+			</SummarySection>
+			<SummarySection
+				title={texts.planTitle}
+				editLabel={texts.summaryEditPlan}
+				filled={plan !== undefined}
+				emptyText={texts.summaryNoPlan}
+				fillLabel={texts.summaryAddPlan}
+				onEdit={() => onEdit(PLAN_PAGE)}
+			>
+				<dl className="bt-details bt-details--stacked">
+					<dt>{texts.planBehaviourLabel}</dt>
+					<dd className="bt-pre">{plan?.behaviour ?? texts.notGiven}</dd>
+					<dt>{texts.planPraiseLabel}</dt>
+					<dd className="bt-pre">{plan?.praise ?? texts.notGiven}</dd>
+				</dl>
+			</SummarySection>
 		</div>
+	);
+}
+
+function SummarySection({
+	title,
+	editLabel,
+	filled,
+	emptyText,
+	fillLabel,
+	onEdit,
+	children
+}: {
+	title: string;
+	editLabel: string;
+	filled: boolean;
+	emptyText: string;
+	fillLabel: string;
+	onEdit: () => void;
+	children: ReactNode;
+}) {
+	const texts = useI18n().m.positivePerception;
+	return (
+		<section className="bt-panel bt-stack bt-stack--tight" aria-label={title}>
+			<div className="bt-headrow">
+				<p className="bt-title">{title}</p>
+				{filled && <IconButton icon="edit" tooltip={texts.edit} label={editLabel} onClick={onEdit} />}
+			</div>
+			{filled ? (
+				children
+			) : (
+				<>
+					<p className="bt-muted bt-small">{emptyText}</p>
+					<div>
+						<Button variant="secondary" onClick={onEdit}>
+							{fillLabel}
+						</Button>
+					</div>
+				</>
+			)}
+		</section>
 	);
 }
 

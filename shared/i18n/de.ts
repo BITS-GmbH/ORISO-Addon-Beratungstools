@@ -2807,6 +2807,21 @@ export const de = {
 					'Deshalb solltest du dein Kind im Alltag mit Komplimenten und positiven Äußerungen unterstützen.'
 			}
 		],
+		summaryEntriesTitle: 'Meine Eingaben',
+		summaryEditBehaviours: 'Positive Verhaltensweisen bearbeiten',
+		summaryEditPlan: 'Geplantes Lob bearbeiten',
+		summaryNoBehaviours: {
+			formal: 'Sie haben noch keine positiven Verhaltensweisen eingetragen.',
+			informal: 'Du hast noch keine positiven Verhaltensweisen eingetragen.'
+		},
+		summaryAddBehaviours: 'Verhaltensweisen eintragen',
+		summaryNoPlan: {
+			formal: 'Sie haben noch kein Lob geplant.',
+			informal: 'Du hast noch kein Lob geplant.'
+		},
+		summaryAddPlan: 'Lob planen',
+		restart: 'Übung von vorn ansehen',
+		done: 'Fertig',
 		counsellorTitle: 'Verhaltensweisen und Aktivitäten, die gelobt werden sollen',
 		planTitle: 'Geplantes Lob',
 		planBehaviour: 'Verhalten oder Aktivität',

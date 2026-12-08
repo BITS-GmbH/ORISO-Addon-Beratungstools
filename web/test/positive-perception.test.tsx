@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import type { Entry } from '../../shared/api.ts';
 import { IntroProvider } from '../src/core/ToolIntro.tsx';
 import { PositivePerceptionClient } from '../src/tools/positive-perception/PositivePerceptionClient.tsx';
 import { PositivePerceptionCounsellor } from '../src/tools/positive-perception/PositivePerceptionCounsellor.tsx';
@@ -73,8 +74,9 @@ describe('Positives Wahrnehmen', () => {
 		expect(screen.getByText('Zusammenfassung')).toBeTruthy();
 		expect(screen.getByText('Darum ging es in dem Tool:')).toBeTruthy();
 		expect(screen.getByText(/Deshalb solltest du dein Kind im Alltag/)).toBeTruthy();
+		expect(screen.queryByText('Weiter')).toBeNull();
 		expect(onDone).not.toHaveBeenCalled();
-		fireEvent.click(screen.getByText('Weiter'));
+		fireEvent.click(screen.getByText('Fertig'));
 		expect(onDone).toHaveBeenCalled();
 	});
 
@@ -92,6 +94,7 @@ describe('Positives Wahrnehmen', () => {
 				onDone={() => undefined}
 			/>
 		);
+		fireEvent.click(screen.getByLabelText('Positive Verhaltensweisen bearbeiten'));
 		expect(screen.getByText('Seite 4 von 6')).toBeTruthy();
 		expect(screen.getByText('Positive Verhaltensweisen meines Kindes')).toBeTruthy();
 		fireEvent.click(screen.getByText('Hinweis ausblenden'));
@@ -119,6 +122,97 @@ describe('Positives Wahrnehmen', () => {
 	});
 });
 
+describe('Positives Wahrnehmen: summary', () => {
+	const client = (entries: Entry[], store = fakeStore(), onDone = vi.fn()) => {
+		render(
+			<PositivePerceptionClient
+				tool={tool as never}
+				entries={entries}
+				store={store as never}
+				informal={false}
+				locale="de"
+				download={async () => undefined}
+				onDone={onDone}
+			/>
+		);
+		return { store, onDone };
+	};
+	const plan = () =>
+		entry('praise-plan', { behaviour: 'Abwasch erledigt', praise: 'Danke fürs Abwaschen!' }, 'main');
+
+	it('starts first visits at page 1', () => {
+		client([]);
+		expect(screen.getByText('Seite 1 von 6')).toBeTruthy();
+		expect(screen.queryByText('Fertig')).toBeNull();
+	});
+
+	it('lands returning users on the summary with behaviours and plan', () => {
+		client([
+			entry('behaviour', { text: 'Abwasch erledigt' }),
+			entry('behaviour', { text: 'Hausaufgaben gemacht' }),
+			plan()
+		]);
+		expect(screen.getByText('Seite 6 von 6')).toBeTruthy();
+		expect(screen.getByText('Darum ging es in dem Tool:')).toBeTruthy();
+		const behaviours = screen.getByRole('region', { name: 'Positive Verhaltensweisen meines Kindes' });
+		expect(within(behaviours).getByText('Abwasch erledigt')).toBeTruthy();
+		expect(within(behaviours).getByText('Hausaufgaben gemacht')).toBeTruthy();
+		const praise = screen.getByRole('region', { name: 'Geplantes Lob' });
+		expect(
+			within(praise).getByText('Welches Verhalten, welche Aktivität meines Kindes könnte ich loben?')
+		).toBeTruthy();
+		expect(within(praise).getByText('Abwasch erledigt')).toBeTruthy();
+		expect(within(praise).getByText('Danke fürs Abwaschen!')).toBeTruthy();
+	});
+
+	it('offers to fill empty sections', () => {
+		client([entry('behaviour', { text: 'Abwasch erledigt' })]);
+		expect(screen.getByText('Sie haben noch kein Lob geplant.')).toBeTruthy();
+		expect(screen.queryByLabelText('Geplantes Lob bearbeiten')).toBeNull();
+		fireEvent.click(screen.getByText('Lob planen'));
+		expect(screen.getByText('Seite 5 von 6')).toBeTruthy();
+	});
+
+	it('returns to the summary after editing the behaviours, by Weiter or Zurück', () => {
+		client([entry('behaviour', { text: 'Abwasch erledigt' })]);
+		fireEvent.click(screen.getByLabelText('Positive Verhaltensweisen bearbeiten'));
+		expect(screen.getByText('Seite 4 von 6')).toBeTruthy();
+		fireEvent.click(screen.getByText('Weiter'));
+		expect(screen.getByText('Seite 6 von 6')).toBeTruthy();
+		fireEvent.click(screen.getByLabelText('Positive Verhaltensweisen bearbeiten'));
+		fireEvent.click(screen.getByText('Zurück'));
+		expect(screen.getByText('Seite 6 von 6')).toBeTruthy();
+	});
+
+	it('returns to the summary once the edited plan is saved', async () => {
+		const store = fakeStore();
+		store.putKeyed.mockResolvedValue(plan() as never);
+		client([plan()], store);
+		fireEvent.click(screen.getByLabelText('Geplantes Lob bearbeiten'));
+		fireEvent.change(screen.getByLabelText('Wie kann ich mein Kind loben? Was genau möchte ich sagen?'), {
+			target: { value: 'Danke!' }
+		});
+		fireEvent.click(screen.getByText('Speichern'));
+		expect(store.putKeyed).toHaveBeenCalledWith('praise-plan', 'main', {
+			behaviour: 'Abwasch erledigt',
+			praise: 'Danke!'
+		});
+		await waitFor(() => expect(screen.getByText('Seite 6 von 6')).toBeTruthy());
+	});
+
+	it('finishes with Fertig and starts over at page 1', () => {
+		const { onDone } = client([plan()]);
+		fireEvent.click(screen.getByText('Übung von vorn ansehen'));
+		expect(screen.getByText('Seite 1 von 6')).toBeTruthy();
+		for (let page = 2; page <= 6; page++) {
+			fireEvent.click(screen.getByText('Weiter'));
+			expect(screen.getByText(`Seite ${page} von 6`)).toBeTruthy();
+		}
+		fireEvent.click(screen.getByText('Fertig'));
+		expect(onDone).toHaveBeenCalledTimes(1);
+	});
+});
+
 describe('Positives Wahrnehmen: praise plan', () => {
 	it('plans a praise for one of the saved behaviours', () => {
 		const store = fakeStore();
@@ -134,7 +228,7 @@ describe('Positives Wahrnehmen: praise plan', () => {
 				onDone={() => undefined}
 			/>
 		);
-		fireEvent.click(screen.getByText('Weiter'));
+		fireEvent.click(screen.getByText('Lob planen'));
 		expect(screen.getByText('Seite 5 von 6')).toBeTruthy();
 		expect(screen.getByAltText(/Ein Elternteil denkt nach/)).toBeTruthy();
 		fireEvent.click(screen.getByText('Speichern'));
@@ -158,7 +252,7 @@ describe('Positives Wahrnehmen: praise plan', () => {
 		expect(screen.getByText(/Vermeiden Sie bei der Umsetzung versteckte Vorwürfe/)).toBeTruthy();
 	});
 
-	it('opens on the plan once there is one and keeps a behaviour deleted since', () => {
+	it('edits the plan from the summary and keeps a behaviour deleted since', () => {
 		const plan = entry('praise-plan', { behaviour: 'Früher gespeichert', praise: 'Danke!' }, 'main');
 		render(
 			<PositivePerceptionClient
@@ -171,6 +265,7 @@ describe('Positives Wahrnehmen: praise plan', () => {
 				onDone={() => undefined}
 			/>
 		);
+		fireEvent.click(screen.getByLabelText('Geplantes Lob bearbeiten'));
 		expect(screen.getByText('Seite 5 von 6')).toBeTruthy();
 		const select = screen.getByLabelText(
 			'Welches Verhalten, welche Aktivität meines Kindes könnte ich loben?'
