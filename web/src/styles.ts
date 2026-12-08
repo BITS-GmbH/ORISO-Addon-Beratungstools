@@ -39,6 +39,7 @@ export const CSS = `
 .bt-stack { display: flex; flex-direction: column; gap: 16px; }
 .bt-stack--tight { gap: 8px; }
 .bt-row { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: center; }
+.bt .button__item { min-width: 120px; }
 .bt-row--between { justify-content: space-between; }
 .bt-headrow { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
 .bt-headrow > :first-child { min-width: 0; }
