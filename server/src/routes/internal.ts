@@ -1,14 +1,15 @@
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { toolTexts } from '../../../shared/catalog.ts';
 import { i18n, langOf } from '../../../shared/i18n/index.ts';
-import type { Core } from '../app.ts';
+import { HttpError, type Core } from '../app.ts';
 import { isReadable } from '../core/access.ts';
 import { createHtmlWriter, escapeHtml } from '../core/html.ts';
 import { createTextWriter } from '../core/text.ts';
-import { caseReader } from './case.ts';
+import { caseReader, type CaseTarget } from './case.ts';
 
 const langQuery = z.object({ lang: z.string().max(20).optional() });
+const sessionQuery = z.object({ sessionId: z.coerce.number().int().positive() });
 
 export interface InternalCaseTools {
 	tools: Array<{ id: string; title: string; lastChangedAt: string | null }>;
@@ -25,18 +26,48 @@ export interface InternalCaseText {
 
 /**
  * Reads for trusted add-ons inside the cluster (`TRUSTED_READERS`), with the add-on token the
- * AddonService issued to them for a counsellor in a case. They neither mark entries as seen nor
+ * AddonService issued to them for a counsellor. In a case the client comes from the token. Outside
+ * a case (a navigation token) the caller names a `sessionId`, and the reads follow exactly the rules
+ * of "Meine Ratsuchenden": one of the counsellor's own sessions per host context, its client from
+ * the recorded session mapping, never from the request. They neither mark entries as seen nor
  * notify nor audit; settings come from the snapshot (see `Core.settings`).
  */
 export const registerInternalRoutes = (app: FastifyInstance, core: Core): void => {
-	const { store } = core;
+	const { store, directory } = core;
 	const reader = caseReader(core);
 
+	const targetOf = async (
+		request: FastifyRequest
+	): Promise<{ target: CaseTarget; agencyId: number | undefined }> => {
+		const { claims } = request;
+		if (claims.askerId) {
+			return { target: reader.inCase(claims), agencyId: claims.agencyId };
+		}
+		reader.counsellor(claims);
+		const query = sessionQuery.safeParse(request.query);
+		if (!query.success) {
+			throw new HttpError(400, 'no client context');
+		}
+		const cases = await directory.casesOf(claims);
+		if (!cases) {
+			throw new HttpError(503, 'cases not available');
+		}
+		const ref = cases.find((candidate) => candidate.sessionId === query.data.sessionId);
+		if (!ref?.askerId) {
+			throw new HttpError(404, 'unknown case');
+		}
+		return {
+			target: { tenantId: claims.tenantId, askerId: ref.askerId, counsellorId: claims.sub },
+			agencyId: ref.agencyId
+		};
+	};
+
 	app.get('/internal/case/tools', async (request): Promise<InternalCaseTools> => {
-		const { tenantId, askerId } = reader.inCase(request.claims);
+		const { target, agencyId } = await targetOf(request);
+		const { tenantId, askerId } = target;
 		const { m } = i18n(langOf(langQuery.parse(request.query).lang));
 		const [settings, releases, shares, summaries] = await Promise.all([
-			core.settings(request.claims),
+			core.settingsFor(request.claims, agencyId),
 			store.releasesOf(tenantId, askerId),
 			store.sharesOf(tenantId, askerId),
 			store.entrySummaries(tenantId, askerId)
@@ -53,10 +84,17 @@ export const registerInternalRoutes = (app: FastifyInstance, core: Core): void =
 	});
 
 	app.get('/internal/case/tools/:tool/text', async (request): Promise<InternalCaseText> => {
-		const { tool, language, title, period, write, writeDocumentation } = await reader.exportOf(
-			request.claims,
+		const { target, agencyId } = await targetOf(request);
+		const readable = await reader.readableFor(
+			target,
 			(request.params as { tool: string }).tool,
-			request.query
+			await core.settingsFor(request.claims, agencyId)
+		);
+		const { tool, language, title, period, write, writeDocumentation } = await reader.exportFor(
+			request.claims,
+			readable,
+			request.query,
+			agencyId
 		);
 		const periodLine = `${language.m.pdf.period}: ${period}`;
 		const plain = createTextWriter();

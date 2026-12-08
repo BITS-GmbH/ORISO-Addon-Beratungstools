@@ -139,15 +139,26 @@ export const caseReader = (core: Core) => {
 		);
 
 	/** The counsellor export of a readable tool: its language, the period of the entries and the content. */
-	const exportOf = async (claims: Claims, toolId: string, query: unknown) => {
-		const { tenantId, askerId, tool, settings } = await readable(claims, toolId);
+	const exportOf = async (claims: Claims, toolId: string, query: unknown) =>
+		exportFor(claims, await readable(claims, toolId), query, claims.agencyId);
+
+	/**
+	 * The export of a tool already checked with `readableFor`. Counsellor names come from the host's
+	 * context of the case, so outside a case (no `askerId` in the token) there are none.
+	 */
+	const exportFor = async (
+		claims: Claims,
+		{ tenantId, askerId, tool, settings }: Readable,
+		query: unknown,
+		agencyId: number | undefined
+	) => {
 		const { lang, ...dates } = exportQuery.parse(query);
 		const range = tool.exportRange ? dates : {};
 		const language = i18n(langOf(lang));
 		const [entries, linked, context] = await Promise.all([
 			store.entries(tenantId, askerId, tool.id, range),
 			linkedOf(tenantId, askerId, tool, settings),
-			tool.counsellorNames ? host.context(claims, 'asker') : null
+			tool.counsellorNames && claims.askerId ? host.context(claims, 'asker') : null
 		]);
 		const days = entries.map((entry) => entry.day ?? entry.updatedAt.slice(0, 10)).sort();
 		const first = range.from ?? days[0];
@@ -156,7 +167,7 @@ export const caseReader = (core: Core) => {
 			entries,
 			options: optionsOf(settings, tool),
 			linked,
-			counsellors: counsellorNames(context, claims.agencyId),
+			counsellors: counsellorNames(context, agencyId),
 			i18n: language
 		};
 		return {
@@ -170,7 +181,18 @@ export const caseReader = (core: Core) => {
 		};
 	};
 
-	return { counsellor, inCase, readable, readableFor, linkedOf, exportOf, entriesOf, markSeen, toolsOf };
+	return {
+		counsellor,
+		inCase,
+		readable,
+		readableFor,
+		linkedOf,
+		exportOf,
+		exportFor,
+		entriesOf,
+		markSeen,
+		toolsOf
+	};
 };
 
 export interface CaseTarget {
@@ -179,7 +201,7 @@ export interface CaseTarget {
 	counsellorId: string;
 }
 
-type Readable = CaseTarget & {
+export type Readable = CaseTarget & {
 	tool: ServerTool;
 	settings: Settings;
 	share: Share | null;

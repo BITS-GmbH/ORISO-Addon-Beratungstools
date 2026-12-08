@@ -288,12 +288,20 @@ the counsellor's access to the session.
 - `TRUSTED_READERS` (comma-separated add-on names, default empty) lists the audiences accepted
   besides `beratungstools`. Tokens of a trusted reader get 403 on every other route; tokens of
   this add-on get 403 on `/internal/**`.
-- Every route needs the role `consultant` (else 403) and `askerId` (else 400), and checks
-  release, share and settings like the case routes. Reads neither mark entries as seen nor notify
-  nor write audit entries.
-- `GET /internal/case/tools?lang=`: `{ tools: [{ id, title, lastChangedAt }] }`, the tools the
+- Every route needs the role `consultant` (else 403) and checks release, share and settings like
+  the case routes. Reads neither mark entries as seen nor notify nor write audit entries.
+- The client comes from the token's `askerId` in a case. Outside a case (a navigation token
+  without `askerId`, e.g. the documentation's "Meine Dokumentation") the caller adds
+  `sessionId=<id>` (else 400), and the read follows exactly the rule of "Meine Ratsuchenden": the
+  session must be one of the counsellor's own in the host's `/context?subject=self`, its client
+  comes only from the recorded session mapping (see "Meine Ratsuchenden"), and settings are the
+  snapshot of the session's agency. Another counsellor's session, an unknown session or one
+  whose client is not known yet: 404. A client id in the request is never used, and a case
+  token's `askerId` always wins over `sessionId`. Counsellor names (Notfallkoffer) come from the
+  case context only and are left out outside a case.
+- `GET /internal/case/tools?lang=&sessionId=`: `{ tools: [{ id, title, lastChangedAt }] }`, the tools the
   counsellor may read now, in catalogue order.
-- `GET /internal/case/tools/<tool>/text?lang=&from=&to=`: `{ id, title, text, html }`. `text` is
+- `GET /internal/case/tools/<tool>/text?lang=&from=&to=&sessionId=`: `{ id, title, text, html }`. `text` is
   the counsellor PDF export of the tool as plain text (first line the period of the entries;
   headings with `#`, list items with `- `, table rows with ` | ` between cells; drawings left
   out), unchanged for older readers. `html` is the same content formatted for the reader's
