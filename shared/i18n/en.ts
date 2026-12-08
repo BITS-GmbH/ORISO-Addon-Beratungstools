@@ -951,8 +951,7 @@ export const en: Complete = {
 			amount: 'Amount used',
 			duration: 'Duration',
 			compareWith: 'Compared with {period}',
-			noAnswersBefore: 'no entries in the period before',
-			totals: '{before} → {now}',
+			noComparison: 'No comparison possible yet',
 			freeDays: 'Days without use',
 			freeOf: '{count} of {total}',
 			freeMore: {

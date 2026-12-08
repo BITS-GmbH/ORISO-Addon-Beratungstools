@@ -211,20 +211,17 @@ describe('consumption-diary', () => {
 			currentStreak: 2,
 			longestStreak: 2
 		});
-		expect(comparisonOf(summary, alcohol, de)).toEqual({
-			value: '−25 %',
-			totals: '76 g → 57 g',
-			better: true
-		});
+		expect(comparisonOf(summary, de)).toEqual({ value: '−25 %', numeric: true, better: true });
 		expect(comparedWith(summary, de)).toBe('Vergleich mit 08.11. bis 14.11.2026');
 		const unanswered = summaryOf(diary, 'alcohol', '2026-11-11', '2026-11-12');
 		expect(unanswered).toMatchObject({ amountChange: null, noneChange: null, answeredBefore: false });
-		expect(comparisonOf(unanswered, alcohol, de)).toEqual({
-			value: 'keine Angaben im Zeitraum davor',
+		expect(comparisonOf(unanswered, de)).toEqual({
+			value: 'Noch kein Vergleich möglich',
+			numeric: false,
 			better: false
 		});
-		expect(freeChangeLabel(unanswered, de)).toBe('keine Angaben im Zeitraum davor');
-		expect(comparisonOf(unanswered, alcohol, i18n('en')).value).toBe('no entries in the period before');
+		expect(freeChangeLabel(unanswered, de)).toBe('Noch kein Vergleich möglich');
+		expect(comparisonOf(unanswered, i18n('en')).value).toBe('No comparison possible yet');
 		const soberBefore = diaryOf([
 			entry('topics', { topics: ['alcohol'] }, null, 'main'),
 			answer('2026-11-01', false),
@@ -238,7 +235,11 @@ describe('consumption-diary', () => {
 			answeredBefore: true,
 			amountChange: null
 		});
-		expect(comparisonOf(afterSober, alcohol, de)).toEqual({ value: '0 g → 19 g', better: false });
+		expect(comparisonOf(afterSober, de)).toEqual({
+			value: 'Noch kein Vergleich möglich',
+			numeric: false,
+			better: false
+		});
 		expect(comparedWith(afterSober, i18n('en'))).toBe('Compared with 01/11/2026');
 		expect(totalLabel(3, { id: 'cannabis', kind: 'cannabis' }, de)).toBe('3 Konsumeinheiten');
 		expect(totalLabel(150, { id: 'media', kind: 'media' }, de)).toBe('2 Std. 30 Min.');
@@ -249,7 +250,7 @@ describe('consumption-diary', () => {
 		const { writer, text } = createWriter();
 		writeHistory(writer, diary, 'alcohol', { from: '2026-11-15', to: '2026-11-21' }, i18n('de'));
 		expect(text()).toContain('Vergleich mit 08.11. bis 14.11.2026');
-		expect(text()).toContain('Konsummenge: −25 % (76 g → 57 g)');
+		expect(text()).toContain('Konsummenge: −25 %');
 		expect(text()).toContain('Konsumfreie Tage: 4 von 7 (3 Tage mehr als zuvor)');
 		expect(text()).toContain('Aktuell konsumfrei: 2 Tage');
 	});
@@ -269,7 +270,7 @@ describe('consumption-diary', () => {
 		expect(out).toContain('# Alle Bereiche');
 		expect(out).toContain('Zeitraum: 18.11. bis 21.11.2026');
 		expect(out).toContain('Vergleich mit 14.11. bis 17.11.2026');
-		expect(out).toContain('Alkohol | keine Angaben im Zeitraum davor | 1 von 4 | 0 Tage | 1 Tag');
+		expect(out).toContain('Alkohol | Noch kein Vergleich möglich | 1 von 4 | 0 Tage | 1 Tag');
 		expect(out).toContain('## Alkohol');
 		expect(out).toContain('## Medien');
 		expect(out).toContain('## Nikotin');

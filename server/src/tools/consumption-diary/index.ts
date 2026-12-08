@@ -372,11 +372,8 @@ const drawStrip = (pdf: PdfWriter, days: HistoryDay[], color: string) => {
 	});
 };
 
-/** "+20 % (38 g → 45 g)", "0 g → 120 g" or that the period before has no answers. */
-const comparisonText = (summary: HistorySummary, area: Area, i18n: I18n) => {
-	const comparison = comparisonOf(summary, area, i18n);
-	return comparison.totals ? `${comparison.value} (${comparison.totals})` : comparison.value;
-};
+/** "+20 %" or that there is nothing to compare with yet. */
+const comparisonText = (summary: HistorySummary, i18n: I18n) => comparisonOf(summary, i18n).value;
 
 const writeOverview = (pdf: PdfWriter, summary: HistorySummary, area: Area, i18n: I18n) => {
 	const { m, t } = i18n;
@@ -385,7 +382,7 @@ const writeOverview = (pdf: PdfWriter, summary: HistorySummary, area: Area, i18n
 	pdf.paragraph(comparedWith(summary, i18n), { muted: true });
 	pdf.paragraph(
 		[
-			`${isDurationArea(area) ? texts.duration : texts.amount}: ${comparisonText(summary, area, i18n)}`,
+			`${isDurationArea(area) ? texts.duration : texts.amount}: ${comparisonText(summary, i18n)}`,
 			`${texts.freeDays}: ${t(texts.freeOf, { count: summary.noneDays, total: summary.total })} (${freeChangeLabel(
 				summary,
 				i18n
@@ -478,7 +475,7 @@ export const writeHistoryAll = (
 			const summary = summaries[index] as HistorySummary;
 			return [
 				item.label,
-				comparisonText(summary, item.area, i18n),
+				comparisonText(summary, i18n),
 				[
 					t(texts.freeOf, { count: summary.noneDays, total: summary.total }),
 					summary.noneChange === null ? '' : ` (${freeChangeLabel(summary, i18n)})`

@@ -1480,8 +1480,7 @@ export const de = {
 			amount: 'Konsummenge',
 			duration: 'Dauer',
 			compareWith: 'Vergleich mit {period}',
-			noAnswersBefore: 'keine Angaben im Zeitraum davor',
-			totals: '{before} → {now}',
+			noComparison: 'Noch kein Vergleich möglich',
 			freeDays: 'Konsumfreie Tage',
 			freeOf: '{count} von {total}',
 			freeMore: {

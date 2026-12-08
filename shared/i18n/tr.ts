@@ -958,8 +958,7 @@ export const tr: Catalogue = {
 			amount: 'Kullanım miktarı',
 			duration: 'Süre',
 			compareWith: '{period} ile karşılaştırma',
-			noAnswersBefore: 'önceki dönemde bilgi yok',
-			totals: '{before} → {now}',
+			noComparison: 'Henüz karşılaştırma yapılamıyor',
 			freeDays: 'Kullanımsız günler',
 			freeOf: '{total} günün {count} günü',
 			freeMore: {

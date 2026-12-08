@@ -622,17 +622,17 @@ describe('Konsumtagebuch', () => {
 		const row = (name: string) =>
 			within(overview).getByRole('rowheader', { name }).parentElement as HTMLElement;
 		expect(within(row('Alkohol')).getByText('+50 %').className).not.toContain('is-better');
-		expect(within(row('Alkohol')).getByText('38 g → 57 g')).toBeTruthy();
-		expect(within(row('Cannabis')).getByText('0 Konsumeinheiten → 2 Konsumeinheiten')).toBeTruthy();
+		expect(within(row('Alkohol')).queryByText(/→/)).toBeNull();
+		expect(within(row('Cannabis')).getByText('Noch kein Vergleich möglich')).toBeTruthy();
 		expect(within(row('Cannabis')).queryByText(/%/)).toBeNull();
-		expect(within(row('Medien')).getByText('keine Angaben im Zeitraum davor')).toBeTruthy();
+		expect(within(row('Medien')).getByText('Noch kein Vergleich möglich')).toBeTruthy();
 		expect(within(overview).getByText(`Vergleich mit ${formatPeriod(day(-13), day(-7), 'de')}`)).toBeTruthy();
 		fireEvent.change(screen.getByLabelText('Bereich', { selector: 'select' }), {
 			target: { value: 'alcohol' }
 		});
 		const single = screen.getByRole('region', { name: 'Mein Konsumverlauf' });
 		expect(within(single).getByText('+50 %')).toBeTruthy();
-		expect(within(single).getByText('38 g → 57 g')).toBeTruthy();
+		expect(within(single).queryByText(/→/)).toBeNull();
 	});
 
 	it('shows only the areas the client keeps, even when others have older entries', () => {
@@ -677,7 +677,7 @@ describe('Konsumtagebuch', () => {
 		expect(screen.getByText('1 von 7 Tagen mit Konsum')).toBeTruthy();
 		const overview = screen.getByRole('region', { name: 'Mein Konsumverlauf' });
 		expect(within(overview).getByText('1 von 7')).toBeTruthy();
-		expect(within(overview).getAllByText('keine Angaben im Zeitraum davor')).toHaveLength(2);
+		expect(within(overview).getAllByText('Noch kein Vergleich möglich')).toHaveLength(2);
 		expect(
 			within(overview).getByText(
 				`Vergleich mit ${formatPeriod(addDays(today, -13), addDays(today, -7), 'de')}`

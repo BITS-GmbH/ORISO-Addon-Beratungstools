@@ -658,33 +658,21 @@ export const totalLabel = (value: number, area: Area, i18n: I18n): string => {
 };
 
 export interface HistoryComparison {
-	/** The change in percent, the totals before and now, or that the period before has no answers. */
+	/** The change in percent, or that there is nothing to compare with yet. */
 	value: string;
-	/** The totals before and now next to a percentage. */
-	totals?: string;
+	numeric: boolean;
 	better: boolean;
 }
 
-/**
- * The amount or duration against the period before: in percent with the totals when there was an
- * amount before, as totals only when there was none, or that the days before have no answers.
- */
-export const comparisonOf = (summary: HistorySummary, area: Area, i18n: I18n): HistoryComparison => {
-	const texts = i18n.m.consumptionDiary.history;
-	if (!summary.answeredBefore) {
-		return { value: texts.noAnswersBefore, better: false };
-	}
-	const totals = i18n.t(texts.totals, {
-		before: totalLabel(summary.previousAmount, area, i18n),
-		now: totalLabel(summary.amount, area, i18n)
-	});
+/** The amount or duration against the period before, in percent when there was an amount before. */
+export const comparisonOf = (summary: HistorySummary, i18n: I18n): HistoryComparison => {
 	const change = summary.amountChange;
 	if (change === null) {
-		return { value: totals, better: false };
+		return { value: i18n.m.consumptionDiary.history.noComparison, numeric: false, better: false };
 	}
 	return {
 		value: `${change > 0 ? '+' : change < 0 ? '−' : '±'}${i18n.number(Math.abs(change))} %`,
-		totals,
+		numeric: true,
 		better: change < 0
 	};
 };
@@ -700,7 +688,7 @@ export const freeChangeLabel = (summary: HistorySummary, { m, t }: I18n): string
 	const texts = m.consumptionDiary.history;
 	const change = summary.noneChange;
 	return change === null
-		? texts.noAnswersBefore
+		? texts.noComparison
 		: change > 0
 			? t(texts.freeMore, { count: change })
 			: change < 0

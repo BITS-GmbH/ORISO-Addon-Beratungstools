@@ -971,8 +971,7 @@ export const fr: Catalogue = {
 			amount: 'Quantité consommée',
 			duration: 'Durée',
 			compareWith: 'Comparaison : {period}',
-			noAnswersBefore: 'aucune donnée sur la période précédente',
-			totals: '{before} → {now}',
+			noComparison: 'Pas encore de comparaison possible',
 			freeDays: 'Jours sans consommation',
 			freeOf: '{count} sur {total}',
 			freeMore: {

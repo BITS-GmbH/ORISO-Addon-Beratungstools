@@ -913,8 +913,7 @@ export const ti: Catalogue = {
 			amount: 'መጠን ኣጠቓቕማ',
 			duration: 'ግዜ',
 			compareWith: 'ምስ {period} ምንጽጻር',
-			noAnswersBefore: 'ኣብቲ ቅድሚኡ ዝነበረ እዋን ሓበሬታ የለን',
-			totals: '{before} → {now}',
+			noComparison: 'ገና ምንጽጻር ኣይከኣልን',
 			freeDays: 'ብዘይ ኣጠቓቕማ ዝሓለፋ መዓልታት',
 			freeOf: 'ካብ {total} {count}',
 			freeMore: {

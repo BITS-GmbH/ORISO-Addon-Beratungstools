@@ -514,8 +514,8 @@ function Overview({ summary, area }: { summary: HistorySummary; area: Area }) {
 	const i18n = useI18n();
 	const { m, t } = i18n;
 	const texts = m.consumptionDiary.history;
-	const comparison = comparisonOf(summary, area, i18n);
-	const numeric = summary.amountChange !== null;
+	const comparison = comparisonOf(summary, i18n);
+	const numeric = comparison.numeric;
 	return (
 		<section className="bt-overview" aria-label={texts.overview}>
 			<div>
@@ -530,7 +530,6 @@ function Overview({ summary, area }: { summary: HistorySummary; area: Area }) {
 					>
 						{comparison.value}
 					</dd>
-					{comparison.totals && <dd className="bt-overview__note">{comparison.totals}</dd>}
 				</div>
 				<div>
 					<dt>{texts.freeDays}</dt>
@@ -587,7 +586,7 @@ function OverviewTable({
 				<tbody>
 					{series.map((item, index) => {
 						const summary = summaries[index] as HistorySummary;
-						const comparison = comparisonOf(summary, item.area, i18n);
+						const comparison = comparisonOf(summary, i18n);
 						return (
 							<tr key={item.area.id} style={seriesStyle(item.color)}>
 								<th scope="row">
@@ -595,14 +594,13 @@ function OverviewTable({
 									{item.label}
 								</th>
 								<td data-label={texts.changeColumn}>
-									{summary.answeredBefore ? (
+									{comparison.numeric ? (
 										<strong className={comparison.better ? 'is-better' : undefined}>
 											{comparison.value}
 										</strong>
 									) : (
 										<span className="bt-muted">{comparison.value}</span>
 									)}
-									{comparison.totals && <span className="bt-overview__note">{comparison.totals}</span>}
 								</td>
 								<td data-label={texts.freeDays}>
 									<strong>{t(texts.freeOf, { count: summary.noneDays, total: summary.total })}</strong>

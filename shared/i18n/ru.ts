@@ -1004,8 +1004,7 @@ export const ru: Catalogue = {
 			amount: 'Количество',
 			duration: 'Продолжительность',
 			compareWith: 'Сравнение: {period}',
-			noAnswersBefore: 'нет данных за предыдущий период',
-			totals: '{before} → {now}',
+			noComparison: 'Сравнение пока невозможно',
 			freeDays: 'Дни без употребления',
 			freeOf: '{count} из {total}',
 			freeMore: {
