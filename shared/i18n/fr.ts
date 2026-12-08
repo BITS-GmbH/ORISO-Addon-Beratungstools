@@ -970,8 +970,9 @@ export const fr: Catalogue = {
 			overview: 'Mon évolution',
 			amount: 'Quantité consommée',
 			duration: 'Durée',
-			change: 'Par rapport à la période précédente',
-			noComparison: 'Pas encore de comparaison possible',
+			compareWith: 'Comparaison : {period}',
+			noAnswersBefore: 'aucune donnée sur la période précédente',
+			totals: '{before} → {now}',
 			freeDays: 'Jours sans consommation',
 			freeOf: '{count} sur {total}',
 			freeMore: {
@@ -1002,6 +1003,7 @@ export const fr: Catalogue = {
 			stateNone: 'pas de consommation',
 			stateUnknown: 'consommation sans quantité',
 			grams: '{grams} g d’alcool',
+			gramsShort: '{grams} g',
 			units: {
 				one: '{count} unité de consommation',
 				other: '{count} unités de consommation'

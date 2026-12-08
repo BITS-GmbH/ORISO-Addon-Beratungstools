@@ -533,6 +533,7 @@ button.bt-cdentry__text:hover { background: var(--bt-surface-high); }
 .bt-overview__grid dd { margin: 0; }
 .bt-overview__value { font-size: 28px; font-weight: 600; line-height: 1.25; color: var(--bt-text); }
 .bt-overview__value.is-better { color: var(--bt-free-ink); }
+.bt-overview__text { font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--bt-text); }
 .bt-overview__note { font-size: 13px; color: var(--bt-muted); }
 .bt-overview__table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .bt-overview__table th, .bt-overview__table td { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--bt-outline-soft); }

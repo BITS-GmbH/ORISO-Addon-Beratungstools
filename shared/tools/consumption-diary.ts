@@ -1,5 +1,5 @@
 import type { Entry } from '../api.ts';
-import { addDays, daysBetween, formatMinutes } from '../days.ts';
+import { addDays, daysBetween, formatMinutes, formatPeriod } from '../days.ts';
 import type { I18n, Messages } from '../i18n/index.ts';
 
 export const TOPIC_IDS = ['alcohol', 'cannabis', 'gambling', 'media'] as const;
@@ -572,6 +572,13 @@ export const countsOf = (days: HistoryDay[]): HistoryCounts => ({
 export interface HistorySummary {
 	/** Change of the total amount against the period of the same length before, in percent; null without a base. */
 	amountChange: number | null;
+	/** The total amount of the period and of the one before (grams, units, minutes or the substance's unit). */
+	amount: number;
+	previousAmount: number;
+	/** The period of the same length before, the base of every comparison. */
+	previous: { from: string; to: string };
+	/** Whether any day of the period before has an answer. */
+	answeredBefore: boolean;
 	noneDays: number;
 	total: number;
 	/** Consumption-free days compared with the period before; null when nothing was recorded then. */
@@ -598,7 +605,8 @@ const longestRun = (days: HistoryDay[]): number => {
 export const summaryOf = (diary: DiaryData, id: AreaId, from: string, to: string): HistorySummary => {
 	const days = historyOf(diary, id, from, to);
 	const length = days.length;
-	const before = historyOf(diary, id, addDays(from, -length), addDays(from, -1));
+	const previous = { from: addDays(from, -length), to: addDays(from, -1) };
+	const before = historyOf(diary, id, previous.from, previous.to);
 	const answeredBefore = before.some((day) => day.state !== 'empty');
 	const previousTotal = totalOf(before);
 	const counts = countsOf(days);
@@ -611,17 +619,89 @@ export const summaryOf = (diary: DiaryData, id: AreaId, from: string, to: string
 	for (; index >= 0 && lookBack[index]?.state === 'none'; index--) {
 		currentStreak++;
 	}
+	const amount = totalOf(days);
 	return {
 		amountChange:
 			answeredBefore && previousTotal > 0
-				? Math.round(((totalOf(days) - previousTotal) / previousTotal) * 100)
+				? Math.round(((amount - previousTotal) / previousTotal) * 100)
 				: null,
+		amount,
+		previousAmount: previousTotal,
+		previous,
+		answeredBefore,
 		noneDays: counts.none,
 		total: counts.total,
 		noneChange: answeredBefore ? counts.none - countsOf(before).none : null,
 		currentStreak,
 		longestStreak: longestRun(days)
 	};
+};
+
+/** A total of the period with its unit, short: "120 g", "3 Konsumeinheiten", "2 Std. 30 Min.". */
+export const totalLabel = (value: number, area: Area, i18n: I18n): string => {
+	const texts = i18n.m.consumptionDiary.history;
+	const rounded = Math.round(value * 10) / 10;
+	if (area.kind === 'alcohol') {
+		return i18n.t(texts.gramsShort, { grams: i18n.number(rounded) });
+	}
+	if (area.kind === 'cannabis') {
+		return i18n.t(texts.units, { count: rounded });
+	}
+	if (area.kind === 'substance') {
+		return amountLabel(rounded, area.unit ?? 'piece', i18n);
+	}
+	return formatMinutes(Math.round(value), i18n.lang);
+};
+
+export interface HistoryComparison {
+	/** The change in percent, the totals before and now, or that the period before has no answers. */
+	value: string;
+	/** The totals before and now next to a percentage. */
+	totals?: string;
+	better: boolean;
+}
+
+/**
+ * The amount or duration against the period before: in percent with the totals when there was an
+ * amount before, as totals only when there was none, or that the days before have no answers.
+ */
+export const comparisonOf = (summary: HistorySummary, area: Area, i18n: I18n): HistoryComparison => {
+	const texts = i18n.m.consumptionDiary.history;
+	if (!summary.answeredBefore) {
+		return { value: texts.noAnswersBefore, better: false };
+	}
+	const totals = i18n.t(texts.totals, {
+		before: totalLabel(summary.previousAmount, area, i18n),
+		now: totalLabel(summary.amount, area, i18n)
+	});
+	const change = summary.amountChange;
+	if (change === null) {
+		return { value: totals, better: false };
+	}
+	return {
+		value: `${change > 0 ? '+' : change < 0 ? '−' : '±'}${i18n.number(Math.abs(change))} %`,
+		totals,
+		better: change < 0
+	};
+};
+
+/** "Vergleich mit 25.11. bis 01.12." */
+export const comparedWith = (summary: HistorySummary, { m, t, lang }: I18n): string =>
+	t(m.consumptionDiary.history.compareWith, {
+		period: formatPeriod(summary.previous.from, summary.previous.to, lang)
+	});
+
+/** Consumption-free days against the period before. */
+export const freeChangeLabel = (summary: HistorySummary, { m, t }: I18n): string => {
+	const texts = m.consumptionDiary.history;
+	const change = summary.noneChange;
+	return change === null
+		? texts.noAnswersBefore
+		: change > 0
+			? t(texts.freeMore, { count: change })
+			: change < 0
+				? t(texts.freeFewer, { count: -change })
+				: texts.freeSame;
 };
 
 export type HistoryScale = 'grams' | 'units' | 'minutes' | 'hours' | SubstanceUnit;

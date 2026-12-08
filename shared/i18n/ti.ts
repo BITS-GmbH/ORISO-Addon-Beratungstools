@@ -912,8 +912,9 @@ export const ti: Catalogue = {
 			overview: 'ናይ ኣጠቓቕማይ ምዕባለ',
 			amount: 'መጠን ኣጠቓቕማ',
 			duration: 'ግዜ',
-			change: 'ምስ ዝሓለፈ እዋን ብምንጽጻር',
-			noComparison: 'ገና ምንጽጻር ኣይከኣልን',
+			compareWith: 'ምስ {period} ምንጽጻር',
+			noAnswersBefore: 'ኣብቲ ቅድሚኡ ዝነበረ እዋን ሓበሬታ የለን',
+			totals: '{before} → {now}',
 			freeDays: 'ብዘይ ኣጠቓቕማ ዝሓለፋ መዓልታት',
 			freeOf: 'ካብ {total} {count}',
 			freeMore: {
@@ -944,6 +945,7 @@ export const ti: Catalogue = {
 			stateNone: 'ኣጠቓቕማ የለን',
 			stateUnknown: 'መጠን ዘይብሉ ኣጠቓቕማ',
 			grams: '{grams} ግራም ኣልኮል',
+			gramsShort: '{grams} ግራም',
 			units: {
 				one: '{count} መለክዒ ኣጠቓቕማ',
 				other: '{count} መለክዒታት ኣጠቓቕማ'

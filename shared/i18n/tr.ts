@@ -957,8 +957,9 @@ export const tr: Catalogue = {
 			overview: 'Kullanım seyrim',
 			amount: 'Kullanım miktarı',
 			duration: 'Süre',
-			change: 'Önceki döneme göre',
-			noComparison: 'Henüz karşılaştırma yapılamıyor',
+			compareWith: '{period} ile karşılaştırma',
+			noAnswersBefore: 'önceki dönemde bilgi yok',
+			totals: '{before} → {now}',
 			freeDays: 'Kullanımsız günler',
 			freeOf: '{total} günün {count} günü',
 			freeMore: {
@@ -989,6 +990,7 @@ export const tr: Catalogue = {
 			stateNone: 'kullanım yok',
 			stateUnknown: 'miktarsız kullanım',
 			grams: '{grams} g alkol',
+			gramsShort: '{grams} g',
 			units: {
 				one: '{count} kullanım birimi',
 				other: '{count} kullanım birimi'

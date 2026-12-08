@@ -17,6 +17,8 @@ import {
 	areaTexts,
 	axisTicks,
 	compactTicks,
+	comparedWith,
+	comparisonOf,
 	consumedOn,
 	countsOf,
 	CUSTOM_ID_PATTERN,
@@ -27,6 +29,7 @@ import {
 	DRINK_IDS,
 	GAME_IDS,
 	gramsOf,
+	freeChangeLabel,
 	historyOf,
 	isArea,
 	isDurationArea,
@@ -368,32 +371,22 @@ const drawStrip = (pdf: PdfWriter, days: HistoryDay[], color: string) => {
 	});
 };
 
-const changeOf = (change: number, number: I18n['number']) =>
-	`${change > 0 ? '+' : change < 0 ? '−' : '±'}${number(Math.abs(change))} %`;
-
-const freeChangeOf = (change: number | null, { m, t }: I18n) => {
-	const texts = m.consumptionDiary.history;
-	return change === null
-		? texts.noComparison
-		: change > 0
-			? t(texts.freeMore, { count: change })
-			: change < 0
-				? t(texts.freeFewer, { count: -change })
-				: texts.freeSame;
+/** "+20 % (38 g → 45 g)", "0 g → 120 g" or that the period before has no answers. */
+const comparisonText = (summary: HistorySummary, area: Area, i18n: I18n) => {
+	const comparison = comparisonOf(summary, area, i18n);
+	return comparison.totals ? `${comparison.value} (${comparison.totals})` : comparison.value;
 };
 
-const writeOverview = (pdf: PdfWriter, summary: HistorySummary, duration: boolean, i18n: I18n) => {
-	const { m, t, number } = i18n;
+const writeOverview = (pdf: PdfWriter, summary: HistorySummary, area: Area, i18n: I18n) => {
+	const { m, t } = i18n;
 	const texts = m.consumptionDiary.history;
-	const change = summary.amountChange;
 	pdf.subheading(texts.overview);
+	pdf.paragraph(comparedWith(summary, i18n), { muted: true });
 	pdf.paragraph(
 		[
-			`${duration ? texts.duration : texts.amount}: ${
-				change === null ? texts.noComparison : `${changeOf(change, number)} (${texts.change})`
-			}`,
-			`${texts.freeDays}: ${t(texts.freeOf, { count: summary.noneDays, total: summary.total })} (${freeChangeOf(
-				summary.noneChange,
+			`${isDurationArea(area) ? texts.duration : texts.amount}: ${comparisonText(summary, area, i18n)}`,
+			`${texts.freeDays}: ${t(texts.freeOf, { count: summary.noneDays, total: summary.total })} (${freeChangeLabel(
+				summary,
 				i18n
 			)})`,
 			`${texts.current}: ${t(texts.streak, { count: summary.currentStreak })}`,
@@ -430,7 +423,7 @@ export const writeHistory = (
 	pdf.paragraph([periodLine(period, i18n), t(texts.pdfUnit, { unit: series.unit })].join('\n'), {
 		muted: true
 	});
-	writeOverview(pdf, summaryOf(diary, area, period.from, period.to), isDurationArea(series.area), i18n);
+	writeOverview(pdf, summaryOf(diary, area, period.from, period.to), series.area, i18n);
 	drawChart(pdf, series, i18n, { height: 190, strip: false });
 	drawLegend(pdf, t(texts.perDay, { unit: series.unit }), series.color, i18n);
 	pdf.subheading(texts.frequency);
@@ -458,7 +451,7 @@ export const writeHistoryAll = (
 	period: { from: string; to: string },
 	i18n: I18n
 ) => {
-	const { m, t, lang, number } = i18n;
+	const { m, t, lang } = i18n;
 	const texts = m.consumptionDiary.history;
 	const series = diary.topics.map((id) => seriesOf(diary, id, period, i18n));
 	pdf.heading(texts.allAreas);
@@ -467,26 +460,27 @@ export const writeHistoryAll = (
 		pdf.paragraph(texts.noAreas, { muted: true });
 		return;
 	}
+	const summaries = series.map((item) => summaryOf(diary, item.area.id, period.from, period.to));
 	pdf.subheading(texts.overview);
+	if (summaries[0]) {
+		pdf.paragraph(comparedWith(summaries[0], i18n), { muted: true });
+	}
 	pdf.table(
 		[
 			{ label: texts.area, width: 1.3 },
-			{ label: texts.changeColumn, width: 1.4 },
-			{ label: texts.freeDays, width: 1.6 },
+			{ label: texts.changeColumn, width: 1.6 },
+			{ label: texts.freeDays, width: 1.5 },
 			{ label: texts.current, width: 1 },
 			{ label: texts.longest, width: 1 }
 		],
-		series.map((item) => {
-			const summary = summaryOf(diary, item.area.id, period.from, period.to);
-			const change = summary.amountChange;
+		series.map((item, index) => {
+			const summary = summaries[index] as HistorySummary;
 			return [
 				item.label,
-				change === null
-					? texts.noComparison
-					: `${changeOf(change, number)} ${isDurationArea(item.area) ? texts.duration : texts.amount}`,
+				comparisonText(summary, item.area, i18n),
 				[
 					t(texts.freeOf, { count: summary.noneDays, total: summary.total }),
-					summary.noneChange === null ? '' : ` (${freeChangeOf(summary.noneChange, i18n)})`
+					summary.noneChange === null ? '' : ` (${freeChangeLabel(summary, i18n)})`
 				].join(''),
 				t(texts.streak, { count: summary.currentStreak }),
 				t(texts.streak, { count: summary.longestStreak })

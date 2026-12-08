@@ -1003,8 +1003,9 @@ export const ru: Catalogue = {
 			overview: 'Моя динамика',
 			amount: 'Количество',
 			duration: 'Продолжительность',
-			change: 'По сравнению с предыдущим периодом',
-			noComparison: 'Сравнение пока невозможно',
+			compareWith: 'Сравнение: {period}',
+			noAnswersBefore: 'нет данных за предыдущий период',
+			totals: '{before} → {now}',
 			freeDays: 'Дни без употребления',
 			freeOf: '{count} из {total}',
 			freeMore: {
@@ -1045,6 +1046,7 @@ export const ru: Catalogue = {
 			stateNone: 'без употребления',
 			stateUnknown: 'употребление без количества',
 			grams: '{grams} г алкоголя',
+			gramsShort: '{grams} г',
 			units: {
 				one: '{count} единица употребления',
 				few: '{count} единицы употребления',

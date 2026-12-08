@@ -16,7 +16,10 @@ import {
 	areaTexts,
 	axisTicks,
 	compactTicks,
+	comparedWith,
+	comparisonOf,
 	countsOf,
+	freeChangeLabel,
 	historyOf,
 	isDurationArea,
 	periodRange,
@@ -145,10 +148,7 @@ export function History({
 			</div>
 			{single ? (
 				<>
-					<Overview
-						summary={summaryOf(diary, single.area.id, from, to)}
-						duration={isDurationArea(single.area)}
-					/>
+					<Overview summary={summaryOf(diary, single.area.id, from, to)} area={single.area} />
 					<div>
 						<h3 className="bt-title">{single.label}</h3>
 						<p className="bt-muted bt-small">
@@ -509,48 +509,34 @@ function Legend({ bars, color }: { bars: string; color?: number }) {
 	);
 }
 
-const changeText = (change: number, number: (value: number) => string) =>
-	`${change > 0 ? '+' : change < 0 ? '−' : '±'}${number(Math.abs(change))} %`;
-
-function FreeChange({ change }: { change: number | null }) {
-	const { m, t } = useI18n();
+function Overview({ summary, area }: { summary: HistorySummary; area: Area }) {
+	const i18n = useI18n();
+	const { m, t } = i18n;
 	const texts = m.consumptionDiary.history;
-	return (
-		<>
-			{change === null
-				? texts.noComparison
-				: change > 0
-					? t(texts.freeMore, { count: change })
-					: change < 0
-						? t(texts.freeFewer, { count: -change })
-						: texts.freeSame}
-		</>
-	);
-}
-
-function Overview({ summary, duration }: { summary: HistorySummary; duration: boolean }) {
-	const { m, t, number } = useI18n();
-	const texts = m.consumptionDiary.history;
-	const change = summary.amountChange;
+	const comparison = comparisonOf(summary, area, i18n);
+	const numeric = summary.amountChange !== null;
 	return (
 		<section className="bt-overview" aria-label={texts.overview}>
-			<h3 className="bt-title bt-title--small">{texts.overview}</h3>
+			<div>
+				<h3 className="bt-title bt-title--small">{texts.overview}</h3>
+				<p className="bt-muted bt-small">{comparedWith(summary, i18n)}</p>
+			</div>
 			<dl className="bt-overview__grid">
 				<div>
-					<dt>{duration ? texts.duration : texts.amount}</dt>
-					<dd className={`bt-overview__value${change !== null && change < 0 ? ' is-better' : ''}`}>
-						{change === null ? '–' : changeText(change, number)}
+					<dt>{isDurationArea(area) ? texts.duration : texts.amount}</dt>
+					<dd
+						className={`${numeric ? 'bt-overview__value' : 'bt-overview__text'}${comparison.better ? ' is-better' : ''}`}
+					>
+						{comparison.value}
 					</dd>
-					<dd className="bt-overview__note">{change === null ? texts.noComparison : texts.change}</dd>
+					{comparison.totals && <dd className="bt-overview__note">{comparison.totals}</dd>}
 				</div>
 				<div>
 					<dt>{texts.freeDays}</dt>
 					<dd className="bt-overview__value">
 						{t(texts.freeOf, { count: summary.noneDays, total: summary.total })}
 					</dd>
-					<dd className="bt-overview__note">
-						<FreeChange change={summary.noneChange} />
-					</dd>
+					<dd className="bt-overview__note">{freeChangeLabel(summary, i18n)}</dd>
 				</div>
 				<div>
 					<dt>{texts.current}</dt>
@@ -577,11 +563,16 @@ function OverviewTable({
 	from: string;
 	to: string;
 }) {
-	const { m, t, number } = useI18n();
+	const i18n = useI18n();
+	const { m, t } = i18n;
 	const texts = m.consumptionDiary.history;
+	const summaries = series.map((item) => summaryOf(diary, item.area.id, from, to));
 	return (
 		<section className="bt-overview" aria-label={texts.overview}>
-			<h3 className="bt-title bt-title--small">{texts.overview}</h3>
+			<div>
+				<h3 className="bt-title bt-title--small">{texts.overview}</h3>
+				{summaries[0] && <p className="bt-muted bt-small">{comparedWith(summaries[0], i18n)}</p>}
+			</div>
 			<table className="bt-overview__table">
 				<thead>
 					<tr>
@@ -593,9 +584,9 @@ function OverviewTable({
 					</tr>
 				</thead>
 				<tbody>
-					{series.map((item) => {
-						const summary = summaryOf(diary, item.area.id, from, to);
-						const change = summary.amountChange;
+					{series.map((item, index) => {
+						const summary = summaries[index] as HistorySummary;
+						const comparison = comparisonOf(summary, item.area, i18n);
 						return (
 							<tr key={item.area.id} style={seriesStyle(item.color)}>
 								<th scope="row">
@@ -603,25 +594,19 @@ function OverviewTable({
 									{item.label}
 								</th>
 								<td data-label={texts.changeColumn}>
-									{change === null ? (
-										<span className="bt-muted">{texts.noComparison}</span>
+									{summary.answeredBefore ? (
+										<strong className={comparison.better ? 'is-better' : undefined}>
+											{comparison.value}
+										</strong>
 									) : (
-										<>
-											<strong className={change < 0 ? 'is-better' : undefined}>
-												{changeText(change, number)}
-											</strong>{' '}
-											<span className="bt-muted">
-												{isDurationArea(item.area) ? texts.duration : texts.amount}
-											</span>
-										</>
+										<span className="bt-muted">{comparison.value}</span>
 									)}
+									{comparison.totals && <span className="bt-overview__note">{comparison.totals}</span>}
 								</td>
 								<td data-label={texts.freeDays}>
 									<strong>{t(texts.freeOf, { count: summary.noneDays, total: summary.total })}</strong>
 									{summary.noneChange !== null && (
-										<span className="bt-overview__note">
-											<FreeChange change={summary.noneChange} />
-										</span>
+										<span className="bt-overview__note">{freeChangeLabel(summary, i18n)}</span>
 									)}
 								</td>
 								<td data-label={texts.current}>{t(texts.streak, { count: summary.currentStreak })}</td>

@@ -950,8 +950,9 @@ export const en: Complete = {
 			overview: 'My course of use',
 			amount: 'Amount used',
 			duration: 'Duration',
-			change: 'Compared with the previous period',
-			noComparison: 'No comparison possible yet',
+			compareWith: 'Compared with {period}',
+			noAnswersBefore: 'no entries in the period before',
+			totals: '{before} → {now}',
 			freeDays: 'Days without use',
 			freeOf: '{count} of {total}',
 			freeMore: {
@@ -982,6 +983,7 @@ export const en: Complete = {
 			stateNone: 'no use',
 			stateUnknown: 'use without amount',
 			grams: '{grams} g of alcohol',
+			gramsShort: '{grams} g',
 			units: {
 				one: '{count} unit of use',
 				other: '{count} units of use'

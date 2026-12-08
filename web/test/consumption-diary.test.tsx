@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { addDays, formatDayShort, localToday, weekStart } from '../../shared/days.ts';
+import { addDays, formatDayShort, formatPeriod, localToday, weekStart } from '../../shared/days.ts';
 import { diaryOf } from '../../shared/tools/consumption-diary.ts';
 import { ToolPage } from '../src/core/ToolPage.tsx';
 import { ConsumptionCounsellor } from '../src/tools/consumption-diary/ConsumptionCounsellor.tsx';
@@ -602,6 +602,39 @@ describe('Konsumtagebuch', () => {
 		);
 	});
 
+	it('compares each area with the period before in percent, as totals, or says it has no answers', () => {
+		const day = (offset: number) => addDays(today, offset);
+		renderWith(
+			fakeHost({}).host,
+			<History
+				diary={diaryOf([
+					topics(['alcohol', 'cannabis', 'media']),
+					record('phase', { topic: 'alcohol', items: [{ drink: 'beer', size: '0,5 l', count: 2 }] }, day(-8)),
+					record('phase', { topic: 'alcohol', items: [{ drink: 'beer', size: '0,5 l', count: 3 }] }, today),
+					record('day-summary', { topic: 'cannabis', consumed: false }, day(-9), `${day(-9)}_cannabis`),
+					record('phase', { topic: 'cannabis', items: [{ unit: 'joint', count: 2 }] }, day(-1)),
+					record('phase', { topic: 'media', items: [{ activity: 'rpg', minutes: 90 }] }, today)
+				])}
+				today={today}
+			/>
+		);
+		const overview = screen.getByRole('region', { name: 'Mein Konsumverlauf' });
+		const row = (name: string) =>
+			within(overview).getByRole('rowheader', { name }).parentElement as HTMLElement;
+		expect(within(row('Alkohol')).getByText('+50 %').className).not.toContain('is-better');
+		expect(within(row('Alkohol')).getByText('38 g → 57 g')).toBeTruthy();
+		expect(within(row('Cannabis')).getByText('0 Konsumeinheiten → 2 Konsumeinheiten')).toBeTruthy();
+		expect(within(row('Cannabis')).queryByText(/%/)).toBeNull();
+		expect(within(row('Medien')).getByText('keine Angaben im Zeitraum davor')).toBeTruthy();
+		expect(within(overview).getByText(`Vergleich mit ${formatPeriod(day(-13), day(-7), 'de')}`)).toBeTruthy();
+		fireEvent.change(screen.getByLabelText('Bereich', { selector: 'select' }), {
+			target: { value: 'alcohol' }
+		});
+		const single = screen.getByRole('region', { name: 'Mein Konsumverlauf' });
+		expect(within(single).getByText('+50 %')).toBeTruthy();
+		expect(within(single).getByText('38 g → 57 g')).toBeTruthy();
+	});
+
 	it('marks a day in every chart and shows the values of all areas, also by keyboard', () => {
 		renderWith(fakeHost({}).host, <History diary={historyDiary()} today={today} />);
 		const charts = screen.getByRole('group', { name: /^Verlauf je Bereich/ });
@@ -627,7 +660,12 @@ describe('Konsumtagebuch', () => {
 		expect(screen.getByText('1 von 7 Tagen mit Konsum')).toBeTruthy();
 		const overview = screen.getByRole('region', { name: 'Mein Konsumverlauf' });
 		expect(within(overview).getByText('1 von 7')).toBeTruthy();
-		expect(within(overview).getAllByText('Noch kein Vergleich möglich')).toHaveLength(2);
+		expect(within(overview).getAllByText('keine Angaben im Zeitraum davor')).toHaveLength(2);
+		expect(
+			within(overview).getByText(
+				`Vergleich mit ${formatPeriod(addDays(today, -13), addDays(today, -7), 'de')}`
+			)
+		).toBeTruthy();
 		expect(within(overview).getByText('Aktuell konsumfrei').nextSibling?.textContent).toBe('0 Tage');
 		expect(within(overview).getByText('Längste konsumfreie Phase').nextSibling?.textContent).toBe('1 Tag');
 		expect(screen.getByText(/1 konsumfreier Tag, 5 Tage ohne Angabe/)).toBeTruthy();
