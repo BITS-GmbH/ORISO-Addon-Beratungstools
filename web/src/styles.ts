@@ -99,7 +99,7 @@ export const CSS = `
 .bt-saving svg { width: 16px; height: 16px; fill: #2e7d32; }
 .bt-saving--error { color: var(--bt-error); }
 
-.bt-demo { border: 2px dashed #d9a400; border-radius: 12px; padding: 12px 16px; background: #fff8e1; }
+.bt-demo { border: 2px dashed #d9a400; border-radius: 12px; padding: 12px 16px; background: color-mix(in srgb, #d9a400 14%, var(--bt-surface)); color: var(--bt-text); }
 
 .bt-entry { border: 1px solid var(--bt-outline-soft); border-radius: 10px; padding: 10px 12px; background: var(--bt-surface); }
 .bt-disclosure { border: 1px solid var(--bt-outline-soft); border-radius: 10px; background: var(--bt-surface); }
