@@ -15,6 +15,20 @@ export interface InternalCaseTools {
 	tools: Array<{ id: string; title: string; lastChangedAt: string | null }>;
 }
 
+/**
+ * The tools a client was given, also withdrawn ones: ids, titles and dates only, never entries,
+ * and independent of the share (a follow-up survey asks which tools a client had).
+ */
+export interface InternalReleasedTools {
+	tools: Array<{
+		id: string;
+		title: string;
+		releasedAt: string;
+		withdrawnAt: string | null;
+		openedAt: string | null;
+	}>;
+}
+
 export interface InternalCaseText {
 	id: string;
 	title: string;
@@ -80,6 +94,28 @@ export const registerInternalRoutes = (app: FastifyInstance, core: Core): void =
 					title: toolTexts(m, tool.id).title,
 					lastChangedAt: summaries.get(tool.id)?.lastChangedAt?.toISOString() ?? null
 				}))
+		};
+	});
+
+	app.get('/internal/case/released-tools', async (request): Promise<InternalReleasedTools> => {
+		const { target } = await targetOf(request);
+		const { m } = i18n(langOf(langQuery.parse(request.query).lang));
+		const releases = await store.releasesOf(target.tenantId, target.askerId);
+		return {
+			tools: core.tools.flatMap((tool) => {
+				const release = releases.get(tool.id);
+				return release
+					? [
+							{
+								id: tool.id,
+								title: toolTexts(m, tool.id).title,
+								releasedAt: release.releasedAt.toISOString(),
+								withdrawnAt: release.withdrawnAt?.toISOString() ?? null,
+								openedAt: release.openedAt?.toISOString() ?? null
+							}
+						]
+					: [];
+			})
 		};
 	});
 

@@ -295,7 +295,7 @@ and for the AddonService `/visibility`, `/stats`, `/events`, `/calendar`.
 ## Internal API for other add-ons
 
 Other add-ons in the cluster can read what a client shares, server to server, without the
-AddonService gateway (decided for `dokumentation`, the counsellors' documentation). The caller
+AddonService gateway (decided for `dokumentation`, the counsellors' documentation, and `befragungen`, the surveys). The caller
 forwards the add-on token the AddonService issued to it for the counsellor's request: same JWKS
 and issuer, `aud` is the caller's name, and `askerId` is set only after the AddonService checked
 the counsellor's access to the session.
@@ -316,6 +316,10 @@ the counsellor's access to the session.
   case context only and are left out outside a case.
 - `GET /internal/case/tools?lang=&sessionId=`: `{ tools: [{ id, title, lastChangedAt }] }`, the tools the
   counsellor may read now, in catalogue order.
+- `GET /internal/case/released-tools?lang=&sessionId=`: `{ tools: [{ id, title, releasedAt, withdrawnAt,
+  openedAt }] }`, every tool the client was given, also withdrawn ones, in catalogue order: ids,
+  titles and dates only, no entries, independent of the share and of the settings (for the
+  follow-up survey of `befragungen`, which asks which tools a client had).
 - `GET /internal/case/tools/<tool>/text?lang=&from=&to=&sessionId=`: `{ id, title, text, html }`. `text` is
   the counsellor PDF export of the tool as plain text (first line the period of the entries;
   headings with `#`, list items with `- `, table rows with ` | ` between cells; drawings left
