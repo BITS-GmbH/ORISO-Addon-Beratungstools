@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { toolTexts } from '../../../shared/catalog.ts';
 import { i18n, langOf } from '../../../shared/i18n/index.ts';
 import { HttpError, type Core } from '../app.ts';
+import { isAsker } from '../auth.ts';
 import { isReadable } from '../core/access.ts';
 import { createHtmlWriter, escapeHtml } from '../core/html.ts';
 import { createTextWriter } from '../core/text.ts';
@@ -26,6 +27,21 @@ export interface InternalReleasedTools {
 		releasedAt: string;
 		withdrawnAt: string | null;
 		openedAt: string | null;
+	}>;
+}
+
+/**
+ * The tools of the client the token is for (a client's own token, e.g. for the criteria of an
+ * evaluation): released ones with their dates and the number of the client's entries, also
+ * without a release. Never the entries themselves.
+ */
+export interface InternalOwnTools {
+	tools: Array<{
+		id: string;
+		releasedAt: string | null;
+		withdrawnAt: string | null;
+		entries: number;
+		lastChangedAt: string | null;
 	}>;
 }
 
@@ -112,6 +128,34 @@ export const registerInternalRoutes = (app: FastifyInstance, core: Core): void =
 								releasedAt: release.releasedAt.toISOString(),
 								withdrawnAt: release.withdrawnAt?.toISOString() ?? null,
 								openedAt: release.openedAt?.toISOString() ?? null
+							}
+						]
+					: [];
+			})
+		};
+	});
+
+	app.get('/internal/me/tools', async (request): Promise<InternalOwnTools> => {
+		const { claims } = request;
+		if (!isAsker(claims)) {
+			throw new HttpError(403, 'not allowed');
+		}
+		const [releases, summaries] = await Promise.all([
+			store.releasesOf(claims.tenantId, claims.sub),
+			store.entrySummaries(claims.tenantId, claims.sub)
+		]);
+		return {
+			tools: core.tools.flatMap((tool) => {
+				const release = releases.get(tool.id);
+				const summary = summaries.get(tool.id);
+				return release || summary?.total
+					? [
+							{
+								id: tool.id,
+								releasedAt: release?.releasedAt.toISOString() ?? null,
+								withdrawnAt: release?.withdrawnAt?.toISOString() ?? null,
+								entries: summary?.total ?? 0,
+								lastChangedAt: summary?.lastChangedAt?.toISOString() ?? null
 							}
 						]
 					: [];

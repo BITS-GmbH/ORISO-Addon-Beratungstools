@@ -147,6 +147,31 @@ describe('internal reads for trusted add-ons', () => {
 		expect((await get('/internal/case/released-tools', tokens.counsellor())).status).toBe(403);
 	});
 
+	it("lists a client's own tools with release dates and the number of entries", async () => {
+		const { store, get } = setup(['dokumentation', 'befragungen']);
+		store.releases.set('balance', { ...released, withdrawnAt: new Date('2026-11-05T10:00:00Z') });
+		const client = signToken({ aud: ['befragungen'], sub: 'asker-1', roles: ['user'], tenantId: 1 });
+		const response = await get('/internal/me/tools', client);
+		expect(response.status).toBe(200);
+		expect(response.body.tools).toEqual([
+			{
+				id: 'goals',
+				releasedAt: '2026-11-01T10:00:00.000Z',
+				withdrawnAt: null,
+				entries: 2,
+				lastChangedAt: '2026-11-03T10:00:00.000Z'
+			},
+			{
+				id: 'balance',
+				releasedAt: '2026-11-01T10:00:00.000Z',
+				withdrawnAt: '2026-11-05T10:00:00.000Z',
+				entries: 0,
+				lastChangedAt: null
+			}
+		]);
+		expect((await get('/internal/me/tools', dokumentation({ aud: ['befragungen'] }))).status).toBe(403);
+	});
+
 	it('rejects the add-on token and readers that are not trusted', async () => {
 		expect((await setup().get('/internal/case/tools', tokens.counsellor())).status).toBe(403);
 		expect((await setup([]).get('/internal/case/tools', dokumentation())).status).toBe(401);
