@@ -12,6 +12,7 @@ import { createNotifier, type Notifier } from './core/notifications.ts';
 import { manifest, NAME, VERSION } from './core/manifest.ts';
 import { settingsSchema, withDefaults, type Settings, type SettingsSchema } from './core/settings.ts';
 import type { Host } from './host.ts';
+import { registerAudienceRoutes } from './routes/audience.ts';
 import { registerCaseRoutes } from './routes/case.ts';
 import { registerClientsRoutes } from './routes/clients.ts';
 import { registerInternalRoutes } from './routes/internal.ts';
@@ -266,6 +267,7 @@ export const buildApp = (options: AppOptions): { app: FastifyInstance; core: Cor
 			forAudience((audience) => audience !== NAME && trustedReaders.has(audience))
 		);
 		registerInternalRoutes(internal, core);
+		registerAudienceRoutes(internal, core);
 	});
 
 	return { app, core };

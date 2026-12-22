@@ -111,7 +111,12 @@ export const createVerifier = ({
 
 export const SERVICE_ROLE = 'addon-service';
 
+/** The role of a token an add-on got for itself, without a user behind it. */
+export const ADDON_ROLE = 'addon';
+
 export const hasRole = (claims: Claims, role: string): boolean => claims.roles.includes(role);
+
+export const isAddon = (claims: Claims): boolean => hasRole(claims, ADDON_ROLE);
 
 export const isCounsellor = (claims: Claims): boolean => hasRole(claims, 'consultant');
 

@@ -1,3 +1,4 @@
+import type { AudienceQuery } from './routes/audience.ts';
 import { randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import type { Pool, SqlError } from 'mariadb';
@@ -374,6 +375,62 @@ export class Store {
 				{ total: Number(row.total), lastChangedAt: date(row.last_changed), unseen: Number(row.unseen ?? 0) }
 			])
 		);
+	}
+
+	/**
+	 * Ids of a Träger's clients with a tool that fits all criteria, or of the counsellors who
+	 * released one; in order, at most one more than `limit`. Demo entries belong to nobody here.
+	 */
+	async audience(tenantId: number, query: AudienceQuery): Promise<string[]> {
+		const page = (column: string) => `${query.after === undefined ? '' : ` AND ${column} > ?`}`;
+		const after = query.after === undefined ? [] : [query.after];
+		const tools = query.tool?.length ? query.tool : null;
+		const inTools = tools ? ` AND tool IN (${tools.map(() => '?').join(', ')})` : '';
+		if (query.role === 'consultant') {
+			const rows = await this.rows(
+				`SELECT DISTINCT released_by AS id FROM releases WHERE tenant_id = ?${inTools}${page('released_by')}
+				ORDER BY released_by LIMIT ?`,
+				[tenantId, ...(tools ?? []), ...after, query.limit + 1]
+			);
+			return rows.map((row) => String(row.id));
+		}
+		const conditions: string[] = [];
+		const params: unknown[] = [];
+		const when = (condition: string, value: unknown) => {
+			if (value !== undefined) {
+				conditions.push(condition);
+				params.push(value);
+			}
+		};
+		if (query.released !== undefined) {
+			conditions.push(query.released ? 'released_at IS NOT NULL' : 'released_at IS NULL');
+		}
+		if (query.used !== undefined) {
+			conditions.push(query.used ? 'first_used IS NOT NULL' : 'first_used IS NULL');
+		}
+		when('released_at >= ?', query.releasedFrom);
+		when('released_at < ?', query.releasedUntil);
+		when('first_used >= ?', query.firstUsedFrom);
+		when('first_used < ?', query.firstUsedUntil);
+		when('last_used >= ?', query.lastUsedFrom);
+		when('last_used < ?', query.lastUsedUntil);
+		const rows = await this.rows(
+			`SELECT DISTINCT id FROM (
+				SELECT id, tool, MAX(released_at) AS released_at, MAX(first_used) AS first_used, MAX(last_used) AS last_used
+				FROM (
+					SELECT asker_id AS id, tool, IF(withdrawn_at IS NULL, released_at, NULL) AS released_at,
+						NULL AS first_used, NULL AS last_used
+					FROM releases WHERE tenant_id = ?${inTools}
+					UNION ALL
+					SELECT owner_id, tool, NULL, MIN(created_at), MAX(updated_at)
+					FROM entries WHERE tenant_id = ? AND owner_id NOT LIKE 'demo:%'${inTools} GROUP BY owner_id, tool
+				) AS facts GROUP BY id, tool
+			) AS per_tool
+			WHERE 1 = 1${conditions.map((condition) => ` AND ${condition}`).join('')}${page('id')}
+			ORDER BY id LIMIT ?`,
+			[tenantId, ...(tools ?? []), tenantId, ...(tools ?? []), ...params, ...after, query.limit + 1]
+		);
+		return rows.map((row) => String(row.id));
 	}
 
 	// Seen markers

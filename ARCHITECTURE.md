@@ -303,7 +303,7 @@ the counsellor's access to the session.
 - `TRUSTED_READERS` (comma-separated add-on names, default empty) lists the audiences accepted
   besides `beratungstools`. Tokens of a trusted reader get 403 on every other route; tokens of
   this add-on get 403 on `/internal/**`.
-- Every route needs the role `consultant` (else 403) and checks release, share and settings like
+- Except for `/internal/me/tools` and `/internal/audience`, every route needs the role `consultant` (else 403) and checks release, share and settings like
   the case routes. Reads neither mark entries as seen nor notify nor write audit entries.
 - The client comes from the token's `askerId` in a case. Outside a case (a navigation token
   without `askerId`, e.g. the documentation's "Meine Dokumentation") the caller adds
@@ -333,6 +333,15 @@ the counsellor's access to the session.
   sein as activity, date, level and status (past dates and the next one), Risikosituationen as the
   situation table and every relapse analysis as questions and answers. The other tools use their
   PDF content as headings, paragraphs and lists. 403 when not readable.
+
+`GET /internal/audience` tells a trusted reader whom to address, e.g. who has had a tool for two
+weeks without using it. It takes the reader's own token only (role `addon`, no user behind it),
+answers for that token's Träger, and returns `{ userIds, next }` and nothing about the entries.
+`role=asker` with `tool` (repeatable, one is enough), `released`, `releasedFrom`, `releasedUntil`,
+`used`, `firstUsedFrom`, `firstUsedUntil`, `lastUsedFrom`, `lastUsedUntil`: one tool must fit them all,
+withdrawn releases do not count, `From` is inclusive and `Until` exclusive. `role=consultant` with
+`tool`: who released a tool (of a tool released again only the last one). Unknown criteria: 400.
+Pages hold up to `limit` ids (1000), the next one starts `after` the last.
 
 The host API answers `/settings` for the add-on the token was issued for, so a reader's token
 would get the reader's settings. Therefore every regular request that gets settings from the host
